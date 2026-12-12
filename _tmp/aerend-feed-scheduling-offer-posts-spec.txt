@@ -1,0 +1,595 @@
+ÆREND
+Feed Posts: Scheduled Publishing and Posts from Offers
+Two additions to «Nytt innlegg» in Ærend Partner: choose when a post goes out, and build a post from an existing offer with its product, price and pictures
+Hare-Store (Ærend Partner) · aerend-feed-service · Hare-AdminPanel (API and commercial panel) · aerend-app (customer) · Ærend commercial only
+Ai Logistics AS · Org.nr. 936 971 857
+Version 1.0 · 24 November 2026 · All decisions are closed · Adds to the Store App & Feed Update spec §2.4, the feed screening in Support, Refunds & Feed §4 and Order-ops v3 §16 · Built as chunks PF0–PF6
+[Heading1] Contents
+[Heading1] 1. Purpose
+Today a store makes a post by choosing one of its products and publishing it at once. Two things are missing. A store cannot prepare Friday's post on Tuesday, so posts go out when someone has time, not when customers are hungry. And a store that has already set up an offer must build the post by hand, although the product, the price and the pictures are already in the system.
+In one paragraph
+Step 2 of «Nytt innlegg» gets a choice: publish now, or at a date and time the store picks. The post is checked at once, so the store knows it is ready, and it goes out by itself at the chosen minute. Step 1 gets a second source: «Tilbud». Choosing an offer fills the post with the offer's products, prices and pictures. The price and the pictures stay tied to the offer, and the post is taken down when the offer is over.
+[Heading1] 2. Decisions closed for the build
+#
+Decision
+Closed as
+Why
+D1
+When a planned post is screened
+When the store submits it, not when it is due. A second, rule-based check runs at the minute of publishing (§3.2).
+The store learns at once whether the post is ready. Nothing is held for review at the moment it was meant to go out.
+D2
+How far ahead
+From 10 minutes to 30 days, in 5-minute steps. Times are Europe/Oslo.
+Long enough for a month's plan, short enough that prices and menus are still true.
+D3
+A due post that cannot go out
+It is not published. It becomes «Ikke publisert» with the reason, and the store is told and can publish or choose a new time with one tap (§3.3).
+A post about a sold-out dish is worse than no post. Nothing is ever published late without the store knowing.
+D4
+Who owns what
+The Feed service owns posts and the schedule. The monolith owns offers, prices and the answer to «can this go out now».
+Order-ops v3 principle 11.
+D5
+What an offer post shows
+The offer's price, pictures and end date, read live from the offer. Nothing is copied into the post.
+The same rule as product posts today: «Bilde og pris følger produktet».
+D6
+The before-price
+Computed by the system: the lowest price of the product in the 30 days before the offer started. The store never types it. If it is not higher than the offer price, no before-price and no percentage is shown.
+Follows the 30-day rule in prisopplysningsforskriften § 9a, and makes a wrong before-price impossible.
+D7
+When an offer post may be live
+Only while the offer is active. No teasers before the start. The post ends by itself when the offer ends.
+A customer who taps an offer must meet that price.
+D8
+Offers with several products
+Supported: up to four pictures, «fra» the lowest offer price, and a link to the store's offer section.
+A week of maki at 20 % off is one offer and should be one post.
+D9
+Offer types the feed cannot show
+Listed but not selectable, with the reason: discounts on the whole order, free delivery, codes, «2 for 1».
+A missing offer would look like a fault. A greyed row explains itself.
+D10
+Editing
+A planned post can be changed until it goes out. A changed text or product is screened again; a changed time is not. A published post cannot be edited.
+Closes open question 2 of the Store App & Feed Update spec.
+D11
+One mechanism
+Store posts, Ærend's own posts from the panel and the posts made by agent.campaign_planner use the same schedule fields and the same job.
+One code path to publish, one place to look when something did not go out.
+D12
+Off switches
+Flags feed.scheduling_enabled and feed.offer_posts_enabled. With both off, «Nytt innlegg» is as it is today.
+Each part can be released by itself.
+[Heading2] 2.1 What this closes in earlier documents
+Earlier open point
+Now
+Store App & Feed Update, question 2: can a store edit a live post?
+No. Unpublish and post again. A planned post can be edited (D10).
+Store App & Feed Update, question 4, and the flag in §2.4: discount framing in posts.
+Allowed only in a post made from an offer, where the system supplies the prices (D5, D6). Free-text «før», «spar» and percentages stay disallowed in every post.
+Store App & Feed Update, question 5: several products in one post?
+A post is about one product, or about one offer. An offer may hold several products (D8).
+Order-ops v3 §16.2: post type tilbud.
+A post of type tilbud must carry offer_id.
+[Heading1] 3. Scheduled publishing
+[Heading2] 3.1 The rules
+Field
+Specification
+The choice
+In step 2, «Når skal det publiseres?» has two options: «Nå» (default) and «Planlegg».
+Earliest
+10 minutes from now (feed.schedule_min_lead_min).
+Latest
+30 days from now (feed.schedule_max_days).
+Steps
+5 minutes (feed.schedule_step_min).
+Time zone
+The store picks and sees Europe/Oslo time. publish_at is stored in UTC. An hour that does not exist on the day the clocks go forward cannot be picked; an hour that occurs twice means its first occurrence.
+Precision
+A due post is live within 60 seconds of publish_at.
+Per store
+At most 10 posts waiting at one time (feed.scheduled_max_per_store).
+Daily limit
+A planned post counts towards the existing daily post limit on the Oslo date it goes out. The date picker shows how many posts each day already has, and a full day cannot be picked.
+Closed hours
+A time when the store is closed is allowed. Step 2 shows the line «Butikken er stengt på dette tidspunktet».
+Sold out now
+A product that is sold out at the moment can be chosen for a planned post, but not for «Nå». The row reads «Utsolgt nå · kan planlegges».
+Who
+The roles that may publish a post today. Nothing new.
+[Heading2] 3.2 Screening, and the check at the minute of publishing
+[ListParagraph] On submit the post is screened by agent.feed_moderation exactly as today (deadline 8 s, fallback to the review queue, never a silent publish). A clean post becomes «Planlagt». The others follow today's paths: «Trenger endring», «Til gjennomgang», «Avvist».
+[ListParagraph] A post that is held for a person keeps its time. When it is approved before the time, it becomes «Planlagt». When it is approved up to 60 minutes after the time (feed.schedule_late_max_min), it is published at once. Later than that, it becomes «Ikke publisert» and the store decides.
+[ListParagraph] At publish_at the Feed service asks the monolith whether the post can go out: GET /internal/feed/publish_check. This check is rules only, no model. It answers ok, or a reason with the mark transient or final.
+[ListParagraph] The Feed service keeps a hash of what was screened: headline, text, the product or offer, and its pictures. If the hash at publish time differs, for instance because the product got a new picture, the post is screened again first. Clean: it goes out. Otherwise it follows the normal paths and the store is told.
+[ListParagraph] A price change does not change the hash. Prices are read live and were never part of the post.
+[Heading2] 3.3 When a due post cannot go out
+Reason from the publish check
+Kind
+What happens
+The product is sold out, hidden or archived
+Final
+«Ikke publisert» at once.
+The offer has ended, was stopped or deleted
+Final
+«Ikke publisert» at once.
+The store is not eligible for the feed, or is closed down
+Final
+«Ikke publisert» at once.
+The daily limit is already used by posts published by hand
+Final
+«Ikke publisert» at once.
+The area is paused, or the store has paused itself
+Transient
+Tried again every minute for up to 60 minutes (feed.schedule_late_max_min). Then «Ikke publisert».
+A technical fault in the check, the screening or the Feed service
+Transient
+The same. The job is idempotent, so a post is never published twice.
+[ListParagraph] The store gets one notification, post.missed, with the reason in plain words and two actions: «Publiser nå» and «Velg ny tid». Neither needs a new screening unless the content has changed.
+[ListParagraph] The list of planned posts warns ahead. When the system can already see that a post would fail, the card says so, for instance «Produktet er utsolgt nå». This is read when the list is opened and is not a notification.
+[Heading2] 3.4 Suggested times
+[ListParagraph] «Planlegg» shows up to three suggestions before the picker, for instance «I dag 16:30», «I morgen 11:00», «Fredag 16:30», with the line «Forslag ut fra når kundene dine bestiller».
+[ListParagraph] The rule is plain arithmetic, with no model: for each of the next seven days the store is open, take the hour of that weekday with the most orders in the last eight weeks, and suggest 45 minutes before that hour starts, rounded to 5 minutes. Return the first three that are at least 10 minutes away and on a day that is not full.
+[ListParagraph] With less than four weeks of orders the suggestions are 11:00 and 16:30 on open days, and the line reads «Vanlige tider for lunsj og middag».
+[ListParagraph] For a post from an offer, only times inside the offer period are suggested, and the first suggestion for an offer that has not started is «Når tilbudet starter».
+[Heading2] 3.5 Changing a planned post
+Action
+Result
+«Endre tid»
+New publish_at. No new screening.
+«Endre tekst»
+Screened again. The time is kept.
+«Publiser nå»
+The publish check runs now. Ok: published. Otherwise the reason is shown and nothing changes.
+«Avbryt planlegging»
+The post becomes a draft. Nothing is deleted.
+«Slett»
+The post is removed, as today.
+[Heading1] 4. Posts from an offer
+[Heading2] 4.1 What an offer is, as the feed sees it
+The monolith owns offers. Whatever tables hold them today (chunk PF0 reports this), the feed needs one view of an offer, and only this view:
+Field
+Meaning
+offer_id, store_id, title
+The store's own name for the offer, for instance «Maki-uke».
+type
+price (a fixed offer price per product) | percent (a percentage off listed products) | other (anything else).
+state
+upcoming | active | paused | ended.
+starts_at, ends_at
+UTC. ends_at may be empty for an offer without an end.
+products[]
+product_id, name, available, ordinary_price, offer_price, reference_price? — see §4.3. At most 50; the feed shows the first four.
+image_ids[]
+The offer's own pictures if it has any, otherwise the first picture of each product, in the offer's order.
+usable, unusable_reason
+Whether a post can be made from it now, and if not, why (§4.2).
+[Heading2] 4.2 Which offers can be used
+Offer
+In the list
+Row text
+Active, type price or percent, at least one product available
+Selectable
+«149 kr · før 189 kr · til søn 29. nov»
+Upcoming
+Selectable; the post can only be planned
+«Starter fre 27. nov»
+Active, but every product sold out
+Selectable for a planned post only
+«Utsolgt nå · kan planlegges»
+Less than 60 minutes left (feed.offer_post_min_remaining_min)
+Not selectable
+«Tilbudet er snart over»
+Already has a planned post, or a post less than 72 hours old
+Not selectable; link «Se innlegget»
+«Har allerede et innlegg»
+Paused
+Not selectable
+«Satt på pause · kan ikke brukes nå»
+Type other
+Not selectable
+«Kan ikke brukes i innlegg ennå»
+Ended
+Not shown
+—
+72 hours is the window of «I nærheten» (Order-ops v3 §16.3). After that the post has left the stream, and a longer offer may be posted again.
+[Heading2] 4.3 The price that is shown
+[ListParagraph] The offer price is the price the customer pays at checkout while the offer is active. It is read from the offer.
+[ListParagraph] reference_price is computed in the monolith: the lowest price the product has had in the 30 days before starts_at (feed.offer.reference_days), from the price history. It is the only before-price the feed ever shows.
+[ListParagraph] If reference_price is missing, or is not higher than the offer price, the post shows the offer price and the mark «Tilbud», with no before-price and no percentage.
+[ListParagraph] A product with less than 30 days of price history has no reference_price.
+[ListParagraph] When a before-price is shown, the percentage is computed from it: (reference − offer) / reference, rounded down to a whole per cent.
+[ListParagraph] Several products: «fra {lowest offer price} kr». A before-price is shown only if all products shown have one; then it is the one that belongs to the lowest offer price.
+[ListParagraph] The headline and the text are the store's own, and are screened as today. They may not contain prices, «før», «spar» or percentages; the price block carries the numbers. The screening answers «Trenger endring» with that reason.
+[Heading2] 4.4 Pictures
+[ListParagraph] Up to four (feed.offer_media_max), taken from image_ids in order. The customer swipes between them.
+[ListParagraph] Pictures follow the offer and its products. If a picture is changed there, the post changes. The store does not upload a picture in this flow.
+[Heading2] 4.5 The life of an offer post
+[ListParagraph] It may be published only while the offer is active: publish_at lies between starts_at and 60 minutes before ends_at. For an upcoming offer the default is «Når tilbudet starter».
+[ListParagraph] When the offer ends, is stopped or is deleted, the monolith sends offer.ended. The Feed service sets every post of that offer to «Avsluttet» and takes it out of the stream within 60 seconds. A planned post of that offer becomes «Ikke publisert».
+[ListParagraph] When the offer is paused, its post is taken out of the stream and comes back when the offer is active again, without a new screening.
+[ListParagraph] When the offer's price, products or dates change, the post follows. A new picture triggers a new screening (§3.2).
+[ListParagraph] A customer who opens an ended post from a link or a notification sees «Tilbudet er over» and the product at its ordinary price.
+[Heading2] 4.6 Ways in
+[ListParagraph] «Nytt innlegg», step 1: a switch «Produkt | Tilbud» above the search field.
+[ListParagraph] The offer card under Butikk: a button «Lag innlegg», which opens «Nytt innlegg» at step 2 with the offer chosen.
+[ListParagraph] The campaign card of agent.campaign_planner: «Publiser» creates the offer in the monolith and its post through this same path, live at once if the window has started, otherwise planned for the start.
+[Heading1] 5. The states of a post
+State
+Shown to the store as
+Reached from
+Leaves to
+draft
+Utkast
+New; «Avbryt planlegging»
+pending_review
+pending_review
+Sjekkes
+Submit; a changed planned post
+scheduled, live, needs_change, held
+needs_change
+Trenger endring
+Screening
+pending_review
+held
+Til gjennomgang
+Screening
+scheduled, live, rejected, missed
+rejected
+Avvist
+A person in the panel
+pending_review, after a change
+scheduled
+Planlagt
+A clean screening with a time
+live, missed, draft, pending_review
+live
+Publisert
+A clean screening without a time; the job at publish_at
+ended, hidden, removed
+missed (new)
+Ikke publisert
+The publish check; a late approval
+live, scheduled, removed
+ended (new)
+Avsluttet
+offer.ended
+—
+hidden
+Skjult av Ærend
+The panel, from any state
+As today
+removed
+—
+The store
+—
+[ListParagraph] The move from scheduled to live is one conditional update (status = scheduled and publish_at ≤ now), so two workers cannot publish the same post. It then goes through the same publish function as «Publiser nå» does today.
+[ListParagraph] Every move is written to post_events with who did it: store, panel, agent or system.
+[Heading1] 6. Ærend Partner (Hare-Store)
+The design reference is the prototype «Ærend Partner» after the master prompt that belongs to this document. The screen today is the sheet «Nytt innlegg» with the steps «Velg produkt» and «Se og publiser».
+[Heading2] 6.1 Step 1: choose a product or an offer
+[ListParagraph] A switch «Produkt | Tilbud» above the search field. «Produkt» is today's list, unchanged except for the sold-out rule in §3.1.
+[ListParagraph] «Tilbud»: search «Søk i tilbudene», chips «Aktive», «Kommende», «Alle» with counts, the header «DINE TILBUD» with «Bilde og pris følger tilbudet», and rows as in §4.2: picture (stacked when there are several products), title, the price line, and «Velg».
+[ListParagraph] The step label follows the switch: «Velg produkt» or «Velg tilbud».
+[ListParagraph] No offers: «Du har ingen tilbud ennå» with the button «Lag tilbud», which goes to the offers under Butikk.
+[ListParagraph] With feed.offer_posts_enabled off, the switch is not shown.
+[Heading2] 6.2 Step 2: see and publish
+[ListParagraph] The preview is the card as the customer will see it, with the real price block and pictures.
+[ListParagraph] For an offer the headline is filled with the offer's title and can be changed. Under the preview: «Pris og bilder følger tilbudet» and «Innlegget tas ned når tilbudet er over».
+[ListParagraph] «Når skal det publiseres?» with «Nå» and «Planlegg». «Planlegg» shows the suggestions (§3.4) and «Velg dato og tid».
+[ListParagraph] The picker: a month calendar where each day shows a dot per post already planned or published, days outside the allowed range and full days are greyed, and a time wheel in 5-minute steps. For an offer, only the offer period can be picked, with the line «Tilbudet gjelder 27.–29. nov».
+[ListParagraph] One line sums up the choice: «Publiseres fredag 27. november kl. 16:30».
+[ListParagraph] The button reads «Publiser» or «Planlegg innlegg». After submit the sheet shows «Sjekkes», then «Planlagt · fre 27. nov kl. 16:30» or the screening's answer.
+[Heading2] 6.3 The store's posts
+[ListParagraph] The list of the store's posts gets three parts: «Planlagt», «Publisert» and «Utkast», each with a count.
+[ListParagraph] A planned card: picture, headline, «Fre 27. nov kl. 16:30 · om 3 dager», the state, a warning when §3.3 applies, and the actions in §3.5.
+[ListParagraph] «Ikke publisert» and «Trenger endring» are shown at the top of «Planlagt» until the store has acted.
+[ListParagraph] A post from an offer carries the mark «Tilbud» and, when over, «Avsluttet · tilbudet er over».
+[Heading2] 6.4 Offline
+[ListParagraph] As today, a post made offline waits on the device. If its time has passed when the device is online again, nothing is sent; the app asks «Tidspunktet har passert. Publiser nå eller velg ny tid?»
+[Heading1] 7. The customer app (aerend-app)
+[ListParagraph] A post from an offer is a feed card with the mark «Tilbud», up to four pictures to swipe between, the offer price, the before-price struck through and the percentage when §4.3 allows them, and the end: «Gjelder til søn 29. nov». On the last day: «Slutter i kveld 22:00».
+[ListParagraph] One product: a tap opens the product, with the offer price. Several: a tap opens the store at its offer section. The link carries post_id as today, so orders are attributed to the post.
+[ListParagraph] Product posts are unchanged. A planned post does not exist for the customer until it is live.
+[ListParagraph] Follow pushes are sent when a planned post goes live, under the existing throttles and quiet hours.
+[Heading1] 8. The admin panel (commercial part)
+[ListParagraph] Feed oversight: the status filter gains Planlagt, Ikke publisert and Avsluttet; new columns for publish time and source (Produkt, Tilbud); «Stopp» on a planned post with a reason, which hides it as today.
+[ListParagraph] The review queue shows the planned time of a held post, and sorts posts due within two hours first.
+[ListParagraph] Ærend's own posts use the same fields and the same job (D11).
+[ListParagraph] Figures per store and in total: share of posts that are planned, share that ended as «Ikke publisert» with reasons, orders per post for product posts and offer posts.
+[Heading1] 9. Agents and notifications
+What
+Change
+agent.feed_moderation
+Unchanged in what it checks. It is called on submit and when the screened hash has changed. For an offer post the price block is system data and is not judged; free-text price claims are still refused.
+agent.campaign_planner
+Its posts are offer posts on this path. The opt-in auto-publish with a 24-hour hold is a planned post with source agent; «Angre» is «Avbryt planlegging».
+agent.editorial
+May set publish_at on Ærend's own posts. The mix rule is unchanged.
+Notification types
+post.scheduled (in-app only) · post.published (existing; a push when the post was planned) · post.missed (new, OPERATIONAL, push, with the two actions) · post.ended (in-app only). All through the Varselsentral.
+[Heading1] 10. Data, API, events and flags
+[Heading2] 10.1 Data (additive migrations only)
+Where
+Change
+Feed service · posts
+source (product | offer, default product), offer_id?, publish_at? (UTC), publish_mode (now | at | offer_start), scheduled_by?, screened_hash, missed_reason?, ended_at?, ended_reason?. status gains missed and ended. Index on (status, publish_at).
+Feed service · offer_snapshots (new)
+offer_id, store_id, the view in §4.1 as JSON, state, starts_at, ends_at, updated_at, last_event_id. Kept current by the webhooks in §10.3.
+Feed service · post_events (new)
+id, post_id, event, actor_type (store | panel | agent | system), actor_id?, detail JSON, created_at.
+Monolith · offers
+No change if PF0 finds the fields of §4.1. Otherwise the missing ones are added.
+Monolith · price history
+product_change_log is used if it holds every price change with a time. If not, product_price_history (product_id, price, valid_from, valid_to) is added and filled from now on.
+[Heading2] 10.2 API
+Endpoint
+Notes
+POST /feed/posts { source, product_id | offer_id, headline, body, publish_mode, publish_at? }
+Feed service, store token. Extends today's call. 422 with a code for: outside the allowed range, day full, too many planned, offer not usable, offer period.
+PATCH /feed/posts/{id} { headline?, body?, publish_mode?, publish_at? }
+While draft, scheduled, needs_change, held or missed. If-Match with the post's version; 409 when another device changed it.
+POST /feed/posts/{id}/publish_now · /unschedule
+§3.5.
+GET /feed/posts?store_id&status&from&to
+The store's lists. Each planned post carries will_fail_reason? (§3.3).
+GET /feed/calendar?store_id&from&to
+Per Oslo date: planned, published, limit, full.
+GET /stores/{id}/offers?for=feed&state&q
+Monolith. The view in §4.1 for the offer list.
+GET /stores/{id}/feed/suggested_times?offer_id?
+Monolith. Up to three times (§3.4).
+GET /internal/feed/publish_check?post_source&id&store_id
+Monolith, service token. { ok } or { reason, kind: transient | final }.
+GET /internal/offers/{id}/feed_view
+Monolith, service token. Used by the Feed service on submit and to repair a snapshot.
+Customer feed item
+Gains kind (product | offer), offer { id, title, offer_price, reference_price?, percent?, ends_at, product_count }, media[] with up to four pictures.
+Panel
+The filters and figures in §8; POST /feed/admin/posts/{id}/stop { reason }.
+[Heading2] 10.3 Events, flags and policies
+[ListParagraph] Webhooks from the monolith to the Feed service, at least once and idempotent by event_id, like the existing ones: offer.upserted, offer.started, offer.paused, offer.resumed, offer.ended.
+[ListParagraph] Events from the Feed service: feed.post.scheduled, feed.post.rescheduled, feed.post.unscheduled, feed.post.published (existing), feed.post.missed, feed.post.ended.
+[ListParagraph] The job: every 60 seconds in the Feed service, it takes posts with status scheduled and publish_at ≤ now, oldest first. GET /feed/health gains the age of the oldest due post that is not yet handled; more than five minutes is an alert to agent.ops_health.
+[ListParagraph] Flags: feed.scheduling_enabled, feed.offer_posts_enabled.
+[ListParagraph] Policies, with defaults: feed.schedule_min_lead_min 10 · feed.schedule_max_days 30 · feed.schedule_step_min 5 · feed.schedule_late_max_min 60 · feed.scheduled_max_per_store 10 · feed.offer_post_min_remaining_min 60 · feed.offer_media_max 4 · feed.offer.reference_days 30.
+[Heading1] 11. Edge cases
+Case
+What happens
+The price of the product changes between planning and publishing
+Nothing to do. The post shows the price of the moment.
+The product gets a new picture or name after screening
+The hash differs at publish time; the post is screened again and goes out if clean (§3.2).
+The store loses its feed eligibility while posts are planned
+They stay planned and become «Ikke publisert» when due.
+The offer is extended while its post is live
+The post follows. «Gjelder til» shows the new date.
+The offer's period is moved so that a planned time falls outside it
+The post becomes «Ikke publisert» when due, with the reason. The list warns before that (§3.3).
+Two posts planned for the same minute
+Both go out, in the order they were planned.
+The Feed service was down over a planned time
+On start the job handles what is due. Up to 60 minutes late it publishes; later it marks «Ikke publisert».
+A person rejects a held post that had a time
+«Avvist», as today. The time is dropped.
+A store deletes a product that has a planned post
+The post becomes «Ikke publisert» when due. The list warns.
+The flag is turned off while posts are planned
+They are not published. They stay «Planlagt» and go out, or become «Ikke publisert», when the flag is on again.
+[Heading1] 12. Acceptance tests
+#
+Test
+Expected
+T1
+A clean post planned for 20 minutes ahead
+«Planlagt» within a minute of submit. Live within 60 s of the time. The customer does not see it before.
+T2
+A time 5 minutes ahead; a time 31 days ahead; 03:30 on the night the clocks go forward
+None can be picked. The API answers 422 for each.
+T3
+A planned post whose product is sold out at the time
+«Ikke publisert» with the reason; one post.missed; «Publiser nå» is refused while it is sold out and works after.
+T4
+The area is paused over the planned time for 20 minutes, and for 90 minutes
+Published when the pause ends; «Ikke publisert» after 60 minutes.
+T5
+A planned post held for a person and approved before the time, 30 minutes after it, and 2 hours after it
+«Planlagt» and then live on time; live at once; «Ikke publisert».
+T6
+«Endre tid», then «Endre tekst», on a planned post
+No screening for the first. A screening for the second, with the time kept.
+T7
+The product's picture is changed after the post was planned
+Screened again at publish time. Clean: published.
+T8
+Two workers run the job at the same moment
+The post is published once. One feed.post.published.
+T9
+The daily limit is 3 and the day has 3 posts
+The day is greyed in the picker. The API refuses a fourth.
+T10
+Suggested times for a store with eight weeks of orders, and for a new store
+Three times from the store's own peaks; the default times with the other line.
+T11
+An active offer with one product and 40 days of price history
+Selectable. The post shows the offer price, the lowest price of the 30 days before the start struck through, and the percentage from it.
+T12
+The product's price was lower than the offer price twelve days before the offer started
+No before-price and no percentage. «Tilbud» and the offer price only.
+T13
+An offer with six products
+Four pictures to swipe, «fra» the lowest offer price, a tap opens the store's offer section.
+T14
+An upcoming offer
+The post can only be planned; the default is the start. It is live within 60 s of the start.
+T15
+The offer ends, and another is stopped early
+Their posts are «Avsluttet» and out of the stream within 60 s. A planned post becomes «Ikke publisert».
+T16
+The offer price is changed while the post is live
+The card shows the new price at the next load. No new screening.
+T17
+A headline that says «Spar 30 %»
+«Trenger endring», with the reason that the price block carries the numbers.
+T18
+An offer of type other; an offer with a post from yesterday; an offer with 30 minutes left
+Each is listed and cannot be chosen, with its row text from §4.2.
+T19
+«Lag innlegg» on an offer card under Butikk
+«Nytt innlegg» opens at step 2 with the offer chosen.
+T20
+A post planned offline whose time has passed when the device is online
+Nothing is sent. The app asks what to do.
+T21
+A campaign published from the campaign card, with a window that starts tomorrow
+The offer exists in the monolith; its post is «Planlagt» for the start.
+T22
+Both flags off
+«Nytt innlegg» is as today. No switch, no «Planlegg».
+T23
+An order placed from a planned offer post after it went live
+Attributed to the post, as for any post.
+[Heading1] 13. Build order
+Chunk
+Scope
+Done when
+PF0
+Read-only audit: how a post is published today and which statuses exist in code; how offers are stored (tables, types, how the price is applied at checkout); whether price changes are logged with a time; who may publish; how the customer feed card takes pictures; what the Feed service knows about products.
+A short written report with the mapping to §4.1. No code changed.
+PF1
+Feed service: schedule fields, the states missed and ended, the job, the screened hash, post_events, the endpoints for planning. Monolith: publish_check.
+T1, T2, T3–T8, T9 (API).
+PF2
+Partner: «Nå | Planlegg» in step 2, the picker, the calendar call, the three lists, the actions, offline. Notifications post.scheduled and post.missed.
+T1–T6, T9, T20.
+PF3
+Monolith: the offer view, reference_price, suggested_times, the offer webhooks, feed_view. Feed service: offer_snapshots, offer posts, automatic end and pause.
+T10–T12, T14–T16, T18 (API).
+PF4
+Partner: the switch and the offer list in step 1, the offer preview in step 2, «Lag innlegg» on the offer card.
+T11, T13, T14, T17–T19.
+PF5
+Customer app: the offer card with several pictures, the links, «Tilbudet er over». Feed item payload.
+T11–T13, T15, T16, T23.
+PF6
+Panel filters, the queue order and the figures; campaign_planner and editorial on the same path; flags and policies; ARB keys.
+T21, T22, and the panel views.
+[ListParagraph] PF1 and PF2 can be released without PF3–PF5, behind feed.scheduling_enabled.
+[ListParagraph] Additive migrations, feature branches, ARB keys in English with bokmål. No flutter analyze. No full APK per chunk.
+[Heading1] 14. Interface texts
+Place
+Bokmål
+English (ARB default)
+Step 1
+Produkt · Tilbud
+Product · Offer
+Step 1
+Velg tilbud
+Choose offer
+Step 1
+Søk i tilbudene
+Search your offers
+Step 1
+Aktive · Kommende · Alle
+Active · Upcoming · All
+Step 1
+Bilde og pris følger tilbudet
+Picture and price follow the offer
+Step 1
+Utsolgt nå · kan planlegges
+Sold out now · can be planned
+Step 1
+Har allerede et innlegg · Se innlegget
+Already has a post · See the post
+Step 1
+Kan ikke brukes i innlegg ennå
+Cannot be used in posts yet
+Step 1
+Tilbudet er snart over
+The offer is nearly over
+Step 1
+Du har ingen tilbud ennå · Lag tilbud
+You have no offers yet · Create offer
+Step 2
+Når skal det publiseres?
+When should it be published?
+Step 2
+Nå · Planlegg
+Now · Schedule
+Step 2
+Forslag ut fra når kundene dine bestiller
+Suggested from when your customers order
+Step 2
+Vanlige tider for lunsj og middag
+Common times for lunch and dinner
+Step 2
+Når tilbudet starter
+When the offer starts
+Step 2
+Velg dato og tid
+Choose date and time
+Step 2
+Publiseres fredag 27. november kl. 16:30
+Will be published Friday 27 November at 16:30
+Step 2
+Butikken er stengt på dette tidspunktet
+The store is closed at this time
+Step 2
+Denne dagen er full. Velg en annen dag.
+This day is full. Choose another day.
+Step 2
+Innlegget tas ned når tilbudet er over
+The post is taken down when the offer is over
+Step 2
+Planlegg innlegg
+Schedule post
+List
+Planlagt · Publisert · Utkast
+Scheduled · Published · Drafts
+List
+Endre tid · Endre tekst · Publiser nå · Avbryt planlegging
+Change time · Change text · Publish now · Cancel schedule
+List
+Ikke publisert · produktet var utsolgt
+Not published · the product was sold out
+List
+Velg ny tid
+Choose new time
+List
+Avsluttet · tilbudet er over
+Ended · the offer is over
+Offline
+Tidspunktet har passert. Publiser nå eller velg ny tid?
+The time has passed. Publish now or choose a new time?
+Customer
+Tilbud · Gjelder til søn 29. nov · Slutter i kveld 22:00
+Offer · Valid until Sun 29 Nov · Ends tonight 22:00
+Customer
+Tilbudet er over
+The offer is over
+[Heading1] 15. Changes to other documents
+Document · place
+Change
+Store App & Feed Update §2.4, §5, §6
+Planning and offer posts are added as here. Questions 2, 4 and 5 are closed (§2.1).
+Support, Refunds & Feed §4
+The screening is called on submit of a planned post, and again when the screened content has changed. The check «Reference-price claims» does not apply to the price block of an offer post.
+Order-ops v3 §2.1, §16
+New webhooks offer.*; type tilbud requires offer_id; the job and the health figure in §10.3.
+Partner App Agents §4.4, §4.10
+campaign_planner and feed_moderation as in §9.
+Notification System v1.1
+Types post.scheduled, post.missed and post.ended are added; post.published is a push when the post was planned.
+Partner In-App Tour, chapter K4
+Step 4 «Nytt innlegg» may show «Planlegg» in practice mode. Nothing planned in practice mode is ever published.
+[Heading1] 16. For the record
+Point
+How it is handled
+How offers are stored today is not known to this document
+§4.1 says what the feed needs. PF0 maps the existing tables to it and lists what is missing. PF3 does not start before that report.
+The before-price rule
+D6 follows the 30-day rule in prisopplysningsforskriften § 9a as the default. Whether a restaurant dish counts as a product with short shelf life, for which a different rule has been proposed, is not settled here. The number of days is a policy and can be changed without a release.
+Video
+Order-ops v3 allows 9:16 video in a post. An offer post uses the offer's pictures only in this version.

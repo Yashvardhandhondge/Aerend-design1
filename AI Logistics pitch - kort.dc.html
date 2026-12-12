@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#1E4F5C"></rect><g transform="translate(34,42) rotate(-5 26 18)"><circle cx="10" cy="16" r="9.5" fill="none" stroke="#F5F3EF" stroke-width="6.5"></circle><path d="M19.5 6.5 V25.5 M19.5 16 H38.5 M38.5 16 A9.5 9.5 0 1 0 35.3 23" fill="none" stroke="#F5F3EF" stroke-width="6.5" stroke-linecap="round"></path><path d="M-8 18 H-1 M-5 25 H0" stroke="#F26D3D" stroke-width="4" stroke-linecap="round"></path></g></svg></template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t-title:76px;--t-sub:40px;--t-body:32px;--t-small:26px;--t-chrome:24px;--pad-x:120px;--pad-top:140px;--pad-bottom:120px;}
+html,body{margin:0;height:100%;background:#0F1F2B;}
+a{color:#1E4F5C;} a:hover{color:#B9441A;}
+@keyframes flyt{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes aktiv{0%,14%,100%{opacity:0;}5%{opacity:1;}}
+@keyframes ring{0%{transform:scale(1);opacity:.8;}100%{transform:scale(2.6);opacity:0;}}
+@keyframes blink{0%,100%{opacity:.4;}50%{opacity:1;}}
+@keyframes prikk{0%,70%,100%{transform:translateY(0);opacity:.4;}35%{transform:translateY(-7px);opacity:1;}}
+@keyframes straale{0%{transform:translateX(0);opacity:0;}12%{opacity:1;}85%{opacity:1;}100%{transform:translateX(500px);opacity:0;}}
+@keyframes ringPuls{0%{transform:scale(1);opacity:.9;}100%{transform:scale(1.18,1.55);opacity:0;}}
+@keyframes sakte{0%,100%{transform:scale(1);}50%{transform:scale(1.035);}}
+@keyframes straaleL{0%{transform:translateX(0);opacity:0;}8%{opacity:1;}90%{opacity:1;}100%{transform:translateX(990px);opacity:0;}}
+@keyframes glansL{0%{opacity:0;transform:translateX(-50px) skewX(-18deg);}3%{opacity:1;}10%{opacity:1;}13%,100%{opacity:0;transform:translateX(190px) skewX(-18deg);}}
+@keyframes puls{0%,100%{opacity:.35;transform:scale(1);}50%{opacity:1;transform:scale(1.25);}}
+@media print{[data-taleregi]{display:none !important;}[data-live-app]{display:none !important;}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;}}
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="Forside" data-screen-label="01 Forside" data-speaker-notes="Vi er Ai Logistics fra Bergen. Vi bygger logistikk der agentene er driftsteamet – ikke et tillegg til det." style="background:linear-gradient(180deg,#1E4F5C 0%,#17424D 100%);color:#F5F3EF;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <filter id="pd-soft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+      <filter id="pd-soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1"></feGaussianBlur></filter>
+      <linearGradient id="pd-gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".22" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".26"></stop><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".1"></stop><stop offset=".4" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+      <linearGradient id="pd-peel" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C9D0D4"></stop><stop offset=".14" stop-color="#F7F8F9"></stop><stop offset=".42" stop-color="#FFFFFF"></stop><stop offset=".72" stop-color="#E4E8EA"></stop><stop offset="1" stop-color="#AEB7BD"></stop></linearGradient>
+      <radialGradient id="pd-peel-ao" cx=".9" cy=".9" r=".9"><stop offset="0" stop-color="#0F1F2B" stop-opacity=".18"></stop><stop offset=".45" stop-color="#0F1F2B" stop-opacity="0"></stop></radialGradient>
+      <linearGradient id="pd-lim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D5DCE0" stop-opacity=".82"></stop><stop offset=".55" stop-color="#E9EEF0" stop-opacity=".7"></stop><stop offset="1" stop-color="#C3CBD0" stop-opacity=".78"></stop></linearGradient>
+      <mask id="pd-mask" maskUnits="userSpaceOnUse" x="-30" y="-20" width="180" height="150"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path></mask>
+      <symbol id="pd-merke" viewBox="-30 -14 172 138">
+        <g transform="rotate(-5 60 53)">
+          <g opacity=".22" filter="url(#pd-soft)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#0F1F2B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5,6)"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#0F1F2B" stroke-width="8" stroke-linecap="round" transform="translate(1.5,6)"></path></g>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#0F1F2B" stroke-width="25.5" stroke-linecap="round" stroke-linejoin="round" opacity=".14" transform="translate(0,1.4)"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#0F1F2B" stroke-width="16.5" stroke-linecap="round" opacity=".14" transform="translate(0,1.4)"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#DFE5E8" stroke-width="22.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#DFE5E8" stroke-width="13.6" stroke-linecap="round"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="12.4" stroke-linecap="round"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#8FC2CF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75" transform="translate(-1.6,-2.2)"></path>
+          <rect x="-30" y="-20" width="180" height="150" fill="url(#pd-gloss)" mask="url(#pd-mask)"></rect>
+          <path d="M107.6 78 Q113.5 84.5 116 95 A12.5 12.5 0 0 0 107.6 78 Z" fill="url(#pd-lim)"></path>
+          <g fill="#FFFFFF" opacity=".55"><circle cx="113.2" cy="84.6" r="1.1"></circle><circle cx="115.4" cy="89.8" r=".8"></circle><circle cx="111" cy="80.8" r=".7"></circle><circle cx="115.8" cy="93.2" r=".6"></circle></g>
+          <path d="M107.6 78 Q113.5 84.5 116 95" stroke="#0F1F2B" stroke-width="1.2" stroke-linecap="round" opacity=".18" filter="url(#pd-soft2)"></path>
+          <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="#0F1F2B" opacity=".3" filter="url(#pd-soft)" transform="translate(-2.5,4.5)"></path>
+          <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="url(#pd-peel)"></path>
+          <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="url(#pd-peel-ao)"></path>
+          <path d="M103.6 81.2 C106.5 86.5 110 90.5 114.6 93.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".7" filter="url(#pd-soft2)"></path>
+        </g>
+      </symbol>
+    <linearGradient id="pd-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".8"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient></defs>
+  </svg>
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Ai Logistics AS · Bergen</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Konfidensielt</div>
+  <div data-an="rist" data-an-d="1040" style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:200px;bottom:200px;display:flex;align-items:center;gap:64px;">
+    <div style="position:relative;flex:none;width:640px;height:513px;perspective:1600px;">
+      <div data-an="blom" data-an-d="980" style="position:absolute;left:50%;top:50%;width:1150px;height:1150px;margin:-575px 0 0 -575px;border-radius:50%;background:radial-gradient(closest-side,rgba(143,194,207,.2) 0%,rgba(143,194,207,.07) 55%,rgba(143,194,207,0) 100%);pointer-events:none;"></div>
+      <div data-an="sjokk" data-an-d="1040" style="position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:3px solid rgba(245,243,239,.55);box-sizing:border-box;opacity:0;pointer-events:none;"></div>
+      <div data-an="sjokk" data-an-d="1170" style="position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:3px solid rgba(245,243,239,.55);box-sizing:border-box;opacity:0;pointer-events:none;"></div>
+      <div data-an="kast" data-an-d="200" style="position:absolute;left:80px;top:110px;width:480px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.6) 0%,rgba(8,20,28,0) 100%);opacity:0;pointer-events:none;"></div>
+      <div data-an="slag" data-an-d="200" style="position:relative;width:640px;height:513px;transform-origin:50% 50%;"><svg width="640" height="513" viewBox="-30 -14 172 138" style="display:block;overflow:visible;" aria-hidden="true"><g transform="rotate(-5 60 53)">
+          <g opacity=".22" filter="url(#pd-soft)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#0F1F2B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5,6)"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#0F1F2B" stroke-width="8" stroke-linecap="round" transform="translate(1.5,6)"></path></g>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#0F1F2B" stroke-width="25.5" stroke-linecap="round" stroke-linejoin="round" opacity=".14" transform="translate(0,1.4)"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#0F1F2B" stroke-width="16.5" stroke-linecap="round" opacity=".14" transform="translate(0,1.4)"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#DFE5E8" stroke-width="22.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#DFE5E8" stroke-width="13.6" stroke-linecap="round"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="12.4" stroke-linecap="round"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path>
+          <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#8FC2CF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75" transform="translate(-1.6,-2.2)"></path>
+          <rect x="-30" y="-20" width="180" height="150" fill="url(#pd-gloss)" mask="url(#pd-mask)"></rect>
+          <g mask="url(#pd-mask)"><rect data-an="glans" data-an-d="1300" x="-30" y="-20" width="34" height="150" fill="url(#pd-sheen)" style="opacity:0;"></rect></g><g data-an="fade" data-an-d="1250" data-an-t="500"><path d="M107.6 78 Q113.5 84.5 116 95 A12.5 12.5 0 0 0 107.6 78 Z" fill="url(#pd-lim)"></path>
+          <g fill="#FFFFFF" opacity=".55"><circle cx="113.2" cy="84.6" r="1.1"></circle><circle cx="115.4" cy="89.8" r=".8"></circle><circle cx="111" cy="80.8" r=".7"></circle><circle cx="115.8" cy="93.2" r=".6"></circle></g>
+          <path d="M107.6 78 Q113.5 84.5 116 95" stroke="#0F1F2B" stroke-width="1.2" stroke-linecap="round" opacity=".14"></path>
+          <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="#0F1F2B" opacity=".16" transform="translate(-2.5,4.5)"></path>
+          <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="url(#pd-peel)"></path>
+          <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="url(#pd-peel-ao)"></path>
+          <path d="M103.6 81.2 C106.5 86.5 110 90.5 114.6 93.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".55"></path>
+        </g></g></svg></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:28px;min-width:0;">
+      <h1 style="margin:0;font:800 136px/.98 'Schibsted Grotesk',sans-serif;letter-spacing:-0.04em;color:#F5F3EF;white-space:nowrap;"><span data-an="bokstav" data-an-d="1200" style="display:inline-block;">A</span><span data-an="bokstav" data-an-d="1240" style="display:inline-block;">i</span> <span data-an="bokstav" data-an-d="1300" style="display:inline-block;">L</span><span data-an="bokstav" data-an-d="1340" style="display:inline-block;">o</span><span data-an="bokstav" data-an-d="1380" style="display:inline-block;">g</span><span data-an="bokstav" data-an-d="1420" style="display:inline-block;">i</span><span data-an="bokstav" data-an-d="1460" style="display:inline-block;">s</span><span data-an="bokstav" data-an-d="1500" style="display:inline-block;">t</span><span data-an="bokstav" data-an-d="1540" style="display:inline-block;">i</span><span data-an="bokstav" data-an-d="1580" style="display:inline-block;">c</span><span data-an="bokstav" data-an-d="1620" style="display:inline-block;">s</span></h1>
+      <p data-an="opp" data-an-y="20" data-an-d="1750" data-an-t="800" style="margin:0;font:500 var(--t-sub)/1.3 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;max-width:900px;text-wrap:pretty;">Logistikk drevet av AI-agenter. Først i Bergen, så Norden.</p>
+    </div>
+  </div>
+  <div style="position:absolute;left:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;"><span style="display:inline-block;padding:4px 14px;border-radius:10px;background:rgba(245,243,239,.08);border:2px dashed rgba(245,243,239,.5);color:#F5F3EF;font-weight:700;">[FYLL INN: måned år]</span></div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">01 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:7.14%;background:rgba(245,243,239,.4);"></div>
+</section>
+
+<section data-label="Visjonen" data-screen-label="02 Visjonen" data-speaker-notes="Dette er hvorfor vi finnes. I dag er det plattformen som setter vilkårene, og kunden, butikken og budet betaler for det. Vi bygger ett system der alle tre får mer igjen, og der teknologien gjør jobben for dem." style="background:linear-gradient(180deg,#1E4F5C 0%,#17424D 100%);color:#F5F3EF;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+<div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Konfidensielt</div>
+  <h2 data-an="opp" data-an-y="24" style="position:absolute;left:var(--pad-x);top:var(--pad-top);width:700px;margin:0;font:800 80px/1.02 'Schibsted Grotesk',sans-serif;letter-spacing:-0.035em;text-wrap:balance;color:#F5F3EF;">Vi gir makten tilbake til kunden, butikken og budet.</h2>
+  <p data-an="opp" data-an-y="16" data-an-d="250" style="position:absolute;left:var(--pad-x);top:432px;width:640px;margin:0;font:500 30px/1.42 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;text-wrap:pretty;">Ai Logistics er et AI-selskap for shopping, logistikk, levering og opplevelse. Vi gir folk flest fremtidens teknologi og effektivitet, uten at de må gjøre noe ekstra.</p>
+  <div style="position:absolute;left:var(--pad-x);top:668px;width:640px;display:flex;flex-direction:column;gap:14px;">
+    <div data-an="venstre" data-an-x="24" data-an-d="1500" style="display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:18px;background:rgba(245,243,239,.07);border:1px solid rgba(245,243,239,.16);">
+      <span style="flex:none;width:150px;white-space:nowrap;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">I dag</span><span style="font:700 30px/1.15 'Schibsted Grotesk',sans-serif;color:#B9CDD3;">Plattformen bestemmer.</span>
+    </div>
+    <div data-an="venstre" data-an-x="24" data-an-d="1700" style="display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:18px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #B9CDD3,0 30px 40px -24px rgba(0,0,0,.6);">
+      <span style="flex:none;width:150px;white-space:nowrap;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#3A7D8C;">Med Ærend</span><span style="font:800 30px/1.15 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em;color:#1E4F5C;">Kunden, butikken og budet bestemmer.</span>
+    </div>
+  </div>
+  <svg data-an="fade" data-an-d="250" data-an-t="700" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;pointer-events:none;" aria-hidden="true">
+    <defs><linearGradient id="vi-topp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F3EF" stop-opacity=".2"></stop><stop offset="1" stop-color="#F5F3EF" stop-opacity=".06"></stop></linearGradient><linearGradient id="vi-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E262E"></stop><stop offset=".5" stop-color="#16394A"></stop><stop offset="1" stop-color="#0E262E"></stop></linearGradient><radialGradient id="vi-glod" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8FC2CF" stop-opacity=".22"></stop><stop offset="1" stop-color="#8FC2CF" stop-opacity="0"></stop></radialGradient></defs>
+    <ellipse cx="1320" cy="730" rx="620" ry="330" fill="url(#vi-glod)"></ellipse>
+    <ellipse cx="1320" cy="914" rx="490" ry="54" fill="#08141C" opacity=".45"></ellipse>
+    <path d="M850,850 A470,90 0 0 0 1790,850 L1790,884 A470,90 0 0 1 850,884 Z" fill="url(#vi-side)"></path>
+    <ellipse cx="1320" cy="850" rx="470" ry="90" fill="url(#vi-topp)" stroke="rgba(245,243,239,.35)" stroke-width="2"></ellipse>
+    <ellipse cx="1320" cy="850" rx="340" ry="64" fill="none" stroke="rgba(245,243,239,.18)" stroke-width="2" stroke-dasharray="6 10"></ellipse>
+  </svg>
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;pointer-events:none;" aria-hidden="true">
+    <ellipse data-an="tegn" data-an-d="700" data-an-t="1100" cx="1320" cy="850" rx="410" ry="76" pathLength="1" fill="none" stroke="#F26D3D" stroke-width="4" stroke-dasharray="1" stroke-dashoffset="0"></ellipse>
+  </svg>
+  <div data-an="fade" data-an-d="1000" style="position:absolute;left:1020px;width:600px;top:938px;height:38px;display:flex;align-items:center;justify-content:center;gap:12px;"><svg width="44" height="35" viewBox="-30 -14 172 138" style="flex:none;overflow:visible;" aria-hidden="true"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#F5F3EF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path></g></svg><span style="font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;white-space:nowrap;">Ett system for alle tre, koblet sammen med AI</span></div>
+  <div data-an="telefon" data-an-d="500" style="position:absolute;left:937px;top:406px;width:206px;perspective:1200px;">
+    <div style="position:absolute;left:-10%;right:-10%;bottom:-22px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.6),rgba(8,20,28,0));"></div>
+    <div style="position:relative;transform:rotateY(16deg);border-radius:33px;background:#0F1F2B;padding:7px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.22),6px 6px 0 #0A161E,0 50px 70px -40px rgba(0,0,0,.75);"><div style="border-radius:27px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/partner-drift.png" alt="Ærend Partner" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div></div>
+  </div>
+  <div data-an="telefon" data-an-d="650" style="position:absolute;left:1497px;top:406px;width:206px;perspective:1200px;">
+    <div style="position:absolute;left:-10%;right:-10%;bottom:-22px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.6),rgba(8,20,28,0));"></div>
+    <div style="position:relative;transform:rotateY(-16deg);border-radius:33px;background:#0F1F2B;padding:7px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.22),-6px 6px 0 #0A161E,0 50px 70px -40px rgba(0,0,0,.75);"><div style="border-radius:27px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/bud-vakt.png" alt="Ærend Bud" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div></div>
+  </div>
+  <div data-an="telefon" data-an-d="800" style="position:absolute;left:1200px;top:371px;width:240px;perspective:1200px;">
+    <div style="position:absolute;left:-10%;right:-10%;bottom:-22px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.6),rgba(8,20,28,0));"></div>
+    <div style="position:relative;border-radius:38px;background:#0F1F2B;padding:8px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.22),0px 6px 0 #0A161E,0 50px 70px -40px rgba(0,0,0,.75);"><div style="border-radius:31px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/kunde-hjem.png" alt="Ærend Kunde" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div></div>
+  </div>
+  <div data-an="hoyde" data-an-d="1400" data-an-t="350" style="position:absolute;left:1039px;top:362px;width:2px;height:38px;background:rgba(245,243,239,.45);transform-origin:center top;"></div>
+  <div data-an="pop" data-an-d="1150" style="position:absolute;left:905px;top:140px;width:270px;height:222px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:16px 20px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #DCE9EC,0 10px 0 #B9CDD3,0 40px 60px -30px rgba(0,0,0,.7);">
+    <span style="align-self:flex-start;padding:5px 14px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font:800 24px/1.1 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 0 #17424D;">Butikken</span>
+    <span style="font:800 27px/1.08 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#23201D;text-wrap:balance;">Styrer alt selv.</span>
+    <span style="font:500 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Produkter, priser, tilbud og synlighet.</span>
+  </div>
+  <div data-an="hoyde" data-an-d="1300" data-an-t="350" style="position:absolute;left:1319px;top:362px;width:2px;height:10px;background:rgba(245,243,239,.45);transform-origin:center top;"></div>
+  <div data-an="pop" data-an-d="1050" style="position:absolute;left:1185px;top:140px;width:270px;height:222px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:16px 20px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #DCE9EC,0 10px 0 #B9CDD3,0 40px 60px -30px rgba(0,0,0,.7);">
+    <span style="align-self:flex-start;padding:5px 14px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font:800 24px/1.1 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 0 #17424D;">Kunden</span>
+    <span style="font:800 27px/1.08 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#23201D;text-wrap:balance;">Får en opplevelse som tilpasser seg.</span>
+    <span style="font:500 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Personlig og spillbasert.</span>
+  </div>
+  <div data-an="hoyde" data-an-d="1500" data-an-t="350" style="position:absolute;left:1599px;top:362px;width:2px;height:38px;background:rgba(245,243,239,.45);transform-origin:center top;"></div>
+  <div data-an="pop" data-an-d="1250" style="position:absolute;left:1465px;top:140px;width:270px;height:222px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:16px 20px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #DCE9EC,0 10px 0 #B9CDD3,0 40px 60px -30px rgba(0,0,0,.7);">
+    <span style="align-self:flex-start;padding:5px 14px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font:800 24px/1.1 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 0 #17424D;">Budet</span>
+    <span style="font:800 27px/1.08 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#23201D;text-wrap:balance;">Bestemmer sin egen dag.</span>
+    <span style="font:500 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Mer igjen per levering.</span>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">02 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:14.29%;background:rgba(245,243,239,.4);"></div>
+</section>
+
+<section data-label="Opplevelsen" data-screen-label="03 Opplevelsen" data-speaker-notes="Kunden trenger ikke å stille inn noe. Appen tilpasser seg vær, tid, vaner og det kunden selv forteller Ægil. Ventetiden blir et spill, og hjem-skjermen føles levende. Det samme designspråket går igjen i partner- og budappen." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <h2 data-an="opp" data-an-y="24" style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1680px;text-wrap:balance;">Alt som kan tilpasses, tilpasses deg.</h2>
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;pointer-events:none;" aria-hidden="true"><path data-an="tegn" data-an-d="700" data-an-t="400" d="M470,430 L534,430" pathLength="1" stroke="rgba(30,79,92,.4)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><circle data-an="fade" data-an-d="900" cx="534" cy="430" r="6" fill="#1E4F5C"></circle><path data-an="tegn" data-an-d="780" data-an-t="400" d="M910,430 L846,430" pathLength="1" stroke="rgba(30,79,92,.4)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><circle data-an="fade" data-an-d="980" cx="846" cy="430" r="6" fill="#1E4F5C"></circle><path data-an="tegn" data-an-d="860" data-an-t="400" d="M470,570 L534,570" pathLength="1" stroke="rgba(30,79,92,.4)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><circle data-an="fade" data-an-d="1060" cx="534" cy="570" r="6" fill="#1E4F5C"></circle><path data-an="tegn" data-an-d="940" data-an-t="400" d="M910,570 L846,570" pathLength="1" stroke="rgba(30,79,92,.4)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><circle data-an="fade" data-an-d="1140" cx="846" cy="570" r="6" fill="#1E4F5C"></circle><path data-an="tegn" data-an-d="1020" data-an-t="400" d="M470,710 L534,710" pathLength="1" stroke="rgba(30,79,92,.4)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><circle data-an="fade" data-an-d="1220" cx="534" cy="710" r="6" fill="#1E4F5C"></circle><path data-an="tegn" data-an-d="1100" data-an-t="400" d="M910,710 L846,710" pathLength="1" stroke="rgba(30,79,92,.4)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><circle data-an="fade" data-an-d="1300" cx="846" cy="710" r="6" fill="#1E4F5C"></circle><path data-an="tegn" data-an-d="1180" data-an-t="400" d="M470,850 L534,850" pathLength="1" stroke="rgba(30,79,92,.4)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><circle data-an="fade" data-an-d="1380" cx="534" cy="850" r="6" fill="#1E4F5C"></circle><path data-an="tegn" data-an-d="1260" data-an-t="400" d="M910,850 L846,850" pathLength="1" stroke="rgba(30,79,92,.4)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><circle data-an="fade" data-an-d="1460" cx="846" cy="850" r="6" fill="#1E4F5C"></circle></svg>
+  <div data-an="telefon" data-an-d="250" style="position:absolute;left:530px;top:318px;width:320px;">
+    <div style="position:absolute;left:20px;right:20px;bottom:-30px;height:50px;border-radius:50%;background:radial-gradient(closest-side,rgba(35,32,29,.35),rgba(35,32,29,0));"></div>
+    <div style="position:relative;border-radius:48px;background:#0F1F2B;padding:10px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.2),0 8px 0 #0A161E,0 60px 90px -40px rgba(15,31,43,.75);"><div data-live-skjerm="kunde" style="border-radius:38px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/kunde-hjem.png" alt="Ærend Kunde · hjem" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div></div>
+  </div>
+  <div data-an="pop" data-an-d="650" style="position:absolute;left:120px;top:388px;width:350px;height:84px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #DCE9EC,0 26px 40px -26px rgba(35,32,29,.5);">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#1E4F5C;"></span>
+    <span style="font:700 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Anbefalinger fra Ægil</span>
+  </div>
+  <div data-an="pop" data-an-d="810" style="position:absolute;left:120px;top:528px;width:350px;height:84px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #DCE9EC,0 26px 40px -26px rgba(35,32,29,.5);">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#1E4F5C;"></span>
+    <span style="font:700 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Lokale butikker løftes frem</span>
+  </div>
+  <div data-an="pop" data-an-d="970" style="position:absolute;left:120px;top:668px;width:350px;height:84px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #DCE9EC,0 26px 40px -26px rgba(35,32,29,.5);">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#1E4F5C;"></span>
+    <span style="font:700 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Hurtigbestilling fra historikken</span>
+  </div>
+  <div data-an="pop" data-an-d="1130" style="position:absolute;left:120px;top:808px;width:350px;height:84px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #DCE9EC,0 26px 40px -26px rgba(35,32,29,.5);">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#1E4F5C;"></span>
+    <span style="font:700 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Leveringstid før betaling</span>
+  </div>
+  <div data-an="pop" data-an-d="730" style="position:absolute;left:910px;top:388px;width:350px;height:84px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #DCE9EC,0 26px 40px -26px rgba(35,32,29,.5);">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#1E4F5C;"></span>
+    <span style="font:700 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Hjem følger vær og tid på døgnet</span>
+  </div>
+  <div data-an="pop" data-an-d="890" style="position:absolute;left:910px;top:528px;width:350px;height:84px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #DCE9EC,0 26px 40px -26px rgba(35,32,29,.5);">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#1E4F5C;"></span>
+    <span style="font:700 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Fjordløpet mens du venter</span>
+  </div>
+  <div data-an="pop" data-an-d="1050" style="position:absolute;left:910px;top:668px;width:350px;height:84px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #DCE9EC,0 26px 40px -26px rgba(35,32,29,.5);">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#1E4F5C;"></span>
+    <span style="font:700 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Poeng, nivå og premier</span>
+  </div>
+  <div data-an="pop" data-an-d="1210" style="position:absolute;left:910px;top:808px;width:350px;height:84px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #DCE9EC,0 26px 40px -26px rgba(35,32,29,.5);">
+    <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#1E4F5C;"></span>
+    <span style="font:700 24px/1.25 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Lys eller mørk modus</span>
+  </div>
+  <div style="position:absolute;left:1350px;right:var(--pad-x);top:360px;bottom:var(--pad-bottom);display:flex;flex-direction:column;justify-content:center;gap:0;">
+    <div data-an="venstre" data-an-x="24" data-an-d="1500" style="padding-bottom:26px;font:800 52px/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;color:#23201D;text-wrap:balance;">Du gjør <span style="color:#F26D3D;">ingenting ekstra.</span></div>
+    <div data-an="venstre" data-an-x="24" data-an-d="1650" style="padding:24px 0;border-top:1px solid rgba(30,79,92,.18);font:500 28px/1.38 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Ægil lærer av kjøpsmønsteret og bioen du selv fyller ut, og gjør resten.</div>
+    <div data-an="venstre" data-an-x="24" data-an-d="1800" style="padding-top:24px;border-top:1px solid rgba(30,79,92,.18);display:flex;flex-direction:column;gap:16px;">
+      <span style="font:500 28px/1.38 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Samme smarte, spillbaserte grensesnitt i alle tre appene.</span>
+      <span style="display:flex;flex-wrap:wrap;gap:10px;"><span style="padding:6px 16px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 0 #17424D;">Kunde</span><span style="padding:6px 16px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 0 #17424D;">Partner</span><span style="padding:6px 16px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 0 #17424D;">Bud</span></span>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">03 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:21.43%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="Tre sider" data-screen-label="04 Tre sider" data-speaker-notes="Fire konkrete ting per side. Partneren styrer alt selv, og vi gjør oppstarten for dem ved å lese inn nettsiden. For budet er poenget mer igjen per levering og en arbeidsdag de selv bestemmer." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <div style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);bottom:var(--pad-bottom);display:flex;flex-direction:column;gap:44px;">
+    <h2 data-an="opp" data-an-y="24" style="margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1500px;text-wrap:pretty;">Hva kunden, partneren og budet opplever.</h2>
+    <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;">
+      <div data-an="stig" data-an-d="150" style="position:relative;display:flex;flex-direction:column;min-height:0;background:#FFFFFF;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(35,32,29,.45);">
+        <div style="position:relative;flex:none;height:270px;overflow:hidden;background:linear-gradient(160deg,#1E4F5C 0%,#17424D 100%);">
+          <div data-an="venstre" data-an-x="24" data-an-d="400" style="position:absolute;left:40px;top:40px;display:flex;flex-direction:column;gap:12px;">
+            <span style="font:800 56px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;color:#F5F3EF;">Kunde</span>
+            <span style="font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Ærend Kunde</span>
+          </div>
+          <div data-an="telefon" data-an-d="450" style="position:absolute;right:34px;top:42px;width:240px;">
+            <div style="animation:flyt 7s ease-in-out infinite;animation-delay:-0.0s;">
+              <div style="transform:rotate(5deg);transform-origin:50% 0;border-radius:38px;background:#0F1F2B;padding:8px;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);">
+                <div style="border-radius:30px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/kunde-hjem.png" alt="Ærend Kunde" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(23,66,77,0) 0%,rgba(23,66,77,.6) 100%);pointer-events:none;"></div>
+        </div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 36px 14px;">
+          <div data-an="opp" data-an-y="16" data-an-d="700" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">01</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Lokale restauranter og butikker løftes frem</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="790" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">02</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Oppdateringer i sanntid</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="880" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">03</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Fjordløpet: spill mens du venter</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="970" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">04</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Anbefalinger tilpasset deg</span>
+          </div>
+        </div>
+      </div>
+      <div data-an="stig" data-an-d="300" style="position:relative;display:flex;flex-direction:column;min-height:0;background:#FFFFFF;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(35,32,29,.45);">
+        <div style="position:relative;flex:none;height:270px;overflow:hidden;background:linear-gradient(160deg,#1E4F5C 0%,#17424D 100%);">
+          <div data-an="venstre" data-an-x="24" data-an-d="550" style="position:absolute;left:40px;top:40px;display:flex;flex-direction:column;gap:12px;">
+            <span style="font:800 56px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;color:#F5F3EF;">Partner</span>
+            <span style="font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Ærend Partner</span>
+          </div>
+          <div data-an="telefon" data-an-d="600" style="position:absolute;right:34px;top:42px;width:240px;">
+            <div style="animation:flyt 7s ease-in-out infinite;animation-delay:-2.3s;">
+              <div style="transform:rotate(5deg);transform-origin:50% 0;border-radius:38px;background:#0F1F2B;padding:8px;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);">
+                <div style="border-radius:30px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/partner-drift.png" alt="Ærend Partner" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(23,66,77,0) 0%,rgba(23,66,77,.6) 100%);pointer-events:none;"></div>
+        </div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 36px 14px;">
+          <div data-an="opp" data-an-y="16" data-an-d="850" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">01</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Styrer selv produkter, priser, bilder og tilbud</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="940" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">02</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Vi leser inn nettsiden og legger inn katalogen ved oppstart</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="1030" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">03</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Tilbud og betalt plassering i feeden</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="1120" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">04</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Forundringsposer på butikkens premisser</span>
+          </div>
+        </div>
+      </div>
+      <div data-an="stig" data-an-d="450" style="position:relative;display:flex;flex-direction:column;min-height:0;background:#FFFFFF;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(35,32,29,.45);">
+        <div style="position:relative;flex:none;height:270px;overflow:hidden;background:linear-gradient(160deg,#1E4F5C 0%,#17424D 100%);">
+          <div data-an="venstre" data-an-x="24" data-an-d="700" style="position:absolute;left:40px;top:40px;display:flex;flex-direction:column;gap:12px;">
+            <span style="font:800 56px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;color:#F5F3EF;">Bud</span>
+            <span style="font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Ærend Bud</span>
+          </div>
+          <div data-an="telefon" data-an-d="750" style="position:absolute;right:34px;top:42px;width:240px;">
+            <div style="animation:flyt 7s ease-in-out infinite;animation-delay:-4.6s;">
+              <div style="transform:rotate(5deg);transform-origin:50% 0;border-radius:38px;background:#0F1F2B;padding:8px;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);">
+                <div style="border-radius:30px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/bud-vakt.png" alt="Ærend Bud" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(23,66,77,0) 0%,rgba(23,66,77,.6) 100%);pointer-events:none;"></div>
+        </div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 36px 14px;">
+          <div data-an="opp" data-an-y="16" data-an-d="1000" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">01</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Automatiserte prosesser og veiledning</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="1090" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">02</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Bestemmer egen arbeidsdag</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="1180" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">03</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Motivasjon gjennom gamification</span>
+          </div>
+          <div data-an="opp" data-an-y="16" data-an-d="1270" data-an-t="600" style="flex:1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid rgba(30,79,92,.14);">
+            <span style="font:800 24px/1 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;color:#3A7D8C;">04</span>
+            <span style="font:700 27px/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Mer igjen per levering <span style="display:inline-block;padding:0 12px;border-radius:12px;background:rgba(30,79,92,.07);border:2px dashed rgba(30,79,92,.45);color:#1E4F5C;font-weight:700;">[FYLL INN: kr]</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">04 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:28.57%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="Butikkens makt" data-screen-label="05 Butikkens makt" data-speaker-notes="Butikken publiserer selv i sin egen app: produkter, priser, tilbud og forundringsposer. Det havner rett i feeden hos kundene i nærområdet, uten at noen andre bestemmer innholdet eller prisen. Vi gjør oppstarten ved å lese inn nettsiden. Etter det er det butikken som styrer." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <h2 data-an="opp" data-an-y="24" style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1680px;text-wrap:balance;">Butikken bestemmer selv hva kundene ser.</h2>
+  <div data-an="opp" data-an-y="12" data-an-d="150" style="position:absolute;left:120px;top:300px;display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:#23201D;color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 24px -14px rgba(35,32,29,.5);white-space:nowrap;">Butikkens app · Ærend Partner</div>
+  <div data-an="opp" data-an-y="12" data-an-d="1150" style="position:absolute;left:940px;top:300px;display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:#23201D;color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 24px -14px rgba(35,32,29,.5);white-space:nowrap;">Kundens feed · Ærend Kunde</div>
+  <div data-an="telefon" data-an-d="200" style="position:absolute;left:120px;top:392px;width:260px;">
+    <div style="position:absolute;left:8%;right:8%;bottom:-24px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(35,32,29,.35),rgba(35,32,29,0));"></div>
+    <div style="position:relative;transform:rotate(-4deg);border-radius:40px;background:#0F1F2B;padding:9px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.2),0 7px 0 #0A161E,0 50px 80px -40px rgba(15,31,43,.7);"><div style="border-radius:33px;overflow:hidden;aspect-ratio:390/844;background:#E9EEF0;"><img src="deck/partner-feed.png" alt="Ærend Partner · Min Ærend" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div></div>
+  </div>
+  <div data-an="telefon" data-an-d="350" style="position:absolute;left:316px;top:372px;width:270px;">
+    <div style="position:absolute;left:8%;right:8%;bottom:-24px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(35,32,29,.35),rgba(35,32,29,0));"></div>
+    <div style="position:relative;transform:rotate(3deg);border-radius:42px;background:#0F1F2B;padding:9px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.2),0 7px 0 #0A161E,0 50px 80px -40px rgba(15,31,43,.7);"><div style="border-radius:34px;overflow:hidden;aspect-ratio:390/844;background:#E9EEF0;"><img src="deck/partner-poser.png" alt="Ærend Partner · forundringspose" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div></div>
+  </div>
+  <div data-an="pop" data-an-d="700" style="position:absolute;left:616px;top:452px;width:262px;height:104px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #DCE9EC,0 10px 0 #B9CDD3,0 34px 50px -30px rgba(35,32,29,.55);">
+    <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#1E4F5C;box-shadow:0 4px 0 #17424D;display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">1</span>
+    <span style="font:800 26px/1.12 'Schibsted Grotesk',sans-serif;letter-spacing:-0.015em;color:#23201D;text-wrap:balance;">Produkter og priser</span>
+  </div>
+  <div data-an="bredde" data-an-d="950" data-an-t="380" style="position:absolute;left:884px;top:492px;width:40px;height:24px;transform-origin:left center;"><span style="position:absolute;left:0;right:8px;top:9px;height:6px;border-radius:3px;background:#F26D3D;"></span><span style="position:absolute;right:2px;top:3px;width:12px;height:12px;border-top:6px solid #F26D3D;border-right:6px solid #F26D3D;transform:rotate(45deg);"></span></div>
+  <div data-an="pop" data-an-d="850" style="position:absolute;left:616px;top:598px;width:262px;height:104px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #DCE9EC,0 10px 0 #B9CDD3,0 34px 50px -30px rgba(35,32,29,.55);">
+    <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#1E4F5C;box-shadow:0 4px 0 #17424D;display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">2</span>
+    <span style="font:800 26px/1.12 'Schibsted Grotesk',sans-serif;letter-spacing:-0.015em;color:#23201D;text-wrap:balance;">Tilbud og kampanjer</span>
+  </div>
+  <div data-an="bredde" data-an-d="1100" data-an-t="380" style="position:absolute;left:884px;top:638px;width:40px;height:24px;transform-origin:left center;"><span style="position:absolute;left:0;right:8px;top:9px;height:6px;border-radius:3px;background:#F26D3D;"></span><span style="position:absolute;right:2px;top:3px;width:12px;height:12px;border-top:6px solid #F26D3D;border-right:6px solid #F26D3D;transform:rotate(45deg);"></span></div>
+  <div data-an="pop" data-an-d="1000" style="position:absolute;left:616px;top:744px;width:262px;height:104px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #DCE9EC,0 10px 0 #B9CDD3,0 34px 50px -30px rgba(35,32,29,.55);">
+    <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#1E4F5C;box-shadow:0 4px 0 #17424D;display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">3</span>
+    <span style="font:800 26px/1.12 'Schibsted Grotesk',sans-serif;letter-spacing:-0.015em;color:#23201D;text-wrap:balance;">Forundrings&shy;poser</span>
+  </div>
+  <div data-an="bredde" data-an-d="1250" data-an-t="380" style="position:absolute;left:884px;top:784px;width:40px;height:24px;transform-origin:left center;"><span style="position:absolute;left:0;right:8px;top:9px;height:6px;border-radius:3px;background:#F26D3D;"></span><span style="position:absolute;right:2px;top:3px;width:12px;height:12px;border-top:6px solid #F26D3D;border-right:6px solid #F26D3D;transform:rotate(45deg);"></span></div>
+  <div data-an="telefon" data-an-d="1200" style="position:absolute;left:930px;top:372px;width:300px;">
+    <div style="position:absolute;left:8%;right:8%;bottom:-24px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(35,32,29,.35),rgba(35,32,29,0));"></div>
+    <div style="position:relative;border-radius:47px;background:#0F1F2B;padding:10px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.2),0 7px 0 #0A161E,0 50px 80px -40px rgba(15,31,43,.7);"><div style="border-radius:38px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/kunde-feed.png" alt="Ærend Kunde · feeden" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div></div>
+  </div>
+  <div style="position:absolute;left:1290px;right:var(--pad-x);top:372px;display:flex;flex-direction:column;">
+    <div data-an="venstre" data-an-x="24" data-an-d="1500" style="display:flex;flex-direction:column;gap:6px;padding:13px 0;">
+      <span style="font:800 29px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#1E4F5C;">Rett til kundene i nærområdet</span>
+      <span style="font:500 24px/1.32 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Tilbud og innlegg vises i feeden der folk allerede handler.</span>
+    </div>
+    <div data-an="venstre" data-an-x="24" data-an-d="1630" style="display:flex;flex-direction:column;gap:6px;padding:13px 0;border-top:1px solid rgba(30,79,92,.16);">
+      <span style="font:800 29px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#1E4F5C;">Butikken setter prisen</span>
+      <span style="font:500 24px/1.32 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Vi legger inn katalogen fra nettsiden. Resten styrer butikken selv.</span>
+    </div>
+    <div data-an="venstre" data-an-x="24" data-an-d="1760" style="display:flex;flex-direction:column;gap:6px;padding:13px 0;border-top:1px solid rgba(30,79,92,.16);">
+      <span style="font:800 29px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#1E4F5C;">Svinn blir salg</span>
+      <span style="font:500 24px/1.32 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Forundringsposen ligger i Ærend, ved siden av resten av butikken.</span>
+    </div>
+    <div data-an="venstre" data-an-x="24" data-an-d="1890" style="display:flex;flex-direction:column;gap:6px;padding:13px 0;border-top:1px solid rgba(30,79,92,.16);">
+      <span style="font:800 29px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#1E4F5C;">Synlighet når de vil</span>
+      <span style="font:500 24px/1.32 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Betalt plassering i feeden for butikker som vil nå flere.</span>
+    </div>
+    <div data-an="pop" data-an-d="2150" style="margin-top:10px;display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:20px;background:#1E4F5C;box-shadow:0 6px 0 #17424D,0 24px 44px -30px rgba(15,31,43,.7);">
+      <span style="position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:#F5F3EF;"><span style="position:absolute;left:13px;top:7px;width:8px;height:15px;border-right:4px solid #1E4F5C;border-bottom:4px solid #1E4F5C;transform:rotate(45deg);"></span></span>
+      <span style="font:800 26px/1.15 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Ærend AI foreslår. Butikken bestemmer.</span>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">05 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:35.71%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="Produktet" data-screen-label="06 Produktet" data-speaker-notes="Ærend er én plattform med tre apper og et panel. Alt dere ser her er bygget og klikkbart." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <h2 data-an="opp" data-an-y="24" style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;text-wrap:pretty;">Én plattform. Tre apper. Drevet av agenter.</h2>
+  <div data-an="skala" data-an-d="100" data-an-t="1000" style="position:absolute;left:var(--pad-x);top:390px;width:1000px;bottom:0;border-radius:26px 26px 0 0;overflow:hidden;background:#FFFFFF;box-shadow:0 30px 60px -40px rgba(35,32,29,.45);">
+    <div style="height:52px;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:1px solid rgba(30,79,92,.12);">
+      <span style="display:flex;gap:8px;"><span style="width:12px;height:12px;border-radius:50%;background:#E2DFD8;"></span><span style="width:12px;height:12px;border-radius:50%;background:#E2DFD8;"></span><span style="width:12px;height:12px;border-radius:50%;background:#E2DFD8;"></span></span>
+      <span style="font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">Adminpanel</span>
+    </div>
+    <div style="overflow:hidden;"><img src="deck/admin-panel.png" alt="Adminpanelet" style="display:block;width:100%;height:auto;transform-origin:30% 20%;animation:sakte 26s ease-in-out infinite;"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(180deg,rgba(245,243,239,0) 0%,rgba(245,243,239,.85) 100%);pointer-events:none;"></div>
+  </div>
+  <div data-an="telefon" data-an-d="450" style="position:absolute;left:1010px;top:410px;width:280px;">
+    <div style="animation:flyt 7s ease-in-out infinite;animation-delay:-0.0s;">
+      <div style="transform:rotate(-4deg);border-radius:44px;background:#0F1F2B;padding:9px;box-shadow:0 40px 70px -36px rgba(15,31,43,.65);">
+        <div style="border-radius:35px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/kunde-hjem.png" alt="Ærend Kunde" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+      </div>
+    </div>
+  </div>
+  <div data-an="telefon" data-an-d="750" style="position:absolute;left:1530px;top:400px;width:280px;">
+    <div style="animation:flyt 7s ease-in-out infinite;animation-delay:-4.6s;">
+      <div style="transform:rotate(4deg);border-radius:44px;background:#0F1F2B;padding:9px;box-shadow:0 40px 70px -36px rgba(15,31,43,.65);">
+        <div style="border-radius:35px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/bud-vakt.png" alt="Ærend Bud" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+      </div>
+    </div>
+  </div>
+  <div data-an="telefon" data-an-d="600" style="position:absolute;left:1270px;top:360px;width:280px;">
+    <div style="animation:flyt 7s ease-in-out infinite;animation-delay:-2.3s;">
+      <div style="border-radius:44px;background:#0F1F2B;padding:9px;box-shadow:0 40px 70px -36px rgba(15,31,43,.65);">
+        <div style="border-radius:35px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/partner-drift.png" alt="Ærend Partner" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+      </div>
+    </div>
+  </div>
+  <div data-an="pop" data-an-d="1000" style="position:absolute;left:1038px;top:326px;width:224px;display:flex;justify-content:center;"><span style="display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:#23201D;color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 24px -14px rgba(35,32,29,.5);white-space:nowrap;"><span style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;animation:puls 2.6s ease-in-out infinite;"></span></span>Ærend Kunde</span></div>
+  <div data-an="pop" data-an-d="1100" style="position:absolute;left:1298px;top:276px;width:224px;display:flex;justify-content:center;"><span style="display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:#23201D;color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 24px -14px rgba(35,32,29,.5);white-space:nowrap;"><span style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;animation:puls 2.6s ease-in-out infinite;"></span></span>Ærend Partner</span></div>
+  <div data-an="pop" data-an-d="1200" style="position:absolute;left:1558px;top:316px;width:224px;display:flex;justify-content:center;"><span style="display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:#23201D;color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 24px -14px rgba(35,32,29,.5);white-space:nowrap;"><span style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;animation:puls 2.6s ease-in-out infinite;"></span></span>Ærend Bud</span></div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#23201D;">06 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:42.86%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="Innsikten" data-screen-label="07 Innsikten" data-speaker-notes="Én stilling dekker 40 av ukens 168 timer. Agentene dekker alle timene, i omtrent tretti roller. Regn gjerne selv hvor mange stillinger det tilsvarer. Den bemanningen bærer tradisjonelle plattformer, og den faller bort hos Ærend. Det gir høyere bunnlinje og rom for bedre priser og vilkår på alle tre sider." style="background:linear-gradient(180deg,#1E4F5C 0%,#17424D 100%);color:#F5F3EF;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+<div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Konfidensielt</div>
+  <div style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);bottom:var(--pad-bottom);display:flex;flex-direction:column;gap:36px;">
+    <h2 data-an="opp" data-an-y="24" style="margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1560px;text-wrap:pretty;color:#F5F3EF;">Hvis agenter driver plattformen, trenger ingen å betale for driftsteamet.</h2>
+    <div style="position:relative;flex:1;min-height:0;">
+      <div data-an="opp" data-an-y="16" data-an-d="2050" data-an-t="800" style="position:absolute;left:0;top:0;width:480px;display:flex;flex-direction:column;gap:8px;"><span style="font:800 44px/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;color:#F26D3D;">Litt bedre for alle tre.</span><span style="font:500 24px/1.35 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;text-wrap:pretty;">Høyere bunnlinje, og bedre priser og vilkår for kunde, partner og bud.</span></div>
+      <div data-an="bredde" data-an-d="150" style="position:absolute;left:290px;top:540px;width:300px;height:44px;transform-origin:center center;"><div style="position:absolute;left:0;right:0;top:12px;height:32px;border-radius:0 0 50% 50% / 0 0 100% 100%;background:linear-gradient(180deg,#7E979E,#3E5F68);box-shadow:0 26px 30px -14px rgba(0,0,0,.6);"></div><div style="position:absolute;left:0;right:0;top:0;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#FFFFFF,#C3D2D6);"></div></div>
+      <div data-an="stig" data-an-y="60" data-an-d="200" data-an-t="800" style="position:absolute;left:430px;top:120px;width:20px;height:434px;border-radius:10px;background:linear-gradient(90deg,#9FB4BA 0%,#F5F3EF 40%,#B9CDD3 70%,#7E979E 100%);box-shadow:6px 0 14px -6px rgba(0,0,0,.5);"></div>
+      <div data-an="fade" data-an-d="380" data-an-t="500" style="position:absolute;left:120px;top:111px;width:640px;height:18px;">
+        <div data-an="trinn" data-an-r="-8" data-an-k="4" data-an-d="980" data-an-t="1000" style="position:absolute;inset:0;border-radius:9px;background:linear-gradient(180deg,#FFFFFF 0%,#E6EDEF 55%,#B9CDD3 100%);box-shadow:0 5px 0 #7E979E,0 16px 22px -10px rgba(0,0,0,.55);transform:rotate(-8deg);transform-origin:50% 50%;">
+          <div data-an="trinn" data-an-r="8" data-an-k="4" data-an-d="980" data-an-t="1000" style="position:absolute;left:9px;top:9px;width:0;height:0;transform:rotate(8deg);"><svg width="1" height="1" style="position:absolute;left:0;top:0;overflow:visible;" aria-hidden="true"><path d="M0,0 L-150,236 M0,0 L150,236" stroke="rgba(245,243,239,.55)" stroke-width="2.5" fill="none"></path></svg><span style="position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#B9CDD3);box-shadow:0 3px 0 #3A7D8C;"></span><div style="position:absolute;left:-165px;top:230px;width:330px;height:56px;"><div style="position:absolute;left:0;right:0;top:14px;height:42px;border-radius:0 0 50% 50% / 0 0 100% 100%;background:linear-gradient(180deg,#9FB4BA 0%,#5E7C85 100%);box-shadow:0 26px 30px -16px rgba(0,0,0,.6);"></div><div style="position:absolute;left:0;right:0;top:0;height:30px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#FFFFFF 0%,#E6EDEF 55%,#C3D2D6 100%);box-shadow:inset 0 -3px 6px rgba(30,79,92,.25);"></div></div><div data-an="fall" data-an-y="300" data-an-d="650" data-an-t="520" style="position:absolute;left:-136px;top:192px;width:272px;height:44px;box-sizing:border-box;border-radius:11px;background:linear-gradient(180deg,#FFFFFF 0%,#EDEAE3 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #B9CDD3,0 14px 18px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font:700 26px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.01em;color:#23201D;">Kundeservice</div><div data-an="fall" data-an-y="300" data-an-d="875" data-an-t="520" style="position:absolute;left:-136px;top:140px;width:272px;height:44px;box-sizing:border-box;border-radius:11px;background:linear-gradient(180deg,#FFFFFF 0%,#EDEAE3 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #B9CDD3,0 14px 18px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font:700 26px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.01em;color:#23201D;">Partneroppfølging</div><div data-an="fall" data-an-y="300" data-an-d="1100" data-an-t="520" style="position:absolute;left:-136px;top:88px;width:272px;height:44px;box-sizing:border-box;border-radius:11px;background:linear-gradient(180deg,#FFFFFF 0%,#EDEAE3 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #B9CDD3,0 14px 18px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font:700 26px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.01em;color:#23201D;">Budkoordinering</div><div data-an="fall" data-an-y="300" data-an-d="1325" data-an-t="520" style="position:absolute;left:-136px;top:36px;width:272px;height:44px;box-sizing:border-box;border-radius:11px;background:linear-gradient(180deg,#FFFFFF 0%,#EDEAE3 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 6px 0 #B9CDD3,0 14px 18px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font:700 26px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.01em;color:#23201D;">Kontroll og avvik</div><div style="position:absolute;left:-180px;top:300px;width:360px;text-align:center;font:700 28px/1.2 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Tradisjonell plattform</div></div>
+          <div data-an="trinn" data-an-r="8" data-an-k="4" data-an-d="980" data-an-t="1000" style="position:absolute;left:631px;top:9px;width:0;height:0;transform:rotate(8deg);"><svg width="1" height="1" style="position:absolute;left:0;top:0;overflow:visible;" aria-hidden="true"><path d="M0,0 L-150,236 M0,0 L150,236" stroke="rgba(245,243,239,.55)" stroke-width="2.5" fill="none"></path></svg><span style="position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#B9CDD3);box-shadow:0 3px 0 #3A7D8C;"></span><div style="position:absolute;left:-165px;top:230px;width:330px;height:56px;"><div style="position:absolute;left:0;right:0;top:14px;height:42px;border-radius:0 0 50% 50% / 0 0 100% 100%;background:linear-gradient(180deg,#9FB4BA 0%,#5E7C85 100%);box-shadow:0 26px 30px -16px rgba(0,0,0,.6);"></div><div style="position:absolute;left:0;right:0;top:0;height:30px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#FFFFFF 0%,#E6EDEF 55%,#C3D2D6 100%);box-shadow:inset 0 -3px 6px rgba(30,79,92,.25);"></div></div><div data-an="pop" data-an-d="520" style="position:absolute;left:-130px;top:164px;width:260px;height:80px;box-sizing:border-box;border-radius:16px;background:linear-gradient(180deg,rgba(143,194,207,.42) 0%,rgba(143,194,207,.16) 100%);border:1px solid rgba(245,243,239,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 0 #0F2A33,0 16px 22px -10px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;"><span style="font:800 32px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Agenter</span><span style="display:flex;gap:9px;"><span style="width:9px;height:9px;border-radius:50%;background:#DCE9EC;box-shadow:0 0 8px rgba(143,194,207,.9);"></span><span style="width:9px;height:9px;border-radius:50%;background:#DCE9EC;box-shadow:0 0 8px rgba(143,194,207,.9);"></span><span style="width:9px;height:9px;border-radius:50%;background:#DCE9EC;box-shadow:0 0 8px rgba(143,194,207,.9);"></span><span style="width:9px;height:9px;border-radius:50%;background:#DCE9EC;box-shadow:0 0 8px rgba(143,194,207,.9);"></span><span style="width:9px;height:9px;border-radius:50%;background:#DCE9EC;box-shadow:0 0 8px rgba(143,194,207,.9);"></span><span style="width:9px;height:9px;border-radius:50%;background:#DCE9EC;box-shadow:0 0 8px rgba(143,194,207,.9);"></span><span style="width:9px;height:9px;border-radius:50%;background:#DCE9EC;box-shadow:0 0 8px rgba(143,194,207,.9);"></span></span></div><div style="position:absolute;left:-180px;top:300px;width:360px;text-align:center;font:700 28px/1.2 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;">Ærend</div></div>
+        </div>
+      </div>
+      <div data-an="pop" data-an-d="420" style="position:absolute;left:418px;top:98px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF 0%,#DCE9EC 60%,#9FB4BA 100%);box-shadow:0 5px 0 #3A7D8C,0 12px 18px -8px rgba(0,0,0,.6);"></div>
+      <div data-an="skala" data-an-d="300" data-an-t="800" style="position:absolute;left:960px;right:0;top:0;height:600px;">
+        <div style="position:absolute;left:0;right:0;top:0;bottom:16px;border-radius:30px 30px 12px 12px;background:linear-gradient(170deg,#2A6272 0%,#21566A 45%,#1A4955 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(245,243,239,.14);"></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:30px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,#123540,#0C252D);box-shadow:0 44px 70px -34px rgba(0,0,0,.75);z-index:-1;"></div>
+        <div style="position:absolute;left:28px;right:28px;top:22px;bottom:38px;display:flex;flex-direction:column;gap:12px;">
+          <div data-an="opp" data-an-y="12" data-an-d="450" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"><span style="padding:6px 16px;border-radius:999px;background:linear-gradient(180deg,#FFFFFF,#E6EDEF);color:#1E4F5C;font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 0 #9FB4BA;">Agent-først fra første dag</span><span style="padding:2px 12px;border-radius:10px;border:2px dashed rgba(245,243,239,.5);color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;">[BEKREFT: blant de første i Norge]</span></div>
+          <div data-an="opp" data-an-y="12" data-an-d="600" style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;"><span style="font:800 32px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Bemanningen agentene dekker</span><span style="font:500 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;white-space:nowrap;">én uke · 7 × 24 t</span></div>
+          <div style="display:grid;grid-template-columns:150px repeat(7,minmax(0,1fr));column-gap:6px;row-gap:12px;align-items:center;padding:12px 14px 14px;border-radius:16px;background:rgba(8,26,33,.25);box-shadow:inset 0 2px 6px rgba(0,0,0,.3);">
+            <span></span><span data-an="fade" data-an-d="700" style="text-align:center;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Ma</span><span data-an="fade" data-an-d="740" style="text-align:center;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Ti</span><span data-an="fade" data-an-d="780" style="text-align:center;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">On</span><span data-an="fade" data-an-d="820" style="text-align:center;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">To</span><span data-an="fade" data-an-d="860" style="text-align:center;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Fr</span><span data-an="fade" data-an-d="900" style="text-align:center;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Lø</span><span data-an="fade" data-an-d="940" style="text-align:center;font:700 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">Sø</span>
+            <span data-an="venstre" data-an-x="14" data-an-d="900" style="display:flex;flex-direction:column;gap:2px;"><span style="font:800 26px/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em;color:#F5F3EF;">Én stilling</span><span style="font:600 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">40 t</span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1000" data-an-t="450" style="position:absolute;left:33.3%;width:33.3%;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#FFFFFF,#E6EDEF);box-shadow:0 3px 0 #9FB4BA;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1090" data-an-t="450" style="position:absolute;left:33.3%;width:33.3%;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#FFFFFF,#E6EDEF);box-shadow:0 3px 0 #9FB4BA;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1180" data-an-t="450" style="position:absolute;left:33.3%;width:33.3%;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#FFFFFF,#E6EDEF);box-shadow:0 3px 0 #9FB4BA;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1270" data-an-t="450" style="position:absolute;left:33.3%;width:33.3%;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#FFFFFF,#E6EDEF);box-shadow:0 3px 0 #9FB4BA;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1360" data-an-t="450" style="position:absolute;left:33.3%;width:33.3%;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#FFFFFF,#E6EDEF);box-shadow:0 3px 0 #9FB4BA;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"></span>
+            <span data-an="venstre" data-an-x="14" data-an-d="1400" style="display:flex;flex-direction:column;gap:2px;"><span style="font:800 26px/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em;color:#F5F3EF;">Agentene</span><span style="font:600 24px/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">168 t</span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1500" data-an-t="500" style="position:absolute;left:3px;right:3px;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#B5DCE5,#8FC2CF);box-shadow:0 3px 0 #3A7D8C;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1590" data-an-t="500" style="position:absolute;left:3px;right:3px;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#B5DCE5,#8FC2CF);box-shadow:0 3px 0 #3A7D8C;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1680" data-an-t="500" style="position:absolute;left:3px;right:3px;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#B5DCE5,#8FC2CF);box-shadow:0 3px 0 #3A7D8C;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1770" data-an-t="500" style="position:absolute;left:3px;right:3px;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#B5DCE5,#8FC2CF);box-shadow:0 3px 0 #3A7D8C;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1860" data-an-t="500" style="position:absolute;left:3px;right:3px;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#B5DCE5,#8FC2CF);box-shadow:0 3px 0 #3A7D8C;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="1950" data-an-t="500" style="position:absolute;left:3px;right:3px;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#B5DCE5,#8FC2CF);box-shadow:0 3px 0 #3A7D8C;transform-origin:left center;"></span></span><span style="position:relative;height:34px;border-radius:9px;background:rgba(8,26,33,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);"><span data-an="bredde" data-an-d="2040" data-an-t="500" style="position:absolute;left:3px;right:3px;top:3px;bottom:6px;border-radius:6px;background:linear-gradient(180deg,#B5DCE5,#8FC2CF);box-shadow:0 3px 0 #3A7D8C;transform-origin:left center;"></span></span>
+          </div>
+          <div data-an="fade" data-an-d="2200" style="display:flex;align-items:center;gap:12px;font:500 24px/1.3 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;"><span style="flex:none;display:flex;align-items:center;gap:6px;"><span style="width:44px;height:10px;border-radius:5px;background:rgba(8,26,33,.45);position:relative;"><span style="position:absolute;left:33%;width:33%;top:0;bottom:0;border-radius:5px;background:#F5F3EF;"></span></span></span>Hver stripe er ett døgn. Den lyse delen er kl. 08–16.</div>
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid rgba(245,243,239,.18);">
+            <span data-an="opp" data-an-y="12" data-an-d="2450" style="font:800 29px/1.15 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Hvor mange stillinger tilsvarer det?</span>
+            <div style="display:flex;align-items:center;gap:12px;"><div data-an="pop" data-an-d="2600" style="flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(245,243,239,.22) 0%,rgba(245,243,239,.1) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0F2A33;"><span style="font:800 34px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">168 t</span><span style="font:500 24px/1 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;white-space:nowrap;">i uka</span></div><span data-an="fade" data-an-d="2680" style="flex:none;font:800 32px/1 'Schibsted Grotesk',sans-serif;color:#B9CDD3;">÷</span><div data-an="pop" data-an-d="2760" style="flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(245,243,239,.22) 0%,rgba(245,243,239,.1) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0F2A33;"><span style="font:800 34px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">40 t</span><span style="font:500 24px/1 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;white-space:nowrap;">per stilling</span></div><span data-an="fade" data-an-d="2840" style="flex:none;font:800 32px/1 'Schibsted Grotesk',sans-serif;color:#B9CDD3;">×</span><div data-an="pop" data-an-d="2920" style="flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(245,243,239,.22) 0%,rgba(245,243,239,.1) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0F2A33;"><span style="font:800 34px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">≈ 30</span><span style="font:500 24px/1 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;white-space:nowrap;">roller</span></div><span data-an="fade" data-an-d="3000" style="flex:none;font:800 32px/1 'Schibsted Grotesk',sans-serif;color:#B9CDD3;">=</span><div data-an="pop" data-an-d="3100" style="flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 16px;border-radius:14px;border:2px dashed rgba(245,243,239,.65);"><span style="font:800 34px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">?</span><span style="font:500 24px/1 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;white-space:nowrap;">stillinger</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">07 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:50.00%;background:rgba(245,243,239,.4);"></div>
+</section>
+
+<section data-label="Agentene" data-screen-label="08 Agentene" data-speaker-notes="Omtrent tretti agenter gjør jobben et driftsteam gjør i dag. Hver boks er én avgrenset oppgave, og der penger er involvert, foreslår agenten bare. Et menneske kan overstyre og trekke alt tilbake." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <div style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);bottom:var(--pad-bottom);display:flex;flex-direction:column;gap:34px;">
+    <h2 data-an="opp" data-an-y="24" style="margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1500px;text-wrap:pretty;">Omtrent 30 agenter. Ett driftsteam som aldri sover.</h2>
+    <div data-an="skala" data-an-t="900" style="position:relative;flex:1;min-height:0;border-radius:36px;background:linear-gradient(160deg,#1E4F5C 0%,#17424D 100%);box-shadow:0 40px 80px -50px rgba(15,31,43,.75);overflow:hidden;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));">
+      <div style="position:relative;display:flex;flex-direction:column;min-height:0;padding:30px 30px 20px;">
+        <div data-an="ned" data-an-y="16" data-an-d="250" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+          <span style="font:800 34px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Kunde</span>
+          <span style="position:relative;flex:none;width:14px;height:14px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+        </div>
+        <div data-an="bredde" data-an-d="320" style="flex:none;height:2px;background:rgba(143,194,207,.55);transform-origin:left center;margin-bottom:4px;"></div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+          <div data-an="venstre" data-an-x="18" data-an-d="380" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;">
+            <span data-an="tenn" data-an-d="560" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Setter sammen middagen</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="450" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="630" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Svarer på spørsmål</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="520" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="700" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Løser reklamasjoner</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="590" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="770" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Foreslår leveringstid</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="660" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="840" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Skriver varsler</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="730" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="910" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Følger leveringen</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="800" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="980" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Oppdager avvik</span>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;flex-direction:column;min-height:0;padding:30px 30px 20px;border-left:1px solid rgba(245,243,239,.12);">
+        <div data-an="ned" data-an-y="16" data-an-d="360" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+          <span style="font:800 34px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Partner</span>
+          <span style="position:relative;flex:none;width:14px;height:14px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+        </div>
+        <div data-an="bredde" data-an-d="430" style="flex:none;height:2px;background:rgba(143,194,207,.55);transform-origin:left center;margin-bottom:4px;"></div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+          <div data-an="venstre" data-an-x="18" data-an-d="490" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;">
+            <span data-an="tenn" data-an-d="670" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Onboarder butikken</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="560" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="740" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Skriver menytekster</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="630" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="810" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Lager produktbilder</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="700" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="880" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Foreslår kampanjer</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="770" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="950" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Ringer butikken</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="840" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1020" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Skriver om butikken</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="910" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1090" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Foreslår oppgjør</span>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;flex-direction:column;min-height:0;padding:30px 30px 20px;border-left:1px solid rgba(245,243,239,.12);">
+        <div data-an="ned" data-an-y="16" data-an-d="470" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+          <span style="font:800 34px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Bud</span>
+          <span style="position:relative;flex:none;width:14px;height:14px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+        </div>
+        <div data-an="bredde" data-an-d="540" style="flex:none;height:2px;background:rgba(143,194,207,.55);transform-origin:left center;margin-bottom:4px;"></div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+          <div data-an="venstre" data-an-x="18" data-an-d="600" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;">
+            <span data-an="tenn" data-an-d="780" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Kvalifiserer budet</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="670" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="850" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Oversetter appen</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="740" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="920" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Forklarer hver krone</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="810" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="990" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Varsler om regn og tillegg</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="880" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1060" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Tar imot problemer</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="950" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1130" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Planlegger ruten</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="1020" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1200" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Varsler kunden</span>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;flex-direction:column;min-height:0;padding:30px 30px 20px;border-left:1px solid rgba(245,243,239,.12);">
+        <div data-an="ned" data-an-y="16" data-an-d="580" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+          <span style="font:800 34px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Drift</span>
+          <span style="position:relative;flex:none;width:14px;height:14px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+        </div>
+        <div data-an="bredde" data-an-d="650" style="flex:none;height:2px;background:rgba(143,194,207,.55);transform-origin:left center;margin-bottom:4px;"></div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+          <div data-an="venstre" data-an-x="18" data-an-d="710" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;">
+            <span data-an="tenn" data-an-d="890" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Overvåker systemet</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="780" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="960" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Reparerer feil</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="850" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1030" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Plasserer butikker i områder</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="920" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1100" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Screener innhold</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="990" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1170" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Oppdager svindel</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="1060" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1240" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Foreslår utbetalinger</span>
+          </div>
+          <div data-an="venstre" data-an-x="18" data-an-d="1130" data-an-t="600" style="position:relative;flex:1;display:flex;align-items:center;gap:16px;border-top:1px solid rgba(245,243,239,.09);">
+            <span data-an="tenn" data-an-d="1310" style="position:relative;flex:none;width:10px;height:10px;"><span style="position:absolute;inset:0;border-radius:50%;background:#8FC2CF;"></span></span>
+            <span style="position:relative;font:600 24px/1.18 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;text-wrap:pretty;">Ber om et menneske</span>
+          </div>
+        </div>
+      </div>
+      <div data-an="skann" data-an-d="1350" data-an-t="1700" data-an-y="560" style="position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(180deg,rgba(143,194,207,0) 0%,rgba(143,194,207,.1) 78%,rgba(220,233,236,.5) 100%);opacity:0;pointer-events:none;"></div>
+    </div>
+    <div data-an="opp" data-an-y="16" data-an-d="1500" style="flex:none;display:flex;align-items:center;gap:22px;">
+      <span style="position:relative;flex:none;width:78px;height:44px;border-radius:999px;background:#1E4F5C;"><span data-an="vipp" data-an-d="2050" data-an-t="700" data-an-x="-34" style="position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;background:#F26D3D;box-shadow:0 0 0 6px rgba(242,109,61,.2);"></span></span>
+      <p style="margin:0;font:700 var(--t-body)/1.3 'Plus Jakarta Sans',sans-serif;color:#23201D;">Mennesker overstyrer. Alt kan trekkes tilbake.</p>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">08 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:57.14%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="Agentene i drift" data-screen-label="09 Agentene i drift" data-speaker-notes="Agentene sitter i hver app og i adminpanelet, og går hele tiden samme runde: de overvåker, oppdager, handler og kontrollerer. Det som i dag krever ansatte som følger opp manuelt, lukkes i det øyeblikket det oppstår. Priser og penger ligger fortsatt i kode, og mennesker overstyrer bare unntakene." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+<div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <h2 data-an="opp" data-an-y="24" style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1560px;text-wrap:pretty;">Full kontroll på hvert ledd, uten manuell oppfølging.</h2>
+  <div style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:336px;height:600px;">
+    <div data-an="opp" data-an-y="14" data-an-d="150" style="position:absolute;left:0;top:0;display:flex;align-items:center;gap:14px;font:700 28px/1 'Plus Jakarta Sans',sans-serif;color:#57534B;"><span style="padding:7px 16px;border-radius:999px;background:#1E4F5C;box-shadow:0 4px 0 #123540;font:800 24px/1 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;">Agentene</span>går samme runde, igjen og igjen</div>
+    <div style="position:absolute;left:0;right:0;top:66px;height:300px;">
+      <svg width="1680" height="424" viewBox="0 0 1680 424" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;" aria-hidden="true">
+        <g data-an="fade" data-an-d="1500" data-an-t="600"><path d="M1493,314 V354 Q1493,384 1463,384 H218 Q188,384 188,354 V322" fill="none" stroke="#F26D3D" stroke-opacity=".18" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></path></g>
+        <path data-an="tegn" data-an-d="1500" data-an-t="1100" d="M1493,314 V354 Q1493,384 1463,384 H218 Q188,384 188,354 V322" pathLength="1" fill="none" stroke="#F26D3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0"></path>
+        <path data-an="fade" data-an-d="2450" data-an-t="300" d="M174,338 L188,320 L202,338" fill="none" stroke="#F26D3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div data-an="stig" data-an-y="44" data-an-d="300" data-an-t="800" style="position:absolute;left:0px;top:0;width:375px;height:300px;box-sizing:border-box;padding:24px 26px 24px;border-radius:26px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 7px 0 #DCE9EC,0 12px 0 #B9CDD3,0 44px 64px -34px rgba(35,32,29,.5);display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:14px;"><span style="flex:none;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A7D8C 0%,#1E4F5C 60%,#17424D 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #123540,0 10px 14px -6px rgba(15,31,43,.5);display:flex;align-items:center;justify-content:center;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">1</span><span style="font:800 38px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.025em;color:#1E4F5C;">Overvåker</span></div>
+        <span style="font:500 26px/1.35 'Plus Jakarta Sans',sans-serif;color:#3F3B35;text-wrap:pretty;">Hver ordre, hvert bud og hver butikk, uten pause.</span>
+        <span data-an="pop" data-an-d="1400" style="margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:999px;background:linear-gradient(180deg,#21566A,#1E4F5C);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 0 #123540;font:800 25px/1.1 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;"><span style="position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:#F5F3EF;"><span style="position:absolute;left:9px;top:5px;width:6px;height:11px;border-right:3px solid #1E4F5C;border-bottom:3px solid #1E4F5C;transform:rotate(45deg);"></span></span>Full kontroll</span>
+      </div>
+      <div data-an="stig" data-an-y="44" data-an-d="520" data-an-t="800" style="position:absolute;left:435px;top:0;width:375px;height:300px;box-sizing:border-box;padding:24px 26px 24px;border-radius:26px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 7px 0 #DCE9EC,0 12px 0 #B9CDD3,0 44px 64px -34px rgba(35,32,29,.5);display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:14px;"><span style="flex:none;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A7D8C 0%,#1E4F5C 60%,#17424D 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #123540,0 10px 14px -6px rgba(15,31,43,.5);display:flex;align-items:center;justify-content:center;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">2</span><span style="font:800 38px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.025em;color:#1E4F5C;">Oppdager</span></div>
+        <span style="font:500 26px/1.35 'Plus Jakarta Sans',sans-serif;color:#3F3B35;text-wrap:pretty;">Avvik, forsinkelser og svindel i det de oppstår.</span>
+        <span data-an="pop" data-an-d="1620" style="margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:999px;background:linear-gradient(180deg,#21566A,#1E4F5C);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 0 #123540;font:800 25px/1.1 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;"><span style="position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:#F5F3EF;"><span style="position:absolute;left:9px;top:5px;width:6px;height:11px;border-right:3px solid #1E4F5C;border-bottom:3px solid #1E4F5C;transform:rotate(45deg);"></span></span>Raskere</span>
+      </div>
+      <div data-an="stig" data-an-y="44" data-an-d="740" data-an-t="800" style="position:absolute;left:870px;top:0;width:375px;height:300px;box-sizing:border-box;padding:24px 26px 24px;border-radius:26px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 7px 0 #DCE9EC,0 12px 0 #B9CDD3,0 44px 64px -34px rgba(35,32,29,.5);display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:14px;"><span style="flex:none;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A7D8C 0%,#1E4F5C 60%,#17424D 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #123540,0 10px 14px -6px rgba(15,31,43,.5);display:flex;align-items:center;justify-content:center;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">3</span><span style="font:800 38px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.025em;color:#1E4F5C;">Handler</span></div>
+        <span style="font:500 26px/1.35 'Plus Jakarta Sans',sans-serif;color:#3F3B35;text-wrap:pretty;">Ruter om, justerer tider og utvalg, retter feil.</span>
+        <span data-an="pop" data-an-d="1840" style="margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:999px;background:linear-gradient(180deg,#21566A,#1E4F5C);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 0 #123540;font:800 25px/1.1 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;"><span style="position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:#F5F3EF;"><span style="position:absolute;left:9px;top:5px;width:6px;height:11px;border-right:3px solid #1E4F5C;border-bottom:3px solid #1E4F5C;transform:rotate(45deg);"></span></span>Optimalisert</span>
+      </div>
+      <div data-an="stig" data-an-y="44" data-an-d="960" data-an-t="800" style="position:absolute;left:1305px;top:0;width:375px;height:300px;box-sizing:border-box;padding:24px 26px 24px;border-radius:26px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 7px 0 #DCE9EC,0 12px 0 #B9CDD3,0 44px 64px -34px rgba(35,32,29,.5);display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:14px;"><span style="flex:none;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A7D8C 0%,#1E4F5C 60%,#17424D 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #123540,0 10px 14px -6px rgba(15,31,43,.5);display:flex;align-items:center;justify-content:center;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">4</span><span style="font:800 38px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.025em;color:#1E4F5C;">Kontrollerer</span></div>
+        <span style="font:500 26px/1.35 'Plus Jakarta Sans',sans-serif;color:#3F3B35;text-wrap:pretty;">Kode sjekker hver handling før den skjer, og at den virket.</span>
+        <span data-an="pop" data-an-d="2060" style="margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:999px;background:linear-gradient(180deg,#21566A,#1E4F5C);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 0 #123540;font:800 25px/1.1 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;"><span style="position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:#F5F3EF;"><span style="position:absolute;left:9px;top:5px;width:6px;height:11px;border-right:3px solid #1E4F5C;border-bottom:3px solid #1E4F5C;transform:rotate(45deg);"></span></span>Færre feil</span>
+      </div>
+      <div data-an="pop" data-an-d="420" style="position:absolute;left:381px;top:126px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9A6E 0%,#F26D3D 55%,#E95C2C 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 #B8431B,0 12px 16px -6px rgba(184,67,27,.55);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11 H16 M11 5.5 L16.5 11 L11 16.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <div data-an="pop" data-an-d="640" style="position:absolute;left:816px;top:126px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9A6E 0%,#F26D3D 55%,#E95C2C 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 #B8431B,0 12px 16px -6px rgba(184,67,27,.55);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11 H16 M11 5.5 L16.5 11 L11 16.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <div data-an="pop" data-an-d="860" style="position:absolute;left:1251px;top:126px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9A6E 0%,#F26D3D 55%,#E95C2C 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 #B8431B,0 12px 16px -6px rgba(184,67,27,.55);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11 H16 M11 5.5 L16.5 11 L11 16.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <div data-an="pop" data-an-d="2300" style="position:absolute;left:0;right:0;top:359px;display:flex;justify-content:center;"><span style="padding:10px 24px;border-radius:999px;background:linear-gradient(180deg,#FFFFFF,#EDEAE3);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 #B9CDD3,0 16px 22px -12px rgba(35,32,29,.45);font:700 25px/1.1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;white-space:nowrap;">Hele døgnet · i Kunde, Partner, Bud og Drift</span></div>
+    </div>
+    <div style="position:absolute;left:0;right:0;top:520px;display:flex;justify-content:center;"><div data-an="stig" data-an-y="30" data-an-d="2650" style="display:flex;align-items:center;gap:16px;padding:18px 34px 18px 22px;border-radius:22px;background:linear-gradient(180deg,#21566A,#1E4F5C);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 7px 0 #123540,0 34px 50px -28px rgba(15,31,43,.7);">
+      <span style="position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:#F5F3EF;"><span style="position:absolute;left:14px;top:8px;width:9px;height:16px;border-right:4px solid #1E4F5C;border-bottom:4px solid #1E4F5C;transform:rotate(45deg);"></span></span>
+      <span style="font:800 32px/1.15 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;white-space:nowrap;">Ingen manuell oppfølging. Mennesker overstyrer unntak.</span>
+    </div></div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">09 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:64.29%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="Tillit" data-screen-label="10 Tillit" data-speaker-notes="Penger og priser ligger i kode. Agentene foreslår og handler innenfor tak. Derfor er det trygt å skalere." style="background:linear-gradient(180deg,#1E4F5C 0%,#17424D 100%);color:#F5F3EF;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Konfidensielt</div>
+  <div style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);bottom:var(--pad-bottom);display:flex;flex-direction:column;gap:40px;">
+    <h2 data-an="opp" data-an-y="24" style="margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1500px;text-wrap:pretty;color:#F5F3EF;">Trygt nok til å gi agentene ansvar.</h2>
+    <div style="position:relative;flex:1;min-height:0;">
+      <svg width="720" height="650" viewBox="0 0 720 650" style="position:absolute;left:0;top:26px;overflow:visible;" aria-hidden="true">
+        <g data-an="fade" data-an-d="1400" data-an-t="800"><path d="M20,130 L20,500" stroke="rgba(245,243,239,.24)" stroke-width="1.5" stroke-dasharray="4 8"></path><path d="M600,130 L600,500" stroke="rgba(245,243,239,.24)" stroke-width="1.5" stroke-dasharray="4 8"></path><path d="M310,250 L310,620" stroke="rgba(245,243,239,.24)" stroke-width="1.5" stroke-dasharray="4 8"></path></g>
+        <g data-an="stig" data-an-y="70" data-an-d="200" data-an-t="1000"><path d="M20.0,460.0 L310.0,580.0 L310.0,620.0 L20.0,500.0 Z" fill="#DCE9EC"></path><path d="M310.0,580.0 L600.0,460.0 L600.0,500.0 L310.0,620.0 Z" fill="#B9CDD3"></path><path d="M310.0,340.0 L600.0,460.0 L310.0,580.0 L20.0,460.0 Z" fill="#F5F3EF" stroke="#F5F3EF" stroke-width="1" stroke-linejoin="round"></path><path d="M68.3,440.0 L358.3,560.0 M68.3,480.0 L358.3,360.0" stroke="rgba(30,79,92,.16)" stroke-width="1.4" fill="none"></path><path d="M116.7,420.0 L406.7,540.0 M116.7,500.0 L406.7,380.0" stroke="rgba(30,79,92,.16)" stroke-width="1.4" fill="none"></path><path d="M165.0,400.0 L455.0,520.0 M165.0,520.0 L455.0,400.0" stroke="rgba(30,79,92,.16)" stroke-width="1.4" fill="none"></path><path d="M213.3,380.0 L503.3,500.0 M213.3,540.0 L503.3,420.0" stroke="rgba(30,79,92,.16)" stroke-width="1.4" fill="none"></path><path d="M261.7,360.0 L551.7,480.0 M261.7,560.0 L551.7,440.0" stroke="rgba(30,79,92,.16)" stroke-width="1.4" fill="none"></path><path d="M165.0,480.0 L213.3,460.0 L261.7,480.0 L213.3,500.0 Z" fill="rgba(30,79,92,.12)"></path><path d="M213.3,420.0 L261.7,400.0 L310.0,420.0 L261.7,440.0 Z" fill="rgba(30,79,92,.12)"></path><path d="M406.7,460.0 L455.0,440.0 L503.3,460.0 L455.0,480.0 Z" fill="rgba(30,79,92,.12)"></path><path d="M310.0,500.0 L358.3,480.0 L406.7,500.0 L358.3,520.0 Z" fill="rgba(30,79,92,.12)"></path><path data-an="tegn" data-an-d="1750" data-an-t="1300" d="M310.0,340.0 L600.0,460.0 L310.0,580.0 L20.0,460.0 Z" pathLength="1" fill="none" stroke="#F26D3D" stroke-width="4" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0"></path><circle cx="600" cy="460" r="6" fill="#F5F3EF"></circle></g>
+        <g data-an="fall" data-an-y="170" data-an-d="650"><g style="animation:flyt 6s ease-in-out infinite;animation-delay:-1.2s;"><path d="M20.0,295.0 L310.0,415.0 L310.0,435.0 L20.0,315.0 Z" fill="rgba(245,243,239,.11)"></path><path d="M310.0,415.0 L600.0,295.0 L600.0,315.0 L310.0,435.0 Z" fill="rgba(245,243,239,.06)"></path><path d="M310.0,175.0 L600.0,295.0 L310.0,415.0 L20.0,295.0 Z" fill="rgba(245,243,239,.16)" stroke="rgba(245,243,239,.42)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M147.6,295.0 L310.0,362.2 M147.6,295.0 L310.0,227.8" stroke="rgba(245,243,239,.28)" stroke-width="1.5" fill="none"></path><path d="M228.8,261.4 L391.2,328.6 M228.8,328.6 L391.2,261.4" stroke="rgba(245,243,239,.28)" stroke-width="1.5" fill="none"></path><path d="M310.0,227.8 L472.4,295.0 M310.0,362.2 L472.4,295.0" stroke="rgba(245,243,239,.28)" stroke-width="1.5" fill="none"></path><ellipse cx="147.6" cy="295.0" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:0.00s;"></ellipse><ellipse cx="228.8" cy="328.6" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:0.53s;"></ellipse><ellipse cx="310.0" cy="362.2" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:1.06s;"></ellipse><ellipse cx="228.8" cy="261.4" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:1.59s;"></ellipse><ellipse cx="310.0" cy="295.0" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:2.12s;"></ellipse><ellipse cx="391.2" cy="328.6" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:0.25s;"></ellipse><ellipse cx="310.0" cy="227.8" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:0.78s;"></ellipse><ellipse cx="391.2" cy="261.4" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:1.31s;"></ellipse><ellipse cx="472.4" cy="295.0" rx="10" ry="4.6" fill="#F5F3EF" style="animation:blink 2.4s ease-in-out infinite;animation-delay:1.84s;"></ellipse><circle cx="600" cy="295" r="6" fill="#F5F3EF"></circle></g></g>
+        <g data-an="fall" data-an-y="170" data-an-d="1000"><g style="animation:flyt 6s ease-in-out infinite;animation-delay:-3.6s;"><path d="M20.0,130.0 L310.0,250.0 L310.0,262.0 L20.0,142.0 Z" fill="rgba(245,243,239,.08)" stroke="rgba(245,243,239,.35)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M310.0,250.0 L600.0,130.0 L600.0,142.0 L310.0,262.0 Z" fill="rgba(245,243,239,.04)" stroke="rgba(245,243,239,.35)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M310.0,10.0 L600.0,130.0 L310.0,250.0 L20.0,130.0 Z" fill="rgba(245,243,239,.05)" stroke="rgba(245,243,239,.72)" stroke-width="2" stroke-linejoin="round"></path><path d="M112.8,130.0 L310.0,48.4 L507.2,130.0 L310.0,211.6 Z" fill="none" stroke="rgba(245,243,239,.38)" stroke-width="1.5" stroke-dasharray="7 9"></path><circle cx="600" cy="130" r="6" fill="#F5F3EF"></circle></g></g>
+        <path data-an="tegn" data-an-d="700" data-an-t="600" d="M616,460 L712,460" pathLength="1" stroke="rgba(245,243,239,.55)" stroke-width="2" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><path data-an="tegn" data-an-d="1100" data-an-t="600" d="M616,295 L712,295" pathLength="1" stroke="rgba(245,243,239,.55)" stroke-width="2" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path><path data-an="tegn" data-an-d="1450" data-an-t="600" d="M616,130 L712,130" pathLength="1" stroke="rgba(245,243,239,.55)" stroke-width="2" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path>
+      </svg>
+      <div data-an="venstre" data-an-x="24" data-an-d="1550" style="position:absolute;left:732px;top:135px;width:450px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font:800 36px/1.167 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Mennesker</span>
+        <span style="font:500 28px/1.3 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;text-wrap:pretty;">overvåker og overstyrer</span>
+      </div>
+      <div data-an="venstre" data-an-x="24" data-an-d="1200" style="position:absolute;left:732px;top:296px;width:450px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font:800 44px/1.136 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Agenter</span>
+        <span style="font:500 28px/1.3 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;text-wrap:pretty;">foreslår og handler innenfor tak og holdetid</span>
+      </div>
+      <div data-an="venstre" data-an-x="24" data-an-d="800" style="position:absolute;left:732px;top:455px;width:450px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font:800 56px/1.107 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Kode</span>
+        <span style="display:flex;flex-wrap:wrap;gap:10px;"><span style="padding:6px 16px;border-radius:999px;border:2px solid rgba(245,243,239,.45);font:600 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;">penger</span><span style="padding:6px 16px;border-radius:999px;border:2px solid rgba(245,243,239,.45);font:600 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;">priser</span><span style="padding:6px 16px;border-radius:999px;border:2px solid rgba(245,243,239,.45);font:600 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;">ordretilstand</span><span style="padding:6px 16px;border-radius:999px;border:2px solid rgba(245,243,239,.45);font:600 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#F5F3EF;">svindel</span></span>
+      </div>
+      <div data-an="hoyde" data-an-d="1700" data-an-t="900" style="position:absolute;left:1214px;top:70px;bottom:70px;width:2px;background:rgba(245,243,239,.2);transform-origin:center top;"></div>
+      <div style="position:absolute;left:1270px;right:0;top:0;bottom:0;display:flex;align-items:center;">
+        <p data-an="opp" data-an-d="2050" data-an-t="800" style="margin:0;font:800 50px/1.12 'Schibsted Grotesk',sans-serif;letter-spacing:-0.025em;color:#F5F3EF;text-wrap:pretty;">Ingen modell regner ut en pris eller flytter en krone.</p>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">10 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:71.43%;background:rgba(245,243,239,.4);"></div>
+</section>
+
+<section data-label="Ægil" data-screen-label="11 Ægil" data-speaker-notes="Kunden skriver én kort beskjed, her «det vanlige». Ægil kjenner historikken og bioen, og legger en ferdig kurv i kassen. Kunden betaler selv, Ægil fullfører aldri et kjøp alene." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <h2 data-an="opp" data-an-y="24" style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;text-wrap:pretty;">Én kort beskjed. Ægil handler resten.</h2>
+  <div data-an="hoyde" data-an-d="350" data-an-t="1500" style="position:absolute;left:141px;top:354px;width:6px;height:420px;border-radius:3px;background:#F26D3D;transform-origin:center top;"></div>
+  <div style="position:absolute;left:var(--pad-x);top:330px;width:600px;display:flex;align-items:flex-start;gap:22px;">
+    <span data-an="tenn" data-an-d="300" style="flex:none;width:48px;height:48px;border-radius:50%;background:#F26D3D;border:6px solid #F5F3EF;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#23201D;">1</span>
+    <div data-an="venstre" data-an-x="24" data-an-d="400" style="display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:2px;">
+      <span style="font:800 40px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#23201D;">Kort melding</span>
+      <span style="font:500 28px/1.35 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Hurtigbestilling fra historikken</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:var(--pad-x);top:540px;width:600px;display:flex;align-items:flex-start;gap:22px;">
+    <span data-an="tenn" data-an-d="1000" style="flex:none;width:48px;height:48px;border-radius:50%;background:#F26D3D;border:6px solid #F5F3EF;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#23201D;">2</span>
+    <div data-an="venstre" data-an-x="24" data-an-d="1100" style="display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:2px;">
+      <span style="font:800 40px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#23201D;">Ferdig handlekurv</span>
+      <span style="font:500 28px/1.35 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Lærer av kjøpsmønsteret og bioen brukeren selv fyller ut</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:var(--pad-x);top:750px;width:600px;display:flex;align-items:flex-start;gap:22px;">
+    <span data-an="tenn" data-an-d="1700" style="flex:none;width:48px;height:48px;border-radius:50%;background:#F26D3D;border:6px solid #F5F3EF;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#23201D;">3</span>
+    <div data-an="venstre" data-an-x="24" data-an-d="1800" style="display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:2px;">
+      <span style="font:800 40px/1.1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#23201D;">Levert</span>
+      <span style="font:500 28px/1.35 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Shopping og dagligvarer<br><span style="display:inline-block;padding:2px 12px;border-radius:12px;background:rgba(30,79,92,.07);border:2px dashed rgba(30,79,92,.45);color:#1E4F5C;font-weight:700;font-size:26px;">[BEKREFT: status dagligvare]</span></span>
+    </div>
+  </div>
+  <div data-an="telefon" data-an-d="400" style="position:absolute;left:860px;top:340px;width:280px;">
+    <div style="transform:rotate(-5deg);border-radius:42px;background:#0F1F2B;padding:9px;box-shadow:0 50px 80px -40px rgba(15,31,43,.7);">
+      <div style="border-radius:34px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/aegil-1-melding.png" alt="Hurtigbestilling: kunden skriver «Det vanlige»" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+    </div>
+    <span data-an="pop" data-an-d="750" style="position:absolute;left:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:#1E4F5C;border:5px solid #F5F3EF;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;box-shadow:0 12px 24px -12px rgba(15,31,43,.6);">1</span>
+  </div>
+  <div data-an="telefon" data-an-d="1800" style="position:absolute;left:1420px;top:340px;width:280px;">
+    <div style="transform:rotate(5deg);border-radius:42px;background:#0F1F2B;padding:9px;box-shadow:0 50px 80px -40px rgba(15,31,43,.7);">
+      <div style="border-radius:34px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/aegil-3-levert.png" alt="Sporing: levert" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+    </div>
+    <span data-an="pop" data-an-d="2150" style="position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:#1E4F5C;border:5px solid #F5F3EF;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;box-shadow:0 12px 24px -12px rgba(15,31,43,.6);">3</span>
+  </div>
+  <div data-an="telefon" data-an-d="1100" style="position:absolute;left:1110px;top:300px;width:340px;">
+    <div style="border-radius:51px;background:#0F1F2B;padding:11px;box-shadow:0 50px 80px -40px rgba(15,31,43,.7);">
+      <div style="border-radius:41px;overflow:hidden;aspect-ratio:390/844;background:#132633;"><img src="deck/aegil-2-kurv.png" alt="Kassen med ferdig handlekurv" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+    </div>
+    <span data-an="pop" data-an-d="1450" style="position:absolute;left:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:#1E4F5C;border:5px solid #F5F3EF;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;box-shadow:0 12px 24px -12px rgba(15,31,43,.6);">2</span>
+  </div>
+  <div data-an="pop" data-an-d="950" style="position:absolute;left:770px;top:618px;padding:16px 30px;border-radius:32px 32px 8px 32px;background:#FFFFFF;box-shadow:0 26px 44px -22px rgba(35,32,29,.5);font:800 34px/1.2 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#1E4F5C;white-space:nowrap;">«Det vanlige»</div>
+  <div data-an="pop" data-an-d="1700" style="position:absolute;left:1050px;top:810px;width:460px;box-sizing:border-box;display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:24px;background:#FFFFFF;box-shadow:0 30px 50px -24px rgba(35,32,29,.55);">
+    <span style="position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#1E4F5C;"><span style="position:absolute;left:17px;top:9px;width:10px;height:20px;border-right:4px solid #F5F3EF;border-bottom:4px solid #F5F3EF;transform:rotate(45deg);"></span></span>
+    <span style="font:800 30px/1.15 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#1E4F5C;text-wrap:pretty;">Kunden bekrefter og betaler selv.</span>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">11 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:78.57%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="AI-assistenter" data-screen-label="12 AI-assistenter" data-speaker-notes="Kunden ber assistenten sin om frokost og får en ferdig kurv til godkjenning i Ærend. Handelslaget er bygget én gang og kan kobles til flere assistenter. Betalingen bekreftes alltid av kunden i appen, aldri av assistenten." style="background:linear-gradient(180deg,#1E4F5C 0%,#17424D 100%);color:#F5F3EF;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#B9CDD3;">Konfidensielt</div>
+  <h2 data-an="opp" data-an-y="24" style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1500px;text-wrap:pretty;color:#F5F3EF;">Bestill Ærend der du allerede snakker med AI.</h2>
+  <svg data-ai-linjer="1" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible;" aria-hidden="true">
+    <defs><linearGradient id="ai-tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5F3EF" stop-opacity=".2"></stop><stop offset="1" stop-color="#F5F3EF" stop-opacity=".75"></stop></linearGradient></defs>
+    <path data-ai-l="g" data-an="fade" data-an-d="1700" data-an-t="500" d="M584,476 C770,476 860,654 1000,678" fill="none" stroke="url(#ai-tube)" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round"></path>
+    <path data-ai-l="c" data-an="tegn" data-an-d="1600" data-an-t="600" d="M628,547 C790,547 870,672 1000,690" pathLength="1" fill="none" stroke="url(#ai-tube)" stroke-width="4" stroke-dasharray="1" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <path data-ai-l="a" data-an="tegn" data-an-d="1500" data-an-t="600" d="M694,764 C830,764 900,706 1000,702" pathLength="1" fill="none" stroke="url(#ai-tube)" stroke-width="4" stroke-dasharray="1" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <g data-an="fade" data-an-d="2050" data-an-t="500"><path d="M1196,700 L1448,700" fill="none" stroke="#F26D3D" stroke-opacity=".22" stroke-width="22" stroke-linecap="round"></path></g>
+    <path data-an="tegn" data-an-d="2050" data-an-t="550" d="M1196,700 L1452,700" pathLength="1" fill="none" stroke="#F26D3D" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <path data-an="fade" data-an-d="2500" data-an-t="250" d="M1436,684 L1454,700 L1436,716" fill="none" stroke="#F26D3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  <div data-an="opp" data-an-y="14" data-an-d="100" style="position:absolute;left:120px;top:326px;width:620px;display:flex;align-items:flex-start;gap:14px;">
+    <span style="flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF 0%,#F5F3EF 45%,#DCE9EC 100%);box-shadow:0 4px 0 #B9CDD3,0 10px 18px -8px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#1E4F5C;">1</span>
+    <span style="font:800 30px/1.18 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;text-wrap:balance;padding-top:6px;">Du skriver til assistenten din</span>
+  </div>
+  <div data-an="opp" data-an-y="14" data-an-d="1500" style="position:absolute;left:880px;top:326px;width:420px;display:flex;align-items:flex-start;gap:14px;">
+    <span style="flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF 0%,#F5F3EF 45%,#DCE9EC 100%);box-shadow:0 4px 0 #B9CDD3,0 10px 18px -8px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#1E4F5C;">2</span>
+    <span style="font:800 30px/1.18 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;text-wrap:balance;padding-top:6px;">Ett handelslag, bygget én gang.</span>
+  </div>
+  <div data-an="opp" data-an-y="14" data-an-d="2200" style="position:absolute;left:1480px;top:326px;width:320px;display:flex;align-items:flex-start;gap:14px;">
+    <span style="flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF 0%,#F5F3EF 45%,#DCE9EC 100%);box-shadow:0 4px 0 #B9CDD3,0 10px 18px -8px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#1E4F5C;">3</span>
+    <span style="font:800 30px/1.18 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;text-wrap:balance;padding-top:6px;">Bekreftelse alltid i Ærend.</span>
+  </div>
+  <div style="position:absolute;left:120px;top:430px;width:640px;height:560px;perspective:1700px;perspective-origin:10% 40%;">
+    <div style="position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(14deg) rotateX(4deg);transform-origin:0 50%;">
+      <div data-ai-kort="g" style="position:absolute;left:0;top:-30px;width:600px;transform:translate3d(0,0,-200px);">
+        <div data-an="venstre" data-an-x="40" data-an-d="200" style="height:330px;box-sizing:border-box;padding:16px 24px;border-radius:28px;background:linear-gradient(180deg,rgba(245,243,239,.16) 0%,rgba(245,243,239,0.07) 100%);border:1px solid rgba(245,243,239,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 30px 50px -30px rgba(0,0,0,.55);">
+          <div style="height:44px;display:flex;align-items:center;gap:12px;"><span style="flex:none;width:34px;height:34px;border-radius:10px;background:#F5F3EF;display:flex;align-items:center;justify-content:center;font:800 24px/1 'Schibsted Grotesk',sans-serif;color:#1E4F5C;box-shadow:0 4px 10px -4px rgba(0,0,0,.4);">G</span><span style="flex:1;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">Gemini</span><span style="flex:none;padding:2px 14px;border-radius:999px;border:2px solid rgba(245,243,239,.55);color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;">neste</span></div>
+        </div>
+      </div>
+      <div data-ai-kort="c" style="position:absolute;left:0;top:64px;width:600px;transform:translate3d(0,0,-100px);">
+        <div data-an="venstre" data-an-x="40" data-an-d="320" style="height:330px;box-sizing:border-box;padding:16px 24px;border-radius:28px;background:linear-gradient(180deg,rgba(245,243,239,.24) 0%,rgba(245,243,239,0.11) 100%);border:1px solid rgba(245,243,239,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 30px 50px -30px rgba(0,0,0,.55);">
+          <div style="height:44px;display:flex;align-items:center;gap:12px;"><img src="assets/ai/chatgpt.png" alt="ChatGPT" style="flex:none;width:34px;height:34px;border-radius:10px;display:block;box-shadow:0 4px 10px -4px rgba(0,0,0,.4);"><span style="flex:1;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#F5F3EF;">ChatGPT</span><span style="flex:none;padding:2px 12px;border-radius:10px;border:2px dashed rgba(245,243,239,.55);color:#F5F3EF;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;">[BEKREFT]</span></div>
+        </div>
+      </div>
+      <div data-ai-kort="a" style="position:absolute;left:0;top:160px;width:620px;transform:translate3d(0,0,0);">
+        <div data-an="stig" data-an-y="60" data-an-d="450" data-an-t="900" style="box-sizing:border-box;padding:16px 26px 26px;border-radius:28px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,inset 0 -2px 0 rgba(30,79,92,.08),0 9px 0 #DCE9EC,0 13px 0 #B9CDD3,0 60px 90px -30px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:18px;">
+          <div style="height:44px;display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(30,79,92,.14);"><img src="assets/ai/claude.png" alt="Claude" style="flex:none;width:36px;height:36px;border-radius:10px;display:block;box-shadow:0 4px 10px -4px rgba(0,0,0,.4);"><span style="flex:1;font:800 26px/1 'Schibsted Grotesk',sans-serif;color:#23201D;">Claude</span><span style="flex:none;padding:2px 12px;border-radius:10px;background:rgba(30,79,92,.07);border:2px dashed rgba(30,79,92,.45);color:#1E4F5C;font:700 24px/1.2 'Plus Jakarta Sans',sans-serif;">[BEKREFT]</span></div>
+          <p style="align-self:flex-end;margin:0;max-width:520px;background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 60%),#1E4F5C;color:#F5F3EF;border-radius:26px 26px 8px 26px;padding:20px 26px;font:600 28px/1.35 'Plus Jakarta Sans',sans-serif;text-wrap:pretty;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 26px -14px rgba(15,31,43,.7);"><span data-an="ord" data-an-d="650" style="display:inline-block;">Kan</span> <span data-an="ord" data-an-d="685" style="display:inline-block;">du</span> <span data-an="ord" data-an-d="720" style="display:inline-block;">bestille</span> <span data-an="ord" data-an-d="755" style="display:inline-block;">frokost</span> <span data-an="ord" data-an-d="790" style="display:inline-block;">til</span> <span data-an="ord" data-an-d="825" style="display:inline-block;">i</span> <span data-an="ord" data-an-d="860" style="display:inline-block;">morgen</span> <span data-an="ord" data-an-d="895" style="display:inline-block;">fra</span> <span data-an="ord" data-an-d="930" style="display:inline-block;">Sandviken</span> <span data-an="ord" data-an-d="965" style="display:inline-block;">Bakeri?</span> <span data-an="ord" data-an-d="1000" style="display:inline-block;">Det</span> <span data-an="ord" data-an-d="1035" style="display:inline-block;">vanlige,</span> <span data-an="ord" data-an-d="1070" style="display:inline-block;">pluss</span> <span data-an="ord" data-an-d="1105" style="display:inline-block;">kaffe.</span></p>
+          <div style="position:relative;height:58px;">
+            <div data-an="glimt" data-an-d="1250" data-an-t="550" style="position:absolute;left:0;top:0;height:58px;display:flex;align-items:center;gap:9px;padding:0 24px;border-radius:22px 22px 22px 8px;background:#E6E2DA;opacity:0;"><span style="width:10px;height:10px;border-radius:50%;background:#57534B;"></span><span style="width:10px;height:10px;border-radius:50%;background:#57534B;opacity:.6;"></span><span style="width:10px;height:10px;border-radius:50%;background:#57534B;opacity:.35;"></span></div>
+            <div data-an="opp" data-an-y="12" data-an-d="1750" data-an-t="500" style="position:absolute;left:0;top:0;height:58px;display:flex;align-items:center;gap:14px;padding:0 24px 0 14px;border-radius:22px 22px 22px 8px;background:#E6E2DA;box-shadow:inset 0 1px 0 #FFFFFF;">
+              <span style="position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:#1E4F5C;box-shadow:0 3px 0 #17424D;"><span style="position:absolute;left:11px;top:6px;width:7px;height:14px;border-right:3px solid #F5F3EF;border-bottom:3px solid #F5F3EF;transform:rotate(45deg);"></span></span>
+              <span style="font:700 26px/1.2 'Plus Jakarta Sans',sans-serif;color:#23201D;">Handlekurv klar · bekreft i Ærend</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-an="pop" data-an-d="1850" data-an-t="700" style="position:absolute;left:990px;top:590px;width:200px;height:200px;">
+    <div style="position:absolute;left:-40px;top:178px;width:280px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.55),rgba(8,20,28,0));"></div>
+    <div style="position:absolute;left:-95px;top:48px;width:390px;height:120px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(245,243,239,.22);transform:rotate(-10deg);"></div>
+    <div style="position:absolute;left:-140px;top:30px;width:480px;height:160px;box-sizing:border-box;border-radius:50%;border:2px dashed rgba(245,243,239,.12);transform:rotate(-10deg);"></div>
+    <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFFFFF 0%,#F5F3EF 40%,#DCE9EC 80%,#B9CDD3 100%);box-shadow:inset 0 3px 0 #FFFFFF,inset 0 -10px 18px rgba(30,79,92,.16),0 10px 0 #B9CDD3,0 15px 0 #3A7D8C,0 40px 60px -18px rgba(0,0,0,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+      <svg width="104" height="84" viewBox="-30 -14 172 138" style="overflow:visible;" aria-hidden="true"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#17424D" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,5)" opacity=".35"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#1E4F5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#8FC2CF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7" transform="translate(-1.5,-2)"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path></g></svg>
+      <span style="font:800 26px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#1E4F5C;">Ærend</span>
+    </div>
+  </div>
+  <div data-an="stig" data-an-y="80" data-an-d="2250" data-an-t="900" style="position:absolute;left:1490px;top:410px;width:260px;perspective:1400px;">
+    <div style="position:absolute;left:10px;right:-30px;bottom:-34px;height:50px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.55),rgba(8,20,28,0));"></div>
+    <div style="transform:rotateY(-16deg) rotateX(3deg);transform-origin:100% 50%;">
+      <div style="border-radius:42px;background:#0F1F2B;padding:9px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.22),-7px 5px 0 #0A161E,0 50px 80px -40px rgba(0,0,0,.75);"><div style="border-radius:34px;overflow:hidden;background:#132633;aspect-ratio:780/1688;"><img src="deck/kunde-ai-bekreft.png" alt="Bekreft bestilling fra Claude i Ærend" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"></div></div>
+      <div data-an="pop" data-an-d="2950" style="position:absolute;left:104px;top:482px;width:142px;height:46px;border-radius:24px;border:3px solid #F5F3EF;box-sizing:border-box;box-shadow:0 0 0 5px rgba(245,243,239,.22);"></div>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#B9CDD3;">12 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:85.71%;background:rgba(245,243,239,.4);"></div>
+</section>
+
+<section data-label="Reen Dugnad" data-screen-label="13 Reen Dugnad" data-speaker-notes="Reen Dugnad er vår andre inntektslinje: vi selger medlemskap og varer til familier gjennom idrettslag. Klubbene sponser vi separat. For Ærend er det en inngang til familier i nærområdet." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+<div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <h2 data-an="opp" data-an-y="24" style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1560px;text-wrap:pretty;">Den andre inntektslinjen – og inngangen til familiene.</h2>
+  <div data-an="telefon" data-an-d="200" style="position:absolute;left:150px;top:326px;width:326px;">
+    <div style="position:absolute;left:4%;right:-2%;bottom:-38px;height:58px;border-radius:50%;background:radial-gradient(closest-side,rgba(35,32,29,.42),rgba(35,32,29,0));"></div>
+    <div style="position:relative;transform:rotate(-4deg);">
+      <div style="position:absolute;left:-5px;top:132px;width:6px;height:34px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#24425A,#0F1F2B);"></div>
+      <div style="position:absolute;left:-5px;top:186px;width:6px;height:62px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#24425A,#0F1F2B);"></div>
+      <div style="position:absolute;left:-5px;top:258px;width:6px;height:62px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#24425A,#0F1F2B);"></div>
+      <div style="position:absolute;right:-5px;top:206px;width:6px;height:92px;border-radius:0 3px 3px 0;background:linear-gradient(270deg,#24425A,#0F1F2B);"></div>
+      <div style="position:relative;border-radius:50px;background:linear-gradient(160deg,#2A4A62 0%,#13283A 22%,#0F1F2B 60%,#0A161E 100%);padding:11px;box-shadow:inset 0 0 0 1px rgba(245,243,239,.26),inset 0 2px 1px rgba(255,255,255,.22),inset 0 -2px 1px rgba(0,0,0,.5),0 3px 0 #13283A,0 7px 0 #0A161E,0 9px 0 #07111A,0 70px 90px -40px rgba(15,31,43,.75),0 26px 44px -26px rgba(15,31,43,.55);"><div style="position:relative;border-radius:39px;overflow:hidden;aspect-ratio:375/812;background:#1B3360;box-shadow:0 0 0 1px rgba(0,0,0,.6);"><img src="deck/reen-hjem-ekte.png" alt="Reen Dugnad" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;"><div style="position:absolute;inset:0;background:linear-gradient(122deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 28%,rgba(255,255,255,0) 42%);pointer-events:none;"></div></div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:580px;right:var(--pad-x);top:340px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;">
+    <div data-an="stig" data-an-y="50" data-an-d="420" style="display:flex;flex-direction:column;gap:12px;padding:24px 28px 26px;border-radius:26px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 7px 0 #DCE9EC,0 12px 0 #B9CDD3,0 44px 64px -34px rgba(35,32,29,.55);">
+      <span style="align-self:flex-start;padding:5px 14px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font:800 24px/1.1 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 0 #17424D;">Innkjøp</span>
+      <span style="font:600 27px/1.38 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Slakteri på eiersiden <span style="display:inline-block;padding:0 12px;border-radius:12px;background:rgba(30,79,92,.07);border:2px dashed rgba(30,79,92,.45);color:#1E4F5C;font-weight:700;font-size:24px;">[BEKREFT]</span> – innkjøpspriser på protein og spekemat</span>
+    </div>
+    <div data-an="stig" data-an-y="50" data-an-d="540" style="display:flex;flex-direction:column;gap:12px;padding:24px 28px 26px;border-radius:26px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 7px 0 #DCE9EC,0 12px 0 #B9CDD3,0 44px 64px -34px rgba(35,32,29,.55);">
+      <span style="align-self:flex-start;padding:5px 14px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font:800 24px/1.1 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 0 #17424D;">Første klubb</span>
+      <span style="font:600 27px/1.38 'Plus Jakarta Sans',sans-serif;color:#23201D;text-wrap:pretty;">Minde IL i gang oktober 2026 <span style="display:inline-block;padding:0 12px;border-radius:12px;background:rgba(30,79,92,.07);border:2px dashed rgba(30,79,92,.45);color:#1E4F5C;font-weight:700;font-size:24px;">[BEKREFT: status]</span></span>
+    </div>
+  </div>
+  <div data-an="skala" data-an-d="760" data-an-t="900" style="position:absolute;left:580px;right:var(--pad-x);top:600px;height:360px;">
+    <div style="position:absolute;left:0;right:0;top:0;height:328px;border-radius:32px 32px 10px 10px;background:linear-gradient(170deg,#21566A 0%,#1A4955 60%,#17424D 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.18);"></div>
+    <div style="position:absolute;left:0;right:0;top:318px;height:38px;border-radius:0 0 32px 32px;background:linear-gradient(180deg,#123540 0%,#0E2A33 100%);box-shadow:0 44px 70px -36px rgba(15,31,43,.8);"></div>
+    <div data-an="opp" data-an-y="14" data-an-d="920" style="position:absolute;left:36px;top:30px;font:800 36px/1.15 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Klubben sender en lenke. Vi gjør resten.</div>
+    <svg width="1220" height="360" viewBox="0 0 1220 360" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;" aria-hidden="true">
+      <g data-an="fade" data-an-d="1080" data-an-t="500"><path d="M230,216 L990,216" stroke="#F26D3D" stroke-opacity=".2" stroke-width="22" stroke-linecap="round" fill="none"></path></g>
+      <path data-an="tegn" data-an-d="1080" data-an-t="1000" d="M230,216 L990,216" pathLength="1" stroke="#F26D3D" stroke-width="6" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="0" fill="none"></path>
+    </svg>
+      <div data-an="pop" data-an-d="1150" style="position:absolute;left:44px;top:128px;width:340px;">
+        <div style="position:absolute;left:6%;right:6%;bottom:-26px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.55),rgba(8,20,28,0));"></div>
+        <div style="position:relative;box-sizing:border-box;padding:20px 22px 22px;border-radius:22px;background:linear-gradient(180deg,#3B6E7C 0%,#2A5C69 100%);border:1px solid rgba(245,243,239,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 #0F2A33;display:flex;flex-direction:column;gap:8px;">
+          <span style="font:800 32px/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Klubb</span>
+          <span style="font:500 24px/1.3 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;text-wrap:pretty;">Deler lenken med medlemmene</span>
+        </div>
+      </div>
+      <div data-an="pop" data-an-d="1350" style="position:absolute;left:440px;top:128px;width:340px;">
+        <div style="position:absolute;left:6%;right:6%;bottom:-26px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.55),rgba(8,20,28,0));"></div>
+        <div style="position:relative;box-sizing:border-box;padding:20px 22px 22px;border-radius:22px;background:linear-gradient(180deg,#3B6E7C 0%,#2A5C69 100%);border:1px solid rgba(245,243,239,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 #0F2A33;display:flex;flex-direction:column;gap:8px;">
+          <span style="font:800 32px/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#F5F3EF;">Familier</span>
+          <span style="font:500 24px/1.3 'Plus Jakarta Sans',sans-serif;color:#DCE9EC;text-wrap:pretty;">Kjøper medlemskap og varer</span>
+        </div>
+      </div>
+      <div data-an="pop" data-an-d="1550" style="position:absolute;left:826px;top:118px;width:360px;">
+        <div style="position:absolute;left:6%;right:6%;bottom:-26px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,20,28,.55),rgba(8,20,28,0));"></div>
+        <div style="position:relative;box-sizing:border-box;padding:20px 22px 22px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F3EF 100%);box-shadow:inset 0 2px 0 #FFFFFF,0 7px 0 #DCE9EC,0 12px 0 #B9CDD3;display:flex;flex-direction:column;gap:8px;">
+          <span style="font:800 36px/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em;color:#1E4F5C;">Ærend-kunder</span>
+          <span style="font:500 24px/1.3 'Plus Jakarta Sans',sans-serif;color:#57534B;text-wrap:pretty;">Nye kunder i nærområdet</span>
+        </div>
+      </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">13 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:92.86%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="Team" data-screen-label="14 Team" data-speaker-notes="Vi er få, og det er meningen. Agentene tar driften, så menneskene bruker tiden på partnere, bud og produkt. Rutenettet viser 28 agenter i dag, derfor sier vi omtrent tretti." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics</div>
+  <div style="position:absolute;right:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Konfidensielt</div>
+  <div style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);bottom:var(--pad-bottom);display:flex;flex-direction:column;gap:48px;">
+    <h2 style="margin:0;font:800 var(--t-title)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;max-width:1500px;text-wrap:pretty;">Lite team. Stor rekkevidde.</h2>
+    <div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:start;">
+      <div style="display:flex;flex-direction:column;gap:28px;">
+        <div style="font:800 28px/1.2 'Schibsted Grotesk',sans-serif;color:#1E4F5C;padding-bottom:12px;border-bottom:2px solid rgba(30,79,92,.25);">Mennesker</div>
+        <div style="font:800 96px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.04em;"><span style="display:inline-block;padding:6px 24px;border-radius:20px;background:rgba(30,79,92,.07);border:3px dashed rgba(30,79,92,.45);color:#1E4F5C;">[FYLL INN]</span></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+          <div style="background:#FFFFFF;border-radius:20px;padding:20px 26px;box-shadow:0 20px 40px -32px rgba(35,32,29,.35);display:flex;flex-direction:column;align-items:flex-start;gap:8px;"><span style="font:800 28px/1.2 'Schibsted Grotesk',sans-serif;">Didrik</span><span style="font:500 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#57534B;">Gründer og daglig leder</span></div>
+          <div style="background:#FFFFFF;border-radius:20px;padding:20px 26px;box-shadow:0 20px 40px -32px rgba(35,32,29,.35);display:flex;flex-direction:column;align-items:flex-start;gap:8px;"><span style="font:800 28px/1.2 'Schibsted Grotesk',sans-serif;"><span style="display:inline-block;padding:0 12px;border-radius:12px;background:rgba(30,79,92,.07);border:2px dashed rgba(30,79,92,.45);color:#1E4F5C;font-weight:700;font-size:26px;">[FYLL INN: navn]</span></span><span style="font:500 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#57534B;">[FYLL INN: rolle]</span></div>
+          <div style="background:#FFFFFF;border-radius:20px;padding:20px 26px;box-shadow:0 20px 40px -32px rgba(35,32,29,.35);display:flex;flex-direction:column;align-items:flex-start;gap:8px;"><span style="font:800 28px/1.2 'Schibsted Grotesk',sans-serif;"><span style="display:inline-block;padding:0 12px;border-radius:12px;background:rgba(30,79,92,.07);border:2px dashed rgba(30,79,92,.45);color:#1E4F5C;font-weight:700;font-size:26px;">[FYLL INN: navn]</span></span><span style="font:500 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#57534B;">[FYLL INN: rolle]</span></div>
+          <div style="background:#FFFFFF;border-radius:20px;padding:20px 26px;box-shadow:0 20px 40px -32px rgba(35,32,29,.35);display:flex;flex-direction:column;align-items:flex-start;gap:8px;"><span style="font:800 28px/1.2 'Schibsted Grotesk',sans-serif;"><span style="display:inline-block;padding:0 12px;border-radius:12px;background:rgba(30,79,92,.07);border:2px dashed rgba(30,79,92,.45);color:#1E4F5C;font-weight:700;font-size:26px;">[FYLL INN: navn]</span></span><span style="font:500 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#57534B;">[FYLL INN: rolle]</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:28px;">
+        <div style="font:800 28px/1.2 'Schibsted Grotesk',sans-serif;color:#1E4F5C;padding-bottom:12px;border-bottom:2px solid rgba(30,79,92,.25);">Agenter</div>
+        <div style="font:800 96px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.04em;padding:9px 0;color:#1E4F5C;">Omtrent 30</div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:center;gap:14px;"><span style="width:130px;font:700 var(--t-small)/1.2 'Plus Jakarta Sans',sans-serif;color:#57534B;">Kunde</span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="width:130px;font:700 var(--t-small)/1.2 'Plus Jakarta Sans',sans-serif;color:#57534B;">Partner</span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="width:130px;font:700 var(--t-small)/1.2 'Plus Jakarta Sans',sans-serif;color:#57534B;">Bud</span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="width:130px;font:700 var(--t-small)/1.2 'Plus Jakarta Sans',sans-serif;color:#57534B;">Drift</span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1E4F5C;"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:var(--pad-x);bottom:52px;font:600 var(--t-small)/1 'Plus Jakarta Sans',sans-serif;color:#57534B;">14 / 14</div>
+  <div style="position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(30,79,92,.35);"></div>
+</section>
+
+<section data-label="Vedlegg" data-screen-label="Vedlegg" data-deck-skip="1" data-speaker-notes="Fylles inn før decket brukes." style="background:#F5F3EF;color:#23201D;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden;">
+  <div style="position:absolute;left:var(--pad-x);top:48px;font:700 var(--t-chrome)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:#57534B;">Ai Logistics · vedlegg, ikke i presentasjonen</div>
+  <div style="position:absolute;left:var(--pad-x);right:var(--pad-x);top:var(--pad-top);bottom:var(--pad-bottom);display:flex;flex-direction:column;gap:40px;">
+    <h2 style="margin:0;font:800 56px/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em;">Plassholdere som må fylles inn før bruk</h2>
+    <div style="display:flex;flex-direction:column;max-width:1300px;font:500 var(--t-small)/1.45 'Plus Jakarta Sans',sans-serif;">
+        <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 0;border-top:2px solid rgba(30,79,92,.25);"><span style="font-weight:800;color:#1E4F5C;">Slide 1</span><span>måned og år</span></div>
+        <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid rgba(30,79,92,.15);"><span style="font-weight:800;color:#1E4F5C;">Slide 11</span><span>status dagligvare</span></div>
+        <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid rgba(30,79,92,.15);"><span style="font-weight:800;color:#1E4F5C;">Slide 4</span><span>mer igjen per levering</span></div>
+        <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid rgba(30,79,92,.15);"><span style="font-weight:800;color:#1E4F5C;">Slide 12</span><span>status Claude · status ChatGPT</span></div>
+        <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid rgba(30,79,92,.15);"><span style="font-weight:800;color:#1E4F5C;">Slide 13</span><span>slakteri på eiersiden · status Minde IL</span></div>
+        <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid rgba(30,79,92,.15);"><span style="font-weight:800;color:#1E4F5C;">Slide 14</span><span>antall mennesker · tre navn og roller</span></div>
+      <div style="padding:14px 0;border-top:2px solid rgba(30,79,92,.25);color:#57534B;">Kortversjon uten tallslidene: Problemet, Hvorfor nå, Enhetsøkonomi, Marked og utrulling, Status og veikart, Posisjon og Emisjonen.</div>
+    </div>
+  </div>
+</section>
+
+</x-import>
+<div data-live-app="1" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;z-index:40;"></div>
+<div data-taleregi="1" style="position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:flex-end;gap:12px;font-family:'Plus Jakarta Sans',sans-serif;pointer-events:none;">
+  <button onClick="{{ taleToggle }}" style="pointer-events:auto;cursor:pointer;border:0;border-radius:999px;padding:10px 16px;background:rgba(15,31,43,.86);color:#F5F3EF;font:700 13px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(0,0,0,.6);">{{ taleKnapp }}</button>
+  <sc-if value="{{ taleVis }}" hint-placeholder-val="{{ false }}">
+    <div style="pointer-events:auto;max-width:640px;border-radius:16px;padding:14px 18px;background:rgba(15,31,43,.92);color:#F5F3EF;box-shadow:0 16px 36px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:6px;">
+      <div style="font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;color:#B9CDD3;">TALEREGI · {{ taleNr }}</div>
+      <div style="font:500 16px/1.45 'Plus Jakarta Sans',sans-serif;">{{ taleTekst }}</div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;taleregiStart&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Presentatør&quot;,&quot;label&quot;:&quot;Vis taleregi ved start&quot;}}">
+class Component extends DCLogic {
+  state = { idx: 0, vis: false };
+  componentDidMount() {
+    try { const l = localStorage.getItem('ailog.taleregi'); this.setState({ vis: l === null ? !!this.props.taleregiStart : l === '1' }); } catch (e) { this.setState({ vis: !!this.props.taleregiStart }); }
+    this._on = e => { const i = e && e.detail && typeof e.detail.index === 'number' ? e.detail.index : (this._d ? this._d.index : 0); this.animer((e && e.detail && e.detail.slide) || this.slideNr(i)); this.setState({ idx: i }); };
+    const koble = () => {
+      const d = document.querySelector('deck-stage');
+      if (!d || typeof d.index !== 'number') { this._t = setTimeout(koble, 300); return; }
+      this._d = d; d.addEventListener('slidechange', this._on); this.animer(this.slideNr(d.index || 0)); this.setState({ idx: d.index || 0 });
+    };
+    koble();
+  }
+  liveApp(s) {
+    const ov = document.querySelector('[data-live-app]'); if (!ov) return;
+    const sk = s && s.querySelector ? s.querySelector('[data-live-skjerm]') : null;
+    const L0 = this._lv;
+    if (!sk) { if (L0) this.livePause(L0); return; }
+    if (L0 && L0.sk === sk) { clearTimeout(L0.dt); clearTimeout(L0.vis); this.liveLoop(L0); if (L0.klar) L0.vis = setTimeout(() => { ov.style.transition = 'opacity .6s ease'; ov.style.opacity = '1'; }, 1100); return; }
+    if (L0) this.liveDrep(L0);
+    const L = this._lv = { sk, ov, klar: false };
+    ov.style.transition = 'none'; ov.style.opacity = '0'; ov.innerHTML = '';
+    const inn = document.createElement('div');
+    inn.style.cssText = 'position:absolute;left:0;top:0;width:390px;height:844px;overflow:hidden;transform-origin:0 0;';
+    const ifr = document.createElement('iframe');
+    ifr.setAttribute('tabindex', '-1'); ifr.setAttribute('aria-hidden', 'true'); ifr.setAttribute('title', 'Ærend Kunde');
+    ifr.style.cssText = 'position:absolute;left:-267px;top:-205px;width:924px;height:1300px;border:0;pointer-events:none;background:transparent;';
+    ifr.src = encodeURI('Ærend Kunde Bergen.dc.html');
+    inn.appendChild(ifr); ov.appendChild(inn); L.ifr = ifr; L.inn = inn;
+    const finn = () => { try { const d = ifr.contentDocument; if (!d || !d.body) return null; const el = Array.from(d.querySelectorAll('div')).find(e => { const r = e.getBoundingClientRect(); return Math.abs(r.width - 390) < 1.5 && Math.abs(r.height - 844) < 1.5; }); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left, y: r.top }; } catch (e) { return null; } };
+    L.finn = () => { const p = finn(); if (p) { ifr.style.left = -p.x + 'px'; ifr.style.top = -p.y + 'px'; } return p; };
+    let n = 0;
+    const vent = () => {
+      if (this._lv !== L) return; n++;
+      try {
+        const w = ifr.contentWindow;
+        if (w && w.__dcSetProps && w.__dcRootName && !L.props) { w.__dcSetProps(w.__dcRootName(), { visSplash: false, visOnboarding: false, aegilOnboarding: false, aegilTips: 'Av', skjermOvergang: 'Av' }); L.props = true; }
+        if (L.props) this.liveVakt(L);
+        if (L.props) {
+          const p = L.finn(), A = w.__aeKBLive, d = ifr.contentDocument;
+          if (A && A.state && A.setState) {
+            const st = A.state, t = Date.now();
+            if ((!st.onbFerdig || st.splash || st.rt || st.vkDialog || st.kArk || st.sheet || st.skjerm !== 'hjem') && t - (L.tv || 0) > 600) {
+              L.tv = t;
+              try { if (st.rt && A.rtStopp) A.rtStopp(); } catch (e) {}
+              try { if (A.cmLukk) A.cmLukk(); if (A.gStopp) A.gStopp(); } catch (e) {}
+              A.setState({ onbFerdig: true, splash: false, rt: null, vkDialog: false, kArk: null, sheet: null });
+              if (st.skjerm !== 'hjem') { try { A.gaaNaa ? A.gaaNaa('hjem') : A.gaa('hjem'); } catch (e) { try { A.gaa('hjem'); } catch (e2) {} } }
+            }
+          }
+          const landing = (() => { try { return Array.from(d.querySelectorAll('div,span,h1,h2')).some(e => e.children.length === 0 && /Alt du trenger, ett ærend/.test(e.textContent || '') && e.getBoundingClientRect().width > 0); } catch (e) { return false; } })();
+          if (p && A && A.state && A.state.skjerm === 'hjem' && A.state.onbFerdig && !A.state.splash && !A.state.rt && !A.state.vkDialog && !landing && d.querySelector('canvas[data-sjogl]') && !L.klarT) L.klarT = setTimeout(() => { if (this._lv !== L) return; L.finn(); L.klar = true; if (L.raf) { ov.style.transition = 'opacity .8s ease'; ov.style.opacity = '1'; } }, 1200);
+        }
+      } catch (e) {}
+      if (!L.klarT && n < 200) L.pt = setTimeout(vent, 150);
+    };
+    L.pt = setTimeout(vent, 300);
+    this.liveLoop(L);
+  }
+  liveVakt(L) {
+    try {
+      const A = L.ifr.contentWindow.__aeKBLive; if (!A || !A.state || !A.setState) return;
+      A._rtSesjon = true; A._vkHandoff = true; clearTimeout(A._rtVentT);
+      const st = A.state;
+      if (st.rt || st.vkDialog || st.cm || (st.gFase && st.gFase !== 'borte')) {
+        try { if (st.rt && A.rtStopp) A.rtStopp(); } catch (e) {}
+        try { if (A.rtRydd) A.rtRydd(); } catch (e) {}
+        try { if (A.cmLukk) A.cmLukk(); if (A.gStopp) A.gStopp(); if (A.gUt) A.gUt(true); } catch (e) {}
+        A.setState({ rt: null, vkDialog: false, cm: null });
+      }
+    } catch (e) {}
+  }
+  liveLoop(L) {
+    cancelAnimationFrame(L.raf);
+    const steg = () => {
+      if (this._lv !== L) return; L.raf = requestAnimationFrame(steg);
+      const r = L.sk.getBoundingClientRect(), o = L.ov;
+      if (r.width < 2) { o.style.visibility = 'hidden'; return; }
+      o.style.visibility = ''; o.style.left = r.left + 'px'; o.style.top = r.top + 'px'; o.style.width = r.width + 'px'; o.style.height = r.height + 'px';
+      o.style.borderRadius = (38 * r.width / 300) + 'px'; L.inn.style.transform = 'scale(' + (r.width / 390) + ')';
+      const t = performance.now(); if (t - (L.vt || 0) > 250) { L.vt = t; this.liveVakt(L); } if (L.klar && t - (L.mt || 0) > 1500) { L.mt = t; L.finn(); }
+    };
+    L.raf = requestAnimationFrame(steg);
+  }
+  livePause(L) { cancelAnimationFrame(L.raf); L.raf = 0; clearTimeout(L.vis); L.ov.style.transition = 'none'; L.ov.style.opacity = '0'; clearTimeout(L.dt); L.dt = setTimeout(() => this.liveDrep(L), 8000); }
+  liveDrep(L) { cancelAnimationFrame(L.raf); [L.pt, L.dt, L.klarT, L.vis].forEach(clearTimeout); try { L.ifr.src = 'about:blank'; } catch (e) {} L.ov.innerHTML = ''; L.ov.style.opacity = '0'; if (this._lv === L) this._lv = null; }
+  slideNr(i) { return this._d ? Array.from(this._d.querySelectorAll(':scope > section'))[i] : null; }
+  animer(s) {
+    this.liveApp(s);
+    (this._an || []).forEach(a => { try { a.cancel(); } catch (e) {} }); this._an = [];
+    // Chrome kan beholde foreldet arvet visibility på elementer som har hatt animasjoner; en ekte endring i inline-stilen tvinger ny utregning.
+    const frisk = l => { try { (l || []).forEach(el => { el.style.visibility = el.style.visibility === 'inherit' ? '' : 'inherit'; }); } catch (e) {} };
+    frisk(this._anEl); this._anEl = null;
+    if (!s || !s.querySelectorAll || !Element.prototype.animate) return;
+    void getComputedStyle(s).visibility; void s.offsetHeight;
+    const els = Array.from(s.querySelectorAll('[data-an]')); frisk(els); this._anEl = els;
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    const E = 'cubic-bezier(.2,.8,.2,1)', n = (el, k, d) => { const v = parseFloat(el.getAttribute(k)); return isNaN(v) ? d : v; };
+    const K = {
+      opp: el => [[{ opacity: 0, transform: 'translateY(' + n(el, 'data-an-y', 36) + 'px)' }, { opacity: 1, transform: 'none' }], E, 700],
+      ned: el => [[{ opacity: 0, transform: 'translateY(' + -n(el, 'data-an-y', 36) + 'px)' }, { opacity: 1, transform: 'none' }], E, 700],
+      venstre: el => [[{ opacity: 0, transform: 'translateX(' + -n(el, 'data-an-x', 40) + 'px)' }, { opacity: 1, transform: 'none' }], E, 700],
+      skala: () => [[{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'none' }], E, 900],
+      fade: () => [[{ opacity: 0 }, { opacity: 1 }], 'ease', 700],
+      stig: el => [[{ opacity: 0, transform: 'translateY(' + n(el, 'data-an-y', 90) + 'px) scale(.97)' }, { opacity: 1, transform: 'none' }], E, 1000],
+      fall: el => [[{ opacity: 0, transform: 'translateY(' + -n(el, 'data-an-y', 140) + 'px)', offset: 0 }, { opacity: 1, offset: .45 }, { transform: 'translateY(7px)', offset: .76 }, { opacity: 1, transform: 'none' }], 'cubic-bezier(.33,.7,.3,1)', 1000],
+      telefon: () => [[{ opacity: 0, transform: 'translateY(240px)' }, { opacity: 1, transform: 'none' }], 'cubic-bezier(.16,1,.3,1)', 1300],
+      tegn: () => [[{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 'cubic-bezier(.65,0,.25,1)', 1000],
+      bredde: () => [[{ transform: 'scaleX(0)' }, { transform: 'none' }], E, 800],
+      hoyde: () => [[{ transform: 'scaleY(0)' }, { transform: 'none' }], E, 800],
+      rot: el => { const r = n(el, 'data-an-r', 0), r0 = n(el, 'data-an-r0', 0); return [[{ transform: 'rotate(' + r0 + 'deg)' }, { transform: 'rotate(' + (r * 1.25) + 'deg)', offset: .6 }, { transform: 'rotate(' + r + 'deg)' }], 'cubic-bezier(.4,0,.2,1)', 1100]; },
+      trinn: el => { const r = n(el, 'data-an-r', 0), k = Math.max(1, n(el, 'data-an-k', 1)), e = 'cubic-bezier(.3,.7,.3,1)', f = [{ transform: 'rotate(0deg)', offset: 0, easing: e }]; for (let i = 1; i <= k; i++) { const a = (i - 1) / k; f.push({ transform: 'rotate(' + (r * i / k * 1.14) + 'deg)', offset: a + .4 / k, easing: e }); f.push({ transform: 'rotate(' + (r * i / k) + 'deg)', offset: a + .75 / k, easing: e }); if (i < k) f.push({ transform: 'rotate(' + (r * i / k) + 'deg)', offset: i / k, easing: e }); } f.push({ transform: 'rotate(' + r + 'deg)', offset: 1 }); return [f, 'linear', 1000]; },
+      slag: () => [[{ opacity: 0, transform: 'translate3d(240px,-190px,0) rotateX(44deg) rotateY(-34deg) rotateZ(-16deg) scale(1.9)', easing: 'cubic-bezier(.55,0,.9,.45)' }, { opacity: 1, offset: .2 }, { transform: 'translate3d(8px,-6px,0) rotateX(7deg) rotateY(-5deg) rotateZ(-2deg) scale(1.05)', offset: .62, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: 'scale(.94)', offset: .7, easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: 'scale(1.035)', offset: .8, easing: 'ease-in-out' }, { transform: 'scale(.992)', offset: .9, easing: 'ease-in-out' }, { opacity: 1, transform: 'none' }], 'linear', 1200],
+      kast: () => [[{ opacity: 0, transform: 'translate(220px,200px) scale(1.7)', easing: 'cubic-bezier(.55,0,.9,.45)' }, { opacity: .55, transform: 'translate(18px,22px) scale(1.05)', offset: .62 }, { opacity: .75, transform: 'translate(0,8px) scale(.95)', offset: .7 }, { opacity: 0, transform: 'none' }], 'linear', 1200],
+      sjokk: () => [[{ opacity: 0, transform: 'scale(.35)' }, { opacity: .9, transform: 'scale(.4)', offset: .03 }, { opacity: 0, transform: 'scale(1.55)' }], 'cubic-bezier(.1,.7,.3,1)', 1100],
+      blom: () => [[{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.08)', offset: .45 }, { opacity: 1, transform: 'none' }], E, 1500],
+      rist: () => [[{ transform: 'none' }, { transform: 'translate(-8px,6px)', offset: .14 }, { transform: 'translate(7px,-5px)', offset: .32 }, { transform: 'translate(-4px,3px)', offset: .52 }, { transform: 'translate(2px,-1px)', offset: .74 }, { transform: 'none' }], 'linear', 440],
+      krus: () => [[{ transform: 'scale(0)' }, { transform: 'scale(1.3)', offset: .55 }, { transform: 'scale(.94)', offset: .8 }, { transform: 'none' }], 'cubic-bezier(.3,.7,.3,1)', 700],
+      glans: () => [[{ opacity: 0, transform: 'translateX(-50px) skewX(-18deg)' }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0, transform: 'translateX(190px) skewX(-18deg)' }], 'cubic-bezier(.45,0,.55,1)', 1000],
+      bokstav: () => [[{ opacity: 0, transform: 'translateY(56px) rotate(7deg)' }, { opacity: 1, transform: 'none' }], E, 700],
+      reis: el => [[{ transform: 'translateX(' + -n(el, 'data-an-x', 100) + 'px)' }, { transform: 'none' }], 'linear', 1000],
+      farge: el => [[{ backgroundColor: el.getAttribute('data-an-c') || 'transparent' }, { backgroundColor: getComputedStyle(el).backgroundColor }], 'ease', 400],
+      tenn: () => [[{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1.9)', offset: .55 }, { opacity: 1, transform: 'none' }], 'ease-out', 600],
+      pop: () => [[{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.06)', offset: .65 }, { opacity: 1, transform: 'none' }], E, 700],
+      ord: () => [[{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], E, 420],
+      glimt: () => [[{ opacity: 0 }, { opacity: 1, offset: .14 }, { opacity: 1, offset: .82 }, { opacity: 0 }], 'linear', 900],
+      skann: el => [[{ opacity: 0, transform: 'translateY(-140px)' }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .82 }, { opacity: 0, transform: 'translateY(' + n(el, 'data-an-y', 500) + 'px)' }], 'cubic-bezier(.45,0,.55,1)', 1600],
+      vipp: el => [[{ transform: 'translateX(' + n(el, 'data-an-x', -30) + 'px)', backgroundColor: '#B9CDD3', boxShadow: '0 0 0 0 rgba(242,109,61,0)' }, { transform: 'translateX(' + n(el, 'data-an-x', -30) + 'px)', backgroundColor: '#B9CDD3', boxShadow: '0 0 0 0 rgba(242,109,61,0)', offset: .25 }, { transform: 'none', backgroundColor: '#F26D3D', boxShadow: '0 0 0 6px rgba(242,109,61,.2)' }], E, 700]
+    };
+    els.forEach(el => {
+      const f = K[el.getAttribute('data-an')]; if (!f) return;
+      const [kf, ease, dur] = f(el);
+      try { this._an.push(el.animate(kf, { duration: n(el, 'data-an-t', dur), delay: n(el, 'data-an-d', 0), easing: el.getAttribute('data-an-e') || ease, fill: 'backwards' })); } catch (e) {}
+    });
+  }
+  componentWillUnmount() { if (this._lv) this.liveDrep(this._lv); (this._an || []).forEach(a => { try { a.cancel(); } catch (e) {} }); clearTimeout(this._t); if (this._d) this._d.removeEventListener('slidechange', this._on); }
+  renderVals() {
+    const vis = !!this.state.vis, d = this._d;
+    const slides = d ? Array.from(d.querySelectorAll(':scope > section')) : [];
+    const s = slides[this.state.idx];
+    const skipped = s && s.hasAttribute('data-deck-skip');
+    const pos = s ? slides.slice(0, this.state.idx + 1).filter(x => !x.hasAttribute('data-deck-skip')).length : 0;
+    return {
+      taleVis: vis,
+      taleKnapp: vis ? 'Skjul taleregi' : 'Taleregi',
+      taleNr: s ? (skipped ? 'Vedlegg' : 'Slide ' + pos) : '',
+      taleTekst: s ? (s.getAttribute('data-speaker-notes') || '') : '',
+      taleToggle: () => { const v = !this.state.vis; try { localStorage.setItem('ailog.taleregi', v ? '1' : '0'); } catch (e) {} this.setState({ vis: v }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

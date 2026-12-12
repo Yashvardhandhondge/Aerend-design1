@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Reen · Verifiser ordre</title>
+<link rel="icon" type="image/svg+xml" href="website/assets/reen/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* Verifiseringssiden Intersport åpner ved å skanne QR-en. Ingen app, ingen
+   innlogging. Den brukes stående i en travel butikk, ofte med én hånd — derfor
+   store flater, høy kontrast og én handling per skjerm. Reen-branding, men
+   nedtonet: det viktige er svaret, ikke merket. */
+:root{--navy:#16304F;--navy-lo:#1B3A5C;--coral:#E86657;--coral-lo:#F0866F;
+  --ink:#16304F;--muted:#6C7C90;--rule:rgba(22,48,79,.1);--paper:#F4F6F9;
+  --ok:#12855A;--ok-bg:#E6F5EE;--ok-line:rgba(18,133,90,.24);
+  --warn:#8A5A10;--warn-bg:#FDF2DF;--warn-line:rgba(180,121,27,.3);
+  --bad:#B02A37;--bad-bg:#FCEBEC;--bad-line:rgba(176,42,55,.24)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--coral)}a:hover{color:var(--navy)}
+.top{background:linear-gradient(to bottom,var(--navy-lo),var(--navy));padding:16px 20px calc(16px + env(safe-area-inset-top,0));display:flex;align-items:center;gap:11px}
+.top img{height:22px;width:auto;filter:brightness(0) invert(1)}
+.top .by{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.55);margin-left:auto}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px calc(28px + env(safe-area-inset-bottom,0))}
+
+/* Statuskortet er sidens hele svar — det leses på et halvt sekund over disken. */
+.status{border-radius:20px;padding:22px 20px;text-align:center;margin-bottom:16px}
+.status .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:30px;line-height:1}
+.status h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em}
+.status p{margin:8px 0 0;font-size:14px;font-weight:600;line-height:1.5;opacity:.85;text-wrap:pretty}
+.status.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok)}
+.status.ok .ic{background:var(--ok);color:#fff}
+.status.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn)}
+.status.warn .ic{background:var(--warn);color:#fff}
+.status.bad{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad)}
+.status.bad .ic{background:var(--bad);color:#fff}
+
+.card{background:#fff;border-radius:20px;padding:18px 18px 16px;margin-bottom:14px;
+  box-shadow:0 1px 2px rgba(22,48,79,.06),0 14px 30px -18px rgba(22,48,79,.35)}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.orderno{font-size:27px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums;margin:0}
+.sub{font-size:13px;font-weight:600;color:var(--muted);margin:5px 0 0}
+
+/* Varelinjene er det ansatte plukker etter — størrelse og antall må lese først. */
+.item{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.item:last-child{border-bottom:0;padding-bottom:2px}
+.item .qty{flex-shrink:0;min-width:38px;height:38px;padding:0 9px;border-radius:12px;background:var(--paper);border:1px solid var(--rule);
+  display:grid;place-items:center;font-size:16px;font-weight:800}
+.item .tx{flex:1;min-width:0}
+.item .nm{font-size:15.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.item .size{display:inline-block;margin-top:5px;font-size:13px;font-weight:800;color:var(--navy);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:3px 9px}
+.meta{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;font-weight:700;color:var(--muted);padding:7px 0}
+.meta b{color:var(--ink);font-weight:800;text-align:right}
+
+/* PIN: én felles kode butikken kjenner, så en kunde ikke kan markere sin egen
+   ordre hentet. Lavterskel med vilje — individuelle kontoer ville ikke blitt brukt. */
+.pinrow{display:flex;gap:10px;margin-top:4px}
+.pinrow input{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:800;letter-spacing:.35em;text-align:center;
+  padding:15px 12px;border-radius:14px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink)}
+.pinrow input:focus{outline:none;border-color:var(--coral);background:#fff;box-shadow:0 0 0 4px rgba(232,102,87,.16)}
+.err{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--bad)}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;width:100%;font-size:16.5px;font-weight:800;color:#fff;
+  padding:17px 20px;border-radius:15px;background:linear-gradient(180deg,var(--coral-lo),var(--coral));
+  box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 -2px 6px rgba(0,0,0,.13) inset,0 2px 4px rgba(22,48,79,.2),0 12px 24px -10px rgba(232,102,87,.6);
+  transition:transform .1s cubic-bezier(.32,.72,.4,1),box-shadow .1s ease,filter .1s ease}
+.btn:active{transform:translateY(3px) scale(.97);filter:brightness(.95);box-shadow:0 1px 1px rgba(22,48,79,.2) inset}
+.btn.ghost{background:none;color:var(--navy);border:1.5px solid var(--rule);box-shadow:none;font-size:15px;padding:14px 18px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.foot{text-align:center;font-size:12px;font-weight:600;color:var(--muted);margin-top:20px;line-height:1.6}
+.demo{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(232,102,87,.08);border:1px solid rgba(232,102,87,.2);
+  font-size:12.5px;font-weight:600;color:#8a3a30;line-height:1.55}
+.demo code{font-weight:800;letter-spacing:.05em}
+@media(min-width:560px){.wrap{padding-top:26px}}
+</style></head>
+<body>
+
+<div class="top">
+  <img src="website/assets/reen/logo-white.svg" alt="Reen" />
+  <span class="by">Ordreverifisering</span>
+</div>
+<div class="wrap" id="app"></div>
+
+<script src="lib/qrcode.js"></script>
+<script src="lib/clubshop.js"></script>
+<script>
+/* Verifiseringssiden. Leser tokenet fra ?t=, slår opp ordren og viser én av
+   tre tilstander: gyldig, allerede hentet, eller ugyldig.
+
+   Datakilden er window.CLUBSHOP (prototypedata). Ved bygging byttes de tre
+   kallene under — findOrder, markPicked og pinFor — mot API-kall; resten av
+   siden er uendret. */
+(function () {
+  var CS = window.CLUBSHOP, app = document.getElementById("app");
+  var token = new URLSearchParams(location.search).get("ordre") || location.hash.replace(/^#\/?/, "");
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function kr(n) { return n.toLocaleString("nb-NO") + " kr"; }
+
+  function itemsHtml(o) {
+    return o.lines.map(function (l) {
+      return '<div class="item"><span class="qty">' + l.qty + '×</span>' +
+        '<span class="tx"><span class="nm">' + esc(l.nm) + '</span><br>' +
+        '<span class="size">Størrelse ' + esc(l.size) + '</span></span></div>';
+    }).join("");
+  }
+
+  function render() {
+    /* Ingen token i lenken. I drift betyr det at noen har åpnet siden uten å
+       skanne — da er ugyldig riktig svar. I prototypen åpnes filen ofte direkte
+       fra fillisten, så da vises en inngang til de faktiske ordrene i stedet. */
+    if (!token) return renderDemoIndex();
+    var o = CS.findByToken(token);
+    if (!o) return renderInvalid(false);
+    if (o.status === "utlevert") return renderPicked(o);
+    renderValid(o);
+  }
+
+  /* Kun for prototypen: en liste over ordrene så hver tilstand kan åpnes uten
+     et kamera. I drift finnes ikke denne — der er token alltid med i lenken. */
+  function renderDemoIndex() {
+    var picked = CS.readPickups();
+    var rows = CS.ORDERS.map(function (o) {
+      var isPicked = o.status === "utlevert" || picked[o.token];
+      return '<button class="btn ghost" style="text-align:left;margin-bottom:10px" data-t="' + esc(o.token) + '">' +
+        '<span style="display:block;font-size:16px;font-weight:800;letter-spacing:.03em">' + esc(o.no) + '</span>' +
+        '<span style="display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:4px">' +
+        esc(o.name) + ' · ' + esc(o.partner) + ' · ' + (isPicked ? "allerede hentet" : "klar til henting") + '</span></button>';
+    }).join("");
+    app.innerHTML =
+      '<div class="card"><p class="lbl">Verifiseringsside</p>' +
+      '<p class="sub" style="font-size:14px;color:var(--ink);font-weight:600;margin-top:6px;line-height:1.55">' +
+      'Denne siden åpnes normalt ved å skanne QR-koden i kundens ordrebekreftelse. ' +
+      'Under kan du åpne prototypens ordrer direkte for å se hver tilstand.</p></div>' +
+      '<div class="card"><p class="lbl">Ordrer i prototypen</p>' + rows +
+      '<button class="btn ghost" style="text-align:left" data-t="ugyldig-token-demo">' +
+      '<span style="display:block;font-size:16px;font-weight:800">Ukjent kode</span>' +
+      '<span style="display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:4px">Viser avvisningen</span></button></div>' +
+      '<p class="foot">Reen Dugnad · et konsept av Ærend</p>';
+    Array.prototype.forEach.call(app.querySelectorAll("[data-t]"), function (b) {
+      b.addEventListener("click", function () { token = b.getAttribute("data-t"); render(); window.scrollTo(0, 0); });
+    });
+  }
+
+  function orderCard(o) {
+    var s = CS.orderSums(o.lines);
+    return '<div class="card">' +
+      '<p class="lbl">Ordrenummer</p>' +
+      '<p class="orderno">' + esc(o.no) + '</p>' +
+      '<p class="sub">' + esc(o.name) + ' · medlem ' + esc(o.member) + '</p>' +
+      '</div>' +
+      '<div class="card">' +
+      '<p class="lbl">Skal utleveres</p>' + itemsHtml(o) +
+      '</div>' +
+      '<div class="card">' +
+      '<div class="meta"><span>Klubb</span><b>' + esc(clubName(o.club)) + '</b></div>' +
+      '<div class="meta"><span>Hentested</span><b>' + esc(o.partner) + '</b></div>' +
+      '<div class="meta"><span>Bestilt</span><b>' + esc(o.placed) + '</b></div>' +
+      '<div class="meta"><span>Betalt i appen</span><b>' + kr(s.total) + '</b></div>' +
+      '</div>';
+  }
+
+  function clubName(k) { return k === "saedalen" ? "Sædalen IL" : "Fana Fotball"; }
+
+  function renderValid(o) {
+    app.innerHTML =
+      '<div class="status ok"><span class="ic">✓</span><h1>Gyldig ordre</h1>' +
+      '<p>Betalt i Reen-appen. Utlever varene under og marker ordren som hentet.</p></div>' +
+      orderCard(o) +
+      '<div class="card">' +
+      '<p class="lbl">Butikk-PIN</p>' +
+      '<div class="pinrow"><input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Butikk-PIN"></div>' +
+      '<p class="err" id="err" hidden></p>' +
+      '<div style="margin-top:12px"><button class="btn" id="go">Marker som hentet</button></div>' +
+      '<div class="demo">Demo: butikk-PIN for ' + esc(o.partner) + ' er <code>' + esc(CS.pinFor(o.club)) + '</code>.</div>' +
+      '</div>' + backLink() +
+      '<p class="foot">Reen Dugnad · et konsept av Ærend</p>';
+
+    wireBack();
+    var pin = document.getElementById("pin"), err = document.getElementById("err");
+    document.getElementById("go").addEventListener("click", function () {
+      if (pin.value.trim() !== CS.pinFor(o.club)) {
+        err.hidden = false;
+        err.textContent = "Feil PIN. Spør butikksjef om koden.";
+        pin.value = ""; pin.focus();
+        return;
+      }
+      CS.writePickup(o.token, { at: CS.nowStamp(), by: o.partner });
+      renderPicked(CS.findByToken(o.token), true);
+      window.scrollTo(0, 0);
+    });
+    pin.addEventListener("input", function () { err.hidden = true; });
+  }
+
+  function renderPicked(o, justNow) {
+    app.innerHTML =
+      (justNow
+        ? '<div class="status ok"><span class="ic">✓</span><h1>Utlevert</h1><p>Ordren er markert som hentet ' + esc(o.pickedAt) + '.</p></div>'
+        : '<div class="status warn"><span class="ic">!</span><h1>Allerede hentet</h1><p>Denne ordren ble utlevert ' + esc(o.pickedAt || "tidligere") + '. Den kan ikke hentes på nytt.</p></div>') +
+      orderCard(o) + backLink() +
+      '<p class="foot">Er noe feil? Kontakt Ærend på <a href="mailto:support@reen.no">support@reen.no</a> og oppgi ordrenummeret.</p>';
+    wireBack();
+  }
+
+  function renderInvalid(missing) {
+    app.innerHTML =
+      '<div class="status bad"><span class="ic">✕</span><h1>Ugyldig ordre</h1>' +
+      '<p>' + (missing
+        ? "Lenken mangler ordrekode. Skann QR-koden i kundens ordrebekreftelse."
+        : "Vi finner ingen ordre med denne koden. Be kunden vise ordrebekreftelsen i Reen-appen, eller kontroller ordrenummeret manuelt.") +
+      '</p></div>' + backLink() +
+      '<p class="foot">Reen Dugnad · et konsept av Ærend<br>Spørsmål: <a href="mailto:support@reen.no">support@reen.no</a></p>';
+    wireBack();
+  }
+
+  /* Tilbake til oversikten når siden er åpnet uten skanning. Med et token i
+     lenken finnes ingen oversikt å gå tilbake til — da vises den ikke. */
+  function backLink() {
+    if (new URLSearchParams(location.search).get("ordre")) return "";
+    return '<button class="btn ghost" id="back" style="margin-top:6px">Tilbake til oversikten</button>';
+  }
+  function wireBack() {
+    var b = document.getElementById("back");
+    if (b) b.addEventListener("click", function () { token = null; render(); window.scrollTo(0, 0); });
+  }
+
+  render();
+})();
+</script>
+</body></html>

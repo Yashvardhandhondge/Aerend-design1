@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Ærend Nettside (web)" subtitle="Sædalen IL — kampanje-landingsside, web/desktop" -->
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Sædalen IL — kjøp en matkasse, støtt laget</title>
+<link rel="icon" type="image/svg+xml" href="website/assets/reen/mark-coral-navy.svg" /><link rel="icon" type="image/png" sizes="32x32" href="website/assets/reen/favicon-coralnavy-32.png" /><link rel="apple-touch-icon" href="website/assets/reen/apple-touch-icon-coralnavy.png" />
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="ui_kits/kit-shared.css" />
+<link rel="stylesheet" href="dugnad/dugnad.css" />
+<link rel="stylesheet" href="dugnad/gamify.css" />
+<link rel="stylesheet" href="website/website.css" />
+<link rel="stylesheet" href="website/club-picker.css" />
+<link rel="stylesheet" href="website/consent-gate.css" />
+<link rel="stylesheet" href="website/legal.css" />
+<link rel="stylesheet" href="website/dark.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg"><rect width="176" height="176" rx="40" fill="#7F5FC4"/><path d="M52 132L88 44l36 88M66 96h60M104 44h22M104 132h22" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+<div id="root"></div>
+<script src="website/splash.js"></script>
+
+<!-- App-komponenter (gjenbrukt 1:1 fra prototypen) -->
+<script type="text/babel" src="dugnad/i18n.jsx"></script>
+<script type="text/babel" src="ui_kits/icons.jsx"></script>
+<script src="dugnad/image-slot.js"></script>
+<script type="text/babel" src="dugnad/gamify.jsx"></script>
+<script type="text/babel" src="dugnad/matkasse.jsx"></script>
+
+<!-- Nettside -->
+<script type="text/babel" src="website/site-data.jsx"></script>
+<script type="text/babel" src="website/tweaks-panel.jsx"></script>
+<script type="text/babel" src="website/consent-gate.jsx"></script>
+<script type="text/babel" src="website/legal.jsx"></script>
+<script type="text/babel" src="website/club-picker.jsx"></script>
+<script type="text/babel" src="website/landing.jsx"></script>
+<script type="text/babel" src="website/campaign.jsx"></script>
+<script type="text/babel" src="website/site-app.jsx"></script>
+<script type="text/babel">
+  /* Marineblå er den valgte paletten — klassen settes én gang, ingen bryter. */
+  document.body.classList.add("w-dark");
+  /* Samtykkeporten vises normalt bare ved første besøk, og betalingsoverlegget
+     bare i to sekunder midt i kassa. Tweaken monterer dem direkte oppå siden så
+     de kan sees for seg. Porten husker samtykke i localStorage — den nullstilles
+     ikke her, så «Normal» viser fortsatt siden slik brukeren forlot den. */
+  function WSiteWithTweaks() {
+    const [t, setTweak] = useTweaks({ vis: "Normal" });
+    const themeVars = (typeof WCLUB_DEFAULT_CLUB !== "undefined" && WCLUB_DEFAULT_CLUB && WCLUB_DEFAULT_CLUB.vars) || {};
+    /* Dokumentradene i porten navigerer til #/vilkar og #/personvern. Når porten
+       er montert av tweaken, ligger den som søsken OVER siden — så vilkårssiden
+       ble tegnet under overlegget og trykket så ut som om det ikke virket.
+       Overlegget slippes derfor når ruten blir en av de juridiske sidene. */
+    React.useEffect(() => {
+      const onHash = () => {
+        if (/^#\/(vilkar|personvern)/.test(location.hash)) setTweak("vis", "Normal");
+      };
+      window.addEventListener("hashchange", onHash);
+      return () => window.removeEventListener("hashchange", onHash);
+    }, []);
+    return (
+      <React.Fragment>
+        <WSite />
+        {t.vis === "Samtykkeport" && <WConsentGate onAccept={() => setTweak("vis", "Normal")} />}
+        {(t.vis === "Behandler betaling" || t.vis === "Betaling godkjent") && (
+          <div className="w-themeroot" style={themeVars} onClick={() => setTweak("vis", "Normal")}>
+            <WPayOverlay phase={t.vis === "Behandler betaling" ? "loading" : "done"} />
+          </div>
+        )}
+        <TweaksPanel title="Nettside">
+          <TweakSection label="Vis skjerm" />
+          <TweakSelect label="Overlegg" value={t.vis} options={["Normal", "Samtykkeport", "Behandler betaling", "Betaling godkjent"]} onChange={(v) => setTweak("vis", v)} />
+        </TweaksPanel>
+      </React.Fragment>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<WSiteWithTweaks />);
+</script>
+</body>
+</html>

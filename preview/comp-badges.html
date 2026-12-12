@@ -1,0 +1,33 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="_card.css" />
+<style>
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:0.02em}
+.toggle{width:46px;height:26px;border-radius:999px;position:relative;flex-shrink:0}
+.toggle::after{content:"";position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;box-shadow:0 1px 2px rgba(0,0,0,0.18)}
+.toggle.on{background:var(--ae-purple-600)}.toggle.on::after{left:23px}
+.toggle.off{background:var(--ae-gray-300)}.toggle.off::after{left:3px}
+.check{width:20px;height:20px;border-radius:5px;background:var(--ae-purple-600);color:#fff;display:grid;place-items:center}
+.check.off{background:transparent;border:1.5px solid var(--ae-gray-300)}
+</style>
+</head><body>
+<div class="row" style="gap:8px;align-items:center">
+  <span class="badge" style="background:rgba(34,167,105,0.12);color:var(--ae-success)">OPEN</span>
+  <span class="badge" style="background:rgba(220,64,64,0.10);color:var(--ae-error)">CLOSED</span>
+  <span class="badge" style="background:var(--ae-purple-100);color:var(--ae-purple-700)">NEW</span>
+  <span class="badge" style="background:var(--ae-purple-600);color:#fff">20% OFF</span>
+  <span class="badge" style="background:var(--ae-midnight);color:#fff;font-family:var(--ae-font-mono)">#AE-2207</span>
+</div>
+<div class="row" style="gap:24px;align-items:center;margin-top:18px">
+  <div class="row" style="gap:10px;align-items:center"><span class="toggle on"></span><span style="font-size:13px;font-weight:700;color:var(--ae-success)">Online</span></div>
+  <div class="row" style="gap:10px;align-items:center"><span class="toggle off"></span><span style="font-size:13px;font-weight:700;color:var(--ae-gray-500)">Offline</span></div>
+  <div class="row" style="gap:8px;align-items:center"><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="4 13 9 18 20 6"/></svg></span><span class="check off"></span></div>
+  <span style="display:inline-flex;gap:1px;color:var(--ae-purple-600);align-items:center">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.3 16.5 14 18 21 12 17 6 21 7.5 14 2 9.3 9 9"/></svg>
+    <span style="font-size:13px;font-weight:800;color:var(--ae-midnight);margin-left:4px">4,9</span><span style="font-size:12px;color:var(--ae-gray-500)">(12K)</span>
+  </span>
+</div>
+<p class="note">Pill badges (solid or 10–12% tint), purple pill toggles, square purple checkboxes, and the ★ rating with Norwegian decimal comma.</p>
+</body></html>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="_card.css" />
+<style>
+body{background:var(--ae-lavender)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;color:var(--ae-midnight);box-shadow:var(--ae-shadow-card)}
+.chip.active{background:var(--ae-purple-600);color:#fff;box-shadow:0 4px 12px -4px rgba(127,95,196,0.45)}
+.seg{display:inline-grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#fff;border-radius:14px;box-shadow:var(--ae-shadow-card)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--ae-font);font-size:13px;font-weight:700;color:var(--ae-gray-500);padding:8px 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-selected=true]{background:var(--ae-purple-600);color:#fff}
+.seg .count{font-size:11px;font-weight:800;background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:999px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--ae-gray-100);padding:0 2px}
+.tabs .t{padding:11px 0;font-size:14px;font-weight:700;color:var(--ae-gray-500);position:relative}
+.tabs .t.on{color:var(--ae-midnight)}
+.tabs .t.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--ae-purple-600)}
+</style>
+</head><body>
+<div class="row" style="margin-bottom:14px"><span class="chip active">Restaurant</span><span class="chip">Fashion</span><span class="chip">Gifts</span><span class="chip">Interior</span></div>
+<div class="seg" style="margin-bottom:16px"><button aria-selected="true">New <span class="count">3</span></button><button>Processing</button><button>Dispatch</button></div>
+<div class="tabs"><span class="t on">All</span><span class="t">Pizza</span><span class="t">Burger</span><span class="t">Drinks</span></div>
+<p class="note">Chips for filters, a filled segmented control for app modes, and an underline tab bar for in-page sections.</p>
+</body></html>

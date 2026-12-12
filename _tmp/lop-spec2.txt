@@ -1,0 +1,887 @@
+ÆREND
+Fjordløpet — The Waiting Game
+A one-thumb boat game that can only be played while an order is on its way: three runs per order, one shared course per week, points to Premiehylla
+aerend-app (customer) · Hare-AdminPanel · Replaces Fjordfiske during the waiting period · Builds on order-ops v3.0 §4 (order states) and §11 (delivery), Points, Levels & Premiehylla v1.0 and the Notification System v1.1
+Ai Logistics AS · Org.nr. 936 971 857
+Version 1.3 · 20 November 2026 · v1.3 adds how the game is drawn and how fast (§2.3): rendering, input, the frame budget, quality levels and the look, and one rule: an input during a lane change is held · v1.2 changed the rules after the first playable prototype (§2.2) · Points and prizes are defined in Points, Levels & Premiehylla v1.0 · Ærend commercial only
+Contents
+1. Purpose
+The wait between paying and eating is the dullest part of a delivery. Fjordløpet turns it into the part customers look forward to, and gives them a reason to order again: the game exists only while an order is on its way, every order gives three runs, and the course is the same for everyone for a week, so the customers who order most often are the ones who learn it best.
+The game in one paragraph
+Ærend already calls a delivery a seilas. While the real courier is on the way, the customer sails Ægil&apos;s boat from the kitchen quay towards their own bryggen: three lanes on the fjord, one thumb, swipe to avoid buoys, timber, the harbour ferry and diving gulls, and pick up floating crates. Eight crates give a redningsvest that takes one hit; without one, a hit ends the run. Distance is the score, and nothing else. Reaching Bøye 1, Bøye 2 and Bryggen gives Ærend points; the week&apos;s longest runs win from Premiehylla. When the courier is close the game steps aside. The delivery always wins.
+2. Decisions closed for the build
+#
+Decision
+Closed as
+Why
+G1
+When it can be played
+Only while the customer has an order between seen and arrived_customer (§3). Never otherwise, and no practice mode.
+Scarcity is the product. It is what makes each run matter and what ties skill to ordering.
+G2
+How much
+Three runs per order, not free time. One extra run if the delivery passes its promised window.
+Fair whatever the wait is, fits a 12-minute delivery, and a late order gives something back.
+G3
+Type of game
+Three-lane dodger seen from above. One verb: change lane. A hit ends the run unless the boat has a redningsvest.
+A pattern almost everyone already knows. No tutorial, playable with one thumb, cheap to render.
+G4
+What makes frequent customers better
+The course is identical for every player for one week (Ukens led) and changes on Monday. More orders that week means more attempts at the same water.
+Skill comes from experience with this week&apos;s course, and experience can only be gained by ordering.
+G5
+Chance
+None. The course is fixed data, the simulation is deterministic and no reward is drawn. Extra runs are never sold or given for payment.
+Rewards must follow skill only. A game that needs a purchase to enter must not contain chance.
+G6
+Rewards
+Fixed distance thresholds give Ærend points, capped per order. Points are written when the order is delivered. A weekly ladder gives prizes from Premiehylla.
+The cost per order is known in advance; a cancelled order pays nothing.
+G7
+Fjordfiske
+While the game window is open, every Fjordfiske entry point opens Fjordløpet. Outside the window Fjordfiske is unchanged.
+One game at a time. The two never compete for the same place.
+G8
+The delivery
+The delivery always wins: tracking is visible in the game at all times, the game pauses itself when the customer is needed, and no run can start when the courier is two minutes away.
+A game that makes a customer miss the door costs more than it earns.
+G9
+Who decides
+Scores are computed by the deterministic simulation and checked on the server by replay. No agent is in the path.
+Prizes have value, so scores will be faked unless the server can re-run them.
+G10
+Off switch
+Flag game.enabled, global and per customer bucket. With it off, the app behaves as today (Fjordfiske during the wait).
+Kill switch, and a holdout group to measure whether the game changes ordering (§11).
+G11
+What is never added
+Extra runs for payment, for a larger basket or for watching something. Rewards drawn at random. Streaks or progress that are lost by not ordering.
+They turn a game of skill into pressure, and the first two break G5.
+2.1 Points closed on 17 November 2026
+The product owner has decided that the build does not wait for answers or for regulatory review. Every point that was open in v1.0 is closed below. Each is a parameter or a flag wherever possible, so a later change is a setting and not a rebuild.
+Point
+Closed as
+The numbers in §3–§6
+The values in this document are the launch values: three runs per order, the speed curve, the milestones at 200, 500 and 1 000 m, and the points per milestone. They remain parameters in the panel and can be changed without a release.
+Ceiling per order
+15 points (game.cap_per_order).
+Weekly prizes
+Place 1 chooses one premie from the Gull shelf of Premiehylla. Places 2 and 3 choose one from the Sølv shelf. Places 4–10 get 50 points. The choice is made within 60 days, as for other premier.
+Who grants the prizes
+The system, by rule. When the week closes the top ten are replay-verified and their awards are created as held. They are granted automatically after 24 hours (game.award_hold_h) unless ops holds one or passes it on in the panel.
+Rewards from day one
+Points and weekly prizes are both on at launch. game.points_enabled and game.weekly_prizes_enabled turn either off without a release; the game and the ladder keep working.
+Age
+No separate limit. The game follows the terms of the Ærend account.
+Names on the ladder
+The customer&apos;s display name from Bergen-ligaen. A customer who is anonymous there is shown as «Seiler» and their place.
+Fjordfiske
+Stays. It is replaced only while the game window is open, as in §8.
+Holdout
+10 % of customers for the first eight weeks after launch. After that it is set to 0, or the game is changed, on the numbers in §11.3.
+Points ledger
+Built in chunk PH1 of Points, Levels & Premiehylla v1.0. FL4 depends on PH1.
+Launch
+Fjordløpet is in launch scope for Bergen. It is built after everything that moves an order or money (order-ops, payments, seal). If it is the last item not ready, Bergen launches with game.enabled off and the game is switched on when it is ready.
+2.2 Changes in v1.2, after the first playable prototype
+What the prototype showed
+Change
+Where
+The water was nearly empty: one obstacle and two crates on the screen at 241 m. Rows 18–30 m apart at 9 m/s is two to three seconds with nothing to do.
+Rhythm is set in time: a decision about every second, in waves, with crates in arcs.
+§4.3
+Two distances. The headline showed 311 m and «229 m til Bøye 2», because crates added 20 m each and the buoys did not count them.
+Distance is the only score. Crates no longer add metres.
+§4.1
+Crates and near misses were numbers without a purpose.
+Eight crates give a redningsvest. A near miss counts as a crate.
+§4.4
+The fjord had nothing to remember the course by.
+Landmarks at fixed distances, named on the chart.
+§4.5
+«Seil igjen» lay under six modules, and the screen did not say what had ended the run.
+Order, content and timing of the end-of-run screen.
+§4.6
+Nothing to race against during a run.
+A ghost of the customer&apos;s own best run, and a rival from the ladder.
+§5.5, §5.6
+Badges had no reward.
+Badges unlock cosmetics for the boat. No points.
+§5.7
+Game feel was left to the builder.
+A feedback table: what is seen, felt and heard for every action.
+§12.1
+2.3 Changes in v1.3: how the game is drawn, and how fast
+The prototype is being lifted to the level of the Home scene. v1.3 gives the app the same target, in Flutter terms. The rules are unchanged except for the first row.
+Change
+Where
+A lane change is 7 ticks. One input that arrives during it is held and carried out when it ends.
+§4.1, §9
+The rendering engine is decided: one CustomPainter and a Ticker, no game engine.
+§12.2
+How touches become lane changes.
+§12.3
+The frame budget, the reference devices and how frames are measured.
+§12.4
+Three quality levels, chosen by the device and capped by a policy.
+§12.5
+The look: the sea modes, height, and what every object in the water has.
+§12.6
+Assets may be 3 MB (1.5 MB before).
+§12
+FL2 builds the renderer. A new last chunk, FL7, holds the final graphics and the performance pass.
+§14
+Tests T27–T35.
+§13
+3. When the game is open
+Order state (v3 §4.1)
+Game
+Note
+placed, accepted
+Closed
+The order can still be rejected or cancelled without cost. Opening here would allow free practice by ordering and cancelling.
+seen, ready, picked_up
+Open
+The session opens at seen with game.runs_per_order runs (default 3).
+picked_up with courier ETA ≤ game.close_eta_s (default 120 s)
+No new run
+A run already in progress continues. The start button shows «Budet er snart fremme».
+arrived_customer
+Paused, then closed
+A run in progress is paused and ended; the distance reached counts.
+delivered
+Closed
+Unused runs expire. Points for the order&apos;s best run are written now.
+cancelled, or refunded in full
+Closed
+Runs are removed from the ladder and no points are written.
+Customer pickup (fulfilment = pickup)
+Open from seen to ready
+At ready the customer is asked to go and collect.
+Late bonus: when the clock passes window_end and the order is not delivered, the session gets one extra run, once. The customer sees «Ærendet er forsinket. Du får en ekstra seilas.»
+Each order has its own session. Two active orders give two sessions.
+Runs are never carried over, bought, gifted or earned any other way.
+Policy game.min_order_total (default 0) can require a minimum order value for a session.
+4. The game
+4.1 Rules
+Field
+Specification
+View
+Portrait. The water is seen from above and scrolls straight towards the boat; the three lanes are parallel. Everything that stands out of the water is drawn with height (§12.6). The boat sits in the lower third.
+Control
+Swipe left or right, or tap the left or right half of the screen, to move one lane. A lane change takes 7 ticks (about 120 ms). One input that arrives during a lane change is held and carried out on the tick the change ends; a newer input replaces the held one. Nothing else.
+Speed
+Starts at 9 m/s and rises by 0.12 m/s every second, to a ceiling of 24 m/s.
+Start
+The first 40 m are open water. The player has control within 1.5 s of tapping «Sett seil» or «Seil igjen».
+End of run
+A collision ends the run, unless the boat has a redningsvest (§4.4). There is no finish line: the course continues past Bryggen so there is no maximum score.
+Score
+Distance sailed in metres, and nothing else. The same number is used on the play screen, the end screen, the chart, the ladder and the badges.
+Milestones
+Bøye 1 at 200 m (about 20 s), Bøye 2 at 500 m (about 45 s), Bryggen at 1 000 m (about 75 s). Each is a visible gate across the fjord.
+Markers
+The player&apos;s best this week, the rival (§5.6) and the week&apos;s best are flags on the water at those distances.
+Typical run
+20–60 s for a new player, up to about two minutes for the best.
+4.2 Obstacles and pick-ups
+Element
+Behaviour
+Skill it asks for
+Bøye
+Fixed, one lane.
+Reading the water ahead.
+Tømmerstokk
+Fixed, two lanes wide.
+Finding the one open lane.
+Fiskegarn
+Fixed, two lanes, with floats that mark it early.
+Planning two rows ahead.
+Kajakk
+Moves slowly along one lane.
+Judging closing speed.
+Beffen (harbour ferry)
+Crosses all three lanes at a fixed speed.
+Timing.
+Måke
+A shadow marks a lane for one second, then the gull dives into it.
+Reacting to a warning.
+Kjølvann
+From 700 m: a wake pushes the boat one lane unless the player counters.
+Holding a line.
+Regnbyge
+Scripted in the course: shortens the visible distance for five seconds.
+Knowing the course by heart.
+Kasse (crate)
+Floats in arcs of three to five that trace a path, often through the harder side. Fills the vest meter (§4.4).
+Risk against reward.
+Real weather in Bergen sets the look of the game only (day, evening, rain, as the existing sea modes). It never changes difficulty; the rain squalls that matter are part of the week&apos;s course and are the same for everyone.
+4.3 The course is data
+A course is a list of rows: distance, lane contents, and parameters for moving elements. It is generated and validated on the server when the week is created, and sent to the app. The app never generates a course.
+Generation is seeded. A validator plays every course and rejects one where a row cannot be passed given the lane-change time and the speed at that distance. There is always at least one path.
+Rhythm is set in time, not in metres. A decision row is one that forces a lane change or offers crates in another lane. From 40 m on, the gap between two decision rows is 0.9–1.4 s at the speed for that distance, and 0.6–0.9 s after 700 m.
+Waves: 8–12 s of rising pressure, then 2–3 s of open water with a crate arc. Every milestone gate is followed by such a breather.
+Crates lie in arcs of three to five across the next one or two rows, on average one arc per 60 m. At least half of the arcs run through the harder side.
+The validator also rejects a course with more than 2 s without a decision row after the first 40 m.
+A course holds 5 000 m and then repeats with speed at its ceiling.
+The week runs Monday 00:00 to Sunday 23:59 Europe/Oslo. A run belongs to the week in which it started.
+4.4 Redningsvest and near misses
+The vest meter holds 0 to 8 (game.vest_crates). Each crate adds one. At 8 the boat has a redningsvest, shown as a life ring around it.
+A collision with a vest: the meter goes to 0, the boat cannot be hit for 1 s, and the run continues. A collision without one ends the run.
+Crates picked up while the meter is full count in the run&apos;s statistics and badges, not in the meter.
+Near miss (Nære på): counted once per obstacle when the boat leaves the obstacle&apos;s lane less than 0.3 s (18 ticks, game.near_miss_ticks) before it would have been hit, or enters a lane less than 0.3 s after a moving obstacle has left it. A near miss adds one to the meter, like a crate.
+Crates, near misses and vest use are computed in the simulation and are therefore part of the replay (§9).
+4.5 Landmarks
+Every course has 8–12 landmarks on the banks at fixed distances, drawn from a set of Bergen sights: a naust, the crane, the lighthouse, Akvariet, the fortress, a sailing ship at the quay, Verftet, the sea bath. They do not affect play.
+The generator places a landmark 20–40 m before each of the hardest rows, so that a player can remember «after the lighthouse comes the gull».
+Landmarks are named on the chart and in the line that says what ended the run.
+4.6 The end of a run
+The moment after a collision decides whether the player wants another run. The screen is therefore fixed in content and order, and everything in the table fits without scrolling on the smallest reference device.
+#
+Line
+Example
+1
+The distance.
+311 m
+2
+What ended the run, and where. On a new best this line is the record instead.
+«Tømmerstokken etter fyret tok deg ved 311 m» · «Ny rekord»
+3
+The nearest goal, and only one: the smallest gap in metres among the next milestone, the customer&apos;s best, the rival and the top ten. A badge that lacks a fifth of its target or less takes the line instead.
+«Seiler 30 er 12 m foran deg» · «4 kasser til Kassejeger»
+4
+Points for the order so far, and when they are paid.
+«+3 poeng når ærendet er levert»
+5
+The button, within reach of the thumb.
+«Seil igjen · 2 igjen»
+Below, on scrolling: statistics, badges, the chart with a marker where the run ended, and the link to the ladder.
+The screen is up within 0.9 s of the collision.
+After the last run of the order, line 3 stays and the button is replaced by «Neste seilas ved neste bestilling» and «Til sporing».
+5. Experience: getting better by ordering
+5.1 Ukens led
+Everyone sails the same water for seven days. A customer who orders once that week has three attempts at it; one who orders four times has twelve. This is where «those who order most become best» happens, and it is why the course must not vary between players or between runs.
+5.2 Sjøkortet
+Before each run the start screen shows the customer&apos;s chart of this week&apos;s course: the stretch they have already sailed, drawn with its obstacles, up to their best distance. The rest is fog. The chart makes experience visible and gives a reason to study before setting off. Tapping the chart opens it full screen, with the landmarks by name, the milestones, and a marker where each of this week&apos;s runs ended («Her gikk det galt»).
+5.3 The boat follows the Ærend level
+Level (points)
+Boat
+In the game
+Bronse (0)
+Rowing boat
+—
+Sølv (1 000)
+Rowing boat with pennant
+Cosmetic.
+Gull (3 000)
+Snekke
+Starts the first run of each order with the vest meter full.
+Platina (6 000)
+The customer&apos;s own boat from Vågen, with their name
+Starts the first run of each order with the vest meter full.
+The advantage is deliberately small: one mistake per order. It cannot be bought.
+5.4 Losgrad
+Lifetime metres sailed give a rank shown on the start screen and the ladder: Lettmatros (0), Matros (5 000), Styrmann (20 000), Los (60 000), Kaptein (150 000). Rank is status only. The profile also shows how many weeks the customer has sailed in total; that number never resets.
+5.5 The ghost boat
+From the second run of the week, a translucent boat replays the customer&apos;s own best verified run on this week&apos;s course, tick for tick, from its stored inputs. It cannot be hit, and it stops at the flag «Din beste». Passing that flag is the record moment (§12.1). Other customers&apos; runs are never shown as ghosts; that would give the course away.
+5.6 The rival
+The customer directly above on the weekly ladder is the rival, shown by display name, or as «Seiler» and place. The rival appears on the start screen, as a flag on the water at their distance, and on the end screen: «Seiler 30 er 12 m foran deg». A customer in first place sees the one behind.
+5.7 Badges
+Badge
+Taken by, within the week
+Unlocks
+Kassejeger
+40 crates
+Pennant in gull
+Stålnerver
+10 near misses
+Wake in mint
+Bryggevant
+1 000 m sailed in total
+Figurehead: a Bryggen gable
+Tørrskodd
+Reaching Bøye 1 without using a vest
+Wake in gull
+Rekordjeger
+Beating one&apos;s own best twice
+Figurehead: a star
+Tre på rad
+Three runs past Bøye 1 in one order
+Pennant with three stripes
+Three badges are shown each week, the same for everyone, in rotation. Progress adds up across the week&apos;s runs.
+A badge gives no points. The first time it is taken it unlocks its cosmetic for the boat. Taken again in a later week it adds a star, up to three.
+The customer chooses which cosmetics to show on the start screen. Cosmetics never affect play.
+6. Points and prizes
+Points and prizes are defined in Points, Levels & Premiehylla v1.0 §11 and repeated here. If the two differ, that document applies.
+6.1 Points per order
+Reached in the order&apos;s best run
+Ærend points
+Bøye 1 (200 m)
+3
+Bøye 2 (500 m)
+6
+Bryggen (1 000 m)
+12
+New personal best on this week&apos;s course, once per order
++3
+Ceiling per order (game.cap_per_order)
+15
+Thresholds are not added together: the highest one reached counts.
+Points are written to the points ledger at delivered, with source = fjordlopet and the order id. They count like any other points for level, Premiehylla and Bergen-ligaen.
+The end-of-run screen says what the run is worth and when it is paid: «+6 poeng når ærendet er levert».
+For scale: the prototype shows +34 points for an order of about 340 kr. The game can add at most 15.
+6.2 The weekly ladder
+Ranks every customer&apos;s best verified distance on this week&apos;s course. Shows the top ten and the customer&apos;s own place, with the display name or anonymity chosen for Bergen-ligaen.
+At week end: place 1 gets a voucher for one premie of their choice from any shelf up to Gull, places 2 and 3 one from any shelf up to Sølv, and places 4–10 get 50 points. A voucher is claimed for 0 points within 60 days. A customer can take a top-three prize once per calendar month; the prize passes to the next place.
+Awards are created as held when the week closes and are granted by rule after 24 hours, unless ops holds one or passes it on (§11.1).
+Ties are broken by who reached the distance first.
+Flags game.points_enabled and game.weekly_prizes_enabled turn rewards off without a release and leave the game and the ladder.
+6.3 Rules page
+«Vilkår for Fjordløpet» is one tap from the start screen and the ladder. It states, in plain bokmål and English: that playing requires an active order; how many runs an order gives; how distance is measured and checked; what points and prizes are given and when; the once-a-month limit; that results from cancelled orders and rejected runs are removed; who to contact; and that Apple and Google are not sponsors of, or involved in, the competition.
+7. The delivery always wins
+Rule
+Behaviour
+Delivery strip
+A strip at the top of every game screen shows stage, time window and, once picked up, the courier&apos;s distance in minutes. Tapping it pauses the run and opens Sporing.
+Automatic pause
+The run pauses at once on: arrived_customer; a card that needs the customer&apos;s answer (unseen_choice, a problem choice, the delivery code card); a call or message from the courier; any CRITICAL notification; the app going to the background.
+Resuming
+A paused run resumes with a 3–2–1 countdown. A run paused by arrived_customer does not resume: it ends and its distance counts.
+Two minutes out
+No new run can start when the courier ETA is at or under game.close_eta_s. The start button is replaced by «Budet er snart fremme» and a button back to Sporing.
+Notifications
+CRITICAL and OPERATIONAL delivery notifications are drawn above the game. The game never delays or hides them.
+Sound
+Off until the customer turns it on. Haptics on. Game sound never plays over a notification sound and follows the phone&apos;s silent switch.
+Ægil
+Ægil in Sporing answers and never sells (existing rule). Ægil does not prompt the customer to play; the tile on the tracking screen is the invitation.
+8. Where it lives, and what happens to Fjordfiske
+Place in the app
+Game window open
+Game window closed
+Sporing · button «Fjordfiske · mens du venter»
+«Fjordløpet · mens du venter» with runs left.
+Not shown (no active order).
+Sporing · section «Mens du venter»
+Fjordløpet tile: runs left, best this week, week&apos;s best.
+—
+Sporing · sheet «Mens du venter» · row «Fjordfiske · bare lagre»
+Row «Fjordløpet · 3 seilaser».
+—
+Hjem · «Ægil fisker i Vågen»
+Opens Fjordløpet. Label «Ægil er klar til å seile».
+Opens Fjordfiske, as today.
+Utforsk · segment Fjordfiske
+Segment reads Fjordløpet and opens it.
+Fjordfiske, as today.
+Levert
+—
+One row: «Ukens led: du nådde Bøye 2 · +6 poeng», the nearest goal («Seiler 30 er 12 m foran deg») and «Neste seilas ved neste bestilling».
+Meg · Poeng, and Premiehylla
+—
+One row with best distance this week, place on the ladder and losgrad. Locked, with the same line.
+Fjordløpet has no entry point that starts a run outside the window. The locked rows show results and the line «Neste seilas ved neste bestilling»; they never open the game.
+9. Determinism and fair play
+Simulation core: a pure function of (course, engine version, level perk, list of inputs). Fixed step of 60 ticks per second, integer or fixed-point arithmetic only, no floating point, no clock, no random numbers at run time.
+An input is (tick, direction), recorded at the tick it arrives. The app records the inputs of every run; rendering interpolates but never feeds back into the simulation.
+A lane change is 7 ticks. For collisions and near misses the boat is in the old lane for ticks 1–3 and in the new lane from tick 4. If an input arrives while the boat is changing lane, the core holds one input and applies it on the tick the change ends; a newer input replaces the held one. These rules are in the core, so the server replay applies them too.
+The refresh rate of the screen and the quality level never change the result of a run (T31).
+The same core exists on the server. A set of recorded golden runs with known results is run against both in CI; any difference fails the build. engine_version changes whenever the core changes.
+The server replays the inputs of every run that would earn points, set a personal best or enter the top 50, and stores verified_distance_m. Only verified distances count.
+Cheap checks on every run: distance within what the speed curve allows for the duration; start time inside the session window; known engine version and course; run token unused; inputs in tick order.
+A rejected run is removed silently for the player&apos;s score and raised to the panel. Repeated rejections flag the account; nothing is taken away automatically.
+Run tokens: opening a session issues one single-use token per allowed run, so a run can start without a network. The bonus run issues one more.
+engine_version 2 is the first with the vest meter, near misses, the 7-tick lane change and the held input. The result of a run is distance, crates, near misses, vest uses and what ended it. The replay verifies all of them.
+10. Data, API and flags
+10.1 Data model (additive migrations)
+Table
+Columns
+game_courses
+id, week (ISO year-week), seed, engine_version, rows JSON (obstacles, crates, landmarks), badges JSON (the week&apos;s three), validated_at, active_from, active_to
+game_sessions
+id, order_id UNIQUE, customer_id, runs_allowed, runs_used, bonus_granted, perk (none|full_meter), state (open|no_new_run|closed|void), opened_at, closed_at
+game_runs
+id, session_id, token UNIQUE, course_id, engine_version, started_client_ts, duration_ticks, distance_m, crates, near_misses, vest_uses, end_cause JSON (obstacle, row, landmark), inputs BLOB, state (pending|verified|rejected), verified_distance_m?, reject_reason?, quality (high|medium|low), avg_frame_ms, p99_frame_ms, slow_frames, app_version, device_model, created_at
+game_weekly_best
+customer_id, week, best_m, achieved_at, runs — PRIMARY (customer_id, week); index (week, best_m DESC, achieved_at)
+game_profiles
+customer_id, lifetime_m, losgrad, weeks_sailed, equipped JSON, sound_on, flagged_at?
+game_badges
+customer_id, week, badge, progress, done_at? — PRIMARY (customer_id, week, badge)
+game_cosmetics
+customer_id, item, stars (1–3), unlocked_at — PRIMARY (customer_id, item)
+awards (shared)
+Defined in Points, Levels & Premiehylla v1.0 §13, with competition = fjordlopet. Replaces game_awards from v1.1.
+Points ledger
+Defined in Points, Levels & Premiehylla v1.0 §3. Sources fjordlopet and fjordlopet_ladder.
+10.2 API (v3 §21 rules apply: bearer token, Idempotency-Key, 422 bodies)
+Endpoint
+Notes
+GET /game/state?order_id=
+Session (runs left, tokens, perk, state), this week&apos;s course, personal best, week&apos;s best, ladder place, losgrad, the reward table in force, ghost { inputs, distance_m }, rival { place, name, distance_m }, this week&apos;s badges with progress, and cosmetics. 404 GAME_CLOSED when the window is not open.
+POST /game/runs { token, course_id, engine_version, inputs, duration_ticks, distance_m, crates, near_misses, vest_uses, started_client_ts, perf { quality, avg_ms, p99_ms, slow_frames } }
+200 { run_id, state, verified_distance_m?, milestone, points_pending, personal_best, ladder_place, rival, badges }. 422 RUN_TOKEN_USED | SESSION_CLOSED | ENGINE_UNKNOWN | RUN_REJECTED. Sent from the outbox when offline.
+GET /game/ladder?week=
+Top ten, the customer&apos;s row, and last week&apos;s winners.
+GET /game/summary
+For the locked rows: best this week, place, losgrad, next reward.
+PATCH /game/profile { sound_on, equipped }
+Panel: GET|POST /panel/game/courses · GET /panel/game/ladder · GET /panel/game/runs?state=rejected · POST /panel/game/awards/{id}/hold | release | pass_on · GET /panel/game/stats · GET|PATCH /panel/policies (game.*)
+§11.
+10.3 Events and flags
+Events: game.session_opened, game.bonus_run_granted, game.run_submitted, game.run_verified, game.run_rejected, game.points_granted, game.badge_done, game.week_closed. The order snapshot (v3 §5) gains game { open, runs_left }.
+Flags and policies: game.enabled, game.holdout_pct, game.runs_per_order, game.bonus_run_on_late, game.close_eta_s, game.min_order_total, game.points.buoy1 | buoy2 | quay | personal_best, game.cap_per_order, game.points_enabled, game.weekly_prizes_enabled, game.prize.place1_shelf, game.prize.place2_3_shelf, game.ladder_points_4_10, game.award_hold_h, game.vest_crates, game.near_miss_ticks, game.quality_max, game.quality_low_models.
+11. Panel, agents and measurement
+11.1 Panel module «Fjordløpet»
+Courses: this week&apos;s and next week&apos;s, with a preview that can be played in the panel; regenerate; schedule.
+Rewards: the reward table, the ceiling per order, the prize shelf per place and the two reward switches.
+Ladder: current week and winners. Awards are granted by rule 24 hours after week close; ops can hold one, release it early or pass it on, with a reason.
+Fair play: rejected runs with reason, flagged accounts, replay viewer.
+Statistics, frame time and quality level by device model (§12.4), and the kill switch.
+11.2 Agents
+Agent
+Role
+agent.anomaly_explain
+Explains clusters of rejected runs and unusual score patterns in the panel. Proposes; never suspends or removes a reward (v3 §17).
+agent.notify_curator (Notification System v1.1)
+One INSIGHT message at most per week, only to customers who have played: «Ny led denne uken». Inside the anti-nag budget. Never sent to prompt an order on its own.
+agent.ops_health (Addendum v1.4 §5)
+Alerts when run submissions fail, verification lags, or frame rate drops after a release.
+11.3 Does it work?
+game.holdout_pct keeps a random 10 % of customers on today&apos;s experience for the first eight weeks after launch. The panel compares the two groups; after eight weeks the holdout is set to 0, or the game is changed, on these numbers.
+Measure
+What it tells
+Share of eligible orders with at least one run
+Whether customers find and want the game. Target ≥ 40 %.
+Runs used per session
+Whether three is the right number.
+Orders per customer per 30 days, game group against holdout
+The only number that says whether the game earns its place.
+Missed handovers (customer_unreachable) in sessions with a run in the last three minutes, against holdout
+Whether the game costs deliveries. Must not be higher.
+Points and prize cost per order
+Stays under the ceiling by design; confirms the budget.
+12. Client requirements
+Flutter, in aerend-app. Rendering, input, the frame budget, quality levels and the look are in §12.2–12.6. The simulation is independent of frame rate.
+Rendering stops completely when paused or when the screen is not visible. No location, no camera, no network during a run.
+Assets under 3 MB in total (1.5 MB in v1.2; the atlas in two densities needs the room). The course is a few kilobytes of JSON.
+Works offline once /game/state is cached: runs start from tokens and are submitted from the outbox.
+Accessibility: obstacles differ by shape and not only by colour; with reduce-motion on there is no shake and no parallax; tap targets for left and right cover the full half of the screen; text follows the system font size outside the play field.
+The fjord, Bryggen and the boats use the customer app&apos;s existing sea and scene assets and the fjord palette. This is a scene, so it stays fjord in the light version of the app.
+ARB keys in English with bokmål. No flutter analyze. No full APK per chunk.
+12.1 Feedback for every action
+Event
+Seen
+Felt
+Heard
+Lane change
+The boat banks and throws spray on the outside.
+Light tick
+Swish
+Crate
+The crate flies to the meter.
+Light tick
+A note that rises one step for each crate in a row; resets after 1.5 s
+Near miss
+«Nære på» at the obstacle; a 3 % zoom for 0.2 s.
+Medium
+Whoosh
+Meter full
+A life ring closes around the boat.
+Medium
+Chime
+Vest used
+The ring bursts, the boat blinks for 1 s, «Redningsvesten tok støyten».
+Heavy
+Crack
+Milestone
+The bunting snaps and the points fly to the counter. Shown once, with one label.
+Success
+Horn
+Passing «Din beste»
+«Ny rekord» and a gold flash.
+Success
+Fanfare
+Collision
+The picture freezes for 0.15 s, then a splash and the boat capsizes.
+Heavy
+Thud
+Speed
+Foam streaks and banks move faster; the wake grows longer.
+—
+Wind rises
+The simulation never changes speed for effect. There is no slow motion.
+Sound is off until the customer turns it on, so every sound has a visual twin.
+With reduce-motion on: no zoom, no shake and no parallax. Everything else stays.
+The three lanes are marked by faint foam streaks.
+12.2 Rendering
+Decision: one CustomPainter driven by a Ticker. No game engine is added. The scene is a few dozen sprites and one water shader, and a dependency tied to the Flutter version is not worth that. The requirements below are what is tested.
+#
+Layer, in drawing order
+Drawn with
+1
+Water
+One fragment shader over the play field (a .frag asset, Paint.shader, drawRect), drawn to a smaller offscreen image and scaled up (§12.5).
+2
+Foam map
+A small offscreen image that scrolls with the water and fades. Wakes, bow waves, rings and splashes are stamped into it, and the water shader samples it. High and Medium.
+3
+Shadows and reflections
+Sprites from the atlas, under the objects.
+4
+Banks and landmarks
+Sprites and tiled strips from the atlas.
+5
+Obstacles, crates, gates, flags, ghost, boat
+One drawRawAtlas call per atlas, sorted from the far row to the near.
+6
+Particles and weather
+The same atlas, from a fixed pool of at most 256.
+7
+HUD and delivery strip
+Ordinary widgets above the scene.
+The scene and the HUD are separate RepaintBoundaries. The painter repaints from a Listenable; there is no setState per frame. HUD values are ValueListenables that change only when the shown value changes.
+Fixed step: the Ticker adds elapsed time to an accumulator, the core advances in whole ticks (at most 5 in one frame), and the painter interpolates positions between the last two ticks. Positions are never rounded to whole pixels.
+Nothing is allocated per frame in the core or the painter. The buffers for drawRawAtlas, the Paint objects and the FragmentShader are created once and reused. Obstacles, crates and particles come from fixed pools.
+During play nothing over or under the scene uses BackdropFilter, a blur, saveLayer or an Opacity widget. The end-of-run sheet lies over one dimmed still image of the scene.
+One atlas per density (2× and 3×), at most 2048 × 2048, with 2 px of padding around each figure. A script in the repo builds it from the SVG figures in the prototype component.
+The shader programs (FragmentProgram.fromAsset) and the atlas are loaded when the session opens, before «Sett seil» can be tapped, so nothing compiles or decodes during a run. On Android devices below API 29 or without Vulkan, Flutter falls back to its older renderer, which compiles a shader when it is loaded; loading early covers that as well.
+In the shader: the scroll offset is passed modulo the length of the pattern, or the water shimmers after a few hundred metres on low-precision GPUs. Samplers clamp, so repetition is done in the shader. Colours are premultiplied.
+The Ticker stops when a run is paused or over, when the app is in the background and when the screen is covered. The last frame stays.
+The start screen uses the Home screen&apos;s Bryggen and Vågen scene as its backdrop — the same widget, not a copy — with the boat moored in it. From «Sett seil» the picture moves to the play view in at most 0.6 s.
+FL0 reports the app&apos;s Flutter version. Fragment shaders and offscreen images (Picture.toImageSync) need Flutter 3.7 or later. If the app is older and is not upgraded before launch, the game ships at quality Low, which uses neither, and High and Medium follow the upgrade.
+12.3 Input
+The play field reads raw pointer events through a Listener. There is no GestureDetector on it, so nothing waits for other gestures to be ruled out.
+Swipe: recognised the moment a touch has moved 12 logical pixels sideways, with the finger still down.
+Tap: recognised when the finger lifts without having moved that far. It counts for the half of the screen where it started.
+One lane change per touch. Only the first finger counts until it lifts.
+The input is stamped with the next tick, and the boat starts to move on that tick, or is held as in §4.1.
+During a run the route&apos;s back swipe is off. The system back button or gesture pauses the game.
+Haptics and sounds in §12.1 are triggered by the tick that caused them, not by the end of an animation.
+12.4 Frame budget and how it is measured
+Measure
+Budget
+Frame rate
+60 per second on every reference device, at the quality level the device selects
+Frame time, 99th percentile over a 60 s run
+20 ms or less
+Frames over 33 ms after the first 2 s of a run
+None
+Build time per frame (UI thread), average
+4 ms or less
+Raster time per frame, average
+10 ms or less
+From a recognised input to the frame that shows the boat moving
+The next frame
+From «Sett seil» or «Seil igjen» to control
+1.5 s or less (§4.1)
+Allocation per frame in the core and the painter
+None in steady state
+Memory added while the game is open
+80 MB or less, and released when it closes
+Reference devices: iPhone SE (2020), iPhone 13, Samsung Galaxy A15 and Samsung Galaxy S22, or the nearest the team has. The iPhone SE is the smallest screen (T24); the Galaxy A15 is the weakest.
+Measured on profile builds on the devices. Debug builds and simulators do not count.
+Frame times come from SchedulerBinding.addTimingsCallback, which gives build and raster time per frame. A developer overlay behind a debug flag shows frames per second, average and worst frame, frames over 20 ms and the quality level.
+From FL2 on, every chunk hand-off includes the numbers for one 60 s run on each reference device.
+In production each run is submitted with perf { quality, avg_ms, p99_ms, slow_frames }, where slow_frames is the number over 33 ms. The panel shows frame time and quality level by device model, so a model that struggles is seen.
+The game does not change the app&apos;s frame-rate settings. Where the app already runs at 90 or 120 Hz, the interpolation makes the game follow.
+12.5 Quality levels
+Level
+Water
+Foam map
+Reflections
+Cloud shadows
+Particles
+High
+Shader at 0.75 scale
+Yes
+All objects
+Yes
+256
+Medium
+Shader at 0.5 scale
+Yes
+The boat only
+No
+128
+Low
+Two pre-rendered textures that scroll at different speeds; no shader
+No; wakes are sprites
+None
+No
+48
+The level is stored on the device. A new install starts at Medium.
+Raised one step after a whole run with a 99th percentile under 14 ms. Lowered one step at once when the average over 2 s is above 18 ms, and then kept for the rest of the session.
+game.quality_max (high | medium | low) caps the level for everyone, and game.quality_low_models pins listed device models to Low. Ops can use both without a release, for instance if a shader misbehaves on one GPU.
+If a shader fails to load, the level is Low for the session.
+The simulation, the speed, the hitboxes and the readability rule in §12.6 are the same at every level.
+12.6 The look
+The reference is the prototype «Ærend Kunde Bergen» after the master prompt «Fjordløpet – grafikk og ytelse». The water is the same water as Vågen on Home, seen from above, in the sea mode Home uses at that moment.
+Sea mode
+Deep water
+Shallow water
+Sky in the water
+Mist
+Light
+Lights on
+Dag
+#245866
+#6FAFBD
+#7FB6CE to #E6F0F2
+#D3E3E7, 14 %
+#FFF6DC, strong sun glitter
+No
+Kveld
+#19434F
+#4C8796
+#6A8A96 to #C2D2D6
+#A9BCC2, 18 %
+#FFE2B6, soft
+Yes, #FFD488
+Regn
+#192E36
+#45616B
+#6C7F87 to #AEBABD
+#98A7AB, 28 %
+#E8EEF0, no glitter
+Yes, #F2C878
+Water: deep in the middle and shallow towards the banks, with a foam line along the quay. Caustics only in the shallows. A long swell and a small chop that do not flicker; sky tint and sun glitter; rain rings in Regn. Speed is shown by foam streaks and ripples flowing past, and the lanes read as calmer strips.
+Height: the water scrolls straight down and the lanes are parallel, but everything that stands out of the water is drawn with height, seen slightly from the front. Seen from straight above, a lighthouse is a circle. The footprint on the water is the hitbox and is marked by foam and shadow. Height never hides the next row or leaves doubt about the lane.
+Every object has four things: a shadow on the water, a short reflection broken by the waves, foam where the water meets it, and bobbing in one shared wave field. Bobbing is visual only and never moves a hitbox.
+The boat: a bow wave, a V-shaped wake that lengthens with speed and bends on a lane change, roll in the turn, and a lantern in Kveld.
+The banks: stone quay walls, wooden piers on piles, fenders, moored boats and naust, in the light of the mode. They cast shadow on the water and are reflected in it.
+Kveld: lit windows and lanterns, reflected as streaks in the water. Regn: mist, and a light rim on every obstacle.
+Readability comes first. The boat, the obstacles and the crates have a contrast of at least 3:1 against the water in all three modes and can be told apart in greyscale. Inside the lanes, decoration never takes the shape or colour of an obstacle.
+Glow is made with bright sprites laid on top. There is no post-processing pass.
+13. Acceptance tests
+#
+Test
+Expected
+T1
+Order placed, not yet seen
+No game anywhere; Fjordfiske as today.
+T2
+Order reaches seen
+Fjordløpet replaces Fjordfiske at every entry point in §8; three runs shown.
+T3
+Three runs played
+Start button replaced by «Neste seilas ved neste bestilling»; no fourth run possible, also after restart and reinstall.
+T4
+Clock passes window_end before delivery
+One extra run, once, with the message.
+T5
+Courier ETA drops to 120 s during a run
+Run continues; no new run can start afterwards.
+T6
+arrived_customer during a run
+Run pauses within 300 ms, ends, distance counts; Sporing is on screen.
+T7
+Courier calls during a run; app sent to background
+Run paused; resumes with countdown.
+T8
+Order delivered after a best run of 540 m
+6 points written at delivered with source fjordlopet; nothing before.
+T9
+Order cancelled after two runs
+No points; runs removed from the ladder.
+T10
+Same inputs replayed on app and server, 200 golden runs
+Identical distance in every case.
+T11
+Submitted distance edited upward
+Run rejected, not counted, visible in the panel.
+T12
+Offline for the whole session
+Three runs playable; submitted and verified when online; points still written at delivered.
+T13
+Two customers, same week, same inputs
+Same course, same result.
+T14
+Monday 00:00 Europe/Oslo
+New course; ladder closed for last week; charts start empty.
+T15
+Gull customer hits an obstacle in the first run of an order, then starts the second
+The full meter takes the hit and the run continues; the second run starts with an empty meter.
+T16
+game.enabled off; customer in the holdout
+No trace of Fjordløpet; Fjordfiske during the wait as today.
+T17
+Thirty minutes of play on the reference devices
+60 fps held; no thermal warning; battery use reported in the chunk hand-off.
+T18
+Week closes with a winner who already took a top-three prize this month
+Top ten replay-verified; awards held for 24 hours and then granted; the earlier winner is passed over and the prize goes to the next place.
+T19
+The same path sailed with five crates and with none
+The same distance. Crates change the meter only.
+T20
+Eight crates, a hit, then a second hit
+Life ring at eight; the first hit empties the meter and the run continues; the second ends it.
+T21
+A lane change 0.2 s before an obstacle, and one 0.8 s before
+One near miss and one more on the meter; none. The server replay gives the same.
+T22
+The second run of the week
+The ghost repeats the best run tick for tick, cannot be hit, and stops at its flag.
+T23
+Any generated course
+No more than 2 s without a decision row after 40 m; every row passable; 8–12 landmarks; crates in arcs.
+T24
+A collision on the smallest reference device
+End screen within 0.9 s; lines 1–5 of §4.6 visible without scrolling; control within 1.5 s of «Seil igjen».
+T25
+Customer in place 31, place 30 is 12 m ahead
+A rival flag on the water; «Seiler 30 er 12 m foran deg» on the end screen.
+T26
+The tenth near miss of the week
+Stålnerver taken; its cosmetic unlocked; no points.
+T27
+An input 3 ticks into a lane change, then another before the change ends
+The boat finishes the change and makes one more, in the direction of the last input. The server replay gives the same.
+T28
+A swipe to the right that starts on the left half; a tap on the right half
+One lane to the right in both cases. The swipe is recognised at 12 px with the finger still down. One change per touch.
+T29
+A 60 s run on every reference device, profile build
+The budget in §12.4, at the level the device selects.
+T30
+Offscreen layers checked during play
+None over the scene: no BackdropFilter, blur, saveLayer or Opacity widget.
+T31
+The same inputs at High and at Low, and at 60 and 120 Hz
+The same result in every case.
+T32
+A shader fails to load, or game.quality_max = low
+The game runs at Low. Nothing else changes.
+T33
+Average frame time forced above 18 ms for 2 s
+The level drops one step and stays there for the session. The run continues without a jump in position.
+T34
+Screens of the three sea modes, in colour and in greyscale
+Boat, obstacles and crates can be told apart; contrast against the water at least 3:1.
+T35
+The game opened and closed 20 times
+Memory returns to where it was. The Ticker is stopped. No shader or image is left behind.
+14. Build order
+Chunk
+Scope
+Done when
+FL0
+Audit, read-only: how Sporing, Fjordfiske, the points ledger, levels, Premiehylla and Bergen-ligaen are built today in aerend-app and the backend; the app&apos;s Flutter version and renderer (§12.2); what of the order snapshot the app already receives.
+A short written report. No code changed.
+FL1
+Simulation core (engine version 2, with the vest meter and near misses) in Dart with golden runs; the same core on the server; course generator with the rhythm rules, crate arcs and landmarks, and its validator; game_courses.
+T10, T13, T19–T21, T23, T27.
+FL2
+The renderer as in §12.2 (painter, Ticker, fixed step, atlas batch, pools) with placeholder art and quality Low; input as in §12.3; the developer overlay in §12.4. The screens: start, play, pause, and the end of a run as in §4.6. The feedback table in §12.1. Local only.
+A run can be played from a debug entry; T24, T28, T30.
+FL3
+Sessions, tokens, the window rules, automatic pause, the delivery strip, entry points and the Fjordfiske swap.
+T1–T7, T16.
+FL4
+Run submission, replay verification, points at delivered, cancellation, offline. Needs PH1 of the points spec.
+T8, T9, T11, T12.
+FL5
+Ukens led, sjøkortet with full screen and crash markers, ghost boat, rival, ladder, losgrad, badges and cosmetics, level boats, rules page, locked rows.
+T14, T15, T22, T25, T26.
+FL6
+Panel module, awards with the 24-hour hold, statistics, holdout, sound.
+T18 and the panel views.
+FL7
+Final graphics as in §12.6: the atlas script, the water shader, the foam map, banks, objects with height, the three sea modes, the start screen on the Home scene. Quality levels and their policies (§12.5). Performance pass on the reference devices.
+T17, T29, T31–T35.
+15. Interface texts
+Place
+Bokmål
+English (ARB default)
+Entry
+Fjordløpet · mens du venter
+Fjordløpet · while you wait
+Entry
+3 seilaser igjen
+3 runs left
+Start
+Ukens led
+This week&apos;s course
+Start
+Sett seil
+Set sail
+Start
+Din beste denne uken · Ukens beste
+Your best this week · Best this week
+Play
+Bøye 1 · Bøye 2 · Bryggen
+Buoy 1 · Buoy 2 · The quay
+Pause
+Budet er ved døra
+Your courier is at the door
+Pause
+Fortsett om 3 · 2 · 1
+Resuming in 3 · 2 · 1
+End
+640 m · 38 m fra rekorden din
+640 m · 38 m from your best
+End
++6 poeng når ærendet er levert
++6 points when your order is delivered
+End
+Seil igjen · 2 igjen
+Sail again · 2 left
+End
+Neste seilas ved neste bestilling
+Your next run comes with your next order
+Closed
+Budet er snart fremme
+Your courier is almost there
+Bonus
+Ærendet er forsinket. Du får en ekstra seilas.
+Your order is late. You get an extra run.
+Play
+Redningsvesten tok støyten
+Your life vest took the hit
+Play
+Nære på · Ny rekord
+Close call · New best
+End
+Tømmerstokken etter fyret tok deg ved 311 m
+The log after the lighthouse got you at 311 m
+End
+Seiler 30 er 12 m foran deg
+Sailor 30 is 12 m ahead of you
+Chart
+Her gikk det galt
+This is where it went wrong
+Badges
+Kassejeger · Stålnerver · Bryggevant · Tørrskodd · Rekordjeger · Tre på rad
+Crate hunter · Nerves of steel · Quay regular · Dry-shod · Record hunter · Three in a row
+Rules
+Vilkår for Fjordløpet
+Fjordløpet rules
+16. Changes to other documents
+Document · place
+Change
+Customer App Agents spec v1.2
+Adds Fjordløpet as a customer surface; Fjordfiske is not offered while the game window is open.
+Order-ops v3 §5
+Order snapshot gains game { open, runs_left }; events in §10.3.
+Notification System v1.1
+New INSIGHT type game.new_course; delivery notifications take precedence over the game surface.
+Customer onboarding flow
+No step added. The game is discovered on the first tracking screen.
+Launch gate (Addendum v1.4 §11)
+Fjordløpet is in launch scope, built last, behind game.enabled (§2.1).
+Points, Levels & Premiehylla v1.0 §11
+Where it says Fjordløpet v1.1, read v1.3. The points and prizes are unchanged.
+Prototype «Ærend Kunde Bergen»
+The Claude Design master prompts «Fjordløpet – forbedringer» and «Fjordløpet – grafikk og ytelse» make the same changes in the prototype. After the second, the prototype is the visual reference for §12.6.
+17. For the record
+Nothing in this document waits for an answer. Three points are to be looked at after development; none of them changes what is built.
+Point
+How it is handled
+A game that needs a purchase to enter and gives prizes
+Built as a game of skill with no chance and no paid runs (G5). The product owner takes the question up with Lotteritilsynet when it comes. If rewards have to be paused, the two switches in §2.1 do it without a release.
+The rules text
+«Vilkår for Fjordløpet» (§6.3) ships with the game. Changing the text later is a content change, not a release.
+What the game costs
+A point costs Ærend 10 øre when it is redeemed for an Ærend-funded premie (Points, Levels & Premiehylla v1.0 §12). The vest makes runs longer, so more customers will reach Bøye 2 and Bryggen than under v1.1. The ceiling of 15 points per order holds whatever the distance.

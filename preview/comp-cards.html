@@ -1,0 +1,38 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="_card.css" />
+<style>
+body{background:var(--ae-lavender)}
+.rcard{width:230px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--ae-shadow-card)}
+.rcard .img{height:104px;background:linear-gradient(135deg,#f8aa7a,#d65a39);position:relative}
+.rcard .open{position:absolute;top:8px;left:8px;background:var(--ae-success);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px}
+.rcard .fav{position:absolute;top:8px;right:8px;width:26px;height:26px;background:rgba(255,255,255,0.92);border-radius:50%;display:grid;place-items:center;color:var(--ae-purple-600)}
+.rcard .info{padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.rcard .nm{font-size:14px;font-weight:700;color:var(--ae-midnight)}
+.rcard .loc{font-size:10.5px;color:var(--ae-gray-500)}
+.rcard .meta{display:flex;justify-content:space-between;align-items:center;padding-top:3px}
+.rcard .price{font-size:12px;font-weight:700;color:var(--ae-midnight)}
+.rcard .price .g{color:var(--ae-gray-300)}
+.rcard .time{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ae-purple-700);font-weight:600}
+.lrow{width:300px;background:#fff;border-radius:14px;padding:13px 15px;display:flex;align-items:center;gap:13px;box-shadow:var(--ae-shadow-card)}
+.lrow .ic{width:38px;height:38px;border-radius:10px;background:var(--ae-purple-100);color:var(--ae-purple-700);display:grid;place-items:center;flex-shrink:0}
+.lrow .body{flex:1}
+.lrow .t{font-size:14.5px;font-weight:700;color:var(--ae-midnight)}
+.lrow .s{font-size:12px;color:var(--ae-gray-500);margin-top:1px}
+.lrow .chev{color:var(--ae-gray-500)}
+</style>
+</head><body>
+<div class="row" style="align-items:flex-start;gap:18px">
+  <div class="rcard">
+    <div class="img"><span class="open">Open</span><span class="fav"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8.7c0-2-1.6-3.7-3.6-3.7-1.4 0-2.7.8-3.4 2-.7-1.2-2-2-3.4-2C8.6 5 7 6.7 7 8.7 7 13 14 17 14 17s7-4 7-8.3Z"/></svg></span></div>
+    <div class="info"><span class="nm">Sushi no Midori</span><span class="loc">MW8H+2V8, Bergen sentrum</span><div class="meta"><span class="price">$$$<span class="g">$$</span></span><span class="time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>20–40 min</span></div></div>
+  </div>
+  <div class="col" style="gap:10px">
+    <div class="lrow"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div class="body"><div class="t">Payment methods</div><div class="s">Vipps · 2 cards</div></div><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg></span></div>
+    <div class="lrow"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="body"><div class="t">Delivery address</div><div class="s">Bergen sentrum</div></div><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg></span></div>
+  </div>
+</div>
+<p class="note">White cards, soft shadow, no border. Product cards use warm photo gradients; list rows use a tinted purple icon tile + chevron.</p>
+</body></html>

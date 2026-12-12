@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#1E4F5C"></rect><g transform="translate(34,42) rotate(-5 26 18)"><circle cx="10" cy="16" r="9.5" fill="none" stroke="#F5F3EF" stroke-width="6.5"></circle><path d="M19.5 6.5 V25.5 M19.5 16 H38.5 M38.5 16 A9.5 9.5 0 1 0 35.3 23" fill="none" stroke="#F5F3EF" stroke-width="6.5" stroke-linecap="round"></path><path d="M-8 18 H-1 M-5 25 H0" stroke="#F26D3D" stroke-width="4" stroke-linecap="round"></path></g></svg></template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="./assistent-mock.js"></script>
+<style>
+html,body{margin:0;background:#F5F3EF;height:100%;}
+a{color:#1E4F5C;} a:hover{color:#B9441A;}
+button{font-family:inherit;}
+@keyframes regn{0%{transform:translate3d(0,-12vh,0);opacity:0;}8%{opacity:.55;}100%{transform:translate3d(-10px,112vh,0);opacity:0;}}
+@keyframes inn{0%{opacity:0;transform:translate3d(0,8px,0);}100%{opacity:1;transform:translate3d(0,0,0);}}
+@keyframes tlfInn{0%{opacity:0;transform:translate3d(0,14px,0);}100%{opacity:1;transform:translate3d(0,0,0);}}
+@keyframes prikk{0%,80%,100%{transform:translate3d(0,0,0);opacity:.35;}40%{transform:translate3d(0,-4px,0);opacity:1;}}
+@keyframes puls{0%{transform:scale(1);opacity:.7;}100%{transform:scale(2.2);opacity:0;}}
+@media (max-width:900px){
+  [data-rot]{scroll-snap-type:y proximity !important;}
+  [data-prikker],[data-tast]{display:none !important;}
+  [data-delt]{flex-direction:column !important;align-items:center !important;}
+  [data-chatboks]{height:62vh !important;width:100% !important;max-width:620px !important;}
+  [data-diagram]{display:flex !important;flex-direction:column !important;gap:12px !important;}
+  [data-linje]{display:none !important;}
+  [data-aapning]{flex-direction:column-reverse !important;align-items:flex-start !important;}
+  [data-merke-stor]{width:140px !important;}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important;}}
+</style>
+</helmet>
+<div data-rot="1" ref="{{ rotRef }}" tabIndex="0" style="position:relative;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;font-family:Inter,sans-serif;color:#23201D;background:#F5F3EF;outline:none;-webkit-font-smoothing:antialiased;">
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+  <defs>
+    <filter id="b-soft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+    <filter id="b-soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1"></feGaussianBlur></filter>
+    <linearGradient id="b-gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".22" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".26"></stop><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".1"></stop><stop offset=".4" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+    <linearGradient id="b-peel" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C9D0D4"></stop><stop offset=".14" stop-color="#F7F8F9"></stop><stop offset=".42" stop-color="#FFFFFF"></stop><stop offset=".72" stop-color="#E4E8EA"></stop><stop offset="1" stop-color="#AEB7BD"></stop></linearGradient>
+    <radialGradient id="b-peel-ao" cx=".9" cy=".9" r=".9"><stop offset="0" stop-color="#0F1F2B" stop-opacity=".18"></stop><stop offset=".45" stop-color="#0F1F2B" stop-opacity="0"></stop></radialGradient>
+    <linearGradient id="b-lim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D5DCE0" stop-opacity=".82"></stop><stop offset=".55" stop-color="#E9EEF0" stop-opacity=".7"></stop><stop offset="1" stop-color="#C3CBD0" stop-opacity=".78"></stop></linearGradient>
+    <mask id="b-mask" maskUnits="userSpaceOnUse" x="-30" y="-20" width="180" height="150"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path></mask>
+    <symbol id="merke" viewBox="-30 -14 172 138">
+      <g transform="rotate(-5 60 53)">
+        <g opacity=".22" filter="url(#b-soft)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#0F1F2B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5,6)"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#0F1F2B" stroke-width="8" stroke-linecap="round" transform="translate(1.5,6)"></path></g>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#0F1F2B" stroke-width="25.5" stroke-linecap="round" stroke-linejoin="round" opacity=".14" transform="translate(0,1.4)"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#0F1F2B" stroke-width="16.5" stroke-linecap="round" opacity=".14" transform="translate(0,1.4)"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#DFE5E8" stroke-width="22.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#DFE5E8" stroke-width="13.6" stroke-linecap="round"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="12.4" stroke-linecap="round"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#8FC2CF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75" transform="translate(-1.6,-2.2)"></path>
+        <rect x="-30" y="-20" width="180" height="150" fill="url(#b-gloss)" mask="url(#b-mask)"></rect>
+        <path d="M107.6 78 Q113.5 84.5 116 95 A12.5 12.5 0 0 0 107.6 78 Z" fill="url(#b-lim)"></path>
+        <g fill="#FFFFFF" opacity=".55"><circle cx="113.2" cy="84.6" r="1.1"></circle><circle cx="115.4" cy="89.8" r=".8"></circle><circle cx="111" cy="80.8" r=".7"></circle><circle cx="115.8" cy="93.2" r=".6"></circle></g>
+        <path d="M107.6 78 Q113.5 84.5 116 95" stroke="#0F1F2B" stroke-width="1.2" stroke-linecap="round" opacity=".18" filter="url(#b-soft2)"></path>
+        <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="#0F1F2B" opacity=".3" filter="url(#b-soft)" transform="translate(-2.5,4.5)"></path>
+        <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="url(#b-peel)"></path>
+        <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="url(#b-peel-ao)"></path>
+        <path d="M103.6 81.2 C106.5 86.5 110 90.5 114.6 93.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".7" filter="url(#b-soft2)"></path>
+      </g>
+    </symbol>
+    <symbol id="merke-flat" viewBox="-30 -14 172 138"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path></g></symbol>
+    <symbol id="b-gavler" viewBox="0 0 390 44" preserveAspectRatio="none"><path d="M0 44 V26 L10 18 L20 26 V44 M24 44 V22 L36 12 L48 22 V44 M52 44 V27 L61 20 L70 27 V44 M76 44 V21 L89 10 L102 21 V44 M106 44 V25 L116 17 L126 25 V44 M132 44 V22 L145 11 L158 22 V44 M162 44 V27 L172 19 L182 27 V44 M188 44 V23 L200 13 L212 23 V44 M216 44 V26 L226 18 L236 26 V44 M242 44 V21 L255 10 L268 21 V44 M272 44 V27 L282 20 L292 27 V44 M298 44 V23 L311 12 L324 23 V44 M328 44 V26 L338 18 L348 26 V44 M354 44 V22 L366 11 L378 22 V44 M382 44 V28 L390 22" fill="#1E4F5C" fill-opacity="0.72" stroke="#1E4F5C" stroke-opacity="0.72" stroke-width="1.5" stroke-linejoin="round"></path><g fill="#F2C14E" opacity="0.9"><rect x="33" y="28" width="4" height="5" rx="1"></rect><rect x="86" y="27" width="4" height="5" rx="1"></rect><rect x="142" y="29" width="4" height="5" rx="1"></rect><rect x="197" y="30" width="4" height="5" rx="1"></rect><rect x="252" y="28" width="4" height="5" rx="1"></rect><rect x="308" y="30" width="4" height="5" rx="1"></rect><rect x="363" y="29" width="4" height="5" rx="1"></rect></g></symbol>
+  </defs>
+</svg>
+
+<section data-sek="0" data-screen-label="01 Åpning" style="position:relative;min-height:100vh;scroll-snap-align:start;overflow:hidden;background:#2F5462;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;padding:clamp(24px,5vw,72px) clamp(20px,6vw,96px) 110px;">
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,#4F6271 0%,#76899A 32%,#9DACB7 54%,#5B7F8C 58%,#2F5462 100%);"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:44%;height:14%;background:linear-gradient(180deg,rgba(245,243,239,0),rgba(245,243,239,.26) 55%,rgba(245,243,239,0));"></div>
+  <svg aria-hidden="true" viewBox="0 0 390 44" preserveAspectRatio="none" style="position:absolute;left:0;top:calc(58% - 9vw);width:100%;height:9vw;opacity:.9;"><use href="#b-gavler"></use></svg>
+  <svg aria-hidden="true" viewBox="0 0 390 44" preserveAspectRatio="none" style="position:absolute;left:0;top:58%;width:100%;height:7vw;opacity:.2;transform:scaleY(-1);"><use href="#b-gavler"></use></svg>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:58%;bottom:0;background:linear-gradient(180deg,rgba(15,31,43,.12),rgba(15,31,43,.6));"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,31,43,.62) 0%,rgba(15,31,43,.42) 45%,rgba(15,31,43,.08) 75%,rgba(15,31,43,0) 100%),linear-gradient(0deg,rgba(15,31,43,.55) 0%,rgba(15,31,43,.2) 55%,rgba(15,31,43,0) 75%);"></div>
+  {{ regn }}
+  <div style="position:absolute;left:clamp(20px,6vw,96px);top:clamp(20px,4vw,40px);display:flex;align-items:center;gap:14px;">
+    <div style="display:flex;align-items:center;gap:2px;"><svg width="40" height="32" viewBox="0 0 172 138"><use href="#merke-flat"></use></svg><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.04em;color:#F5F3EF;margin-left:-6px;">rend</span></div>
+    <span style="font-size:12.5px;font-weight:700;color:#F5F3EF;border:1px solid rgba(245,243,239,.5);border-radius:999px;padding:4px 11px;">Konseptdemo</span>
+  </div>
+  <div data-tast="1" style="position:absolute;right:clamp(20px,6vw,96px);top:clamp(24px,4vw,44px);font-size:13px;font-weight:600;color:#F5F3EF;display:flex;align-items:center;gap:8px;"><span style="border:1px solid rgba(245,243,239,.5);border-radius:6px;padding:1px 7px;font-size:12px;">↓</span>Piltaster eller rull for å gå videre</div>
+  <div data-aapning="1" style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,4vw,64px);max-width:1500px;">
+    <div style="max-width:900px;">
+      <h1 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(38px,5.6vw,86px);line-height:.98;letter-spacing:-0.035em;color:#F5F3EF;margin:0;text-wrap:balance;">Alt du trenger, ett ærend. Også når du spør en assistent.</h1>
+      <p style="font-size:clamp(16px,1.45vw,21px);line-height:1.45;color:#F5F3EF;max-width:760px;margin:22px 0 0;font-weight:500;text-wrap:pretty;">Ærend bygger laget som gjør at du kan bestille fra Bergens butikker og restauranter rett fra assistenten din, med samme pris, samme tid og samme sannhet som i appen.</p>
+    </div>
+    <svg data-merke-stor="1" viewBox="0 0 172 138" style="overflow:visible;flex:none;width:clamp(150px,21vw,330px);height:auto;"><use href="#merke"></use></svg>
+  </div>
+</section>
+
+<section data-sek="1" data-screen-label="02 Hvorfor nå" style="position:relative;min-height:100vh;scroll-snap-align:start;background:#F5F3EF;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:clamp(24px,5vw,72px) clamp(20px,6vw,96px) 96px;">
+  <div style="max-width:1240px;width:100%;margin:0 auto;">
+    <div style="font-size:13px;font-weight:700;color:#6E6862;letter-spacing:.02em;">02 · Hvorfor nå</div>
+    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(30px,4vw,58px);line-height:1;letter-spacing:-0.035em;margin:10px 0 0;max-width:800px;text-wrap:balance;">Tre ting som er sanne i dag.</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:clamp(24px,3.5vw,48px);">
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <span style="font-size:12px;font-weight:800;color:#8C847C;">1</span>
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(20px,1.7vw,26px);line-height:1.1;letter-spacing:-0.025em;margin:0;text-wrap:balance;">Bestilling flytter inn i assistentene.</h3>
+        <p style="font-size:15.5px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Assistenter blir stedet folk finner, velger og kjøper. Butikken må kunne svare der, med riktig pris og riktig tid.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <span style="font-size:12px;font-weight:800;color:#8C847C;">2</span>
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(20px,1.7vw,26px);line-height:1.1;letter-spacing:-0.025em;margin:0;text-wrap:balance;">Kasse i chatten er fortsatt umodent.</h3>
+        <p style="font-size:15.5px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Programmene finnes bare i USA, og det største ble trukket tilbake i år. Derfor bygger Ærend et fundament som ikke avhenger av noen av dem.</p>
+        <p style="font-size:12.5px;line-height:1.5;color:#8C847C;margin:auto 0 0;font-weight:500;">Instant Checkout i ChatGPT ble lansert i september 2025 og avviklet i mars 2026.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <span style="font-size:12px;font-weight:800;color:#8C847C;">3</span>
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(20px,1.7vw,26px);line-height:1.1;letter-spacing:-0.025em;margin:0;text-wrap:balance;">Ingen i Norden har dette.</h3>
+        <p style="font-size:15.5px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Vinduet for å være først lokalt er åpent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-sek="2" data-screen-label="03 Prøv det" style="position:relative;min-height:100vh;scroll-snap-align:start;background:#ECE9E2;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:clamp(20px,3vw,44px) clamp(16px,5vw,80px) 76px;">
+  <div style="max-width:1240px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#6E6862;letter-spacing:.02em;">03 · Prøv det</div>
+        <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,46px);line-height:1;letter-spacing:-0.035em;margin:8px 0 0;">Fra én setning til sporing.</h2>
+        <p style="font-size:14px;color:#57534B;margin:8px 0 0;font-weight:500;">Spilles av i rolig tempo. Du kan også klikke deg gjennom steg for steg, eller bruke piltastene.</p>
+      </div>
+      <div role="tablist" style="display:flex;gap:4px;flex-wrap:wrap;background:rgba(35,32,29,.07);padding:4px;border-radius:999px;">
+        <sc-for list="{{ faner }}" as="f" hint-placeholder-count="4">
+          <sc-if value="{{ f.aktiv }}" hint-placeholder-val="{{ false }}"><button role="tab" onClick="{{ f.velg }}" style="border:0;cursor:pointer;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;background:#1E4F5C;color:#F5F3EF;box-shadow:0 6px 14px -8px rgba(30,79,92,.7);">{{ f.navn }}</button></sc-if>
+          <sc-if value="{{ f.passiv }}" hint-placeholder-val="{{ true }}"><button role="tab" onClick="{{ f.velg }}" style="border:0;cursor:pointer;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;background:transparent;color:#23201D;" style-hover="background:rgba(255,255,255,.7);">{{ f.navn }}</button></sc-if>
+        </sc-for>
+      </div>
+    </div>
+
+    <div data-delt="1" style="display:flex;gap:clamp(16px,2.5vw,40px);align-items:stretch;justify-content:center;">
+      <div data-chatboks="1" style="flex:1 1 440px;max-width:640px;min-width:0;height:{{ tlfH }};background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 44px -34px rgba(35,32,29,.35);">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(35,32,29,.08);">
+          <span style="width:9px;height:9px;border-radius:50%;background:#8C847C;"></span>
+          <span style="font-weight:700;font-size:14px;">Assistent</span>
+          <span style="color:#8C847C;font-size:13.5px;font-weight:500;">· simulering</span>
+          <span style="margin-left:auto;font-size:12.5px;color:#8C847C;font-weight:600;font-variant-numeric:tabular-nums;">Steg {{ stegTekst }}</span>
+        </div>
+        <div data-chat="1" ref="{{ chatRef }}" style="flex:1;overflow-y:auto;padding:18px 18px 10px;display:flex;flex-direction:column;gap:14px;min-height:0;">
+          <sc-for list="{{ meldinger }}" as="m" hint-placeholder-count="0">
+            <sc-if value="{{ m.erBruker }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-end;max-width:80%;background:#2B2B2B;color:#FFFFFF;border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:14.5px;line-height:1.45;font-weight:500;animation:inn .32s ease-out both;">{{ m.tekst }}</div></sc-if>
+            <sc-if value="{{ m.erAktivitet }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:#6E6862;padding-left:36px;font-weight:500;animation:inn .32s ease-out both;"><svg width="14" height="14" viewBox="0 0 24 24" style="flex:none;margin-top:2px;color:#3A7D8C;"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M7.5 12.5l3 3L16.5 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ m.tekst }} <span style="color:#23201D;font-weight:700;">· {{ m.resultat }}</span></span></div></sc-if>
+            <sc-if value="{{ m.erTid }}" hint-placeholder-val="{{ false }}"><div style="align-self:center;font-size:12px;font-weight:600;color:#6E6862;padding:4px 12px;border-radius:999px;background:rgba(35,32,29,.06);animation:inn .32s ease-out both;font-variant-numeric:tabular-nums;">{{ m.tekst }} · {{ m.klokke }}</div></sc-if>
+            <sc-if value="{{ m.erAssistent }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:10px;align-items:flex-start;animation:inn .32s ease-out both;">
+                <div style="flex:none;width:26px;height:26px;border-radius:50%;background:#E6E3DC;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#57534B;">A</div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:14.5px;line-height:1.5;color:#23201D;font-weight:500;text-wrap:pretty;">{{ m.tekst }}</div>
+                  <sc-if value="{{ m.visButikker }}" hint-placeholder-val="{{ false }}">
+                    <div style="border:1px solid rgba(35,32,29,.12);border-radius:14px;overflow:hidden;">
+                      <sc-for list="{{ m.butikkListe }}" as="b" hint-placeholder-count="3">
+                        <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid rgba(35,32,29,.08);">
+                          <span style="flex:none;width:22px;height:22px;border-radius:50%;background:#F1F0ED;font-size:11.5px;font-weight:700;color:#57534B;display:flex;align-items:center;justify-content:center;">{{ b.nr }}</span>
+                          <div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:700;">{{ b.navn }} <span style="color:#8C847C;font-weight:500;">· {{ b.sted }}</span></div><div style="font-size:12.5px;color:#57534B;margin-top:2px;font-weight:500;">{{ b.vare }} · {{ b.prisTekst }} · {{ b.leveringTekst }}</div></div>
+                          <span style="flex:none;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#1E4F5C;">{{ b.vindu }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ m.visKurv }}" hint-placeholder-val="{{ false }}">
+                    <div style="border:1px solid rgba(35,32,29,.12);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;">
+                      <div style="display:flex;justify-content:space-between;gap:10px;font-weight:700;"><span>{{ m.k.butikkNavn }} <span style="color:#8C847C;font-weight:500;">· {{ m.k.sted }}</span></span><span style="font-variant-numeric:tabular-nums;color:#1E4F5C;">{{ m.k.vindu }}</span></div>
+                      <sc-for list="{{ m.k.linjer }}" as="l" hint-placeholder-count="1"><div style="display:flex;justify-content:space-between;gap:10px;color:#23201D;font-weight:500;"><span>{{ l.antall }} × {{ l.navn }}</span><span style="font-variant-numeric:tabular-nums;">{{ l.sumTekst }}</span></div></sc-for>
+                      <div style="display:flex;justify-content:space-between;gap:10px;color:#57534B;font-weight:500;"><span>Levering</span><span style="font-variant-numeric:tabular-nums;">{{ m.k.leveringTekst }}</span></div>
+                      <div style="display:flex;justify-content:space-between;gap:10px;color:#57534B;font-weight:500;"><span>Til</span><span>{{ m.k.adresse }}</span></div>
+                      <div style="display:flex;justify-content:space-between;gap:10px;font-weight:800;border-top:1px solid rgba(35,32,29,.1);padding-top:8px;margin-top:2px;"><span>Total</span><span style="font-variant-numeric:tabular-nums;">{{ m.k.totalTekst }}</span></div>
+                      <div style="font-size:12px;color:#8C847C;font-weight:600;">Tilbudet gjelder til {{ m.k.gyldigTil }}</div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ m.visOppdatert }}" hint-placeholder-val="{{ false }}">
+                    <div style="border:1px solid rgba(35,32,29,.12);border-radius:14px;overflow:hidden;font-size:13px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 14px;background:#F7F6F3;font-size:12px;font-weight:700;color:#8C847C;"><span></span><span>Tilbud {{ m.op.forrigeTid }}</span><span>Nytt {{ m.op.tid }}</span></div>
+                      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:9px 14px;border-top:1px solid rgba(35,32,29,.08);font-weight:500;"><span style="color:#57534B;">Levering</span><span style="color:#8C847C;text-decoration:line-through;font-variant-numeric:tabular-nums;">{{ m.op.forrigeVindu }}</span><span style="font-weight:700;font-variant-numeric:tabular-nums;">{{ m.op.nyVindu }}</span></div>
+                      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:9px 14px;border-top:1px solid rgba(35,32,29,.08);font-weight:500;"><span style="color:#57534B;">Frakt</span><span style="color:#8C847C;text-decoration:line-through;font-variant-numeric:tabular-nums;">{{ m.op.forrigeLevTekst }}</span><span style="font-weight:700;font-variant-numeric:tabular-nums;">{{ m.op.nyLevTekst }}</span></div>
+                      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:9px 14px;border-top:1px solid rgba(35,32,29,.08);font-weight:500;"><span style="color:#57534B;">Total</span><span style="color:#8C847C;text-decoration:line-through;font-variant-numeric:tabular-nums;">{{ m.op.forrigeTotalTekst }}</span><span style="font-weight:800;font-variant-numeric:tabular-nums;">{{ m.op.nyTotalTekst }}</span></div>
+                      <div style="padding:9px 14px;border-top:1px solid rgba(35,32,29,.08);font-size:12px;font-weight:700;color:#1E4F5C;">Aldri stille omprising.</div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ m.visKnapp }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hopp }}" style="align-self:flex-start;border:0;cursor:pointer;border-radius:12px;padding:10px 16px;background:#1E4F5C;color:#F5F3EF;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px;" style-hover="background:#173E48;">{{ m.knapp }}<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-if>
+                </div>
+              </div>
+            </sc-if>
+          </sc-for>
+          <sc-if value="{{ skriver }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:10px;align-items:center;animation:inn .25s ease-out both;">
+              <div style="flex:none;width:26px;height:26px;border-radius:50%;background:#E6E3DC;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#57534B;">A</div>
+              {{ prikker }}
+            </div>
+          </sc-if>
+          <sc-if value="{{ tom }}" hint-placeholder-val="{{ false }}"><div style="margin:auto;text-align:center;font-size:13.5px;color:#8C847C;font-weight:500;max-width:300px;line-height:1.5;">Trykk på spill av, eller gå steg for steg.</div></sc-if>
+        </div>
+        <div style="padding:10px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid rgba(35,32,29,.08);">
+          <div style="flex:1;border-radius:999px;background:#F1F0ED;padding:9px 14px;font-size:13.5px;color:#8C847C;font-weight:500;">Skriv en melding …</div>
+          <span style="width:34px;height:34px;border-radius:50%;background:#F1F0ED;display:flex;align-items:center;justify-content:center;color:#8C847C;"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 14px 12px;background:#FAFAF8;border-top:1px solid rgba(35,32,29,.08);">
+          <button onClick="{{ forrige }}" aria-label="Forrige steg" style="width:36px;height:36px;border:1px solid rgba(35,32,29,.14);border-radius:50%;background:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#23201D;" style-hover="background:#F1F0ED;"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <sc-if value="{{ spiller }}" hint-placeholder-val="{{ true }}"><button onClick="{{ spill }}" aria-label="Pause" style="height:36px;padding:0 14px 0 12px;border:0;border-radius:999px;background:#23201D;color:#F5F3EF;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>Pause</button></sc-if>
+          <sc-if value="{{ pauset }}" hint-placeholder-val="{{ false }}"><button onClick="{{ spill }}" aria-label="Spill av" style="height:36px;padding:0 14px 0 12px;border:0;border-radius:999px;background:#23201D;color:#F5F3EF;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>Spill av</button></sc-if>
+          <button onClick="{{ neste }}" aria-label="Neste steg" style="width:36px;height:36px;border:1px solid rgba(35,32,29,.14);border-radius:50%;background:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#23201D;" style-hover="background:#F1F0ED;"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <div style="flex:1;height:4px;border-radius:2px;background:rgba(35,32,29,.1);overflow:hidden;margin-left:6px;"><div style="height:100%;background:#1E4F5C;border-radius:2px;transition:width .4s ease;width:{{ fremdrift }};"></div></div>
+          <button onClick="{{ omstart }}" style="border:0;background:transparent;cursor:pointer;font-size:12.5px;font-weight:700;color:#57534B;padding:6px 8px;border-radius:8px;" style-hover="background:#F1F0ED;">Start på nytt</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;flex:none;">
+        <div data-tlfboks="1" style="position:relative;width:{{ tlfB }};height:{{ tlfH }};flex:none;">
+        <div style="position:absolute;left:0;top:0;width:320px;height:660px;transform:scale({{ tlfS }});transform-origin:0 0;border-radius:46px;background:#0F1F2B;box-shadow:0 30px 60px -30px rgba(15,31,43,.75),inset 0 0 0 2px #2A3C48;">
+          <div style="position:absolute;inset:10px;border-radius:38px;overflow:hidden;background:#E2DFD8;font-family:'Plus Jakarta Sans',sans-serif;color:#1B2B33;">
+            <div style="position:absolute;left:50%;top:10px;transform:translateX(-50%);width:92px;height:26px;border-radius:14px;background:#0F1F2B;z-index:7;"></div>
+            <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;z-index:6;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:{{ statusFarge }};">
+              <span>{{ klokke }}</span>
+              <span style="display:flex;align-items:center;gap:5px;"><span style="display:flex;align-items:flex-end;gap:1.5px;"><span style="width:3px;height:5px;border-radius:1px;background:currentColor;"></span><span style="width:3px;height:7px;border-radius:1px;background:currentColor;"></span><span style="width:3px;height:9px;border-radius:1px;background:currentColor;"></span><span style="width:3px;height:11px;border-radius:1px;background:currentColor;"></span></span><span style="width:22px;height:11px;border:1.5px solid currentColor;border-radius:4px;padding:1.5px;box-sizing:border-box;display:flex;"><span style="flex:1;background:currentColor;border-radius:1.5px;"></span></span></span>
+            </div>
+
+            <sc-if value="{{ tlfHjem }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;animation:tlfInn .4s ease-out both;">
+                <div style="position:relative;height:42%;background:linear-gradient(180deg,#56697A 0%,#7E93A3 40%,#9FB2BD 64%,#456E7C 68%,#2F5462 100%);overflow:hidden;flex:none;">
+                  <svg aria-hidden="true" viewBox="0 0 390 44" preserveAspectRatio="none" style="position:absolute;left:0;top:calc(68% - 36px);width:100%;height:36px;opacity:.9;"><use href="#b-gavler"></use></svg>
+                  <div style="position:absolute;left:0;right:0;top:68%;bottom:0;background:linear-gradient(180deg,rgba(15,31,43,.1),rgba(15,31,43,.5));"></div>
+                  <div style="position:absolute;left:18px;top:62px;right:18px;">
+                    <div style="font-size:12px;color:#DCE9EC;font-weight:600;">God ettermiddag</div>
+                    <div style="font-size:24px;font-weight:800;color:#F5F3EF;letter-spacing:-0.02em;line-height:1.1;">Hei, {{ brukerNavn }}</div>
+                    <div style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 10px;border-radius:999px;background:rgba(15,31,43,.35);backdrop-filter:blur(8px);color:#F5F3EF;font-size:11.5px;font-weight:700;"><span style="width:6px;height:6px;border-radius:50%;background:#5CE0B8;"></span>{{ adresse }} · {{ bydel }}</div>
+                  </div>
+                  <div style="position:absolute;left:16px;right:16px;bottom:-22px;height:44px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px;padding:0 16px;font-size:13px;color:#6E6862;font-weight:600;box-shadow:0 10px 24px -14px rgba(15,31,43,.6);"><svg width="15" height="15" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>Hva trenger du i dag?</div>
+                </div>
+                <div style="flex:1;padding:36px 16px 0;display:flex;flex-direction:column;gap:10px;min-height:0;">
+                  <div style="font-size:13px;font-weight:800;">Kategorier</div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                    <div style="background:#FFFFFF;border-radius:14px;padding:12px 10px;font-size:12px;font-weight:700;text-align:center;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">Restaurant</div>
+                    <div style="background:#FFFFFF;border-radius:14px;padding:12px 10px;font-size:12px;font-weight:700;text-align:center;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">Dagligvare</div>
+                    <div style="background:#FFFFFF;border-radius:14px;padding:12px 10px;font-size:12px;font-weight:700;text-align:center;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">Blomster</div>
+                    <div style="background:#FFFFFF;border-radius:14px;padding:12px 10px;font-size:12px;font-weight:700;text-align:center;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">Apotek</div>
+                    <div style="background:#FFFFFF;border-radius:14px;padding:12px 10px;font-size:12px;font-weight:700;text-align:center;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">Torget</div>
+                    <div style="background:#FFFFFF;border-radius:14px;padding:12px 10px;font-size:12px;font-weight:700;text-align:center;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">Mer</div>
+                  </div>
+                  <div style="margin-top:4px;border-radius:18px;background:#1E4F5C;padding:14px 16px;display:flex;align-items:center;gap:12px;color:#F5F3EF;"><img src="assets/aegil-s/front.png" alt="" style="width:46px;height:46px;object-fit:contain;flex:none;"><div><div style="font-size:13.5px;font-weight:800;">Ærend AI</div><div style="font-size:12px;color:#DCE9EC;font-weight:600;margin-top:2px;">Spør Ægil, så ordner han resten.</div></div></div>
+                </div>
+                <div style="flex:none;height:60px;margin:0 10px 12px;border-radius:22px;background:rgba(30,79,92,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-around;color:rgba(245,243,239,.72);font-size:10.5px;font-weight:700;box-shadow:0 14px 28px -18px rgba(15,31,43,.8);"><span style="color:#5CE0B8;">Hjem</span><span>Utforsk</span><span>Bestillinger</span><span>Kurv</span><span>Meg</span></div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ tlfBekreft }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;animation:tlfInn .4s ease-out both;">
+                <div style="padding:54px 16px 8px;display:flex;align-items:center;gap:10px;flex:none;">
+                  <span style="width:32px;height:32px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="#1B2B33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                  <span style="font-size:17px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;">Bekreft bestilling</span>
+                </div>
+                <div style="flex:1;overflow:hidden;padding:4px 14px 0;display:flex;flex-direction:column;gap:10px;min-height:0;">
+                  <div style="display:flex;align-items:center;gap:8px;"><span style="display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font-size:11px;font-weight:700;white-space:nowrap;"><span style="width:6px;height:6px;border-radius:50%;background:#5CE0B8;"></span>Fra assistent</span><span style="font-size:11px;font-weight:600;color:#57534B;white-space:nowrap;">Gyldig til {{ tlfGyldig }}</span></div>
+                  <sc-if value="{{ tlfOppdatert }}" hint-placeholder-val="{{ false }}"><div style="border-radius:14px;background:#FFFFFF;border:1.5px solid #5CE0B8;padding:10px 12px;font-size:12px;line-height:1.45;font-weight:600;color:#1B2B33;">Tilbudet ble oppdatert {{ tlfOpTid }}. Levering {{ tlfOpForrigeLev }} → {{ tlfLeveringTekst }}, nytt vindu {{ tlfVindu }}.</div></sc-if>
+                  <div style="border-radius:16px;background:#FFFFFF;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);"><div><div style="font-size:14px;font-weight:800;">{{ tlfButikk }}</div><div style="font-size:12px;color:#57534B;font-weight:600;margin-top:2px;">{{ tlfSted }}</div></div><div style="text-align:right;"><div style="font-size:11px;color:#57534B;font-weight:600;">Levering</div><div style="font-size:14px;font-weight:800;color:#1E4F5C;font-variant-numeric:tabular-nums;">{{ tlfVindu }}</div></div></div>
+                  <div style="border-radius:16px;background:#FFFFFF;padding:12px 14px;display:flex;flex-direction:column;gap:7px;font-size:13px;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">
+                    <sc-for list="{{ tlfLinjer }}" as="l" hint-placeholder-count="1"><div style="display:flex;justify-content:space-between;gap:10px;font-weight:600;"><span>{{ l.antall }} × {{ l.navn }}</span><span style="font-variant-numeric:tabular-nums;">{{ l.sumTekst }}</span></div></sc-for>
+                    <div style="display:flex;justify-content:space-between;gap:10px;font-weight:600;color:#57534B;"><span>Levering</span><span style="font-variant-numeric:tabular-nums;">{{ tlfLeveringTekst }}</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px;border-top:1px solid rgba(27,43,51,.1);padding-top:8px;"><span>Total</span><span style="font-variant-numeric:tabular-nums;">{{ tlfTotalTekst }}</span></div>
+                  </div>
+                  <div style="border-radius:16px;background:#FFFFFF;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;font-weight:600;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">
+                    <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#57534B;">Leveres til</span><span>{{ tlfAdresse }}</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#57534B;">Betaling</span><span>{{ betaling }}</span></div>
+                  </div>
+                </div>
+                <div style="padding:10px 14px 26px;flex:none;">
+                  <button onClick="{{ hopp }}" style="width:100%;height:52px;border:0;border-radius:16px;background:linear-gradient(180deg,#F26D3D,#E95C2C);box-shadow:0 4px 0 #B9441A,0 12px 22px -12px rgba(233,92,44,.7);color:#FFFFFF;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:-0.01em;" style-active="transform:translateY(2px);box-shadow:0 2px 0 #B9441A;">Bekreft og betal {{ tlfTotalTekst }}</button>
+                  <div style="text-align:center;font-size:11px;color:#57534B;margin-top:9px;font-weight:600;line-height:1.4;">Du bekrefter her. Assistenten kan ikke bestille for deg.</div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ tlfOrdre }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 22px 40px;text-align:center;gap:12px;animation:tlfInn .4s ease-out both;">
+                <div style="width:76px;height:76px;border-radius:50%;background:#5CE0B8;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 30px -16px rgba(92,224,184,.9);"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0F2A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+                <div style="font-size:24px;font-weight:800;letter-spacing:-0.02em;">Bestilt</div>
+                <div style="font-size:13px;color:#57534B;font-weight:600;margin-top:-6px;">Ordre {{ tlfOrdreNr }}</div>
+                <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font-size:11.5px;font-weight:700;"><span style="width:6px;height:6px;border-radius:50%;background:#5CE0B8;"></span>Bestilt via assistent</span>
+                <div style="width:100%;border-radius:16px;background:#FFFFFF;padding:12px 14px;display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;text-align:left;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);margin-top:8px;">
+                  <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#57534B;">Fra</span><span>{{ tlfButikk }}</span></div>
+                  <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#57534B;">Levering</span><span style="font-variant-numeric:tabular-nums;">{{ tlfVindu }}</span></div>
+                  <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#57534B;">Betalt</span><span style="font-variant-numeric:tabular-nums;">{{ tlfTotalTekst }} · {{ betaling }}</span></div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ tlfSporing }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;animation:tlfInn .4s ease-out both;">
+                <div style="position:relative;height:46%;background:linear-gradient(180deg,#245A68 0%,#1E4F5C 55%,#143641 100%);overflow:hidden;flex:none;">
+                  <svg aria-hidden="true" viewBox="0 0 390 44" preserveAspectRatio="none" style="position:absolute;left:0;top:calc(62% - 40px);width:100%;height:40px;opacity:.45;"><use href="#b-gavler"></use></svg>
+                  <div style="position:absolute;left:0;right:0;top:62%;bottom:0;background:linear-gradient(180deg,#143641,#0F2A33);"></div>
+                  <img src="assets/aegil-s/bike.png" alt="Ægil på sykkel" style="position:absolute;right:14px;bottom:54px;width:128px;height:128px;object-fit:contain;">
+                  <div style="position:absolute;left:18px;top:60px;color:#F5F3EF;"><div style="font-size:12px;font-weight:700;color:#9FB6C2;">Sporing</div><div style="font-size:19px;font-weight:800;letter-spacing:-0.02em;">{{ tlfButikk }}</div></div>
+                  <div style="position:absolute;left:14px;right:14px;bottom:12px;height:40px;border-radius:14px;background:rgba(15,31,43,.62);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#F5F3EF;font-size:12.5px;font-weight:700;"><span style="display:flex;align-items:center;gap:8px;"><span style="position:relative;width:8px;height:8px;border-radius:50%;background:#5CE0B8;">{{ pulsRing }}</span>Tilberedes</span><span style="font-variant-numeric:tabular-nums;">{{ tlfVindu }}</span></div>
+                </div>
+                <div style="flex:1;padding:14px 14px 0;display:flex;flex-direction:column;gap:10px;min-height:0;">
+                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#FFFFFF;border-radius:16px;padding:12px 8px;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);">
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#1B2B33;"><span style="width:22px;height:22px;border-radius:50%;background:#5CE0B8;display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0F2A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Bekreftet</div>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#1B2B33;"><span style="width:22px;height:22px;border-radius:50%;background:#1E4F5C;box-shadow:0 0 0 4px rgba(30,79,92,.18);"></span>Tilberedes</div>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#8C847C;"><span style="width:22px;height:22px;border-radius:50%;border:2px solid rgba(27,43,51,.2);box-sizing:border-box;"></span>På vei</div>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#8C847C;"><span style="width:22px;height:22px;border-radius:50%;border:2px solid rgba(27,43,51,.2);box-sizing:border-box;"></span>Levert</div>
+                  </div>
+                  <div style="border-radius:16px;background:#FFFFFF;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:600;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);"><div><div style="font-size:13px;font-weight:800;">Ordre {{ tlfOrdreNr }}</div><div style="color:#57534B;margin-top:2px;">{{ tlfAdresse }}</div></div><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#1E4F5C;color:#F5F3EF;font-size:11px;font-weight:700;"><span style="width:6px;height:6px;border-radius:50%;background:#5CE0B8;"></span>Via assistent</span></div>
+                </div>
+                <div style="flex:none;height:60px;margin:0 10px 12px;border-radius:22px;background:rgba(30,79,92,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-around;color:rgba(245,243,239,.72);font-size:10.5px;font-weight:700;box-shadow:0 14px 28px -18px rgba(15,31,43,.8);"><span>Hjem</span><span>Utforsk</span><span style="color:#5CE0B8;">Bestillinger</span><span>Kurv</span><span>Meg</span></div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ tlfVenteliste }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 22px 40px;text-align:center;gap:12px;animation:tlfInn .4s ease-out both;">
+                <img src="assets/aegil-s/findplace.png" alt="Ægil ser etter stedet" style="width:150px;height:150px;object-fit:contain;">
+                <div style="font-size:21px;font-weight:800;line-height:1.12;letter-spacing:-0.02em;text-wrap:balance;">{{ tlfSted }} er utenfor dekning ennå</div>
+                <div style="font-size:13px;color:#57534B;line-height:1.45;font-weight:600;">Vi leverer i {{ dekningTekst }}.</div>
+                <div style="width:100%;border-radius:16px;background:#FFFFFF;padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:0 8px 18px -14px rgba(15,31,43,.5);margin-top:6px;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#5CE0B8;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0F2A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><div style="font-size:13.5px;font-weight:800;">Du står på ventelisten for {{ tlfOmraade }}</div><div style="font-size:12px;color:#57534B;font-weight:600;margin-top:2px;">Ingen bestilling er lagt inn.</div></div></div>
+              </div>
+            </sc-if>
+
+            <div style="position:absolute;left:50%;bottom:6px;width:116px;height:4px;border-radius:2px;background:rgba(27,43,51,.45);transform:translateX(-50%);z-index:6;"></div>
+          </div>
+        </div>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:#6E6862;">Ærend Kunde Bergen</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:4px;">
+      <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#23201D;font-weight:500;"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:#1E4F5C;color:#F5F3EF;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;">1</span><span>Ingen ordre uten at du bekrefter et oppsummert tilbud i appen.</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#23201D;font-weight:500;"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:#1E4F5C;color:#F5F3EF;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;">2</span><span>Pris og tid er sanne i sanntid, med utløpstid på hvert tilbud.</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#23201D;font-weight:500;"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:#1E4F5C;color:#F5F3EF;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;">3</span><span>Hver ordre er merket med kilde: app, assistent eller Siri.</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-sek="3" data-screen-label="04 Slik henger det sammen" style="position:relative;min-height:100vh;scroll-snap-align:start;background:#F5F3EF;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:clamp(24px,4vw,56px) clamp(20px,6vw,96px) 84px;">
+  <div style="max-width:1100px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3vw,40px);">
+    <div>
+      <div style="font-size:13px;font-weight:700;color:#6E6862;letter-spacing:.02em;">04 · Slik henger det sammen</div>
+      <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(28px,min(4vw,6.5vh),58px);line-height:1;letter-spacing:-0.035em;margin:10px 0 0;max-width:900px;text-wrap:balance;">Vi bygger kjernen én gang. Alt annet er innganger.</h2>
+    </div>
+    <div data-diagram="1" style="display:grid;grid-template-columns:minmax(150px,1fr) 56px minmax(280px,1.5fr) 56px minmax(150px,1fr);grid-template-rows:auto clamp(20px,3.5vh,48px) auto clamp(20px,3.5vh,48px) auto;align-items:center;justify-items:center;">
+      <div style="grid-column:3;grid-row:1;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);border-radius:18px;padding:14px 20px;text-align:center;width:100%;box-sizing:border-box;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.02em;">Assistenter</div><div style="font-size:13px;color:#6E6862;font-weight:500;margin-top:2px;">Claude, ChatGPT, Gemini</div></div>
+      <div data-linje="1" style="grid-column:3;grid-row:2;width:2px;height:100%;background:rgba(30,79,92,.35);"></div>
+      <div style="grid-column:1;grid-row:3;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);border-radius:18px;padding:14px 20px;text-align:center;width:100%;box-sizing:border-box;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.02em;">Ærend-appen</div><div style="font-size:13px;color:#6E6862;font-weight:500;margin-top:2px;">iOS og Android</div></div>
+      <div data-linje="1" style="grid-column:2;grid-row:3;height:2px;width:100%;background:rgba(30,79,92,.35);"></div>
+      <div style="grid-column:3;grid-row:3;background:#1E4F5C;border-radius:24px;padding:22px 24px;width:100%;box-sizing:border-box;text-align:center;box-shadow:0 30px 50px -34px rgba(15,31,43,.7);">
+        <div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(20px,1.8vw,26px);letter-spacing:-0.025em;color:#F5F3EF;">Ærends handelslag</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;">
+          <span style="padding:6px 11px;border-radius:999px;background:rgba(245,243,239,.14);color:#F5F3EF;font-size:12.5px;font-weight:700;">Butikker</span>
+          <span style="padding:6px 11px;border-radius:999px;background:rgba(245,243,239,.14);color:#F5F3EF;font-size:12.5px;font-weight:700;">Dekning</span>
+          <span style="padding:6px 11px;border-radius:999px;background:rgba(245,243,239,.14);color:#F5F3EF;font-size:12.5px;font-weight:700;">Kurv</span>
+          <span style="padding:6px 11px;border-radius:999px;background:rgba(245,243,239,.14);color:#F5F3EF;font-size:12.5px;font-weight:700;">Bestilling</span>
+          <span style="padding:6px 11px;border-radius:999px;background:rgba(245,243,239,.14);color:#F5F3EF;font-size:12.5px;font-weight:700;">Sporing</span>
+        </div>
+      </div>
+      <div data-linje="1" style="grid-column:4;grid-row:3;height:2px;width:100%;background:rgba(30,79,92,.35);"></div>
+      <div style="grid-column:5;grid-row:3;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);border-radius:18px;padding:14px 20px;text-align:center;width:100%;box-sizing:border-box;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.02em;">Siri og Android</div><div style="font-size:13px;color:#6E6862;font-weight:500;margin-top:2px;">Snarveier og handlinger</div></div>
+      <div data-linje="1" style="grid-column:3;grid-row:4;width:2px;height:100%;background:rgba(30,79,92,.35);"></div>
+      <div style="grid-column:3;grid-row:5;background:#FFFFFF;border:1px dashed rgba(35,32,29,.3);border-radius:18px;padding:14px 20px;text-align:center;width:100%;box-sizing:border-box;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.02em;">Fremtidige kasse-protokoller</div><div style="font-size:13px;color:#6E6862;font-weight:500;margin-top:2px;">Kobles på når de åpner i Norge</div></div>
+    </div>
+    <p style="font-size:clamp(15px,1.3vw,18px);line-height:1.5;color:#57534B;margin:0;font-weight:500;max-width:760px;text-wrap:pretty;">Samme butikker, samme dekning og samme kurv, uansett hvor du spør. Når én inngang endrer seg, står kjernen.</p>
+  </div>
+</section>
+
+<section data-sek="4" data-screen-label="05 Hvorfor Ærend vinner her" style="position:relative;min-height:100vh;scroll-snap-align:start;background:#F5F3EF;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:clamp(24px,5vw,72px) clamp(20px,6vw,96px) 96px;">
+  <div style="max-width:1240px;width:100%;margin:0 auto;">
+    <div style="font-size:13px;font-weight:700;color:#6E6862;letter-spacing:.02em;">05 · Hvorfor Ærend vinner her</div>
+    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(30px,4vw,58px);line-height:1;letter-spacing:-0.035em;margin:10px 0 0;max-width:900px;text-wrap:balance;">Assistentene velger den som har rett.</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:clamp(24px,3.5vw,48px);">
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-0.025em;margin:0;">Sannhet.</h3>
+        <p style="font-size:15px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Assistentene velger den som har rett om pris og tid. Ærend svarer fra samme data som appen, med utløpstid på hvert tilbud.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-0.025em;margin:0;">Dekning.</h3>
+        <p style="font-size:15px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Butikker som leverer selv, faste leveringsdager og hentepunkter gjør Ærend tilgjengelig der de store stopper.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-0.025em;margin:0;">Strukturert katalog.</h3>
+        <p style="font-size:15px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Partnernes produkter er rene og maskinlesbare fra dag én, som er det assistentene faktisk søker i.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-0.025em;margin:0;">Grunner som ikke er pris.</h3>
+        <p style="font-size:15px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Poeng, fordeler og lokale klubber gir folk en grunn til å velge Ærend også når en assistent velger for dem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-sek="5" data-screen-label="06 Veien videre" style="position:relative;min-height:100vh;scroll-snap-align:start;background:#F5F3EF;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:clamp(24px,5vw,72px) clamp(20px,6vw,96px) 96px;">
+  <div style="max-width:1240px;width:100%;margin:0 auto;">
+    <div style="font-size:13px;font-weight:700;color:#6E6862;letter-spacing:.02em;">06 · Veien videre</div>
+    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(30px,4vw,58px);line-height:1;letter-spacing:-0.035em;margin:10px 0 0;max-width:900px;text-wrap:balance;">Tre trinn. Ingen datoer som ikke er bestemt.</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:clamp(24px,3.5vw,48px);">
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;background:#F26D3D;"></span><span style="font-size:12.5px;font-weight:800;color:#23201D;">Nå · under bygging</span></div>
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-0.025em;margin:0;">Assistenten finner og bygger. Du betaler i appen.</h3>
+        <p style="font-size:15px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Dekning, butikker, tilbud og kurv svares fra Ærends handelslag. Bekreftelse og betaling skjer i Ærend-appen med Vipps eller kort.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;border:2px solid #1E4F5C;box-sizing:border-box;"></span><span style="font-size:12.5px;font-weight:800;color:#23201D;">Neste</span></div>
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-0.025em;margin:0;">Koblet konto og betaling fra assistenten.</h3>
+        <p style="font-size:15px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Du kobler Ærend-kontoen én gang. Da kjenner assistenten adressen og favorittene dine, og kan ta betaling med Vipps eller kort etter at du har bekreftet.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px dashed rgba(35,32,29,.3);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;border:2px dashed #8C847C;box-sizing:border-box;"></span><span style="font-size:12.5px;font-weight:800;color:#23201D;">Senere · når tilgjengelig</span></div>
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-0.025em;margin:0;">Kasse i chatten.</h3>
+        <p style="font-size:15px;line-height:1.55;color:#57534B;margin:0;font-weight:500;text-wrap:pretty;">Når kasse-protokollene åpner i Norge, kobles de på det samme laget. Reglene er de samme: bekreftelse, sannhet og kilde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-sek="6" data-screen-label="07 Avslutning" style="position:relative;min-height:100vh;scroll-snap-align:start;overflow:hidden;background:#1E4F5C;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:clamp(24px,5vw,72px) clamp(20px,6vw,96px) 110px;">
+  <svg aria-hidden="true" viewBox="0 0 390 44" preserveAspectRatio="none" style="position:absolute;left:0;bottom:0;width:100%;height:9vw;opacity:.45;"><use href="#b-gavler"></use></svg>
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;max-width:900px;">
+    <svg viewBox="0 0 172 138" style="overflow:visible;width:clamp(150px,18vw,260px);height:auto;"><use href="#merke"></use></svg>
+    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(38px,5.4vw,80px);line-height:.98;letter-spacing:-0.035em;color:#F5F3EF;margin:0;">Bergens eget ærend.</h2>
+    <p style="font-size:clamp(15px,1.3vw,18px);color:#F5F3EF;margin:6px 0 0;font-weight:600;">{{ kontakt }}</p>
+    <p style="font-size:13px;color:#DCE9EC;margin:8px 0 0;font-weight:500;">Konseptdemo · simulert assistent · ingen integrasjon er live ennå</p>
+  </div>
+</section>
+
+<sc-if value="{{ visVedlegg }}" hint-placeholder-val="{{ true }}">
+<section data-sek="7" data-screen-label="08 Developer appendix" style="position:relative;min-height:100vh;scroll-snap-align:start;background:#23201D;color:#F5F3EF;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:clamp(24px,5vw,72px) clamp(20px,6vw,96px) 110px;">
+  <div style="max-width:1100px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:28px;">
+    <div>
+      <div style="font-size:13px;font-weight:700;color:#B5AFA6;letter-spacing:.02em;">08 · Developer appendix (English)</div>
+      <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(26px,3vw,42px);line-height:1;letter-spacing:-0.03em;margin:10px 0 0;">What is simulated, and what each step would call.</h2>
+      <p style="font-size:14px;line-height:1.55;color:#D9D4CC;margin:12px 0 0;max-width:820px;font-weight:500;">Nothing in this page talks to a server. Tool names follow the current draft of the Ærend Commerce API (v0) and will change. None of these endpoints is live.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+      <div style="border:1px solid rgba(245,243,239,.16);border-radius:16px;padding:16px 18px;font-size:13.5px;line-height:1.55;color:#E9E5DE;font-weight:500;"><b style="color:#F5F3EF;">Assistant.</b> Scripted, no language model, no network. Each scenario is a step list in <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#F5F3EF;">assistent-mock.js</code>; typing delays are timers.</div>
+      <div style="border:1px solid rgba(245,243,239,.16);border-radius:16px;padding:16px 18px;font-size:13.5px;line-height:1.55;color:#E9E5DE;font-weight:500;"><b style="color:#F5F3EF;">Coverage, merchants, quotes, orders.</b> Static mock data. Example prices and windows, not live menus. Quote expiry is a fixed string, not a clock.</div>
+      <div style="border:1px solid rgba(245,243,239,.16);border-radius:16px;padding:16px 18px;font-size:13.5px;line-height:1.55;color:#E9E5DE;font-weight:500;"><b style="color:#F5F3EF;">Phone.</b> A static rendering of Ærend Kunde Bergen screens, not the real app. “Bekreft og betal” only advances the script; no Vipps or card call is made.</div>
+      <div style="border:1px solid rgba(245,243,239,.16);border-radius:16px;padding:16px 18px;font-size:13.5px;line-height:1.55;color:#E9E5DE;font-weight:500;"><b style="color:#F5F3EF;">Linked account.</b> “Det vanlige” assumes an OAuth-linked Ærend account. The link flow itself is not shown. Source tagging (<code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#F5F3EF;">source: assistant</code>) is illustrated, not enforced.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <sc-for list="{{ vedlegg }}" as="v" hint-placeholder-count="4">
+        <div style="border:1px solid rgba(245,243,239,.16);border-radius:16px;overflow:hidden;">
+          <div style="padding:10px 16px;background:rgba(245,243,239,.08);font-size:13px;font-weight:800;display:flex;gap:10px;align-items:center;"><span>{{ v.navn }}</span><span style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#B5AFA6;font-weight:500;">{{ v.id }}</span></div>
+          <sc-for list="{{ v.rader }}" as="r" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:34px minmax(0,1.2fr) minmax(0,1fr);gap:12px;padding:9px 16px;border-top:1px solid rgba(245,243,239,.1);font-size:12.5px;line-height:1.45;align-items:baseline;">
+              <span style="color:#B5AFA6;font-variant-numeric:tabular-nums;font-weight:600;">{{ r.nr }}</span>
+              <span style="color:#E9E5DE;font-weight:500;"><span style="color:#B5AFA6;">{{ r.fra }} · </span>{{ r.tekst }}</span>
+              <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#F5F3EF;word-break:break-word;">{{ r.verktoy }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<div data-prikker="1" style="position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:9px;padding:9px 7px;border-radius:999px;background:rgba(245,243,239,.72);backdrop-filter:blur(8px);border:1px solid rgba(35,32,29,.1);">
+  <sc-for list="{{ prikkListe }}" as="p" hint-placeholder-count="7">
+    <sc-if value="{{ p.aktiv }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.gaa }}" title="{{ p.tittel }}" aria-label="{{ p.tittel }}" style="width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#1E4F5C;cursor:pointer;box-shadow:0 0 0 3px rgba(30,79,92,.2);"></button></sc-if>
+    <sc-if value="{{ p.passiv }}" hint-placeholder-val="{{ true }}"><button onClick="{{ p.gaa }}" title="{{ p.tittel }}" aria-label="{{ p.tittel }}" style="width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(35,32,29,.3);cursor:pointer;" style-hover="background:rgba(35,32,29,.6);"></button></sc-if>
+  </sc-for>
+</div>
+
+<div style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:rgba(245,243,239,.96);border:1px solid rgba(35,32,29,.2);border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:600;color:#23201D;box-shadow:0 10px 24px -14px rgba(35,32,29,.6);text-align:center;max-width:calc(100vw - 32px);box-sizing:border-box;line-height:1.35;">Konseptdemo · simulert assistent · ingen integrasjon er live ennå</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;tempo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;rolig&quot;,&quot;options&quot;:[&quot;rolig&quot;,&quot;raskt&quot;],&quot;tsType&quot;:&quot;'rolig' | 'raskt'&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;startScenario&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;middag&quot;,&quot;options&quot;:[&quot;middag&quot;,&quot;vanlige&quot;,&quot;utlop&quot;,&quot;dekning&quot;],&quot;tsType&quot;:&quot;'middag' | 'vanlige' | 'utlop' | 'dekning'&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;regn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Scene&quot;},&quot;visVedlegg&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Innhold&quot;}}">
+class Component extends DCLogic {
+  state = { sek: 0, scen: 0, steg: -1, spiller: true, skriver: false, synlig: false };
+  rotRef = React.createRef();
+  chatRef = React.createRef();
+  get M() { return window.__AE_ASSIST_MOCK || { bruker: {}, dekning: [], kontakt: {}, butikker: {}, kurver: {}, scenarier: [], gratisOver: 300 }; }
+  tempoK() { return (this.props.tempo ?? 'rolig') === 'raskt' ? 0.55 : 1; }
+  scen() { return this.M.scenarier[this.state.scen] || { steg: [], klokke: '17:19' }; }
+
+  componentDidMount() {
+    const S = this.M.scenarier, i = S.findIndex(s => s.id === this.props.startScenario);
+    const upd = {}; if (i >= 0) upd.scen = i; if (this.props.autoplay === false) upd.spiller = false;
+    this.setState(upd);
+    this._key = e => this.tast(e); window.addEventListener('keydown', this._key);
+    this._rs = () => this.setState({ vw: window.innerWidth, vh: window.innerHeight }); window.addEventListener('resize', this._rs); this._rs();
+    this.observer();
+    const rot = this.rotRef.current; if (rot) { try { rot.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._key); window.removeEventListener('resize', this._rs); this.stopp(); this._io && this._io.disconnect(); this._io2 && this._io2.disconnect(); }
+  componentDidUpdate() {
+    const st = this.state, pr = this.props || {}, f = this._forr || {};
+    if (f.steg !== st.steg || f.skriver !== st.skriver || f.scen !== st.scen) {
+      const c = this.chatRef.current; if (c) requestAnimationFrame(() => { c.scrollTop = c.scrollHeight; });
+    }
+    const vv = pr.visVedlegg, ap = pr.autoplay;
+    this._forr = { steg: st.steg, skriver: st.skriver, scen: st.scen, vv, ap };
+    if ('vv' in f && f.vv !== vv) setTimeout(() => this.observer(), 50);
+    if ('ap' in f && f.ap !== ap) this.setState({ spiller: ap !== false }, () => this.kjor());
+  }
+  observer() {
+    const rot = this.rotRef.current; if (!rot) return;
+    this._io && this._io.disconnect(); this._io2 && this._io2.disconnect();
+    this._sekker = Array.from(rot.querySelectorAll('[data-sek]'));
+    this._io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) this.setState({ sek: +en.target.getAttribute('data-sek') }); }); }, { root: rot, threshold: 0.55 });
+    this._sekker.forEach(s => this._io.observe(s));
+    this._io2 = new IntersectionObserver(es => { const v = es[0].isIntersecting; this.setState({ synlig: v }, () => v ? this.kjor() : this.stopp()); }, { root: rot, threshold: 0.3 });
+    const demo = rot.querySelector('[data-sek="2"]'); if (demo) this._io2.observe(demo);
+  }
+
+  stopp() { clearTimeout(this._t); clearTimeout(this._t2); }
+  kjor() {
+    this.stopp(); if (!this.state.spiller || !this.state.synlig) return;
+    const k = this.tempoK(), sc = this.scen(), i = this.state.steg + 1, S = this.M.scenarier;
+    if (i >= sc.steg.length) { this._t = setTimeout(() => this.velg((this.state.scen + 1) % S.length), 6500 * k); return; }
+    const m = sc.steg[i], f = sc.steg[this.state.steg];
+    let vent = f ? ({ bruker: 1100, aktivitet: 1300, assistent: 2600, tid: 1500 }[f.fra] || 1400) : 700;
+    if (f && f.tlf) vent += 1600; if (f && f.kort) vent += 1000;
+    vent *= k;
+    if (m.fra === 'assistent') {
+      this._t = setTimeout(() => { this.setState({ skriver: true }); this._t2 = setTimeout(() => this.vis(i), (600 + Math.min(1800, (m.tekst || '').length * 16)) * k); }, vent);
+    } else this._t = setTimeout(() => this.vis(i), vent);
+  }
+  vis(i) { this.setState({ steg: i, skriver: false }, () => this.kjor()); }
+  velg(i) { this.stopp(); this.setState({ scen: i, steg: this.state.spiller ? -1 : 0, skriver: false }, () => this.kjor()); }
+  neste() { this.stopp(); const i = this.state.steg + 1; if (i >= this.scen().steg.length) return; this.setState({ steg: i, skriver: false, spiller: false }); }
+  forrige() { this.stopp(); this.setState({ steg: Math.max(0, this.state.steg - 1), skriver: false, spiller: false }); }
+  hopp() { const st = this.scen().steg; let j = -1; for (let i = this.state.steg + 1; i < st.length; i++) { if (st[i].tlf) { j = i; break; } } this.stopp(); if (j < 0) { this.neste(); return; } this.setState({ steg: j, skriver: false, spiller: false }); }
+  spill() { const p = !this.state.spiller; this.setState({ spiller: p, steg: (p && this.state.steg + 1 >= this.scen().steg.length) ? -1 : this.state.steg }, () => p ? this.kjor() : this.stopp()); }
+  omstart() { this.stopp(); this.setState({ steg: -1, skriver: false, spiller: true }, () => this.kjor()); }
+
+  tast(e) {
+    const t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return; if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key, s = this.state.sek; let h = true;
+    if (k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'j') this.gaa(s + 1);
+    else if (k === 'ArrowUp' || k === 'PageUp' || k === 'k') this.gaa(s - 1);
+    else if (k === 'ArrowRight') { s === 2 ? this.neste() : this.gaa(s + 1); }
+    else if (k === 'ArrowLeft') { s === 2 ? this.forrige() : this.gaa(s - 1); }
+    else if (k === 'Home') this.gaa(0); else if (k === 'End') this.gaa(99);
+    else if (/^[1-9]$/.test(k)) this.gaa(+k - 1);
+    else if (k === 'p') this.spill();
+    else h = false;
+    if (h) e.preventDefault();
+  }
+  gaa(i) {
+    const rot = this.rotRef.current; if (!rot) return;
+    const S = this._sekker = Array.from(rot.querySelectorAll('[data-sek]')); if (!S.length) return;
+    i = Math.max(0, Math.min(S.length - 1, i));
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rot.scrollTo({ top: S[i].offsetTop, behavior: rm ? 'auto' : 'smooth' });
+  }
+
+  regn() {
+    if (this._regn) return this._regn;
+    let s = 7; const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const d = []; for (let i = 0; i < 46; i++) { d.push(React.createElement('span', { key: i, style: { position: 'absolute', left: (r() * 100).toFixed(1) + '%', top: 0, width: '1px', height: (10 + r() * 16).toFixed(0) + 'px', background: 'rgba(245,243,239,.5)', animation: 'regn ' + (1.5 + r() * 1.3).toFixed(2) + 's ' + (r() * 3).toFixed(2) + 's linear infinite', willChange: 'transform', pointerEvents: 'none' } })); }
+    this._regn = React.createElement('div', { 'aria-hidden': true, style: { position: 'absolute', inset: 0, overflow: 'hidden' } }, d);
+    return this._regn;
+  }
+  prikker() {
+    if (this._prikker) return this._prikker;
+    this._prikker = React.createElement('div', { style: { display: 'flex', gap: '4px', padding: '6px 2px' } }, [0, 1, 2].map(i => React.createElement('span', { key: i, style: { width: '7px', height: '7px', borderRadius: '50%', background: '#8C847C', animation: 'prikk 1.2s ' + (i * 0.16) + 's ease-in-out infinite' } })));
+    return this._prikker;
+  }
+  pulsRing() {
+    if (this._puls) return this._puls;
+    this._puls = React.createElement('span', { style: { position: 'absolute', inset: 0, borderRadius: '50%', border: '1.5px solid #5CE0B8', animation: 'puls 1.6s ease-out infinite' } });
+    return this._puls;
+  }
+
+  renderVals() {
+    const M = this.M, S = M.scenarier, sc = this.scen(), { steg, scen, sek, spiller, skriver } = this.state;
+    const kr = n => (n === 0 ? '0 kr' : n + ' kr');
+    const vist = sc.steg.slice(0, steg + 1);
+    let tlf = { skjerm: 'hjem' }, klokke = sc.klokke || '17:19';
+    vist.forEach(m => { if (m.tlf) tlf = m.tlf; if (m.klokke) klokke = m.klokke; });
+    const resolveKurv = id => { const kv = M.kurver[id]; if (!kv) return null; const b = M.butikker[kv.butikk] || {}; return Object.assign({}, kv, { butikkNavn: b.navn, sted: b.sted, linjer: kv.linjer.map(l => Object.assign({}, l, { sumTekst: kr(l.antall * l.pris) })), leveringTekst: kv.levering === 0 ? 'Gratis over ' + M.gratisOver + ' kr' : kr(kv.levering), totalTekst: kr(kv.total) }); };
+    const meldinger = vist.map((m, i) => {
+      const o = Object.assign({}, m, { nokkel: scen + '-' + i, erBruker: m.fra === 'bruker', erAssistent: m.fra === 'assistent', erAktivitet: m.fra === 'aktivitet', erTid: m.fra === 'tid', visButikker: m.kort === 'butikker', visKurv: m.kort === 'kurv', visOppdatert: m.kort === 'oppdatert', visKnapp: !!m.knapp });
+      if (o.visButikker) o.butikkListe = (m.butikker || []).map((id, j) => { const b = M.butikker[id] || {}; return Object.assign({}, b, { nr: j + 1, prisTekst: kr(b.pris), leveringTekst: 'levering ' + kr(b.levering) }); });
+      if (o.visKurv || o.visOppdatert) o.k = resolveKurv(m.kurv) || {};
+      if (o.visOppdatert) { const op = (o.k && o.k.oppdatert) || {}; o.op = Object.assign({}, op, { forrigeLevTekst: kr(op.forrigeLevering || 0), forrigeTotalTekst: kr(op.forrigeTotal || 0), nyLevTekst: kr(o.k.levering || 0), nyTotalTekst: o.k.totalTekst, nyVindu: o.k.vindu }); }
+      return o;
+    });
+    const k = tlf.kurv ? resolveKurv(tlf.kurv) : null;
+    const d = M.dekning || [];
+    const dekningTekst = d.length > 1 ? d.slice(0, -1).join(', ') + ' og ' + d[d.length - 1] : d.join('');
+    const n = sc.steg.length, titler = ['Åpning', 'Hvorfor nå', 'Prøv det', 'Slik henger det sammen', 'Hvorfor Ærend vinner her', 'Veien videre', 'Avslutning', 'Developer appendix'];
+    const visVedlegg = this.props.visVedlegg !== false;
+    const antall = visVedlegg ? 8 : 7;
+    const skjerm = tlf.skjerm || 'hjem';
+    const vw = this.state.vw || 1280, vh = this.state.vh || 800, mob = vw <= 900;
+    const H = Math.round(mob ? Math.min(620, vw * 1.6) : Math.max(500, Math.min(660, vh - 250)));
+    const s = H / 660;
+    return {
+      tlfH: H + 'px', tlfB: Math.round(320 * s) + 'px', tlfS: s.toFixed(4), tlfGyldig: k ? k.gyldigTil : '',
+      rotRef: this.rotRef, chatRef: this.chatRef,
+      regn: this.props.regn === false ? null : this.regn(), prikker: this.prikker(), pulsRing: this.pulsRing(),
+      faner: S.map((s, i) => ({ navn: s.navn, aktiv: i === scen, passiv: i !== scen, velg: () => this.velg(i) })),
+      meldinger, skriver, tom: steg < 0 && !skriver,
+      stegTekst: Math.max(0, steg + 1) + '/' + n, fremdrift: (n ? Math.max(0, steg + 1) / n * 100 : 0).toFixed(0) + '%',
+      spiller, pauset: !spiller,
+      neste: () => this.neste(), forrige: () => this.forrige(), spill: () => this.spill(), hopp: () => this.hopp(), omstart: () => this.omstart(),
+      klokke, brukerNavn: M.bruker.navn, adresse: M.bruker.adresse, bydel: M.bruker.bydel, betaling: M.bruker.betaling || 'Vipps', dekningTekst,
+      statusFarge: (skjerm === 'hjem' || skjerm === 'sporing') ? '#F5F3EF' : '#1B2B33',
+      tlfHjem: skjerm === 'hjem', tlfBekreft: skjerm === 'bekreft', tlfOrdre: skjerm === 'ordre', tlfSporing: skjerm === 'sporing', tlfVenteliste: skjerm === 'venteliste',
+      tlfButikk: k ? k.butikkNavn : '', tlfSted: k ? k.sted : (tlf.sted || ''), tlfVindu: k ? k.vindu : '', tlfLinjer: k ? k.linjer : [], tlfLeveringTekst: k ? k.leveringTekst : '', tlfTotalTekst: k ? k.totalTekst : '', tlfAdresse: k ? k.adresse : '', tlfOrdreNr: k ? k.ordre : '',
+      tlfOppdatert: !!(k && k.oppdatert), tlfOpTid: k && k.oppdatert ? k.oppdatert.tid : '', tlfOpForrigeLev: k && k.oppdatert ? kr(k.oppdatert.forrigeLevering) : '',
+      tlfOmraade: tlf.omraade || '',
+      kontakt: (M.kontakt && M.kontakt.linje) || '',
+      visVedlegg,
+      vedlegg: S.map(s => ({ navn: s.navn, id: s.id, rader: s.steg.map((m, i) => ({ nr: i + 1, fra: m.fra, tekst: m.tekst, verktoy: m.verktoy || '—' })) })),
+      prikkListe: Array.from({ length: antall }, (_, i) => ({ nr: i, aktiv: i === sek, passiv: i !== sek, tittel: (i + 1) + ' · ' + titler[i], gaa: () => this.gaa(i) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

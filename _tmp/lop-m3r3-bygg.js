@@ -1,0 +1,66 @@
+
+const src = await readFile('_tmp/lop-for-m3r3.txt');
+let L = src.split('\n');
+const idx = (pre, fra = 0) => { const i = L.findIndex((l, k) => k >= fra && l.startsWith(pre)); if (i < 0) throw new Error('fant ikke: ' + pre); return i; };
+const rep = (find, ny) => { let n = 0, at = -1; L.forEach((l, i) => { if (l.includes(find)) { n++; at = i; } }); if (n !== 1) throw new Error('rep ' + n + ' treff: ' + find.slice(0, 90)); L[at] = L[at].split(find).join(ny); };
+const foran = (pre, ny) => { const i = idx(pre); L.splice(i, 0, ...ny.replace(/\n$/, '').split('\n')); };
+const etter = (pre, ny) => { const i = idx(pre); L.splice(i + 1, 0, ...ny.replace(/\n$/, '').split('\n')); };
+etter('  KANT = 30;', [
+"  // Kvalitetsnivåer: vannets oppløsning (andel av full oppløsning), skumkart, speilbilder (2 = alle, 1 = bare båten), skyskygger og partikler. Simuleringen er lik på alle nivåer.",
+"  QV = { 'Høy': { vs: .75, sk: 1, refl: 2, sky: 1, fx: 256 }, 'Middels': { vs: .5, sk: 1, refl: 1, sky: 0, fx: 128 }, 'Lav': { vs: .5, sk: 0, refl: 0, sky: 0, fx: 48, lav: 1 } };",
+"  QL = ['Høy', 'Middels', 'Lav']; _qFeil = {};",
+"  BKLYS = [68, 20, 104, 76, 0];",
+"  LAV_FS = 'precision mediump float;uniform vec2 uR,uOf;uniform float uS,uT,uM,uBy,uV,uW,uH,uE,uFr,uBaat,uDod,uZ;uniform vec3 uGrunn,uMur,uSkum,uLX;uniform float uTr[8];uniform vec4 uO[12];uniform sampler2D uTx;float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}float sdb(vec2 p,vec2 b){float r=min(b.x,b.y);vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}void main(){vec2 px=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uS-uOf;float xm=(px.x-uW*.5)/uM,zz=uZ+(uBy-px.y)/uM;vec3 a=texture2D(uTx,vec2(xm/32.+uT*.006,-zz/32.)).rgb,b=texture2D(uTx,vec2(.37-xm/16.,uT*.03-zz/16.)).rgb;vec3 col=mix(a,b,.4);float dpx=min(px.x-uE,uW-uE-px.x),gr=1.-ss(0.,uE*2.6,dpx);col=mix(col,uGrunn,gr*.55);float foam=ss(5.,0.,dpx)*.65+ss(2.,0.,abs(dpx-10.))*.18;float xb1=(uLX.x+uLX.y)*.5,xb2=(uLX.y+uLX.z)*.5;foam+=(ss(1.6,.2,abs(px.x-xb1))+ss(1.6,.2,abs(px.x-xb2)))*.4*step(.45,fract(zz*.25));float sb=(px.y-uBy)/uM-1.5,wl=15.+15.*uV;if(uBaat>0.&&sb>0.&&sb<wl){float u=sb/2.2;float fi=u<uFr?u/max(uFr,.001):u-uFr+1.;float tx=uTr[0];for(int i=0;i<7;i++){tx=mix(tx,uTr[i+1],clamp(fi-float(i),0.,1.));}float dx=abs(px.x-tx)/uM,hb=.45+sb*.33;foam+=(ss(.75,0.,abs(dx-hb))*ss(wl,2.,sb)+ss(hb*.85,0.,dx)*ss(8.,0.,sb)*.6)*.8*uBaat;}float sk=0.;for(int i=0;i<12;i++){vec4 o=uO[i];if(o.z>0.){float dd=sdb(px-o.xy,o.zw);foam+=ss(5.,1.,dd)*ss(-3.,0.,dd)*.6;sk=max(sk,ss(8.,-4.,sdb(px-o.xy-vec2(5.,7.),o.zw))*.8);}}col*=1.-.3*sk;col=mix(col,uSkum,clamp(foam,0.,1.)*.85);if(dpx<0.)col=mix(col,uMur*.8,ss(0.,-2.,dpx));vec2 vq=px/vec2(uW,uH)-.5;col*=1.-.22*ss(.45,.95,length(vq*vec2(1.15,1.)));col=mix(col,vec3(dot(col,vec3(.3,.59,.11)))*.85,uDod*.45);gl_FragColor=vec4(col,1.);}';"
+].join('\n'));
+rep("uSunAmt,uLw;'", "uSunAmt,uLw,uCs;'");
+{ const i = L.findIndex(l => l.startsWith("    ' col+=uGrunn*kau(")); if (i < 0) throw new Error('kau-linje'); L.splice(i + 1, 0, "    ' if(uCs>0.){float cl=vnP(vec2(xm*.014+t*.012,zz*.014),14.)*.65+vnP(vec2(xm*.031-t*.008,zz*.028),28.)*.35;col*=1.-uCs*.24*ss(.48,.72,cl);}',"); }
+rep("'uLw', 'uKj',", "'uLw', 'uCs', 'uKj',");
+rep("G.pO = prog(VQ, this.OV_FS, ['a']);", "G.pO = prog(VQ, this.OV_FS, ['a']); G.pL = prog(VA, this.LAV_FS, ['a']); G.UL = {}; for (const n of ['uR', 'uOf', 'uS', 'uT', 'uM', 'uBy', 'uV', 'uW', 'uH', 'uE', 'uFr', 'uBaat', 'uDod', 'uZ', 'uGrunn', 'uMur', 'uSkum', 'uLX', 'uTr', 'uO', 'uTx']) G.UL[n] = gl.getUniformLocation(G.pL, n);\n      G.lvT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, G.lvT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); G.lvK = null;");
+rep("this._atKey = key; return true;", "this.lavSikre(gl); this._atKey = key; return true;");
+foran('    this._atN = n;', [
+"    E('lysStr', 12, 64, 6, 0, g => { const q = g.createLinearGradient(0, 0, 0, 64); q.addColorStop(0, 'rgba(255,255,255,.85)'); q.addColorStop(.35, 'rgba(255,255,255,.4)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.beginPath(); g.ellipse(0, 32, 5, 32, 0, 0, 6.283); g.fill(); g.beginPath(); g.ellipse(0, 26, 1.6, 26, 0, 0, 6.283); g.fill(); });",
+"    { const rim = (src, navn) => { const id = A[src]; if (!(id >= 0)) return; const o = id * 8, ew = AT[o + 4], eh = AT[o + 5], ax = AT[o + 6], ay = AT[o + 7], p = 1.6, sx0 = Math.round(AT[o] * S), sy0 = Math.round(AT[o + 1] * S), sw = Math.round((AT[o + 2] - AT[o]) * S), sh = Math.round((AT[o + 3] - AT[o + 1]) * S), pp = Math.ceil(p * R), tc = document.createElement('canvas'); tc.width = sw + 2 * pp; tc.height = sh + 2 * pp; const tg = tc.getContext('2d');",
+"      for (let a = 0; a < 8; a++) tg.drawImage(c, sx0, sy0, sw, sh, pp + Math.round(Math.cos(a * .7854) * pp), pp + Math.round(Math.sin(a * .7854) * pp), sw, sh); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = '#FFFFFF'; tg.fillRect(0, 0, tc.width, tc.height);",
+"      E(navn, ew + 2 * p, eh + 2 * p, ax + p, ay + p, g => g.drawImage(tc, -(ax + p), -(ay + p), ew + 2 * p, eh + 2 * p)); };",
+"      rim('boye3', 'boye3R'); rim('kasse3', 'kasse3R'); rim('stokkR0', 'stokkR'); rim('kajakk3', 'kajakk3R'); rim('beffen3', 'beffen3R'); }"
+].join('\n'));
+rep("const vs = this._vs || (this._vs = 1), W", "const Q = this.QV[this.kval()] || this.QV['Høy'], vs = Q.vs * R, W");
+rep("const a0 = G.skI, a1 = 1 - a0; gl.bindFramebuffer(gl.FRAMEBUFFER, G.skF[a1]);", "const a0 = G.skI, a1 = Q.sk ? 1 - a0 : a0; if (Q.sk) { gl.bindFramebuffer(gl.FRAMEBUFFER, G.skF[a1]);");
+rep("    G.skI = a1;", "    } G.skI = a1;");
+rep("    gl.bindFramebuffer(gl.FRAMEBUFFER, G.fb); gl.viewport(0, 0, W, H); gl.useProgram(G.pV);", "    gl.bindFramebuffer(gl.FRAMEBUFFER, G.fb); gl.viewport(0, 0, W, H);\n    if (Q.lav) dc += this.lavVann(gl, W, H, w, h, m, by, d, T, vf, sx, sy, baat, vs, k, C); else {\n    gl.useProgram(G.pV); gl.uniform1f(U.uCs, Q.sky && mo === 'Dag' ? 1 : 0);");
+{ const i = L.findIndex(l => l.includes("gl.bindTexture(gl.TEXTURE_2D, G.skT[a1]); gl.uniform1i(U.uSk, 0);")); if (i < 0 || L[i + 1].trim() !== 'gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); dc++;') throw new Error('vanntegning: ' + L[i + 1]); L[i + 1] = L[i + 1] + ' }'; }
+rep("this._ft = (this._ft || 16) * .92 + el * .08; if ((this._fn = (this._fn || 0) + 1) % 90 === 0 && this._ft > 20 && this._vs > .6) this._vs = Math.max(.6, this._vs - .2);", "this.qMaal(el, now);");
+rep("const l0 = S.lane, ev = S.ev;", "const l0 = S.lane, ev = S.ev, mv0 = S.mv;");
+rep("    if (S.lane !== l0) this.byttet(S, l0);", "    if (S.lane !== l0) this.byttet(S, l0);\n    if (mv0 > 0 && S.mv === 0) { this._landTk = S.tk; this._landSg = Math.sign(S.lane - S.fra); }");
+rep("vs = this._vs || 1, D", "vs = (this.QV[this.kval()] || this.QV['Høy']).vs * R, D");
+rep("' · kvalitet Høy\\nvann ' + f(vs / R, 2) + '× ('", "' · kvalitet ' + this.kval() + ((this.props.kvalitet || 'Auto') === 'Auto' ? ' (auto)' : '') + '\\nvann ' + (this.kval() === 'Lav' ? 'tekstur · ' : '') + f(vs / R, 2) + '× ('");
+rep("const i = this._pN; if (i >= this.FXN) return;", "const i = this._pN; if (i >= (this._fxMax || this.FXN)) return;");
+rep("    if (!this.kanStarte() || this._ovAktiv) return;", "    if (!this.kanStarte() || this._ovAktiv) return;\n    this.qStart();");
+{ const i = L.findIndex(l => l.trim() === 'this._sN = 0; this._fN = 0;'); if (i < 0) throw new Error('sN-linje'); L.splice(i + 1, 0, "    { const Qv = this.QV[this.kval()] || this.QV['Høy']; this._qR = Qv.refl; this._fxMax = Qv.fx; if (this._pN > Qv.fx) this._pN = Qv.fx; this._rimA = Math.max(P.regn ? .6 : 0, (this._regnV || 0) * .6); }"); }
+{ const j = idx('  tegnGL('), k2 = L.findIndex((l, q) => q > j && l.includes("if (S) { const pr = S.mv > 0 ? Math.min(1, 1 - (S.mv - (al || 0)) / 7) : 1, e = pr * pr * (3 - 2 * pr); bx = LX[S.fra]"));
+  if (k2 < 0) throw new Error('båtkurve');
+  L[k2] = "    // Banebyttet: rask start og rolig landing; båten krenger i svingen og retter seg opp etterpå (litt forbi null, så i ro)\n    if (S) { const pr = S.mv > 0 ? Math.min(1, 1 - (S.mv - (al || 0)) / 7) : 1, e = 1 - (1 - pr) * (1 - pr) * (1 - pr), sg = Math.sign(S.lane - S.fra); bx = LX[S.fra] + (LX[S.lane] - LX[S.fra]) * (S.mv > 0 ? e : 1); if (S.mv > 0) tilt = Math.sin(pr * Math.PI) * .26 * sg; else { const u = (tkf - (this._landTk ?? -1e9)) / 26; if (u >= 0 && u < 1.6) tilt = -.075 * (this._landSg || 0) * Math.sin(u * Math.PI * 1.6) * Math.exp(-u * 2.2); } }"; }
+rep("e = pr * pr * (3 - 2 * pr); this.skyggeGL(", "e = 1 - (1 - pr) * (1 - pr) * (1 - pr); this.skyggeGL(");
+{ const i = L.findIndex(l => l.includes('e = 1 - (1 - pr) * (1 - pr) * (1 - pr); this.skyggeGL(')); L.splice(i, 0, "      if (P.regn) { const F = this.sjCol('Regn').fog; this.spr(A.gradV, -20, -20, (w + 40) / 4, 300 / 64, 0, F[0], F[1], F[2], .55); }"); }
+rep("this.spr(B[this.bankTyp(j, 0)], 0, yb, k, k, 0, 1, 1, 1, 1); this.spr(B[this.bankTyp(j, 1)], w, yb, -k, k, 0, 1, 1, 1, 1);", "const t0 = this.bankTyp(j, 0), t1 = this.bankTyp(j, 1); this.spr(B[t0], 0, yb, k, k, 0, 1, 1, 1, 1); this.spr(B[t1], w, yb, -k, k, 0, 1, 1, 1, 1); if (lys) { const L0 = this.BKLYS[t0], L1 = this.BKLYS[t1]; if (L0) this.lysStr((this.KANT + 5) * k, yb - (128 - L0) * k, 40 * k, .28); if (L1) this.lysStr(w - (this.KANT + 5) * k, yb - (128 - L1) * k, 40 * k, .28); }");
+rep("this.spr(id, cx, y + 10, 1, 1, 0, 1, 1, 1, 1); } }", "this.spr(id, cx, y + 10, 1, 1, 0, 1, 1, 1, 1); if (lys) this.lysStr(q.side ? w - (this.KANT + 9) * k : (this.KANT + 9) * k, y - 4, 52 * k, .3); } }");
+rep("this.baatGL(bx, byy, tilt, tkf, S, m, dod); if (!S.slutt) this.aarSprut(bx, byy, m);", "if (this._qR >= 1) this.sprV(A.skrog, bx, byy + 2.55 * m, k, -k * .4, 0, .5, .45, .58, .64, .2 * (1 - dod));\n      this.baatGL(bx, byy, tilt, tkf, S, m, dod); if (!S.slutt) this.aarSprut(bx, byy, m);");
+rep("ty = Math.floor(T * 1100);", "ty = T * 1100;");
+rep("const a = P.regn ? .22 : .22 * taake, ty = Math.floor(T * 900);", "const a = P.regn ? .22 : .22 * taake, ty = T * 900;");
+rep("this.refl(A.boye3, x, yy, k, rr, .3); this.spr(A.boye3, x, yy, k, k, rr, 1, 1, 1, 1);", "this.refl(A.boye3, x, yy, k, rr, .3); if (this._rimA) this.spr(A.boye3R, x, yy, k, k, rr, 1, 1, 1, this._rimA); this.spr(A.boye3, x, yy, k, k, rr, 1, 1, 1, 1);");
+rep("if (lys) this.spr(A.glod, x + Math.sin(rr) * r * 2.1, yy - Math.cos(rr) * r * 2.1, k, k, 0, 1, .84, .55, -.75);", "if (lys) { this.spr(A.glod, x + Math.sin(rr) * r * 2.1, yy - Math.cos(rr) * r * 2.1, k, k, 0, 1, .84, .55, -.75); this.lysStr(x, yy + 3 * k, 36 * k, .3); }");
+rep("this.spr(A.kasse3, x, yy, k, k, rr, 1, 1, 1, 1);", "if (this._rimA) this.spr(A.kasse3R, x, yy, k, k, rr, 1, 1, 1, this._rimA); this.spr(A.kasse3, x, yy, k, k, rr, 1, 1, 1, 1);");
+rep("this.spr(this._stkId[((Math.floor(tk / 14) + o.id) % 4 + 4) % 4], cx, yy, 1, k, 0, 1, 1, 1, 1);", "if (this._rimA) this.spr(A.stokkR, cx, yy, 1, k, 0, 1, 1, 1, this._rimA); this.spr(this._stkId[((Math.floor(tk / 14) + o.id) % 4 + 4) % 4], cx, yy, 1, k, 0, 1, 1, 1, 1);");
+rep("this.spr(A.kajakk3, x, y, k, k, r1, 1, 1, 1, 1);", "if (this._rimA) this.spr(A.kajakk3R, x, y, k, k, r1, 1, 1, 1, this._rimA); this.spr(A.kajakk3, x, y, k, k, r1, 1, 1, 1, 1);");
+rep("this.spr(A.beffen3, x, y, dir, k, 0, 1, 1, 1, 1);", "if (this._rimA) this.spr(A.beffen3R, x, y, dir, k, 0, 1, 1, 1, this._rimA); this.spr(A.beffen3, x, y, dir, k, 0, 1, 1, 1, 1);");
+rep("gull ? .45 : .85, lys ? -.85 : -.4); }", "gull ? .45 : .85, lys ? -.85 : -.4); if (lys) this.lysStr(x, y + bb + 3, 32, .28, gull ? 1 : .55, gull ? .82 : 1, gull ? .45 : .85); }");
+rep("this.spr(A.prikk, lx, ly, .14 * sc, .14 * sc, 0, 1, .96, .82, a); }", "this.spr(A.prikk, lx, ly, .14 * sc, .14 * sc, 0, 1, .96, .82, a); this.lysStr(lx, ly + 3, 46 * sc, .26 * a); }");
+rep("  refl(id, x, y, k, rot, a) {", "  refl(id, x, y, k, rot, a) {\n    if ((this._qR ?? 2) < 2) return;");
+rep("if (t === 'kasse') { if (this._A) this.stpKo(this._A.ringS, x, y - 20, 34, 2.2, .55);", "if (t === 'kasse') { if (this._A) this.stpKo(this._A.ringS, x, y - 20, 34, 2.2, .55); this.plask(x, y - 20, 7, false);");
+foran('  strek(x, y, dir', NYE);
+{ const i = L.findIndex(l => l.startsWith('<script type="text/x-dc" data-dc-script')); const m = L[i].match(/data-props="([^"]*)"/); const un = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), es = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const P = JSON.parse(un(m[1])), Q = {}; for (const k of Object.keys(P)) { Q[k] = P[k]; if (k === 'ytelse') Q.kvalitet = { editor: 'enum', options: ['Auto', 'Høy', 'Middels', 'Lav'], default: 'Auto', tsType: 'string', section: 'Fjordløpet' }; }
+  L[i] = L[i].replace(m[0], () => 'data-props="' + es(JSON.stringify(Q)) + '"'); }
+const ut = L.join('\n'); const a = ut.indexOf('class Component extends DCLogic'), b = ut.indexOf('</script>', a); new Function('DCLogic', 'React', ut.slice(a, b) + '\nreturn Component;');
+if (/this\._vs\b/.test(ut.slice(a, b))) throw new Error('_vs finnes fortsatt');
+return ut;

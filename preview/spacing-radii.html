@@ -1,0 +1,21 @@
+<!-- @dsCard group="Spacing" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="_card.css" />
+<style>
+.rad { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.rad .box { width:84px; height:64px; background:var(--ae-purple-100); box-shadow:inset 0 0 0 1.5px var(--ae-purple-500); }
+.rad .lbl { font-family:var(--ae-font-mono); font-size:11px; color:var(--ae-gray-500); }
+.rad .nm { font-size:11.5px; font-weight:700; color:var(--ae-midnight); }
+</style>
+</head><body>
+<div class="row" style="gap:18px;align-items:flex-end">
+  <div class="rad"><div class="box" style="border-radius:8px"></div><span class="nm">sm</span><span class="lbl">8px</span></div>
+  <div class="rad"><div class="box" style="border-radius:14px"></div><span class="nm">md · buttons</span><span class="lbl">14px</span></div>
+  <div class="rad"><div class="box" style="border-radius:18px"></div><span class="nm">lg · cards</span><span class="lbl">18px</span></div>
+  <div class="rad"><div class="box" style="border-radius:24px"></div><span class="nm">xl · sheets</span><span class="lbl">24px</span></div>
+  <div class="rad"><div class="box" style="border-radius:999px;width:64px"></div><span class="nm">pill</span><span class="lbl">999px</span></div>
+</div>
+<p class="note">Everything is rounded. Chips/buttons 14px, cards 16–18px, bottom sheets 24–26px, badges & toggles full pill.</p>
+</body></html>

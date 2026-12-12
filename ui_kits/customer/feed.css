@@ -1,0 +1,137 @@
+/* =====================================================================
+   Ærend Feed — accurate recreation of the built Customer feed.
+   Source: Aerend-Customer/lib/screens/feed/** (Instagram-style store feed)
+   Theme: ScSaasTheme — Nunito font, sage-green accent, lavender canvas.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --fd-primary: #7F5FC4;
+  --fd-accent:  #7FBFA8;   /* sage green — story ring + gradients */
+  --fd-text:    #2D1B5B;   /* midnight */
+  --fd-muted:   #6B4FA8;   /* purple-grey */
+  --fd-danger:  #D32F2F;
+  --fd-border:  #ECEAF3;
+  --fd-card:    #FFFFFF;
+  --fd-bg:      #F4F0FB;
+  --fd-inactive:#9CA3AF;
+}
+
+/* the whole feed shell switches to Nunito */
+.fd { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--fd-bg); font-family: "Nunito", sans-serif; }
+.fd, .fd * { font-family: "Nunito", sans-serif; }
+
+/* ---- branded header ---- */
+.fd-head { height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 8px; flex-shrink: 0; }
+.fd-head .back { width: 40px; height: 40px; border: 0; background: transparent; display: grid; place-items: center; color: var(--fd-text); cursor: pointer; }
+.fd-head .mono { width: 34px; height: 34px; object-fit: contain; }
+.fd-head .title { flex: 1; font-size: 22px; font-weight: 800; color: var(--fd-primary); letter-spacing: -0.01em; }
+.fd-head .ico { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--fd-border); background: var(--fd-card); display: grid; place-items: center; color: var(--fd-text); cursor: pointer; }
+
+/* ---- scroller ---- */
+.fd-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.fd-scroll::-webkit-scrollbar { display: none; }
+
+/* ---- stories row ---- */
+.fd-stories { display: flex; gap: 8px; padding: 6px 12px; overflow-x: auto; scrollbar-width: none; }
+.fd-stories::-webkit-scrollbar { display: none; }
+.fd-story { width: 72px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.fd-story .ring { width: 57px; height: 57px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, var(--fd-primary), var(--fd-accent)); position: relative; }
+.fd-story .ring.own { background: var(--fd-border); }
+.fd-story .av { width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--fd-card); background-size: cover; background-position: center; display: grid; place-items: center; color: var(--fd-primary); font-weight: 800; font-size: 18px; }
+.fd-story .ring.own .av { background: var(--fd-bg); }
+.fd-story .add { position: absolute; right: -1px; bottom: -1px; width: 22px; height: 22px; border-radius: 50%; background: var(--fd-primary); border: 2px solid var(--fd-card); display: grid; place-items: center; color: #fff; }
+.fd-story .lbl { font-size: 11px; font-weight: 600; color: var(--fd-text); max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- feed sections (source segmented control) ---- */
+.fd-sections { position: relative; display: flex; gap: 0; padding: 4px; margin: 6px 12px 8px; border-radius: 14px; background: var(--fd-track, #efeaf6); border: 1px solid var(--fd-border); }
+.fd-seg-pill { position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: calc(100% - 8px); border-radius: 11px; background: var(--fd-primary); box-shadow: 0 2px 8px rgba(96,63,168,.28); transition: transform .32s cubic-bezier(.4,.9,.3,1.1); z-index: 0; }
+.fd-sections.ae .fd-seg-pill { transform: translateX(100%); }
+.fd-seg { position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 10px; border-radius: 11px; border: none; background: transparent; color: var(--fd-muted); font-size: 12.5px; font-weight: 800; cursor: pointer; transition: color .28s ease; -webkit-tap-highlight-color: transparent; }
+.fd-seg img { width: 16px; height: 16px; object-fit: contain; opacity: .5; transition: opacity .28s ease, filter .28s ease; }
+.fd-seg.on { color: #fff; }
+.fd-seg.on img { opacity: 1; filter: brightness(0) invert(1); }
+
+/* ---- category filter row ---- */
+.fd-cats { display: flex; gap: 8px; padding: 2px 12px 10px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 3; background: var(--fd-bg); }
+.fd-cats::-webkit-scrollbar { display: none; }
+.fd-cat { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--fd-border); background: var(--fd-card); color: var(--fd-text); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background .12s, color .12s, border-color .12s; }
+.fd-cat.on { background: var(--fd-primary); color: #fff; border-color: var(--fd-primary); }
+
+/* ---- post card ---- */
+.fd-post { background: var(--fd-bg); padding-bottom: 8px; }
+.fd-post .phead { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+.fd-post .phead .av { width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: var(--fd-muted); cursor: pointer; flex-shrink: 0; }
+.fd-post .phead .nm { flex: 1; font-size: 14px; font-weight: 700; color: var(--fd-text); cursor: pointer; }
+.fd-post .phead .nmwrap { flex: 1; display: flex; flex-direction: column; gap: 1px; cursor: pointer; min-width: 0; }
+.fd-post .phead .nmwrap .nm { flex: none; }
+.fd-post .phead .byae { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--fd-primary); }
+.fd-post .phead .byae img { width: 12px; height: 12px; object-fit: contain; }
+.fd-post .phead .keb { border: 0; background: transparent; color: var(--fd-text); cursor: pointer; padding: 4px; display: grid; place-items: center; }
+.fd-post .pimg { position: relative; width: 100%; aspect-ratio: 1; background-size: cover; background-position: center; }
+.fd-post .pimg .fd-play { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: grid; place-items: center; color: #fff; }
+.fd-post .pbody { padding: 12px 16px; }
+.fd-post .pacts { display: flex; align-items: center; gap: 16px; }
+.fd-post .pacts .act { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--fd-text); font-weight: 700; font-size: 14px; }
+.fd-post .pacts .act .ic { display: grid; place-items: center; }
+.fd-post .pacts .act.liked .ic { color: var(--fd-danger); }
+.fd-post .pacts .act.muted .ic { color: var(--fd-inactive); }
+.fd-post .pacts .visit { margin-left: auto; border: 1px solid var(--fd-primary); color: var(--fd-primary); background: transparent; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.fd-post .cap { font-size: 14px; line-height: 1.35; color: var(--fd-text); margin-top: 12px; }
+.fd-post .cap b { font-weight: 800; }
+.fd-post .cmt { font-size: 13px; font-weight: 600; color: var(--fd-muted); margin-top: 8px; cursor: pointer; }
+.fd-post .tm { font-size: 12px; color: var(--fd-muted); margin-top: 8px; }
+.fd-post + .fd-post { border-top: 8px solid var(--fd-border); }
+
+/* ---- bottom nav (2 tabs) ---- */
+.fd-nav { height: 64px; flex-shrink: 0; background: var(--fd-card); border-radius: 22px 22px 0 0; box-shadow: 0 -4px 18px rgba(0,0,0,0.08); display: flex; }
+.fd-nav .item { flex: 1; display: grid; place-items: center; cursor: pointer; color: var(--fd-inactive); }
+.fd-nav .item.on { color: var(--fd-primary); }
+
+/* ---- empty / coming-soon states ---- */
+.fd-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 32px; gap: 16px; height: 100%; }
+.fd-empty .glyph { color: color-mix(in srgb, var(--fd-muted) 55%, transparent); }
+.fd-empty h3 { margin: 0; font-size: 20px; font-weight: 800; color: var(--fd-text); }
+.fd-empty p { margin: 0; font-size: 14px; color: var(--fd-muted); line-height: 1.4; }
+.fd-empty .btn { margin-top: 8px; border: 1px solid var(--fd-primary); color: var(--fd-primary); background: transparent; border-radius: 12px; padding: 12px 28px; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* ---- explore / search ---- */
+.fd-search-bar { margin: 10px 16px; display: flex; align-items: center; gap: 10px; background: var(--fd-card); border: 1px solid var(--fd-border); border-radius: 14px; padding: 12px 14px; color: var(--fd-muted); font-size: 14px; }
+.fd-result { display: flex; align-items: center; gap: 13px; padding: 12px 16px; cursor: pointer; }
+.fd-result:hover { background: var(--fd-card); }
+.fd-result .av { width: 48px; height: 48px; border-radius: 50%; background-size: cover; background-position: center; display: grid; place-items: center; font-weight: 800; color: var(--fd-muted); background-color: var(--fd-border); flex-shrink: 0; }
+.fd-result .nm { font-size: 15px; font-weight: 700; color: var(--fd-text); }
+.fd-result .sub { font-size: 12.5px; color: var(--fd-muted); margin-top: 1px; }
+
+/* ---- store profile ---- */
+.fd-prof-card { margin: 12px 16px 0; padding: 16px; background: var(--fd-card); border: 1px solid var(--fd-border); border-radius: 20px; box-shadow: 0 8px 24px rgba(127,95,196,0.08); }
+.fd-prof-top { display: flex; align-items: center; gap: 16px; }
+.fd-prof-av { width: 66px; height: 66px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, var(--fd-primary), var(--fd-accent)); flex-shrink: 0; }
+.fd-prof-av .inner { width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--fd-card); background-size: cover; background-position: center; display: grid; place-items: center; font-weight: 800; font-size: 24px; color: var(--fd-primary); }
+.fd-prof-stats { flex: 1; display: flex; align-items: center; }
+.fd-prof-stats .col { flex: 1; text-align: center; }
+.fd-prof-stats .col .v { font-size: 20px; font-weight: 800; color: var(--fd-text); }
+.fd-prof-stats .col .l { font-size: 12px; font-weight: 600; color: var(--fd-muted); margin-top: 2px; }
+.fd-prof-stats .div { width: 1px; height: 28px; background: var(--fd-border); }
+.fd-prof-name { font-size: 17px; font-weight: 800; color: var(--fd-text); margin-top: 16px; }
+.fd-prof-bio { font-size: 13px; line-height: 1.35; color: var(--fd-muted); margin-top: 4px; }
+.fd-prof-btns { display: flex; gap: 10px; margin-top: 16px; }
+.fd-prof-btns button { flex: 1; height: 44px; border-radius: 12px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
+.fd-prof-btns .follow { background: var(--fd-primary); color: #fff; border: 0; }
+.fd-prof-btns .follow[data-following="true"] { background: var(--fd-card); color: var(--fd-text); border: 1px solid var(--fd-border); }
+.fd-prof-btns .visit { background: transparent; color: var(--fd-primary); border: 1px solid var(--fd-primary); }
+.fd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 14px; }
+.fd-grid .cell { aspect-ratio: 1; background-size: cover; background-position: center; cursor: pointer; }
+
+/* ---- post detail / comments ---- */
+.fd-detail-head { height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 8px; flex-shrink: 0; border-bottom: 1px solid var(--fd-border); }
+.fd-detail-head .back { width: 40px; height: 40px; border: 0; background: transparent; color: var(--fd-text); display: grid; place-items: center; cursor: pointer; }
+.fd-detail-head .title { font-size: 16px; font-weight: 800; color: var(--fd-text); }
+.fd-comment { display: flex; gap: 10px; padding: 12px 16px; }
+.fd-comment .av { width: 34px; height: 34px; border-radius: 50%; background-size: cover; background-color: var(--fd-border); flex-shrink: 0; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--fd-muted); }
+.fd-comment .body { font-size: 14px; color: var(--fd-text); line-height: 1.35; }
+.fd-comment .body b { font-weight: 800; }
+.fd-comment .meta { font-size: 11.5px; color: var(--fd-muted); margin-top: 3px; display: flex; gap: 14px; }
+.fd-cinput { flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(env(safe-area-inset-bottom,0) + 14px); border-top: 1px solid var(--fd-border); background: var(--fd-card); }
+.fd-cinput .box { flex: 1; background: var(--fd-bg); border-radius: 999px; padding: 11px 16px; color: var(--fd-muted); font-size: 14px; }
+.fd-cinput .send { width: 40px; height: 40px; border-radius: 50%; background: var(--fd-primary); color: #fff; border: 0; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }

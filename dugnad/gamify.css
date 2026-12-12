@@ -1,0 +1,2152 @@
+/* =====================================================================
+   Ærend Dugnad — GAMIFICATION LAYER
+   Layered on top of the existing .dg-/.lb-/.dn- system. Reuses every
+   colour token, shadow and radius from colors_and_type.css — nothing
+   here invents a hue. Football tone: serietabell, premie-sone,
+   nedtelling + timeglass, konfetti, støttespiller-kort, badges,
+   klubbmål, sesong-recap.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------
+   SERIETABELL — football league table (upgrades Lagkonkurranse)
+   --------------------------------------------------------------- */
+.lb-tablehead { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 2px 0 4px; }
+.lb-tablehead .crest-wrap { width: 64px; height: 64px; border-radius: 18px; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(45,27,91,.12), 0 1px 1px rgba(255,255,255,.9) inset; }
+.lb-tablehead .crest-wrap .mk-logo, .lb-tablehead .crest-wrap .dg-crest { width: 50px !important; height: 50px !important; }
+.lb-tablehead .ttl { font-size: 19px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.025em; line-height: 1.1; }
+.lb-tablehead .sub { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); }
+.lb-tablehead .sub svg { color: var(--ae-purple-600); }
+
+/* table column header */
+.lb-tbl-cols { display: grid; grid-template-columns: 30px 22px 1fr auto; gap: 10px; align-items: center; padding: 4px 14px 0; font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ae-gray-400, #9890a8); }
+.lb-tbl-cols .c-pts { text-align: right; }
+
+/* prize-zone wrapper — gives the top rows a gold field */
+.lb-zone { position: relative; border-radius: 16px; padding: 7px; background: linear-gradient(155deg, rgba(247,207,107,.30), rgba(238,187,68,.16)); border: 1.5px solid rgba(216,160,40,.42); display: flex; flex-direction: column; gap: 7px; }
+.lb-zone-tag { display: flex; align-items: center; gap: 7px; padding: 3px 6px 1px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #9a6b12; }
+.lb-zone-tag .t { display: inline-flex; align-items: center; gap: 6px; }
+.lb-zone-tag .line { flex: 1; height: 1px; background: rgba(216,160,40,.4); }
+
+/* a serietabell row */
+.lb-trow { position: relative; display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; width: 100%; appearance: none; border: 1.5px solid transparent; cursor: default; font: inherit; text-align: left;
+  background: #fff; border-radius: 13px; padding: 11px 13px; box-shadow: 0 1px 3px rgba(45,27,91,.05); animation: dg-offer-in .4s cubic-bezier(.22,1,.36,1) both; }
+.lb-trow.inzone { background: linear-gradient(135deg,#fffaf0,#fff7e6); box-shadow: 0 1px 3px rgba(160,110,10,.12); }
+.lb-trow.mine { cursor: pointer; border-color: var(--ae-purple-600); box-shadow: 0 12px 26px -16px rgba(127,95,196,.5); }
+.lb-trow.mine:hover { transform: translateY(-2px); }
+.lb-trow .pos { display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: var(--ae-gray-500); }
+.lb-trow .pos .medal { font-size: 21px; line-height: 1; }
+.lb-trow.inzone .pos { color: #9a6b12; }
+/* movement arrow — sits beside the score on the right */
+.lb-trow-end { display: flex; align-items: center; gap: 9px; }
+.lb-move { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; line-height: 1; gap: 1px; }
+.lb-move.up { color: var(--ae-success); }
+.lb-move.down { color: var(--ae-error); }
+.lb-move.same { color: var(--ae-gray-300); }
+.lb-move svg { width: 11px; height: 11px; }
+.lb-trow .tcrest { display: none; }
+.lb-trow .bd { min-width: 0; }
+.lb-trow .nm { display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; }
+.lb-trow .mine-tag { flex-shrink: 0; font-size: 9px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: #fff; background: var(--ae-shiny-purple); padding: 2px 7px; border-radius: 999px; }
+.lb-trow .cap-tag { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; font-size: 9px; font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; color: #6b4fa8; background: var(--ae-purple-100); padding: 2px 7px; border-radius: 999px; }
+.lb-trow .meta { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--ae-gray-500); margin-top: 3px; }
+.lb-trow .meta span { display: inline-flex; align-items: center; gap: 4px; }
+.lb-trow .meta .dot { color: var(--ae-gray-300); }
+.lb-trow .pts { flex-shrink: 0; display: grid; justify-items: end; line-height: 1; }
+.lb-trow .pts b { font-size: 16px; font-weight: 900; color: var(--ae-purple-700); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.lb-trow.inzone .pts b { color: #b5851a; }
+.lb-trow .pts small { font-size: 8.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ae-gray-400, #9890a8); margin-top: 3px; }
+/* "X poeng unna premie-sonen" tail under a row just below the zone */
+.lb-gap { display: flex; align-items: center; gap: 8px; margin: -2px 2px 2px; font-size: 11px; font-weight: 800; color: #9a6b12; }
+.lb-gap .ln { flex: 1; height: 1px; background: repeating-linear-gradient(90deg, rgba(216,160,40,.5) 0 5px, transparent 5px 10px); }
+.lb-gap svg { color: #c2871c; }
+
+/* ---------------------------------------------------------------
+   LEADERBOARD-TABS (Tabell / Toppscorer / Assistkonge)
+   --------------------------------------------------------------- */
+.lb-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; background: var(--ae-purple-100); border-radius: 13px; padding: 4px; }
+.lb-tabs-ind { position: absolute; left: 0; top: 0; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px -2px rgba(45,27,91,.22); pointer-events: none; z-index: 0; will-change: transform, width; }
+.lb-tabs-ind.anim { transition: transform .36s cubic-bezier(.34,1.18,.4,1), width .36s cubic-bezier(.34,1.18,.4,1); }
+.lb-tabs button { position: relative; z-index: 1; appearance: none; border: 0; cursor: pointer; font: inherit; padding: 9px 4px; border-radius: 10px; background: transparent; color: rgb(140, 128, 168); font-size: 12.5px; font-weight: 800; letter-spacing: -0.015em; white-space: nowrap; transition: color .2s ease; }
+.lb-tabs button.on { color: var(--ae-purple-700); }
+@media (hover: hover) { .lb-tabs button:not(.on):hover { color: var(--ae-purple-600); } }
+
+/* "Klubb / Mitt lag" filter — clean filled segmented chips */
+.scl-filter { display: flex; gap: 9px; }
+.scl-filter button { flex: 0 0 auto; appearance: none; cursor: pointer; font: inherit; display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--ae-gray-100); background: #fff; color: var(--ae-gray-500); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; box-shadow: 0 1px 2px rgba(45,27,91,.04); transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .2s ease; }
+.scl-filter button svg { opacity: .85; }
+.scl-filter button.on { border-color: transparent; background: var(--ae-shiny-purple); color: #fff; box-shadow: 0 1px 1px rgba(255,255,255,.3) inset, 0 10px 20px -12px rgba(127,95,196,.7); }
+.scl-filter button.on svg { opacity: 1; }
+@media (hover: hover) { .scl-filter button:not(.on):hover { border-color: var(--ae-purple-200, #d9cef0); color: var(--ae-purple-700); } }
+.scl-cap { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ae-gray-400, #9890a8); padding: 2px 2px 0; }
+.scl-cap svg { color: var(--ae-purple-600); }
+/* horizontally-scrollable filter row (matkasse «lag»-kategorier) — bleeds to the screen edges */
+.scl-filter.scroll { overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap; flex-shrink: 0; align-items: center; min-height: 42px; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px; }
+.scl-filter.scroll::-webkit-scrollbar { display: none; }
+/* Sluttmarg: padding-right blir ignorert p\u00e5 overflow i flex-rullefelt, s\u00e5 den
+   siste pillen la seg helt inntil skjermkanten. En avstandsholder gir samme
+   luft p\u00e5 h\u00f8yre side som padding gir p\u00e5 venstre. */
+.scl-filter.scroll::after { content: ""; flex: 0 0 2px; align-self: stretch; }
+.scl-filter.scroll button svg { flex-shrink: 0; }
+
+/* avatar w/ crest badge (compact player card) */
+.scl-ava { position: relative; flex-shrink: 0; width: 42px; height: 42px; }
+.scl-ava .face { width: 100%; height: 100%; border-radius: 50%; background: var(--ae-purple-100); color: var(--ae-purple-700); display: grid; place-items: center; }
+.scl-ava .crest { position: absolute; right: -4px; bottom: -4px; width: 21px; height: 21px; border-radius: 7px; background: #fff; display: grid; place-items: center; overflow: hidden; box-shadow: 0 1px 3px rgba(45,27,91,.28); }
+.scl-ava .crest img { width: 100%; height: 100%; object-fit: cover; }
+.scl-ava .crest .dg-crest, .scl-ava .crest .mk-logo { width: 17px !important; height: 17px !important; }
+
+/* hero row (#1) */
+.scl-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; gap: 13px; align-items: center; width: 100%; appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; color: #2a1d08; border-radius: 18px; padding: 16px; background: linear-gradient(150deg,#ffe9a8,#f3c95f); box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 16px 30px -16px rgba(216,160,40,.75); animation: dg-offer-in .4s cubic-bezier(.22,1,.36,1) both; transition: transform .15s ease; }
+.scl-hero:hover { transform: translateY(-2px); }
+.scl-hero .scl-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, transparent 42%, rgba(255,255,255,.45) 50%, transparent 58%); transform: translateX(-100%); animation: pc-sheen 20s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scl-hero .scl-sheen { animation: none; } }
+.scl-hero .crown { position: relative; font-size: 26px; line-height: 1; flex-shrink: 0; }
+.scl-hero .scl-ava { width: 52px; height: 52px; }
+.scl-hero .scl-ava .face { background: rgba(255,255,255,.55); color: #9a6b12; }
+.scl-hero .scl-id { position: relative; min-width: 0; }
+.scl-hero .scl-nm { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+.scl-hero .scl-lvl { color: rgba(90,60,10,.72); }
+.scl-hero .scl-stat b { font-size: 27px; color: #7a5410; }
+.scl-hero .scl-stat small { color: #9a6b12; }
+
+/* normal scorer row */
+.scl-list { display: flex; flex-direction: column; gap: 9px; }
+.scl-row { display: grid; grid-template-columns: 26px auto 1fr auto; gap: 11px; align-items: center; width: 100%; appearance: none; border: 1.5px solid transparent; cursor: pointer; font: inherit; text-align: left; background: #fff; border-radius: 15px; padding: 11px 13px; box-shadow: 0 1px 3px rgba(45,27,91,.05); transition: transform .15s ease, box-shadow .25s ease; animation: dg-offer-in .4s cubic-bezier(.22,1,.36,1) both; }
+.scl-row:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(45,27,91,.4); }
+.scl-row.me { border-color: var(--ae-purple-600); box-shadow: 0 10px 24px -16px rgba(127,95,196,.55); }
+.scl-row .pos { display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; color: var(--ae-gray-500); }
+.scl-row .pos .medal { font-size: 19px; line-height: 1; }
+.scl-id { min-width: 0; }
+.scl-nm { display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scl-me-tag { flex-shrink: 0; font-size: 9px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: #fff; background: var(--ae-shiny-purple); padding: 2px 7px; border-radius: 999px; }
+.scl-lvl { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; font-weight: 700; color: var(--ae-gray-500); margin-top: 3px; }
+.scl-lvl .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scl-lvl .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.scl-stat { text-align: right; flex-shrink: 0; line-height: 1; display: grid; justify-items: end; }
+.scl-stat b { font-size: 17px; font-weight: 900; color: var(--ae-purple-700); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.scl-stat small { font-size: 8.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ae-gray-400, #9890a8); margin-top: 4px; }
+.scl-divider { display: flex; align-items: center; gap: 9px; margin: 3px 4px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ae-gray-400, #9890a8); }
+.scl-divider .ln { flex: 1; height: 1px; background: var(--ae-gray-100); }
+.scl-empty { text-align: center; padding: 40px 24px; color: var(--ae-gray-500); }
+.scl-empty svg { color: var(--ae-gray-300); margin-bottom: 10px; }
+
+/* ---------------------------------------------------------------
+   LAG-DETALJ («troppen»)
+   --------------------------------------------------------------- */
+.td-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.td-stat { background: #fff; border-radius: 14px; padding: 12px 13px; box-shadow: var(--ae-shadow-card); }
+.td-stat.wide { grid-column: 1 / -1; }
+.td-stat .v { font-size: 18px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; }
+.td-stat .v small { font-size: 11px; font-weight: 800; color: var(--ae-gray-400, #9890a8); letter-spacing: 0; }
+.td-stat .k { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--ae-gray-500); margin-top: 5px; }
+.td-stat .k svg { color: var(--ae-purple-600); }
+.td-zone-badge { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 7px 13px; border-radius: 999px; background: linear-gradient(135deg,#fff7e6,#ffe9a8); border: 1.5px solid rgba(216,160,40,.42); color: #9a6b12; font-size: 12px; font-weight: 900; letter-spacing: -0.01em; align-self: flex-start; }
+
+/* støtt dette laget */
+.td-support { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; appearance: none; border: 0; cursor: pointer; font: inherit; border-radius: 15px; padding: 15px; color: #fff; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; background: var(--ae-shiny-purple); box-shadow: 0 1px 1px rgba(255,255,255,.35) inset, 0 14px 28px -14px rgba(127,95,196,.7); transition: transform .15s ease; }
+.td-support:hover { transform: translateY(-2px); }
+.td-support:active { transform: scale(.99); }
+
+/* allerede støtter dette laget — bekreftelse + administrer */
+.td-supported { display: flex; align-items: center; gap: 13px; width: 100%; appearance: none; cursor: pointer; font: inherit; text-align: left; border-radius: 15px; padding: 13px 15px; color: var(--ae-midnight); background: #fff; border: 1.5px solid rgba(34,167,105,.4); box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 10px 24px -18px rgba(34,167,105,.5); transition: transform .15s ease; }
+.td-supported:hover { transform: translateY(-2px); }
+.td-supported:active { transform: scale(.99); }
+.td-supported .ic { width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.td-supported .tx { flex: 1; min-width: 0; }
+.td-supported .t { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.td-supported .s { font-size: 11.5px; font-weight: 600; color: var(--ae-gray-500); margin-top: 2px; }
+.td-supported .chk { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ae-success); color: #fff; display: grid; place-items: center; }
+
+/* squad rail */
+.td-squad-agg { display: flex; align-items: center; gap: 11px; background: var(--ae-purple-100); border-radius: 14px; padding: 12px 14px; }
+.td-squad-agg .ic { width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px; background: #fff; color: var(--ae-purple-700); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(45,27,91,.12); }
+.td-squad-agg .tx { font-size: 13.5px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; }
+.td-squad-agg .tx b { color: var(--ae-purple-700); }
+.sq-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 18px 2px 8px; }
+.sq-card { position: relative; width: auto; min-width: 0; min-height: 136px; box-sizing: border-box; appearance: none; border: 1.5px solid var(--ae-gray-100); cursor: pointer; font: inherit; background: #fff; border-radius: 18px; padding: 16px 8px 14px; box-shadow: 0 2px 6px -2px rgba(45,27,91,.07); text-align: center; transition: transform .15s ease, box-shadow .25s ease; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.sq-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(45,27,91,.4); }
+.sq-card.cap { padding-top: 24px; background: linear-gradient(160deg,#fffaf0,#ffefc4); border-color: rgba(216,160,40,.45); box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 12px 24px -16px rgba(216,160,40,.6); }
+.sq-card .scl-ava { width: 50px; height: 50px; margin: 0 auto 10px; }
+.sq-card .scl-ava .face { background: linear-gradient(160deg,#efe9fb,#ddd0f3); color: var(--ae-purple-700); box-shadow: 0 1px 2px rgba(45,27,91,.1) inset; }
+.sq-card .scl-ava .face svg { width: 25px; height: 25px; }
+.sq-card.cap .scl-ava .face { background: linear-gradient(160deg,#fff6dd,#ffe2a0); color: #9a6b12; }
+.sq-card .scl-ava .crest { right: -2px; bottom: -2px; width: 23px; height: 23px; border-radius: 8px; box-shadow: 0 2px 5px -1px rgba(45,27,91,.3), 0 0 0 2px #fff; }
+.sq-card.cap .scl-ava .crest { box-shadow: 0 2px 5px -1px rgba(45,27,91,.3), 0 0 0 2px #fffaf0; }
+.sq-card .scl-ava .crest .dg-crest, .sq-card .scl-ava .crest .mk-logo { width: 19px !important; height: 19px !important; }
+.sq-card .scl-ava.anon .face { background: var(--ae-gray-100); color: var(--ae-gray-400, #9890a8); }
+.sq-nm { max-width: 100%; font-size: 12.5px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sq-lvl { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: var(--ae-gray-500); margin-top: 4px; }
+.sq-lvl .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.sq-captag { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 8.5px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--ae-shiny-purple); padding: 2px 9px; border-radius: 999px; box-shadow: 0 2px 6px -2px rgba(127,95,196,.5); }
+.sq-metag { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; white-space: nowrap; font-size: 8.5px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ae-purple-700); background: var(--ae-purple-100); padding: 2px 11px; border-radius: 999px; }
+.sq-card.me { padding-top: 24px; border-color: var(--ae-purple-200, #d9cef0); background: linear-gradient(160deg,#faf8ff,#f1ebfb); }
+.sq-more { width: auto; min-width: 0; min-height: 130px; appearance: none; cursor: pointer; border: 1.5px dashed var(--ae-gray-300); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--ae-gray-500); background: transparent; font: inherit; text-align: center; transition: transform .14s ease, border-color .2s ease, background .2s ease; }
+.sq-more:hover { transform: translateY(-2px); border-color: var(--ae-purple-300, #c9b8ef); background: var(--ae-purple-50, #f6f2fe); }
+.sq-more .n { font-size: 18px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.02em; }
+.sq-more .l { font-size: 10.5px; font-weight: 700; }
+/* full-squad list sheet */
+.sq-list { display: flex; flex-direction: column; gap: 8px; }
+.sq-listrow { width: 100%; appearance: none; font: inherit; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 12px; background: #fff; border: 1.5px solid var(--ae-gray-100); border-radius: 15px; padding: 9px 12px; box-shadow: 0 2px 6px -3px rgba(45,27,91,.08); transition: transform .14s ease, box-shadow .2s ease; }
+.sq-listrow:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -14px rgba(45,27,91,.35); }
+.sq-listrow.is-anon { cursor: default; background: var(--ae-gray-50, #f7f6f9); border-style: dashed; box-shadow: none; }
+.sq-listrow .scl-ava { width: 42px; height: 42px; margin: 0; flex-shrink: 0; }
+.sq-listrow .scl-ava .face svg { width: 21px; height: 21px; }
+.sq-listrow .scl-ava .crest { width: 20px; height: 20px; right: -2px; bottom: -2px; }
+.sq-anon-av { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background: var(--ae-gray-100); color: var(--ae-gray-400, #9890a8); display: grid; place-items: center; }
+.sq-listrow .bd { flex: 1; min-width: 0; }
+.sq-listrow .bd .nm { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sq-listrow .bd .lv { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); margin-top: 3px; text-transform: capitalize; }
+.sq-listrow .bd .lv .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.sq-listrow .cap-badge { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; font-size: 9px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--ae-shiny-purple); padding: 2px 8px; border-radius: 999px; }
+.sq-listrow .me-badge { flex-shrink: 0; font-size: 9px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--ae-purple-700); background: var(--ae-purple-100); padding: 2px 8px; border-radius: 999px; }
+.sq-listrow .sto { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; font-size: 12px; font-weight: 900; padding: 4px 9px; border-radius: 999px; letter-spacing: -0.01em; }
+.sq-listrow .chev { color: var(--ae-gray-300, #cfd1d7); flex-shrink: 0; }
+/* staggered entrance for the squad grid */
+@keyframes sqCardIn { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sq-rail > * { animation: sqCardIn .5s cubic-bezier(.22,1,.36,1) both; }
+  .sq-rail > *:nth-child(1) { animation-delay: .05s; }
+  .sq-rail > *:nth-child(2) { animation-delay: .11s; }
+  .sq-rail > *:nth-child(3) { animation-delay: .17s; }
+  .sq-rail > *:nth-child(4) { animation-delay: .23s; }
+  .sq-rail > *:nth-child(5) { animation-delay: .29s; }
+  .sq-rail > *:nth-child(6) { animation-delay: .35s; }
+}
+.td-privacy { display: flex; gap: 9px; align-items: flex-start; font-size: 11px; font-weight: 600; color: var(--ae-gray-500); line-height: 1.45; background: var(--ae-gray-50, #f7f6f9); border-radius: 12px; padding: 11px 12px; }
+.td-privacy svg { flex-shrink: 0; color: var(--ae-gray-400, #9890a8); margin-top: 1px; }
+.lb-tabs.two { grid-template-columns: 1fr 1fr; }
+/* 4-tab toggle — tighter so Tabell/Toppscorer/Assistkonge/Verdi fit */
+.lb-tabs.four { grid-template-columns: 1fr 1.35fr 1.45fr 0.8fr; gap: 3px; padding: 3px; }
+.lb-tabs.four button { padding: 9px 2px; font-size: 11px; letter-spacing: -0.02em; border-radius: 9px; }
+.lb-tabs.four .lb-tabs-ind { border-radius: 9px; }
+
+/* tier-badge (Sølv / Gull / Platina) på markedsverdi-lista */
+.scl-tier { flex-shrink: 0; display: inline-flex; align-items: center; font-size: 8.5px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; box-shadow: 0 1px 1px rgba(255,255,255,.5) inset; }
+.scl-tier.solv { color: #5d5870; background: linear-gradient(135deg,#edebf2,#dcd8e6); }
+.scl-tier.bronse { color: #7a4420; background: linear-gradient(135deg,#f4d9bf,#e3b48b); }
+.scl-tier.gull { color: #7a5410; background: linear-gradient(135deg,#f7d979,#e7b542); }
+.scl-tier.platina { color: #34466b; background: linear-gradient(135deg,#e7edf6,#c6d3e8); }
+.scl-hero .scl-tier { font-size: 9px; padding: 2px 9px; }
+
+/* STØ-rating-chip på hvert leaderboard-kort */
+.scl-sto { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.01em; padding: 2px 7px 2px 6px; border-radius: 999px; line-height: 1; }
+.scl-sto b { font-weight: 900; }
+.scl-hero .scl-sto { font-size: 10.5px; padding: 2px 8px 2px 7px; }
+
+/* anonymous avatar (skjult bruker) */
+.scl-ava.anon .face { background: var(--ae-gray-100); color: var(--ae-gray-400, #9890a8); }
+
+/* ---------------------------------------------------------------
+   SYNLIGHET / PERSONVERN (profil)
+   --------------------------------------------------------------- */
+.vis-intro { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; font-weight: 600; color: var(--ae-gray-600, #6b6478); line-height: 1.45; }
+.vis-intro svg { flex-shrink: 0; color: var(--ae-purple-600); margin-top: 1px; }
+.vis-demo { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 12px; border: 1.5px dashed var(--ae-gray-300); background: transparent; }
+.vis-demo .lbl { flex: 1; font-size: 11px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ae-gray-400, #9890a8); }
+.vis-demo .seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--ae-gray-100); border-radius: 10px; padding: 3px; gap: 3px; }
+.vis-demo .seg::before { content: ""; position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 4.5px); border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(45,27,91,.18); transform: translateX(var(--seg-x, 0)); transition: transform .34s cubic-bezier(.34,1.28,.44,1); }
+.vis-demo .seg.on-0 { --seg-x: 0; }
+.vis-demo .seg.on-1 { --seg-x: calc(100% + 3px); }
+@media (prefers-reduced-motion: reduce) { .vis-demo .seg::before { transition: none; } }
+.vis-demo .seg button { position: relative; z-index: 1; appearance: none; border: 0; cursor: pointer; font: inherit; padding: 6px 12px; border-radius: 8px; background: transparent; color: var(--ae-gray-500); font-size: 12px; font-weight: 800; transition: color .22s ease; }
+.vis-demo .seg button.on { color: var(--ae-midnight); }
+.vis-demo .seg button:active { transform: scale(.96); }
+
+.vis-optlist { display: flex; flex-direction: column; gap: 9px; }
+.vis-opt { display: flex; align-items: center; gap: 12px; width: 100%; appearance: none; cursor: pointer; font: inherit; text-align: left; background: #fff; border: 1.5px solid transparent; border-radius: 14px; padding: 13px 14px; box-shadow: 0 1px 3px rgba(45,27,91,.05); transition: border-color .15s ease, box-shadow .2s ease; }
+.vis-opt.on { border-color: var(--ae-purple-600); box-shadow: 0 8px 20px -14px rgba(127,95,196,.5); }
+.vis-opt:disabled { opacity: .55; cursor: not-allowed; }
+.vis-radio { width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--ae-gray-300); display: grid; place-items: center; transition: border-color .15s ease; }
+.vis-opt.on .vis-radio { border-color: var(--ae-purple-600); }
+.vis-opt.on .vis-radio::after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--ae-purple-600); }
+.vis-opt .tx { flex: 1; min-width: 0; }
+.vis-opt .t { font-size: 14px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; }
+.vis-opt .s { font-size: 11.5px; font-weight: 600; color: var(--ae-gray-500); margin-top: 2px; }
+.vis-opt .ex { flex-shrink: 0; font-size: 12px; font-weight: 800; color: var(--ae-gray-500); background: var(--ae-gray-50, #f7f6f9); padding: 4px 10px; border-radius: 999px; white-space: nowrap; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.vis-opt.on .ex { color: var(--ae-purple-700); background: var(--ae-purple-100); }
+.vis-nick { margin: 9px 0 2px; }
+.vis-nick input { width: 100%; appearance: none; border: 1.5px solid var(--ae-gray-200, #e4dff0); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ae-midnight); background: #fff; }
+.vis-nick input:focus { outline: none; border-color: var(--ae-purple-600); }
+
+.vis-switch { display: flex; align-items: center; gap: 13px; background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 1px 3px rgba(45,27,91,.05); }
+.vis-switch .body { flex: 1; min-width: 0; }
+.vis-switch .t { font-size: 14px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; }
+.vis-switch .s { font-size: 11.5px; font-weight: 600; color: var(--ae-gray-500); margin-top: 2px; line-height: 1.35; }
+.dg-sw { width: 48px; height: 28px; border-radius: 999px; background: var(--ae-gray-300); position: relative; cursor: pointer; flex-shrink: 0; transition: background .18s ease; border: 0; appearance: none; padding: 0; }
+.dg-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(45,27,91,.3); transition: transform .18s ease; }
+.dg-sw[data-on="true"] { background: var(--ae-purple-600); }
+.dg-sw[data-on="true"]::after { transform: translateX(20px); }
+
+.vis-note { display: flex; gap: 11px; align-items: flex-start; background: linear-gradient(135deg,#fff7e6,#fff2d6); border: 1.5px solid rgba(216,160,40,.4); border-radius: 14px; padding: 13px 14px; }
+.vis-note .ic { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; background: rgba(216,160,40,.16); color: #b5851a; display: grid; place-items: center; }
+.vis-note .tx .t { font-size: 13px; font-weight: 800; color: #8a6410; letter-spacing: -0.01em; }
+.vis-note .tx .s { font-size: 11.5px; font-weight: 600; color: #9a6b12; margin-top: 3px; line-height: 1.4; }
+.vis-note .consent { margin-top: 10px; appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 800; color: #fff; background: #c2871c; border: 0; border-radius: 10px; padding: 9px 14px; }
+
+/* live preview of how the row looks publicly */
+.vis-preview { background: var(--ae-lavender); border-radius: 16px; padding: 13px; }
+.vis-preview .cap { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ae-gray-500); margin: 0 2px 9px; }
+.vis-preview .scl-row { cursor: default; animation: none; }
+.vis-preview .scl-row:hover { transform: none; box-shadow: 0 1px 3px rgba(45,27,91,.05); }
+
+/* ---------------------------------------------------------------
+   NEDTELLING + TIMEGLASS (campaign urgency)
+   --------------------------------------------------------------- */
+/* hourglass */
+.dg-hourglass { display: inline-block; line-height: 0; flex-shrink: 0; }
+.dg-hg-sand-top { transform-origin: 50% 50%; }
+@keyframes dg-hg-flip { 0%,82% { transform: rotate(0deg); } 92%,100% { transform: rotate(180deg); } }
+.dg-hourglass.spin svg { animation: dg-hg-flip 3.4s ease-in-out infinite; transform-origin: 50% 50%; }
+.dg-hourglass.fast svg { animation-duration: 1.7s; }
+@keyframes dg-hg-fall { 0% { transform: scaleY(0); opacity: .2; } 50% { opacity: 1; } 100% { transform: scaleY(1); opacity: .4; } }
+.dg-hg-stream { transform-origin: 50% 0; animation: dg-hg-fall 1.1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .dg-hourglass.spin svg, .dg-hg-stream { animation: none !important; } }
+
+/* small countdown chip (on campaign card) */
+.dg-cd-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--ae-midnight); box-shadow: 0 2px 6px -2px rgba(45,27,91,.25), 0 1px 1px rgba(255,255,255,.8) inset; }
+.dg-cd-chip .cd-time { display: inline-flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+.dg-cd-chip .seg { display: inline-flex; align-items: baseline; }
+.dg-cd-chip .seg b { font-size: 13px; font-weight: 900; letter-spacing: -0.01em; }
+.dg-cd-chip .seg i { font-size: 10px; font-weight: 800; font-style: normal; opacity: .6; margin-left: 1.5px; }
+.dg-cd-chip .lbl { font-size: 11px; font-weight: 700; color: var(--ae-gray-500); }
+.dg-cd-chip.urgent { position: relative; background: #fff; color: var(--ae-purple-700); box-shadow: 0 3px 10px -3px rgba(127,95,196,.45), 0 1px 1px rgba(255,255,255,.85) inset; }
+.dg-cd-chip.urgent .lbl { color: var(--ae-purple-600); opacity: .8; }
+.dg-cd-chip.urgent .seg i { opacity: .7; }
+.dg-cd-chip.urgent .seg.sec b { color: var(--ae-purple-500, #9b7fd4); }
+.dg-cd-chip.urgent::after { content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none; box-shadow: 0 0 0 0 rgba(127,95,196,.5); animation: dg-cd-pulse 1.8s ease-out infinite; }
+.dg-cd-chip.expired { background: var(--ae-gray-100); color: var(--ae-gray-500); box-shadow: none; }
+.dg-cd-chip.expired .seg b { font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; }
+@keyframes dg-cd-pulse { 0% { box-shadow: 0 0 0 0 rgba(127,95,196,.4); } 70%, 100% { box-shadow: 0 0 0 8px rgba(127,95,196,0); } }
+@media (prefers-reduced-motion: reduce) { .dg-cd-chip.urgent::after { animation: none; } }
+
+/* big countdown panel (campaign detail / product, near buy) */
+.dg-cd-panel { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 16px; padding: 14px 16px; border: 1.5px solid var(--ae-purple-200, #d9cef0); box-shadow: 0 10px 26px -16px rgba(127,95,196,.5), 0 1px 3px rgba(45,27,91,.05); }
+.dg-cd-panel.expired { border-color: var(--ae-gray-100); background: var(--ae-gray-50, #f7f6f9); box-shadow: 0 1px 3px rgba(45,27,91,.05); }
+.dg-cd-panel .hg { position: relative; width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: var(--ae-shiny-purple); color: #fff; box-shadow: var(--ae-shiny-shadow-sm); display: grid; place-items: center; }
+.dg-cd-panel.expired .hg { background: var(--ae-gray-100); color: var(--ae-gray-500); box-shadow: none; }
+/* urgent (siste døgn): keep the white hourglass crisp, add a small pulsing live-dot for urgency */
+.dg-cd-panel.urgent .hg::after { content: ""; position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 50%; background: var(--ae-error); border: 2px solid #fff; box-shadow: 0 0 0 0 rgba(207,59,59,.55); animation: dg-cd-pulse 1.8s ease-out infinite; }
+@keyframes dg-cd-pulse { 0% { box-shadow: 0 0 0 0 rgba(207,59,59,.5); } 70% { box-shadow: 0 0 0 7px rgba(207,59,59,0); } 100% { box-shadow: 0 0 0 0 rgba(207,59,59,0); } }
+@media (prefers-reduced-motion: reduce) { .dg-cd-panel.urgent .hg::after { animation: none; } }
+.dg-cd-panel .tx { flex: 1; min-width: 0; }
+.dg-cd-panel .lbl { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ae-purple-700); }
+.dg-cd-panel.urgent .lbl { color: var(--ae-error); }
+.dg-cd-panel.expired .lbl { color: var(--ae-gray-500); }
+.dg-cd-panel .big { font-size: 22px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.02em; line-height: 1.05; margin-top: 3px; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 7px; }
+.dg-cd-panel .big .unit { font-size: 12px; font-weight: 800; color: var(--ae-gray-400, #9890a8); letter-spacing: 0; }
+.dg-cd-panel .date { font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); margin-top: 4px; }
+.dg-cd-panel.expired .big { color: var(--ae-gray-500); }
+
+/* expired ribbon over a campaign card banner */
+.dg-expired-veil { position: absolute; inset: 0; z-index: 4; background: rgba(45,27,91,.55); backdrop-filter: saturate(.6) blur(1px); display: flex; align-items: center; justify-content: center; border-radius: inherit; }
+.dg-expired-veil .stamp { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; background: #fff; color: var(--ae-midnight); font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 18px; border-radius: 999px; box-shadow: 0 8px 20px -8px rgba(0,0,0,.4); transform: rotate(-4deg); }
+.dg-expired-veil .stamp svg { color: var(--ae-error); }
+.mk-camp2.is-expired { opacity: .96; }
+.mk-camp2.is-expired .mk-camp2-foot .cta { color: var(--ae-gray-400, #9890a8); }
+
+/* ---------------------------------------------------------------
+   KONFETTI + FEIRING
+   --------------------------------------------------------------- */
+.dg-confetti { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+.cel-overlay { position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 36px 28px; overflow-y: auto;
+  background: radial-gradient(120% 80% at 50% 0%, #fbf8ff 0%, var(--ae-lavender) 60%); animation: dgfade .3s ease both; }
+/* center when short, scroll when tall (auto margins collapse under overflow) */
+.cel-overlay > .cel-burst, .cel-overlay > .cel-ratingdial, .cel-overlay > .cel-metalup { margin-top: auto; }
+.cel-overlay > .cel-actions { margin-bottom: auto; }
+.cel-overlay .cel-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border: 0; cursor: pointer; border-radius: 50%; background: rgba(45,27,91,.07); color: var(--ae-midnight); display: grid; place-items: center; }
+.cel-overlay .cel-close:hover { background: rgba(45,27,91,.13); }
+.cel-burst { position: relative; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--ae-shiny-purple); box-shadow: 0 1px 1px rgba(255,255,255,.45) inset, 0 16px 34px -8px rgba(127,95,196,.62); animation: dgpop .46s cubic-bezier(.2,1.3,.4,1) both; }
+.cel-burst.gold { background: linear-gradient(150deg,#f7d979,#e0a93a 60%,#c2871c); box-shadow: 0 1px 1px rgba(255,255,255,.5) inset, 0 16px 34px -8px rgba(216,160,40,.6); color: #5b4410; }
+.cel-burst.metal-bronse  { background: linear-gradient(150deg,#e7b98f,#b06f3d 60%,#8a4f26); box-shadow: 0 1px 1px rgba(255,255,255,.45) inset, 0 16px 34px -8px rgba(157,95,48,.55); color: #fff; }
+.cel-burst.metal-solv    { background: linear-gradient(150deg,#eef1f5,#aab4c0 58%,#8995a3); box-shadow: 0 1px 1px rgba(255,255,255,.75) inset, 0 16px 34px -8px rgba(122,134,148,.5); color: #44505c; }
+.cel-burst.metal-gull    { background: linear-gradient(150deg,#f7d979,#e0a93a 60%,#c2871c); box-shadow: 0 1px 1px rgba(255,255,255,.5) inset, 0 16px 34px -8px rgba(216,160,40,.6); color: #5b4410; }
+.cel-burst.metal-platina { background: linear-gradient(150deg,#eff3fb,#c3cfe6 56%,#9aa9c8); box-shadow: 0 1px 1px rgba(255,255,255,.75) inset, 0 16px 34px -8px rgba(141,156,198,.55); color: #3d4b70; }
+/* rating-up dial — metal disc + green pulse + delta badge */
+.cel-ratingdial { position: relative; display: grid; place-items: center; }
+.cel-ratingdial::before { content: ""; position: absolute; width: 116px; height: 116px; border-radius: 50%; animation: cel-pulse 1.7s ease-out .35s infinite; }
+@keyframes cel-pulse { 0% { box-shadow: 0 0 0 0 rgba(34,167,105,.4); } 70% { box-shadow: 0 0 0 24px rgba(34,167,105,0); } 100% { box-shadow: 0 0 0 0 rgba(34,167,105,0); } }
+.cel-ratingdial .cel-burst { animation: cel-dial-in .55s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes cel-dial-in { from { opacity: 0; transform: scale(.72); } to { opacity: 1; transform: none; } }
+.cel-delta { position: absolute; top: -4px; right: -16px; display: inline-flex; align-items: center; gap: 2px; background: var(--ae-success); color: #fff; font-size: 15px; font-weight: 900; letter-spacing: -0.01em; padding: 5px 11px 5px 8px; border-radius: 999px; box-shadow: 0 6px 15px -4px rgba(34,167,105,.6); font-variant-numeric: tabular-nums; animation: cel-delta-pop .5s cubic-bezier(.2,1.5,.4,1) both .75s; }
+@keyframes cel-delta-pop { from { opacity: 0; transform: scale(.4) translateY(8px); } to { opacity: 1; transform: none; } }
+/* level-opp — animert metall-overgang vist som vippende STØ-kort */
+.cel-metalup { position: relative; display: grid; place-items: center; padding: 10px 0 4px; perspective: 950px; }
+.cel-metalup .cmu-ring { position: absolute; inset: 0; margin: auto; width: 246px; height: 246px; border-radius: 50%; background: conic-gradient(from 0deg, transparent, rgba(139,111,214,.3), transparent 38%, rgba(216,169,66,.24), transparent 70%, rgba(139,111,214,.3)); filter: blur(7px); opacity: .85; pointer-events: none; animation: cmu-spin 5.5s linear infinite; }
+@keyframes cmu-spin { to { transform: rotate(360deg); } }
+.cel-metalup .cmu-card { position: relative; width: 222px; height: 140px; }
+.cel-metalup .cmu-card.flip { animation: cmu-squash .82s cubic-bezier(.55,0,.45,1) both; }
+@keyframes cmu-squash { 0% { transform: scaleX(1) skewX(0); } 46% { transform: scaleX(.03) skewX(6deg); } 100% { transform: scaleX(1) skewX(0); } }
+.cel-metalup .cmu-face { position: absolute; inset: 0; border-radius: 20px; padding: 14px 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; overflow: hidden; box-shadow: 0 1px 1px rgba(255,255,255,.65) inset, 0 22px 40px -14px rgba(45,27,91,.42); transition: opacity .01s linear .4s; }
+.cel-metalup .cmu-face.front { opacity: 1; }
+.cel-metalup .cmu-face.back { opacity: 0; }
+.cel-metalup .cmu-card.flip .cmu-face.front { opacity: 0; }
+.cel-metalup .cmu-card.flip .cmu-face.back { opacity: 1; }
+.cel-metalup .cmu-face.metal-bronse  { background: linear-gradient(150deg,#f5dcc0,#dca06b 52%,#b06f3d); color: #4a2c12; }
+.cel-metalup .cmu-face.metal-solv     { background: linear-gradient(150deg,#f7f9fc,#cdd6e0 52%,#a9b3bf); color: #3f4a57; }
+.cel-metalup .cmu-face.metal-gull     { background: linear-gradient(150deg,#ffe9a8,#f3db92 50%,#e0a93a); color: #6a4c0e; }
+.cel-metalup .cmu-face.metal-platina  { background: linear-gradient(150deg,#f2f5fc,#d1dbef 52%,#9aa9c8); color: #3d4b70; }
+.cel-metalup .cmu-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.62) 48%, transparent 62%); transform: translateX(-130%); }
+.cel-metalup .cmu-card.flip .back .cmu-shine { animation: cmu-shine 1.1s ease-out .45s 1 both; }
+@keyframes cmu-shine { to { transform: translateX(130%); } }
+.cel-metalup .cmu-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; }
+.cel-metalup .cmu-eyebrow { flex: 1; min-width: 0; font-size: 10px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; opacity: .82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cel-metalup .cmu-star { width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.6); flex-shrink: 0; }
+.cel-metalup .cmu-rating { position: relative; z-index: 1; display: flex; align-items: baseline; gap: 6px; }
+.cel-metalup .cmu-rating .num { font-size: 46px; font-weight: 900; letter-spacing: -.03em; line-height: .88; font-variant-numeric: tabular-nums; }
+.cel-metalup .cmu-rating .sto { font-size: 13px; font-weight: 800; opacity: .7; letter-spacing: .05em; }
+.cel-metalup .cmu-track { position: relative; z-index: 1; height: 6px; border-radius: 99px; background: rgba(45,40,60,.16); overflow: hidden; }
+.cel-metalup .cmu-track > span { display: block; height: 100%; border-radius: 99px; background: currentColor; opacity: .55; transition: width .6s cubic-bezier(.22,1,.36,1); }
+.cel-metalup .cmu-delta { margin-top: 18px; display: inline-flex; align-items: center; gap: 4px; background: var(--ae-success); color: #fff; font-size: 13px; font-weight: 900; letter-spacing: -.01em; padding: 6px 13px; border-radius: 999px; box-shadow: 0 10px 20px -6px rgba(34,167,105,.6); opacity: 0; transform: scale(.5) translateY(10px); }
+.cel-metalup .cmu-delta.on { animation: cel-delta-pop .5s cubic-bezier(.2,1.4,.4,1) .55s both; }
+@media (prefers-reduced-motion: reduce) { .cel-metalup .cmu-ring { animation: none; } .cel-metalup .cmu-card { transition: none; } .cel-metalup .cmu-delta.on { animation: none; opacity: 1; transform: none; } }
+/* PlayerCard-variant: vipp det ekte ST\u00d8-kortet mellom metallene */
+.cel-metalup--pc { padding: 4px 0 2px; }
+.cel-metalup--pc .cmu-glow { position: absolute; inset: 0; margin: auto; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(139,111,214,.3), rgba(139,111,214,0) 62%); filter: blur(4px); pointer-events: none; animation: cmu-glowpulse 2.4s ease-in-out infinite; }
+@keyframes cmu-glowpulse { 0%,100% { opacity: .5; transform: scale(.94); } 50% { opacity: .9; transform: scale(1.05); } }
+.cel-metalup--pc .cmu-card { position: relative; width: 262px; height: auto; }
+.cel-metalup--pc .cmu-face { position: absolute; inset: 0; border-radius: 0; padding: 0; background: none; box-shadow: none; overflow: visible; display: block; gap: 0; }
+.cel-metalup--pc .cmu-face.front { position: relative; }
+.cel-metalup--pc .cmu-face .dg-playercard { width: 100%; }
+.cel-metalup--pc .cmu-delta { margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .cel-metalup--pc .cmu-glow { animation: none; } }
+.cel-overlay h2 { font-size: 23px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.025em; margin: 22px 0 8px; line-height: 1.12; text-wrap: balance; }
+.cel-overlay p { font-size: 14px; color: var(--ae-gray-700); margin: 0; line-height: 1.5; max-width: 300px; text-wrap: pretty; font-weight: 500; }
+.cel-overlay p b { color: var(--ae-midnight); font-weight: 800; }
+/* season-carryover block inside a celebration (Ny sesong) */
+.cel-carry { width: 100%; max-width: 300px; margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cel-carry .dg-ptsreward { margin: 0; }
+.cel-carry .dg-ptsreward .lbl { color: var(--ae-purple-700); font-weight: 800; }
+.cel-carry-note { display: flex; align-items: flex-start; gap: 8px; text-align: left; padding: 11px 13px; background: #fff; border-radius: 14px; box-shadow: 0 2px 6px rgba(45,27,91,.06); }
+.cel-carry-note svg { flex-shrink: 0; margin-top: 1px; color: var(--ae-purple-700); }
+.cel-carry-note span { font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--ae-gray-700); text-wrap: pretty; }
+/* sesong-carryover-animasjon (metall ved sesongslutt → forsprang inn i ny sesong) */
+.cel-carryanim { width: 100%; max-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.cca-flow { position: relative; display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
+.cca-node { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 86px; flex-shrink: 0; }
+.cca-disc, .cca-seed { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; box-shadow: 0 8px 18px -8px rgba(45,27,91,.5); }
+.cca-disc { background: var(--ae-shiny-purple); }
+.cca-node.metal-bronse  .cca-disc { background: linear-gradient(150deg,#e7b98f,#b06f3d 60%,#8a4f26); color: #fff; }
+.cca-node.metal-solv    .cca-disc { background: linear-gradient(150deg,#eef1f5,#aab4c0 58%,#8995a3); color: #44505c; }
+.cca-node.metal-gull    .cca-disc { background: linear-gradient(150deg,#f7d979,#e0a93a 60%,#c2871c); color: #5b4410; }
+.cca-node.metal-platina .cca-disc { background: linear-gradient(150deg,#eff3fb,#c3cfe6 56%,#9aa9c8); color: #3d4b70; }
+.cca-seed { background: linear-gradient(150deg,#8b6fd6,#6B4EBC); }
+.cca-lbl { font-size: 11px; font-weight: 800; color: var(--ae-gray-600, #5a5470); letter-spacing: -0.01em; text-align: center; line-height: 1.15; }
+.cca-track { position: relative; flex: 1; align-self: center; height: 52px; display: grid; place-items: center; }
+.cca-line { width: 100%; height: 2px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--ae-purple-200,#d9cef0) 0 6px, transparent 6px 12px); }
+.cca-arrow { position: absolute; right: -3px; top: 50%; margin-top: -8px; color: var(--ae-purple-600); }
+.cca-coin { position: absolute; left: 2px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; display: grid; place-items: center; color: #7a5410; background: linear-gradient(150deg,#ffe9a8,#e7b542); box-shadow: 0 2px 6px -1px rgba(216,160,40,.6); opacity: 0; }
+.cca-amt { font-size: 32px; font-weight: 900; color: var(--ae-purple-700); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; }
+.cca-amt i { font-style: normal; font-size: 12.5px; font-weight: 800; color: var(--ae-purple-700); opacity: .8; }
+.cca-bar { width: 100%; height: 9px; border-radius: 999px; background: var(--ae-purple-100, #ece7fb); overflow: hidden; }
+.cca-bar .fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#8b6fd6,#6B4EBC); width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cel-carryanim[data-run="1"] .cca-coin { animation: cca-fly 1s cubic-bezier(.4,0,.5,1) both; }
+  .cel-carryanim[data-run="1"] .cca-coin.c0 { animation-delay: .18s; }
+  .cel-carryanim[data-run="1"] .cca-coin.c1 { animation-delay: .35s; }
+  .cel-carryanim[data-run="1"] .cca-coin.c2 { animation-delay: .52s; }
+  .cel-carryanim[data-run="1"] .cca-coin.c3 { animation-delay: .69s; }
+  .cel-carryanim[data-run="1"] .cca-coin.c4 { animation-delay: .86s; }
+  .cel-carryanim[data-run="1"] .cca-disc { animation: cca-disc-dim 1.15s ease both; }
+  .cel-carryanim[data-run="1"] .cca-seed { animation: cca-seed-pop .55s cubic-bezier(.2,1.4,.4,1) 1.05s both; }
+  .cel-carryanim[data-run="1"] .cca-bar .fill { animation: cca-fill 1.2s cubic-bezier(.3,.9,.3,1) .35s both; }
+}
+@keyframes cca-fly {
+  0%   { opacity: 0; transform: translateX(0) translateY(0) scale(.55); }
+  14%  { opacity: 1; transform: translateX(6px) translateY(-10px) scale(1); }
+  82%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(108px) translateY(0) scale(.65); }
+}
+@keyframes cca-disc-dim { 0% { transform: scale(1); } 100% { transform: scale(.93); opacity: .82; } }
+@keyframes cca-seed-pop { 0% { transform: scale(1); } 45% { transform: scale(1.16); box-shadow: 0 0 0 9px rgba(107,78,188,.16), 0 8px 18px -8px rgba(45,27,91,.5); } 100% { transform: scale(1); } }
+@keyframes cca-fill { from { width: 0; } to { width: 100%; } }
+/* sesongmerker låst inn i historikken (Ny sesong) */
+.cel-seasonbadges { width: 100%; max-width: 300px; margin-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+.cel-seasonbadges .csb-head { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--ae-purple-700); }
+.cel-seasonbadges .csb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cel-seasonbadges .csb-chip { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--ae-purple-700); background: #fff; border: 1px solid var(--ae-purple-200, #d9cef0); border-radius: 999px; padding: 5px 11px; box-shadow: 0 1px 2px rgba(45,27,91,.05); }
+.cel-overlay .cel-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 280px; margin-top: 28px; }
+
+/* shareable result card */
+.dg-sharecard { position: relative; overflow: hidden; width: 100%; max-width: 290px; border-radius: 20px; padding: 20px; color: #fff; background: var(--ae-shiny-purple); box-shadow: 0 1px 1px rgba(255,255,255,.35) inset, 0 20px 40px -16px rgba(127,95,196,.7); text-align: left; }
+.dg-sharecard .sc-bg { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(150px 130px at 88% -20%, rgba(255,255,255,.3), transparent 70%), radial-gradient(130px 130px at 0% 130%, rgba(255,255,255,.14), transparent 70%); }
+.dg-sharecard .sc-top { position: relative; display: flex; align-items: center; gap: 12px; }
+.dg-sharecard .sc-crest { width: 50px; height: 50px; flex-shrink: 0; border-radius: 14px; background: rgba(255,255,255,.16); display: grid; place-items: center; box-shadow: 0 1px 1px rgba(255,255,255,.3) inset; }
+.dg-sharecard .sc-crest .mk-logo, .dg-sharecard .sc-crest .dg-crest { width: 40px !important; height: 40px !important; }
+.dg-sharecard .sc-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: .85; }
+.dg-sharecard .sc-team { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; margin-top: 2px; }
+.dg-sharecard .sc-msg { position: relative; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; margin-top: 16px; text-wrap: balance; }
+.dg-sharecard .sc-foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.22); }
+.dg-sharecard .sc-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; opacity: .95; }
+.dg-sharecard .sc-brand img { width: 18px; height: 18px; }
+.dg-sharecard .sc-tier { font-size: 10.5px; }
+
+/* share button reward pill */
+.dg-share-reward { display: inline-flex; align-items: center; white-space: nowrap; margin-left: 10px; font-size: 11px; font-weight: 900; letter-spacing: -0.01em; color: #7a5410; background: linear-gradient(135deg,#f7d979,#e7b542); padding: 4px 11px; border-radius: 999px; box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 4px 10px -3px rgba(216,160,40,.65); }
+
+/* share button (secondary, with reward pill) — clean white lift */
+.dg-sharebtn { background: #fff !important; color: var(--ae-midnight) !important; box-shadow: 0 1px 1px rgba(255,255,255,.7) inset, 0 12px 26px -14px rgba(127,95,196,.5), 0 2px 6px -2px rgba(45,27,91,.12) !important; white-space: nowrap; }
+.dg-sharebtn:hover { transform: translateY(-1px); box-shadow: 0 1px 1px rgba(255,255,255,.7) inset, 0 16px 30px -14px rgba(127,95,196,.6), 0 2px 6px -2px rgba(45,27,91,.14) !important; }
+.dg-sharebtn svg { color: var(--ae-purple-700); }
+
+/* rich row variant — leading icon chip + label + reward pill (matches dn-egon rhythm) */
+.dg-sharebtn--row { height: auto !important; padding: 12px 14px !important; display: flex; align-items: center; justify-content: flex-start; gap: 13px; text-align: left; }
+.dg-sharebtn--row .lead { width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; background: var(--ae-purple-100); }
+.dg-sharebtn--row .lead svg { color: var(--ae-purple-700); }
+.dg-sharebtn--row .lbl { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--ae-midnight); }
+.dg-sharebtn--row .dg-share-reward { margin-left: auto; }
+.dg-sharebtn--row:hover .lead { background: var(--ae-purple-200, #d9cef0); }
+
+/* slide-up share sheet */
+.dg-sharesheet .dg-share-head { text-align: left; margin-bottom: 14px; }
+.dg-sharesheet .dg-share-head h2 { margin: 0 2px 5px; }
+.dg-sharesheet .dg-share-head p { font-size: 13px; font-weight: 600; color: var(--ae-gray-500); margin: 0 2px; line-height: 1.4; }
+.dg-share-reward-banner { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg,#fff4d6,#f7e3a8); border: 1px solid rgba(216,160,40,.35); border-radius: 14px; padding: 12px 14px; }
+.dg-share-reward-banner .ic { width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(150deg,#f7d979,#e0a93a); color: #fff; box-shadow: 0 1px 1px rgba(255,255,255,.5) inset; }
+.dg-share-reward-banner .tx { flex: 1; min-width: 0; }
+.dg-share-reward-banner .t { font-size: 14px; font-weight: 900; color: #7a5410; letter-spacing: -0.01em; }
+.dg-share-reward-banner .s { font-size: 11.5px; font-weight: 700; color: #9a6b12; opacity: .85; margin-top: 1px; }
+.dg-share-reward-banner .pts { font-size: 19px; font-weight: 900; color: #9a6b12; letter-spacing: -0.02em; }
+.dg-share-targets { display: flex; gap: 10px; margin-top: 16px; }
+.dg-share-targets button { flex: 1; appearance: none; border: 0; cursor: pointer; font: inherit; background: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dg-share-targets .ic { width: 56px; height: 56px; border-radius: 18px; background: #fff; display: grid; place-items: center; color: var(--ae-purple-700); box-shadow: var(--ae-shadow-card); overflow: hidden; transition: transform .15s ease; }
+.dg-share-targets button:hover .ic { transform: translateY(-2px); }
+.dg-share-targets .ic img { width: 100%; height: 100%; object-fit: cover; }
+.dg-share-targets .nm { font-size: 11.5px; font-weight: 700; color: var(--ae-gray-700); }
+.dg-share-done { text-align: center; padding: 12px 10px 8px; display: flex; flex-direction: column; align-items: center; }
+.dg-share-done .burst { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--ae-shiny-purple); box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 12px 26px -8px rgba(127,95,196,.6); animation: dgpop .42s cubic-bezier(.2,1.3,.4,1) both; }
+.dg-share-done h2 { font-size: 20px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.02em; margin: 16px 0 6px; }
+.dg-share-done p { font-size: 13px; font-weight: 600; color: var(--ae-gray-500); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .dg-share-done .burst { animation: none; } }
+
+/* ---------------------------------------------------------------
+   POENG / REWARD — «tjen poeng» made visible and animated
+   Gold language, consistent with the share-reward pill. Used on
+   matkasse product cards, buy cards, checkout + confirmation, and
+   the fast-støtte setup + confirmation.
+   --------------------------------------------------------------- */
+/* small inline pill */
+.dg-ptschip { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 12px; font-weight: 900; letter-spacing: -0.01em; color: #7a5410; background: linear-gradient(135deg,#fde6b0,#f6d275); padding: 5px 11px 5px 8px; border-radius: 999px; box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 4px 10px -4px rgba(216,160,40,.55); }
+.dg-ptschip .ic { display: grid; place-items: center; color: #e0a93a; }
+.dg-ptschip.sm { font-size: 11px; padding: 3px 9px 3px 7px; gap: 4px; }
+
+/* price + chip stack on product card */
+.mk-pprice-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+
+/* buy-area "Du tjener N poeng" card */
+.dg-ptsearn { display: flex; align-items: center; gap: 12px; border-radius: 14px; padding: 11px 13px; background: linear-gradient(135deg,#fff6db,#fdedbf); border: 1.5px solid rgba(216,160,40,.34); }
+.dg-ptsearn .coin { position: relative; overflow: hidden; width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px; display: grid; place-items: center; color: #fff; background: linear-gradient(150deg,#f7d979,#e0a93a); box-shadow: 0 1px 1px rgba(255,255,255,.55) inset, 0 6px 14px -6px rgba(216,160,40,.7); }
+.dg-ptsearn .coin::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.75) 50%, transparent 75%); transform: translateX(-180%) skewX(-16deg); animation: lb-sheen 15s ease-in-out infinite; }
+.dg-ptsearn .tx { flex: 1; min-width: 0; }
+.dg-ptsearn .tx .t { font-size: 13.5px; font-weight: 900; color: #7a5410; letter-spacing: -0.01em; }
+.dg-ptsearn .tx .s { font-size: 11px; font-weight: 700; color: #9a6b12; opacity: .82; margin-top: 2px; line-height: 1.35; text-wrap: pretty; }
+.dg-ptsearn .amt { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; line-height: 1; color: #9a6b12; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.dg-ptsearn .amt i { font-size: 9px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-style: normal; opacity: .8; margin-top: 4px; }
+.dg-ptsearn.bump .coin { animation: dg-pts-ping .4s ease; }
+.dg-ptsearn.bump .amt { animation: dg-pts-pop .4s ease; }
+@keyframes dg-pts-ping { 0% { transform: scale(1); } 42% { transform: scale(1.16) rotate(-7deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes dg-pts-pop { 0% { transform: scale(1); } 42% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .dg-ptsearn .coin::after, .dg-ptsearn.bump .coin, .dg-ptsearn.bump .amt { animation: none; } }
+
+/* big celebratory count-up (confirmation) */
+.dg-ptsreward { display: flex; flex-direction: column; align-items: center; }
+.dg-ptsreward .medal { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(150deg,#f7d979,#e0a93a 62%,#c2871c); box-shadow: 0 1px 1px rgba(255,255,255,.5) inset, 0 14px 28px -10px rgba(216,160,40,.7); animation: dgpop .5s cubic-bezier(.2,1.3,.4,1) both; }
+.dg-ptsreward .amt { font-size: 34px; font-weight: 900; color: #9a6b12; letter-spacing: -0.03em; margin-top: 13px; line-height: 1; font-variant-numeric: tabular-nums; }
+.dg-ptsreward .lbl { font-size: 12.5px; font-weight: 800; color: #9a6b12; opacity: .85; margin-top: 5px; letter-spacing: 0.01em; }
+/* coin burst — eight stars fly outward once on mount */
+.dg-ptsreward .medal .coin { position: absolute; top: 50%; left: 50%; width: 19px; height: 19px; margin: -9.5px 0 0 -9.5px; border-radius: 50%; background: linear-gradient(150deg,#ffe9a8,#e7b542); color: #b5851a; display: grid; place-items: center; opacity: 0; box-shadow: 0 2px 5px -2px rgba(216,160,40,.7); animation: dg-coin-burst .95s cubic-bezier(.2,.7,.3,1) forwards; }
+.dg-ptsreward .medal .coin svg { width: 10px; height: 10px; }
+.dg-ptsreward .medal .coin.c0 { --bx: -52px; --by: -18px; animation-delay: .04s; }
+.dg-ptsreward .medal .coin.c1 { --bx: -34px; --by: -44px; animation-delay: .10s; }
+.dg-ptsreward .medal .coin.c2 { --bx: 4px;   --by: -56px; animation-delay: .02s; }
+.dg-ptsreward .medal .coin.c3 { --bx: 40px;  --by: -40px; animation-delay: .12s; }
+.dg-ptsreward .medal .coin.c4 { --bx: 54px;  --by: -10px; animation-delay: .06s; }
+.dg-ptsreward .medal .coin.c5 { --bx: 40px;  --by: 22px;  animation-delay: .14s; }
+.dg-ptsreward .medal .coin.c6 { --bx: -30px; --by: 24px;  animation-delay: .08s; }
+.dg-ptsreward .medal .coin.c7 { --bx: -50px; --by: 14px;  animation-delay: .16s; }
+@keyframes dg-coin-burst { 0% { transform: translate(0,0) scale(.3); opacity: 0; } 22% { opacity: 1; } 100% { transform: translate(var(--bx), var(--by)) scale(.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dg-ptsreward .medal { animation: none; } .dg-ptsreward .medal .coin { display: none; } }
+
+/* contextual spacing where points blocks are slotted in */
+.mk-pd-buycard .dg-ptsearn { margin: 0 0 13px; }
+.dn-feed .dg-ptsearn { margin-bottom: 4px; }
+.dg-pts-placed { margin: 18px 0 4px; }
+
+/* ---------------------------------------------------------------
+   STØTTESPILLER-KORT (FIFA-style collectible)
+   --------------------------------------------------------------- */
+.pc-stage { padding: 22px 22px 30px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.dg-playercard { position: relative; overflow: hidden; width: 270px; border-radius: 24px; padding: 20px 20px 18px; color: #2a1d08;
+  background: linear-gradient(135deg,#ffe9a8 0%,#f6cf6b 48%,#e7b542 100%);
+  box-shadow: 0 1px 1px rgba(255,255,255,.75) inset, 0 20px 38px -18px rgba(216,160,40,.7); }
+.dg-playercard.lvl-gull { background: linear-gradient(135deg,#ffe9a8 0%,#f6cf6b 48%,#e7b542 100%); color: #2a1d08; box-shadow: 0 1px 1px rgba(255,255,255,.75) inset, 0 20px 38px -18px rgba(216,160,40,.7); }
+.dg-playercard.lvl-bronse { background: linear-gradient(135deg,#f1cda1 0%,#dca06b 48%,#bd7d44 100%); color: #43260f; box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 20px 38px -18px rgba(157,95,48,.65); }
+.dg-playercard.lvl-solv { background: linear-gradient(135deg,#f6f8fb 0%,#dce2ea 48%,#c2cbd6 100%); color: #3f4a57; box-shadow: 0 1px 1px rgba(255,255,255,.85) inset, 0 20px 38px -18px rgba(122,134,148,.6); }
+.dg-playercard.lvl-platina { background: linear-gradient(135deg,#eff3fb 0%,#d7e0f1 48%,#bccae2 100%); color: #38426b; box-shadow: 0 1px 1px rgba(255,255,255,.85) inset, 0 20px 38px -18px rgba(141,156,198,.6); }
+.dg-playercard .pc-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, transparent 40%, rgba(255,255,255,.4) 50%, transparent 60%); transform: translateX(-100%); animation: pc-sheen 20s ease-in-out infinite; }
+@keyframes pc-sheen { 0%,55% { transform: translateX(-100%); } 72%,100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .dg-playercard .pc-sheen { animation: none; } }
+/* arkivert sesongkort — stempel + rolig (ingen sheen-loop) */
+.dg-playercard .pc-season-stamp { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); z-index: 2; font-size: 9.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.72); color: rgba(0,0,0,.6); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.dg-playercard.frozen .pc-sheen { animation: none; opacity: 0; }
+/* Sesongkort-ark: innhold animeres inn når arket åpner (over sheet-slide-up) */
+.dg-scard-card { perspective: 900px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dg-scard-card .dg-playercard { animation: dgScardPop .5s cubic-bezier(.2,.8,.25,1) .1s both; transform-origin: 50% 60%; }
+  .dg-scard-list .dg-scard-reveal { animation: dgScardRowIn .45s cubic-bezier(.2,.8,.25,1) both; }
+  .dg-scard-list .dg-scard-reveal:nth-of-type(2) { animation-delay: .26s; }
+  .dg-scard-list .dg-scard-reveal:nth-of-type(3) { animation-delay: .36s; }
+}
+@keyframes dgScardPop {
+  0% { opacity: 0; transform: translateY(16px) scale(.84) rotateX(14deg); }
+  55% { opacity: 1; }
+  72% { transform: translateY(-3px) scale(1.02) rotateX(0deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dgScardRowIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.dg-playercard .pc-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; }
+.dg-playercard .pc-head-left { display: flex; align-items: center; gap: 22px; }
+.dg-playercard .pc-formbtn { position: relative; border: none; background: transparent; padding: 0; margin: 0; cursor: pointer; display: inline-flex; align-items: center; -webkit-tap-highlight-color: transparent; }
+.dg-playercard .pc-formbtn:active { transform: scale(.94); }
+.dg-playercard .pc-formbtn .dg-formchip { background: rgba(255,255,255,.5); }
+.dg-playercard .pc-formbtn .pc-formbtn-i { position: absolute; top: -6px; right: -6px; color: currentColor; opacity: .7; }
+.dg-playercard .pc-rating { text-align: center; line-height: .95; position: relative; }
+.dg-playercard .pc-rating-i { position: absolute; top: -7px; right: -20px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: currentColor; opacity: .6; display: grid; place-items: center; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+.dg-playercard .pc-rating-i:hover { opacity: .92; background: rgba(0,0,0,.05); }
+.dg-playercard .pc-rating .num { font-size: 40px; font-weight: 900; letter-spacing: -0.04em; }
+.dg-playercard .pc-rating .pos { font-size: 12px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; opacity: .8; }
+.dg-playercard .pc-crest { width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,.32); display: grid; place-items: center; box-shadow: 0 1px 1px rgba(255,255,255,.5) inset; }
+.dg-playercard.lvl-solv .pc-crest, .dg-playercard.lvl-platina .pc-crest { background: rgba(60,72,95,.1); }
+.dg-playercard .pc-crest .mk-logo, .dg-playercard .pc-crest .dg-crest { width: 42px !important; height: 42px !important; }
+.dg-playercard .pc-avatar { position: relative; width: 86px; height: 86px; margin: 8px auto 6px; border-radius: 50%; background: rgba(255,255,255,.3); display: grid; place-items: center; box-shadow: 0 1px 1px rgba(255,255,255,.5) inset; }
+.dg-playercard.lvl-solv .pc-avatar, .dg-playercard.lvl-platina .pc-avatar { background: rgba(60,72,95,.12); }
+.dg-playercard .pc-name { position: relative; text-align: center; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+.dg-playercard .pc-level { position: relative; text-align: center; font-size: 12px; font-weight: 800; opacity: .82; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.dg-playercard .pc-stats { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(120,80,10,.22); }
+.dg-playercard.lvl-solv .pc-stats, .dg-playercard.lvl-platina .pc-stats { border-top-color: rgba(70,82,100,.2); }
+.dg-playercard.lvl-bronse .pc-stats { border-top-color: rgba(120,66,28,.24); }
+.dg-playercard .pc-stat { text-align: center; }
+.dg-playercard .pc-stat .v { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+.dg-playercard .pc-stat .k { font-size: 8.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; opacity: .72; margin-top: 2px; }
+.dg-playercard .pc-badges { position: relative; display: flex; justify-content: center; gap: 8px; margin-top: 13px; }
+.dg-playercard .pc-badges .b { width: 30px; height: 30px; border-radius: 9px; background: rgba(255,255,255,.34); display: grid; place-items: center; }
+.dg-playercard.lvl-legende .pc-badges .b { background: rgba(255,255,255,.2); }
+
+/* ---------------------------------------------------------------
+   BADGES + KAPTEIN (Dine poeng)
+   --------------------------------------------------------------- */
+/* circular badge emblem (medallion) */
+.dg-emblem { position: relative; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; }
+.dg-emblem .ring { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 1px 1px rgba(255,255,255,.7) inset, 0 6px 14px -6px rgba(45,27,91,.4); }
+.dg-emblem .core { position: relative; width: 72%; height: 72%; border-radius: 50%; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 1px 2px rgba(45,27,91,.18) inset; }
+.dg-emblem .gloss { position: absolute; top: 7%; left: 14%; right: 14%; height: 34%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.6), transparent); pointer-events: none; }
+.dg-emblem.tone-gold   .ring { background: linear-gradient(135deg,#f7d979,#e0a93a 55%,#c2871c); }
+.dg-emblem.tone-gold   .core { background: linear-gradient(150deg,#fff4d6,#f3cd72); color: #9a6b12; }
+.dg-emblem.tone-purple .ring { background: var(--ae-shiny-purple); }
+.dg-emblem.tone-purple .core { background: linear-gradient(150deg,#efe9fb,#cdbef0); color: var(--ae-purple-700); }
+.dg-emblem.tone-silver .ring { background: linear-gradient(135deg,#e3e8ee,#9aa6b2); }
+.dg-emblem.tone-silver .core { background: linear-gradient(150deg,#fbfcfe,#dde3ea); color: #5b6470; }
+.dg-emblem.tone-green  .ring { background: linear-gradient(135deg,#5fd39a,#22a769); }
+.dg-emblem.tone-green  .core { background: linear-gradient(150deg,#e3f7ec,#bfead2); color: #14794a; }
+.dg-emblem.tone-bronze  .ring { background: linear-gradient(135deg,#e6a877,#a4632f 60%,#7e4a23); }
+.dg-emblem.tone-bronze  .core { background: linear-gradient(150deg,#fbe7d2,#e7c39c); color: #8a4e22; }
+.dg-emblem.tone-platina .ring { background: linear-gradient(135deg,#e1e9f6,#9aa9c8 58%,#7d8caf); }
+.dg-emblem.tone-platina .core { background: linear-gradient(150deg,#f5f8fd,#dce4f3); color: #495680; }
+
+/* badge medallion preview (profile points card) — circular sheen sweep, clipped to the disc */
+.dg-pc-badge { position: relative; flex-shrink: 0; }
+.dg-pc-badge .sheen { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; z-index: 3; }
+.dg-pc-badge .sheen::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 55%; background: linear-gradient(100deg, transparent 22%, rgba(255,255,255,.82) 50%, transparent 78%); transform: translateX(-185%) skewX(-18deg); animation: lb-sheen 19s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dg-pc-badge .sheen::before { animation: none; } }
+.dg-emblem.tone-locked { opacity: .7; }
+.dg-emblem.tone-locked .ring { background: var(--ae-gray-100); box-shadow: none; }
+.dg-emblem.tone-locked .core { background: #f1f1f4; color: var(--ae-gray-300); border-color: #fff; box-shadow: none; }
+
+/* badges in profile */
+.dg-prof-badges { width: 100%; appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; background: #fff; border-radius: 16px; padding: 14px; box-shadow: var(--ae-shadow-card); transition: transform .18s ease, box-shadow .25s ease; }
+@media (hover: hover) { .dg-prof-badges:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -18px rgba(45,27,91,.45); } .dg-prof-badges:hover .meta .go { background: var(--ae-purple-600); color: #fff; } }
+.dg-prof-badges .emblems { display: flex; gap: 4px; justify-content: space-between; }
+.dg-prof-badges .emblems .it { display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0; }
+.dg-prof-badges .emblems .nm { font-size: 9px; font-weight: 800; letter-spacing: 0.01em; color: var(--ae-gray-500); text-align: center; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.dg-prof-badges .emblems .it.on .nm { color: var(--ae-midnight); }
+.dg-prof-badges .meta { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--ae-gray-100); font-size: 12.5px; font-weight: 700; color: var(--ae-gray-500); }
+.dg-prof-badges .meta b { color: var(--ae-midnight); font-weight: 800; }
+.dg-prof-badges .meta .go { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; white-space: nowrap; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; color: var(--ae-purple-700); background: var(--ae-purple-100); padding: 5px 8px 5px 11px; border-radius: 999px; transition: background .2s ease, color .2s ease; }
+
+.dg-badgegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.dg-badge { display: flex; align-items: center; gap: 11px; min-width: 0; width: 100%; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; background: #fff; border-radius: 14px; padding: 11px 12px; box-shadow: 0 1px 3px rgba(45,27,91,.05); border: 1.5px solid transparent; transition: transform .12s ease, box-shadow .12s ease; }
+.dg-badge:active { transform: scale(.975); }
+@media (hover: hover) { .dg-badge:hover { box-shadow: 0 4px 12px -5px rgba(45,27,91,.22); } }
+.dg-badge-chev { flex-shrink: 0; align-self: center; color: var(--ae-gray-300, #cfd1d7); margin-left: -2px; }
+.dg-badge.locked .dg-badge-chev { color: var(--ae-gray-300, #d8d4e0); }
+.dg-badge.locked { opacity: .68; }
+.dg-badge.earned { border-color: var(--ae-purple-200, #d9cef0); }
+.dg-badge .ic { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--ae-shiny-purple); box-shadow: var(--ae-shiny-shadow-sm); }
+.dg-badge.locked .ic { background: var(--ae-gray-100); color: var(--ae-gray-400, #9890a8); box-shadow: none; }
+.dg-badge .tx { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; }
+.dg-badge .t { font-size: 12.5px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; overflow-wrap: anywhere; word-break: break-word; hyphens: auto; }
+.dg-badge-sto { margin-top: 5px; font-size: 9px; font-weight: 900; letter-spacing: .01em; line-height: 1; white-space: nowrap; padding: 3px 6px; border-radius: 999px; background: var(--ae-gray-100); color: var(--ae-gray-500); }
+.dg-badge-sto.on { background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.dg-badge .s { font-size: 10.5px; font-weight: 600; color: var(--ae-gray-500); margin-top: 2px; line-height: 1.25; overflow-wrap: anywhere; }
+.dg-badge.locked .t { color: var(--ae-gray-500); }
+/* season-badge tint */
+.dg-badge.season.earned { border-color: rgba(216,160,40,.4); }
+.dg-badge.season.earned .dg-badge-sto.on { background: #fbf1d6; color: #9a6b12; }
+
+/* ---- Merke-detalj slide-up ---- */
+.dg-badgesheet-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9px; padding: 22px 18px 20px; border-radius: 18px; background: linear-gradient(180deg,#faf8ff,#f3eeff); border: 1.5px solid var(--ae-purple-100); }
+.dg-badgesheet-hero.locked { background: linear-gradient(180deg,#fafafb,#f3f2f6); border-color: var(--ae-gray-100); }
+.dg-badgesheet-hero .dg-emblem { box-shadow: 0 10px 24px -10px rgba(45,27,91,.4); }
+.dg-bsh-name { font-size: 20px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.02em; margin-top: 3px; }
+.dg-bsh-type { font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); }
+.dg-bsh-status { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; padding: 5px 12px; border-radius: 999px; background: var(--ae-gray-100); color: var(--ae-gray-500); }
+.dg-bsh-status.on { background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.dg-badgesheet-hero.locked .dg-bsh-name { color: var(--ae-gray-600, #6a6478); }
+
+.dg-bsh-prog { padding: 12px 14px; background: var(--ae-gray-50, #f7f6fa); border-radius: 14px; }
+.dg-bsh-prog .lbl { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ae-gray-500); }
+.dg-bsh-prog .lbl b { font-size: 13px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.01em; }
+
+.dg-bsh-how { font-size: 13.5px; font-weight: 600; line-height: 1.55; color: var(--ae-gray-600, #55506a); margin: 0 2px 12px; text-wrap: pretty; }
+.dg-bsh-steps { display: flex; flex-direction: column; gap: 8px; }
+.dg-bsh-steps .step { display: flex; align-items: center; gap: 11px; background: #fff; border-radius: 13px; padding: 11px 13px; box-shadow: 0 1px 2px rgba(45,27,91,.05); }
+.dg-bsh-steps .step .n { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 900; color: #fff; background: var(--ae-shiny-purple); box-shadow: var(--ae-shiny-shadow-sm); }
+.dg-bsh-steps .step .tx { font-size: 13px; font-weight: 700; color: var(--ae-midnight); letter-spacing: -0.01em; }
+
+.dg-bsh-reward { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 15px; background: linear-gradient(135deg,#fff7e6,#ffeec2); border: 1.5px solid rgba(216,160,40,.3); }
+.dg-bsh-reward .ic { flex-shrink: 0; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #7a5410; background: linear-gradient(150deg,#f7d979,#e0a93a); box-shadow: 0 4px 10px -4px rgba(216,160,40,.6); }
+.dg-bsh-reward .t { font-size: 13.5px; font-weight: 900; color: #6b4a12; letter-spacing: -0.01em; }
+.dg-bsh-reward .s { font-size: 11.5px; font-weight: 600; color: #9a7526; margin-top: 1px; }
+
+/* Dine merker — gruppeoverskrifter (Permanente / Sesong) */
+.dg-merke-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 0 2px 11px; }
+.dg-merke-head .tx { min-width: 0; }
+.dg-merke-t { font-size: 13px; font-weight: 900; letter-spacing: -.01em; color: var(--ae-midnight); display: flex; align-items: center; gap: 8px; }
+.dg-merke-s { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--ae-gray-500); margin-top: 3px; }
+.dg-merke-s svg { color: var(--ae-purple-600); }
+.dg-merke-count { flex-shrink: 0; font-size: 12px; font-weight: 900; color: var(--ae-purple-700); background: var(--ae-purple-100); border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.dg-season-tag { font-size: 10px; font-weight: 900; letter-spacing: .04em; color: #9a6b12; background: linear-gradient(135deg,#ffe9a8,#f6cf6b); border-radius: 6px; padding: 2px 7px; box-shadow: 0 1px 2px rgba(216,160,40,.4); }
+
+.dg-kaptein { display: flex; align-items: center; gap: 13px; background: var(--ae-shiny-purple); color: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 1px 1px rgba(255,255,255,.35) inset, 0 14px 28px -16px rgba(127,95,196,.7); }
+.dg-kaptein .ic { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3); display: grid; place-items: center; font-size: 24px; line-height: 1; }
+.dg-kaptein .tx { flex: 1; min-width: 0; }
+.dg-kaptein .t { font-size: 15px; font-weight: 900; letter-spacing: -0.01em; }
+.dg-kaptein .s { font-size: 11.5px; font-weight: 600; opacity: .92; margin-top: 2px; }
+.dg-kaptein .arm { flex-shrink: 0; font-size: 10px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.3); padding: 5px 10px; border-radius: 999px; }
+
+/* player-card entry button */
+.dg-pc-entry { position: relative; overflow: hidden; display: flex; align-items: center; gap: 13px; width: 100%; appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; color: #2a1d08; border-radius: 16px; padding: 13px 14px;
+  background: linear-gradient(135deg, #ffe9a8 0%, #f6cf6b 48%, #e7b542 100%); box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 14px 26px -16px rgba(216,160,40,.7); transition: transform .18s ease, box-shadow .25s ease; }
+.dg-pc-entry::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%); transform: translateX(-100%); animation: pc-sheen 19s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dg-pc-entry::after { animation: none; } }
+.dg-pc-entry > * { position: relative; z-index: 1; }
+.dg-pc-entry.metal-solv { background: linear-gradient(135deg,#f6f8fb 0%,#dce2ea 48%,#c2cbd6 100%); color: #3f4a57; box-shadow: 0 1px 1px rgba(255,255,255,.75) inset, 0 14px 26px -16px rgba(122,134,148,.6); }
+.dg-pc-entry.metal-solv .ic { color: #5a6470; }
+.dg-pc-entry.metal-bronse { background: linear-gradient(135deg,#f1cda1 0%,#dca06b 48%,#bd7d44 100%); color: #4a2c12; box-shadow: 0 1px 1px rgba(255,255,255,.55) inset, 0 14px 26px -16px rgba(157,95,48,.65); }
+.dg-pc-entry.metal-bronse .ic { color: #7a4420; }
+.dg-pc-entry.metal-platina { background: linear-gradient(135deg,#eff3fb 0%,#d7e0f1 48%,#bccae2 100%); color: #38426b; box-shadow: 0 1px 1px rgba(255,255,255,.75) inset, 0 14px 26px -16px rgba(141,156,198,.6); }
+.dg-pc-entry.metal-platina .ic { color: #4a5780; }
+.dg-pc-entry:hover { transform: translateY(-2px); box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 18px 30px -16px rgba(216,160,40,.85); }
+.dg-pc-entry .ic { width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px; background: rgba(255,255,255,.55); display: grid; place-items: center; color: #9a6b12; }
+.dg-pc-entry .tx { flex: 1; min-width: 0; }
+.dg-pc-entry .t { font-size: 14px; font-weight: 900; letter-spacing: -0.01em; }
+.dg-pc-entry .s { font-size: 11.5px; font-weight: 700; opacity: .72; margin-top: 2px; }
+/* STØ-kort pillar — prominent rating-visning */
+.dg-pc-entry.pillar { padding: 15px 16px; gap: 15px; border-radius: 18px; }
+.dg-pc-entry.pillar .pc-pill-rating { flex-shrink: 0; min-width: 60px; padding: 8px 13px; border-radius: 14px; background: rgba(255,255,255,.42); text-align: center; line-height: .88; box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 1px 3px rgba(0,0,0,.08); }
+.dg-pc-entry.pillar .pc-pill-rating .num { font-size: 33px; font-weight: 900; letter-spacing: -.04em; }
+.dg-pc-entry.pillar .pc-pill-rating .pos { font-size: 10.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; opacity: .72; }
+.dg-pc-entry.pillar .t { font-size: 15px; }
+.dg-pc-entry.pillar .s { font-size: 12px; }
+
+/* ---------------------------------------------------------------
+   FELLES KLUBBMÅL (collective progress)
+   --------------------------------------------------------------- */
+.dg-clubgoal { position: relative; overflow: hidden; background: #fff; border-radius: 18px; padding: 15px 16px; box-shadow: var(--ae-shadow-card); }
+.dg-clubgoal .cg-head { display: flex; align-items: center; gap: 11px; }
+.dg-clubgoal .cg-ic { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: rgba(34,167,105,.14); color: var(--ae-success); display: grid; place-items: center; }
+.dg-clubgoal .cg-tx { flex: 1; min-width: 0; }
+.dg-clubgoal .cg-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ae-gray-500); }
+.dg-clubgoal .cg-amt { font-size: 18px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.02em; line-height: 1.1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.dg-clubgoal .cg-amt span { color: var(--ae-success); }
+.dg-clubgoal .cg-bar { height: 10px; border-radius: 999px; background: var(--ae-gray-100); overflow: hidden; margin: 13px 0 8px; position: relative; }
+.dg-clubgoal .cg-bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#22a769,#2bbd7a); transition: width .8s cubic-bezier(.22,1,.36,1); }
+.dg-clubgoal .cg-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); }
+.dg-clubgoal .cg-foot b { color: var(--ae-midnight); }
+.dg-clubgoal .cg-milestones { display: flex; gap: 5px; margin-top: 11px; }
+.dg-clubgoal .cg-ms { flex: 1; text-align: center; font-size: 9.5px; font-weight: 800; color: var(--ae-gray-400, #9890a8); padding-top: 9px; position: relative; }
+.dg-clubgoal .cg-ms::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 9px; height: 9px; border-radius: 50%; background: var(--ae-gray-100); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--ae-gray-100); }
+.dg-clubgoal .cg-ms.hit { color: var(--ae-success); }
+.dg-clubgoal .cg-ms.hit::before { background: var(--ae-success); box-shadow: 0 0 0 1px var(--ae-success); }
+
+/* ---------------------------------------------------------------
+   SESONG-RECAP
+   --------------------------------------------------------------- */
+.rc-feed { padding: 18px 18px 40px; display: flex; flex-direction: column; gap: 14px; background: var(--ae-lavender); border-radius: 22px 22px 0 0; margin-top: -12px; position: relative; }
+.rc-feed > * { flex-shrink: 0; }
+.rc-hero { position: relative; overflow: hidden; color: #fff; border-radius: 20px; padding: 20px; background: var(--ae-shiny-purple); box-shadow: 0 1px 1px rgba(255,255,255,.35) inset, 0 18px 36px -16px rgba(127,95,196,.7); }
+.rc-hero .rc-bg { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(150px 130px at 90% -20%, rgba(255,255,255,.28), transparent 70%); }
+.rc-hero .eyebrow { position: relative; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: .85; }
+.rc-hero .ttl { position: relative; font-size: 24px; font-weight: 900; letter-spacing: -0.025em; margin-top: 6px; line-height: 1.1; }
+.rc-hero .sub { position: relative; font-size: 13px; font-weight: 600; opacity: .92; margin-top: 7px; line-height: 1.4; }
+.rc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rc-stat { background: #fff; border-radius: 16px; padding: 15px; box-shadow: 0 2px 4px rgba(45,27,91,.05); }
+.rc-stat .ic { width: 36px; height: 36px; border-radius: 10px; background: var(--ae-purple-100); color: var(--ae-purple-700); display: grid; place-items: center; margin-bottom: 10px; }
+.rc-stat .v { font-size: 22px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.rc-stat .k { font-size: 11px; font-weight: 700; color: var(--ae-gray-500); margin-top: 4px; line-height: 1.25; }
+.rc-finish { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg,#ffe9a8,#f3c95f); color: #2a1d08; border-radius: 18px; padding: 16px; box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 16px 30px -16px rgba(216,160,40,.7); }
+.rc-finish .pos { font-size: 34px; font-weight: 900; letter-spacing: -0.03em; flex-shrink: 0; }
+.rc-finish .tx .t { font-size: 15px; font-weight: 900; letter-spacing: -0.01em; }
+.rc-finish .tx .s { font-size: 12px; font-weight: 700; opacity: .75; margin-top: 2px; }
+.rc-finish .medal { font-size: 30px; margin-left: auto; }
+
+/* ---------------------------------------------------------------
+   ORDREHISTORIKK
+   --------------------------------------------------------------- */
+.oh-list { display: flex; flex-direction: column; gap: 10px; }
+.oh-order { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; align-items: center; width: 100%; appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; background: #fff; border-radius: 16px; padding: 13px 14px; box-shadow: var(--ae-shadow-card); transition: transform .15s ease, box-shadow .25s ease; }
+.oh-order:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -16px rgba(45,27,91,.4); }
+.oh-order .lg { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; overflow: hidden; display: grid; place-items: center; background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.oh-order .lg img { width: 100%; height: 100%; object-fit: cover; }
+.oh-order .bd { min-width: 0; }
+.oh-order .nm { font-size: 14px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oh-order .who { font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oh-order .share { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--ae-success); margin-top: 5px; }
+.oh-order .amt { text-align: right; flex-shrink: 0; }
+.oh-order .amt .v { font-size: 15px; font-weight: 900; color: var(--ae-midnight); letter-spacing: -0.02em; white-space: nowrap; }
+.oh-order .amt .st { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; margin-top: 5px; }
+.oh-order .amt .st.levert { color: var(--ae-success); }
+.oh-order .amt .st.vei { color: var(--ae-warning); }
+.oh-empty { text-align: center; padding: 50px 24px; color: var(--ae-gray-500); }
+
+/* ---------------------------------------------------------------
+   LEVERINGSADRESSE
+   --------------------------------------------------------------- */
+.adr-card { display: flex; align-items: stretch; width: 100%; border: 1.5px solid transparent; background: #fff; border-radius: 16px; box-shadow: var(--ae-shadow-card); overflow: hidden; }
+.adr-card .pick { flex: 1; min-width: 0; display: grid; grid-template-columns: 46px 1fr auto; gap: 13px; align-items: center; appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; background: transparent; padding: 14px 4px 14px 14px; }
+.adr-card .pick:active { opacity: .6; }
+.adr-card .del { flex-shrink: 0; width: 46px; appearance: none; border: 0; cursor: pointer; font: inherit; background: transparent; color: var(--ae-gray-300); display: grid; place-items: center; padding-right: 4px; transition: color .12s ease; }
+.adr-card .del:active { color: var(--ae-error); }
+.adr-card.on { border-color: var(--ae-purple-600); }
+.adr-card .ic { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: var(--ae-purple-100); color: var(--ae-purple-700); display: grid; place-items: center; }
+.adr-card .bd { min-width: 0; }
+.adr-card .nm { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.01em; }
+.adr-card .def { font-size: 9px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ae-purple-700); background: var(--ae-purple-100); padding: 2px 8px; border-radius: 999px; }
+.adr-card .s { font-size: 12.5px; font-weight: 600; color: var(--ae-gray-500); margin-top: 3px; line-height: 1.35; }
+.adr-card .edit { flex-shrink: 0; font-size: 12px; font-weight: 800; color: var(--ae-purple-700); }
+
+/* =====================================================================
+   Poeng-pop — vises hver gang brukeren tjener poeng.
+   Gull er poengenes farge gjennom hele appen (se .dg-ptsearn), så mynten og
+   tallet holder seg der. Strålene og konfettien tar klubbfargen, slik at
+   øyeblikket fortsatt tilhører laget ditt.
+   ===================================================================== */
+.dgpp { position: absolute; inset: 0; z-index: 90; display: grid; place-items: center; padding: 30px;
+  background: rgba(16,10,34,.34); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.dgpp.in { animation: dgpp-bg .22s ease both; }
+.dgpp.out { animation: dgcp-fade-out .64s cubic-bezier(.4,0,.5,1) both; pointer-events: none; }
+@keyframes dgpp-bg { from { opacity: 0; } to { opacity: 1; } }
+
+.dgpp-card { position: relative; width: min(280px, 100%); border-radius: 26px; padding: 26px 24px 22px;
+  text-align: center; background: #fff; overflow: visible;
+  box-shadow: 0 2px 4px rgba(20,12,40,.16), 0 26px 54px -22px rgba(20,12,40,.62); }
+.dgpp.in .dgpp-card { animation: dgpp-pop .52s cubic-bezier(.22,1.5,.4,1) both; }
+/* Ut over 0,58 s med en myk kurve: kortet synker og toner, i stedet for å
+   rykke oppover slik den forrige (.34s, bratt inn-kurve) gjorde. */
+.dgpp.out .dgpp-card { animation: dgcp-card-out .6s cubic-bezier(.36,0,.5,1) both; }
+/* Inn nedenfra med oversving, ut oppover — belønningen «leveres» og legges bort */
+@keyframes dgpp-pop { 0% { opacity: 0; transform: translateY(26px) scale(.82); } 100% { opacity: 1; transform: none; } }
+@keyframes dgpp-away { 0% { opacity: 1; transform: none; } 40% { opacity: .72; } 100% { opacity: 0; transform: translateY(14px) scale(.94); } }
+
+/* Lukkekryss — samme vokabular som .cel-close, appens lukkeknapp for
+   feiringsoverlegg. 14px innrykk i stedet for 16, siden kortet er mindre. */
+.dgpp-x { position: absolute; top: 14px; right: 14px; z-index: 4; appearance: none; border: 0; cursor: pointer;
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(45,27,91,.07); color: var(--ae-midnight);
+  transition: background .15s ease, transform .12s ease; }
+.dgpp-x:hover { background: rgba(45,27,91,.13); }
+.dgpp-x:active { transform: scale(.9); }
+
+.dgpp-orb { position: relative; width: 84px; height: 84px; margin: 0 auto 14px; display: grid; place-items: center; }
+.dgpp-orb .coin { position: relative; z-index: 2; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(150deg,#f7d979,#e0a93a 62%,#c2871c);
+  box-shadow: 0 1px 1px rgba(255,255,255,.5) inset, 0 14px 28px -10px rgba(216,160,40,.7); }
+.dgpp.in .dgpp-orb .coin { animation: dgpp-coin .62s cubic-bezier(.2,1.4,.4,1) both; }
+/* Mynten snurrer inn på Y — den leser som noe som lander, ikke noe som dukker opp */
+@keyframes dgpp-coin { 0% { transform: rotateY(-180deg) scale(.5); } 100% { transform: rotateY(0) scale(1); } }
+
+/* Ring som slår ut fra mynten */
+.dgpp-orb .ring { position: absolute; inset: 8px; border-radius: 50%; border: 2.5px solid rgba(216,160,40,.55); opacity: 0; }
+.dgpp.in .dgpp-orb .ring { animation: dgpp-ring .82s cubic-bezier(.15,.8,.3,1) .16s both; }
+@keyframes dgpp-ring { 0% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.85); } }
+
+/* Stråler i klubbfargen */
+.dgpp-orb .rays { position: absolute; inset: 0; }
+.dgpp-orb .rays i { position: absolute; left: 50%; top: 50%; width: 2.5px; height: 12px; margin: -6px 0 0 -1.25px;
+  border-radius: 2px; background: var(--ae-purple-600); transform-origin: 50% 50%; opacity: 0; }
+.dgpp.in .dgpp-orb .rays i { animation: dgpp-ray .6s cubic-bezier(.2,.9,.3,1) .1s both; }
+@keyframes dgpp-ray { 0% { opacity: 0; translate: 0 0; } 30% { opacity: .85; } 100% { opacity: 0; translate: 0 -42px; } }
+
+.dgpp-amt { font-size: 44px; font-weight: 900; letter-spacing: -.03em; line-height: 1; color: #9a6b12; font-variant-numeric: tabular-nums; }
+.dgpp-unit { margin-top: 4px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #b4791b; }
+.dgpp-reason { margin-top: 13px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-midnight); text-wrap: pretty; }
+.dgpp-note { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: var(--ae-gray-500); }
+
+/* Konfetti — små biter som spres og faller. To farger fra klubben, to i gull,
+   så øyeblikket er både klubbens og poengenes. */
+.dgpp-confetti { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.dgpp-confetti i { position: absolute; left: 50%; top: 34px; width: 7px; height: 9px; border-radius: 2px; opacity: 0;
+  transform-origin: 50% 50%; }
+.dgpp-confetti i.c0 { background: var(--ae-purple-600); }
+.dgpp-confetti i.c1 { background: #e0a93a; }
+.dgpp-confetti i.c2 { background: var(--ae-purple-400); border-radius: 50%; width: 6px; height: 6px; }
+.dgpp-confetti i.c3 { background: #f7d979; }
+.dgpp.in .dgpp-confetti i { animation: dgpp-conf 1.15s cubic-bezier(.15,.7,.4,1) calc(.1s + var(--i) * .022s) both; }
+@keyframes dgpp-conf {
+  0%   { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.6); }
+  14%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc((var(--i) - 5.5) * 26px), calc(78px + (var(--i) * 7px))) rotate(calc(var(--i) * 96deg)) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dgpp.in .dgpp-card { animation: dgpp-bg .2s ease both; }
+  .dgpp-orb .coin, .dgpp-orb .ring, .dgpp-orb .rays i, .dgpp-confetti i { animation: none !important; }
+  .dgpp-orb .ring, .dgpp-orb .rays i, .dgpp-confetti i { opacity: 0; }
+}
+
+/* =====================================================================
+   Feiringspopper — merke, ukeskamp/sesongmål, form-endring.
+   Gjenbruker poeng-poppens keyframes (dgpp-bg / dgpp-pop / dgpp-away) og
+   lukkekryss, så de fire feiringene leser som ett bevegelsesspråk. Alle flater
+   tar klubbens farger via --ae-purple-* / --club-accent.
+   ===================================================================== */
+.dgcp { position: absolute; inset: 0; z-index: 92; display: grid; place-items: center; padding: 28px;
+  background: rgba(16,10,34,.38); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.dgcp.in { animation: dgpp-bg .22s ease both; }
+.dgcp.out { animation: dgcp-fade-out .64s cubic-bezier(.4,0,.5,1) both; pointer-events: none; }
+@keyframes dgcp-fade-out { 0% { opacity: 1; } 100% { opacity: 0; } }
+.dgcp-card { position: relative; width: min(288px, 100%); border-radius: 26px; padding: 26px 22px 20px;
+  text-align: center; background: #fff;
+  box-shadow: 0 2px 4px rgba(20,12,40,.16), 0 26px 54px -22px rgba(20,12,40,.62); }
+.dgcp.in .dgcp-card { animation: dgpp-pop .52s cubic-bezier(.22,1.5,.4,1) both; }
+/* Egen utgang i stedet for dgpp-away: kortet synker og krymper mykt, med
+   opasiteten holdt igjen til slutten — en samtidig fade og krymp leser som et
+   kutt fordi begge er ferdige halvveis. */
+.dgcp.out .dgcp-card { animation: dgcp-card-out .6s cubic-bezier(.36,0,.5,1) both; }
+@keyframes dgcp-card-out {
+  0% { opacity: 1; transform: none; }
+  40% { opacity: .92; transform: translateY(6px) scale(.985); }
+  100% { opacity: 0; transform: translateY(22px) scale(.93); }
+}
+/* Klubbfarget lysstripe i toppen — kortet tilhører laget, ikke plattformen. */
+.dgcp-card .dgpp-x { background: rgba(34,26,61,.07); color: #221a3d; }
+.dgcp-card .dgpp-x:hover { background: rgba(34,26,61,.13); }
+.dgcp-card::before { content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 3px; border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, transparent, var(--club-accent, var(--ae-purple-600)), transparent); }
+
+/* Kortflaten er ALLTID hvit, så tekstfargene kan ikke komme fra --ae-midnight
+   og --ae-gray-500: .reen-pre snur dem til hvitt for den marineblå flaten, og
+   pop-upen ble hvitt på hvitt. Klubbfargede detaljer beholder klubbfargen, men
+   med et mørkt gulv via color-mix så de holder seg lesbare på hvitt. */
+.dgcp-card { --dgcp-ink: #221a3d; --dgcp-sub: #6b6580; }
+.dgcp-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 82%, #1a1030); margin-top: 2px; }
+.dgcp-title { margin-top: 7px; font-size: 20px; font-weight: 800; letter-spacing: -.025em; line-height: 1.2;
+  color: var(--dgcp-ink); text-wrap: balance; }
+.dgcp-msg { margin-top: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--dgcp-sub); text-wrap: pretty; }
+.dgcp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 13px; }
+.dgcp-chips .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800;
+  color: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 82%, #1a1030);
+  background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 13%, #fff); border-radius: 999px; padding: 6px 11px; }
+.dgcp-cta { margin-top: 16px; }
+.dgcp-cta .ae-btn { width: 100%; }
+
+/* ---- Merke: emblemet skaleres inn med glød, gnister og et lyssveip ---- */
+.dgcp-emblem { position: relative; width: 96px; height: 96px; margin: 0 auto 15px; display: grid; place-items: center; }
+.dgcp-emblem .disc { position: relative; z-index: 2; display: grid; place-items: center; border-radius: 50%; overflow: hidden; }
+.dgcp.in .dgcp-emblem .disc { animation: dgcp-badge .66s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes dgcp-badge { 0% { transform: scale(.42) rotate(-14deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+/* Sveipet går over emblemet etter at det har landet — merket «blir metall». */
+.dgcp-emblem .sheen { position: absolute; inset: 0; z-index: 3; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 36%, rgba(255,255,255,.85) 50%, transparent 64%); transform: translateX(-120%); }
+.dgcp.in .dgcp-emblem .sheen { animation: dgcp-sheen .8s ease-out .5s both; }
+@keyframes dgcp-sheen { to { transform: translateX(120%); } }
+.dgcp-emblem .glow { position: absolute; inset: -8%; border-radius: 50%; z-index: 1;
+  background: radial-gradient(circle, color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 42%, transparent), transparent 68%); }
+.dgcp.in .dgcp-emblem .glow { animation: dgcp-glow 1.5s ease-out .34s both; }
+@keyframes dgcp-glow { 0% { opacity: 0; transform: scale(.7); } 40% { opacity: 1; transform: scale(1.06); } 100% { opacity: .5; transform: scale(1); } }
+/* Gnister: åtte strek som skyter ut i klubbfargen. */
+.dgcp-emblem .spark { position: absolute; inset: 0; z-index: 1; }
+.dgcp-emblem .spark i { position: absolute; top: 50%; left: 50%; width: 2.5px; height: 13px; margin: -6px 0 0 -1px;
+  border-radius: 2px; background: var(--club-accent, var(--ae-purple-600)); opacity: 0; transform-origin: 50% 50%; }
+.dgcp.in .dgcp-emblem .spark i { animation: dgcp-spark .62s cubic-bezier(.2,.8,.3,1) .42s both; }
+@keyframes dgcp-spark {
+  0% { opacity: 0; transform: translateY(0) scaleY(.4) rotate(var(--r,0deg)); }
+  35% { opacity: .95; }
+  100% { opacity: 0; transform: translateY(-40px) scaleY(1) rotate(var(--r,0deg)); }
+}
+
+/* ---- Ukeskamp / sesongmål ---- */
+.dgcp-orb { position: relative; width: 84px; height: 84px; margin: 0 auto 14px; display: grid; place-items: center; }
+.dgcp-orb .disc { position: relative; z-index: 2; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 14px 28px -10px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 70%, transparent); }
+.dgcp.in .dgcp-orb .disc { animation: dgcp-badge .6s cubic-bezier(.2,1.45,.4,1) both; }
+.dgcp-orb .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--club-accent, var(--ae-purple-600)); opacity: 0; }
+.dgcp.in .dgcp-orb .ring { animation: dgcp-ring 1.1s ease-out .34s both; }
+@keyframes dgcp-ring { 0% { opacity: .8; transform: scale(.78); } 100% { opacity: 0; transform: scale(1.28); } }
+/* Framdriftslinjen fylles til hundre — målet er nådd, og linjen viser det. */
+.dgcp-bar { height: 7px; border-radius: 999px; margin: 15px 4px 0; overflow: hidden;
+  background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 16%, #fff); }
+.dgcp-bar span { display: block; height: 100%; border-radius: 999px; width: 0;
+  background: var(--ae-shiny-purple, var(--ae-purple-600)); }
+.dgcp.in .dgcp-bar span { animation: dgcp-fill .9s cubic-bezier(.2,.85,.3,1) .3s both; }
+@keyframes dgcp-fill { from { width: 12%; } to { width: 100%; } }
+
+/* ---- Form-endring: tre varianter, skilt av bevegelse og tilstandsaksent ----
+   Kortet, kanten og knappen er klubbens; tilstandsfargen ligger oppå. */
+.dgcp-orb--form .disc { color: #fff; }
+.dgcp-orb--form .trail { position: absolute; inset: -6%; border-radius: 50%; z-index: 1; }
+.dgcp-form .dgcp-eyebrow { color: color-mix(in srgb, var(--dgcp-state) 84%, #14100f); }
+.dgcp-form .dgcp-chips .chip { color: color-mix(in srgb, var(--dgcp-state) 84%, #14100f); background: color-mix(in srgb, var(--dgcp-state) 14%, #fff); }
+.dgcp-form .dgcp-orb .disc { background: linear-gradient(160deg, color-mix(in srgb, var(--dgcp-state) 78%, #fff), var(--dgcp-state));
+  box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 14px 28px -10px color-mix(in srgb, var(--dgcp-state) 65%, transparent); }
+.dgcp-form .dgcp-orb .trail { background: radial-gradient(circle, color-mix(in srgb, var(--dgcp-state) 34%, transparent), transparent 66%); }
+.dgcp-form--up { --dgcp-state: var(--ae-success, #22a769); }
+.dgcp-form--flat { --dgcp-state: #7b8794; }
+.dgcp-form--down { --dgcp-state: var(--ae-warning, #d9822b); }
+/* Oppadgående: skiven skyter opp og setter seg. */
+.dgcp.in .dgcp-form--up .dgcp-orb .disc { animation: dgcp-up .7s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes dgcp-up { 0% { opacity: 0; transform: translateY(26px) scale(.7); } 60% { transform: translateY(-6px) scale(1.06); } 100% { transform: none; opacity: 1; } }
+/* Stabil: rolig glidning inn fra siden, ingen oversving. */
+.dgcp.in .dgcp-form--flat .dgcp-orb .disc { animation: dgcp-flat .62s cubic-bezier(.3,.7,.35,1) both; }
+@keyframes dgcp-flat { 0% { opacity: 0; transform: translateX(-22px) scale(.86); } 100% { transform: none; opacity: 1; } }
+/* Ute av form: senker seg og legger seg til ro — dempet, ikke straffende. */
+.dgcp.in .dgcp-form--down .dgcp-orb .disc { animation: dgcp-down .72s cubic-bezier(.26,.9,.34,1) both; }
+@keyframes dgcp-down { 0% { opacity: 0; transform: translateY(-22px) scale(.82); } 70% { transform: translateY(4px) scale(1.02); } 100% { transform: none; opacity: 1; } }
+.dgcp.in .dgcp-form .dgcp-orb .trail { animation: dgcp-glow 1.4s ease-out .3s both; }
+
+/* ---- Poeng-økning på poengkortet (tweak 1) ----
+   Tallet ruller, en «+X» stiger og fader, og kortkanten får en kort glød i
+   klubbens aksentfarge. Rent visuelt — poengreglene er urørt. */
+.dg-pcard.gaining::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 60%, transparent) inset,
+              0 0 20px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 45%, transparent) inset;
+  animation: dg-pcring 1.15s cubic-bezier(.22,.62,.24,1) both; }
+@keyframes dg-pcring { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+/* «+X»-pillen: en brikke i stedet for løs tekst, så økningen leser som noe som
+   ble tildelt. Stiger og roterer så vidt mens den fader. */
+.dg-pcgain { position: absolute; z-index: 4; left: 58px; bottom: 26px; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 13px; font-weight: 900; letter-spacing: -.02em; color: #fff;
+  padding: 4px 9px 4px 7px; border-radius: 999px;
+  background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 3px 10px -3px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 75%, transparent);
+  animation: dg-pcgain-rise 1.6s cubic-bezier(.2,.85,.3,1) both; }
+@keyframes dg-pcgain-rise {
+  0% { opacity: 0; transform: translateY(10px) scale(.6) rotate(-8deg); }
+  18% { opacity: 1; transform: translateY(0) scale(1.12) rotate(2deg); }
+  32% { transform: translateY(-2px) scale(.98) rotate(0deg); }
+  70% { opacity: 1; transform: translateY(-18px) scale(1); }
+  100% { opacity: 0; transform: translateY(-30px) scale(.92); }
+}
+/* Tallet får et lite hopp med overslag — det leser som at det klikker på plass. */
+.dg-pcard.gaining .dg-pcnum { display: inline-block; animation: dg-pcnum-pulse .78s cubic-bezier(.24,1.5,.4,1) both; }
+@keyframes dg-pcnum-pulse { 0% { transform: none; } 34% { transform: scale(1.16); } 62% { transform: scale(.98); } 100% { transform: none; } }
+/* Emblemet dunker i takt — belønningen starter der merket står. */
+.dg-pcard.gaining .dg-pc-badge { animation: dg-pcbadge-bump .68s cubic-bezier(.22,1.6,.4,1) both; }
+@keyframes dg-pcbadge-bump { 0% { transform: none; } 30% { transform: scale(1.14) rotate(-6deg); } 60% { transform: scale(.98) rotate(2deg); } 100% { transform: none; } }
+
+/* Lyssveip over kortet — kvitteringen før tallet ruller. */
+.dg-pcsweep { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(112deg, transparent 34%, rgba(255,255,255,.7) 50%, transparent 66%);
+  animation: dg-pcsweep-go .85s cubic-bezier(.3,.7,.35,1) both; }
+@keyframes dg-pcsweep-go { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+
+/* Gnister ut fra emblemet. Rotasjonen ligger i --r fordi keyframen skriver
+   transform — en inline transform ville blitt overskrevet. */
+.dg-pcspark { position: absolute; z-index: 3; left: 35px; top: 50%; width: 0; height: 0; pointer-events: none; }
+.dg-pcspark i { position: absolute; left: 0; top: 0; width: 2.5px; height: 11px; margin: -5px 0 0 -1px;
+  border-radius: 2px; background: var(--club-accent, var(--ae-purple-600)); opacity: 0;
+  animation: dg-pcspark-out .72s cubic-bezier(.2,.8,.3,1) var(--d, 0ms) both; }
+@keyframes dg-pcspark-out {
+  0% { opacity: 0; transform: rotate(var(--r,0deg)) translateY(0) scaleY(.4); }
+  30% { opacity: .95; }
+  100% { opacity: 0; transform: rotate(var(--r,0deg)) translateY(-30px) scaleY(1); }
+}
+
+/* Mynter fra emblemet opp mot tallet — de kobler belønningen til poengsummen. */
+.dg-pccoins { position: absolute; z-index: 4; left: 35px; top: 50%; width: 0; height: 0; pointer-events: none; }
+.dg-pccoins i { position: absolute; left: 0; top: 0; width: 17px; height: 17px; margin: -8px 0 0 -8px;
+  border-radius: 50%; display: grid; place-items: center; color: #fff; opacity: 0;
+  background: linear-gradient(150deg,#f7d979,#e0a93a 62%,#c2871c);
+  box-shadow: 0 1px 3px rgba(120,80,10,.4);
+  animation: dg-pccoin-fly .82s cubic-bezier(.3,.72,.36,1) var(--d, 0ms) both; }
+@keyframes dg-pccoin-fly {
+  0% { opacity: 0; transform: translate(0,0) scale(.5); }
+  18% { opacity: 1; transform: translate(6px,-6px) scale(1); }
+  100% { opacity: 0; transform: translate(calc(34px + var(--i,0) * 7px), -26px) scale(.62); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dgcp.in .dgcp-card, .dgcp.out .dgcp-card, .dgcp.in .dgcp-emblem .disc, .dgcp.in .dgcp-emblem .sheen,
+  .dgcp.in .dgcp-emblem .glow, .dgcp.in .dgcp-emblem .spark i, .dgcp.in .dgcp-orb .disc,
+  .dgcp.in .dgcp-orb .ring, .dgcp.in .dgcp-bar span, .dgcp.in .dgcp-form .dgcp-orb .trail,
+  .dg-pcard.gaining::after,
+  .dg-pcgain, .dg-pcard.gaining .dg-pcnum, .dg-pcard.gaining .dg-pc-badge,
+  .dg-pcsweep, .dg-pcspark i, .dg-pccoins i { animation: none; }
+  .dg-pcsweep, .dg-pcspark, .dg-pccoins { display: none; }
+  .dgcp-bar span { width: 100%; }
+}
+
+/* =====================================================================
+   Trone-erobringer og sesongslutt-kåringer. Samme kort og bevegelse som de
+   andre feiringene; sesongvariantene får pokalplate, laurbær og sesongstempel
+   fordi de er et sluttresultat og ikke en midlertidig ledelse.
+   ===================================================================== */
+.dgcp-crown { position: relative; width: 92px; height: 92px; margin: 0 auto 15px; display: grid; place-items: center; }
+.dgcp-crown .disc { position: relative; z-index: 3; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 1px rgba(255,255,255,.45) inset, 0 14px 30px -10px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 72%, transparent); }
+.dgcp.in .dgcp-crown .disc { animation: dgcp-badge .68s cubic-bezier(.2,1.5,.4,1) both; }
+/* Lysstrålen bak — øyeblikket får et scenelys. */
+.dgcp-crown .beam { position: absolute; inset: -30%; z-index: 1; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 8deg, color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 26%, transparent) 12deg, transparent 22deg,
+    transparent 0 98deg, color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 20%, transparent) 104deg, transparent 116deg,
+    transparent 0 188deg, color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 24%, transparent) 194deg, transparent 206deg,
+    transparent 0 278deg, color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 20%, transparent) 284deg, transparent 296deg); }
+.dgcp.in .dgcp-crown .beam { animation: dgcp-beam 5.4s linear infinite, dgcp-glow 1.4s ease-out .3s both; }
+@keyframes dgcp-beam { to { transform: rotate(360deg); } }
+.dgcp-crown .ring { position: absolute; inset: 4%; z-index: 2; border-radius: 50%;
+  border: 2px solid var(--club-accent, var(--ae-purple-600)); opacity: 0; }
+.dgcp.in .dgcp-crown .ring { animation: dgcp-ring 1.2s ease-out .32s both; }
+/* Premiesonen er en mindre nyhet enn tabelltoppen: samme kort, roligere lys. */
+.dgcp-throne--calm .dgcp-crown .beam { display: none; }
+
+/* ---- Sesongslutt: pokalplate, laurbær og stempel ---- */
+.dgcp-crown.season { width: 104px; height: 104px; }
+.dgcp-crown.season .disc { width: 84px; height: 84px; color: #4a3208;
+  background: linear-gradient(150deg,#ffeaa8 0%,#f5cd68 46%,#e0a93a 100%);
+  box-shadow: 0 1px 1px rgba(255,255,255,.8) inset, 0 -2px 3px rgba(150,100,10,.28) inset,
+              0 16px 34px -10px rgba(216,160,40,.75); }
+/* Laurbærkransen: tolv blad rundt platen — kåringen «rammes inn». */
+.dgcp-crown .laurel { position: absolute; inset: -6%; z-index: 2; }
+.dgcp-crown .laurel i { position: absolute; top: 50%; left: 50%; width: 5px; height: 11px; margin: -5px 0 0 -2.5px;
+  border-radius: 60% 60% 40% 40%; background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 70%, #d8a72c);
+  opacity: 0; transform-origin: 50% 50%; }
+.dgcp.in .dgcp-crown .laurel i { animation: dgcp-laurel .6s cubic-bezier(.2,1.3,.4,1) both; animation-delay: calc(.36s + var(--r,0deg) / 30deg * 26ms); }
+@keyframes dgcp-laurel {
+  0% { opacity: 0; transform: rotate(var(--r,0deg)) translateY(-30px) scale(.4); }
+  100% { opacity: .9; transform: rotate(var(--r,0deg)) translateY(-52px) scale(1); }
+}
+.dgcp-stamp { display: inline-block; font-size: 10.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+  color: #7a5410; background: linear-gradient(135deg,#fff6db,#fbe7b0); border: 1px solid rgba(216,160,40,.4);
+  border-radius: 999px; padding: 5px 11px; }
+.dgcp.in .dgcp-stamp { animation: dgcp-stamp-in .5s cubic-bezier(.2,1.5,.4,1) .5s both; }
+@keyframes dgcp-stamp-in { 0% { opacity: 0; transform: scale(1.5) rotate(-6deg); } 100% { opacity: 1; transform: none; } }
+.dgcp-throne--season .dgcp-title { font-size: 22px; }
+.dgcp-throne--season .dgcp-card::before, .dgcp-card.dgcp-throne--season::before {
+  background: linear-gradient(90deg, transparent, #e0a93a, transparent); }
+
+/* =====================================================================
+   Overganger: lagvalg (13) og «Velkommen i klubben» (14).
+   Fullflate i klubbens farger — dette er ikke en beskjed oppå appen, det er et
+   øyeblikk mellom to steder. Ingen CTA: de fører videre selv.
+   ===================================================================== */
+.dgseq { position: absolute; inset: 0; z-index: 96; display: grid; place-items: center; padding: 34px; text-align: center;
+  background: linear-gradient(165deg,
+    color-mix(in srgb, var(--ae-purple-600) 96%, #000) 0%,
+    color-mix(in srgb, var(--ae-purple-700) 96%, #000) 62%,
+    color-mix(in srgb, var(--ae-purple-700) 74%, #000) 100%); }
+.dgseq.in { animation: dgseq-bg .34s ease both; }
+.dgseq.out { animation: dgseq-fade-out .58s cubic-bezier(.4,0,.5,1) both; pointer-events: none; }
+@keyframes dgseq-fade-out { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* Innholdet får sin egen, litt raskere utgang, så scenen tømmes før flaten
+   forsvinner — ellers ser det ut som skjermen slås av. */
+.dgseq.out .dgseq-in { animation: dgseq-content-out .46s cubic-bezier(.36,0,.5,1) both; }
+@keyframes dgseq-content-out {
+  0% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-14px) scale(.965); }
+}
+@keyframes dgseq-bg { from { opacity: 0; } to { opacity: 1; } }
+.dgseq-in { position: relative; z-index: 2; }
+.dgseq-kicker { font-size: 12px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.66); }
+.dgseq-name { margin-top: 8px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.16; color: #fff; text-wrap: balance; }
+.dgseq-sub { margin: 11px auto 0; max-width: 27ch; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: rgba(255,255,255,.72); text-wrap: pretty; }
+.dgseq.in .dgseq-kicker { animation: dgseq-rise .6s cubic-bezier(.22,.85,.3,1) .46s both; }
+.dgseq.in .dgseq-name { animation: dgseq-rise .66s cubic-bezier(.22,.85,.3,1) .56s both; }
+.dgseq.in .dgseq-sub { animation: dgseq-rise .66s cubic-bezier(.22,.85,.3,1) .68s both; }
+@keyframes dgseq-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Klubbmerket svever inn med to ringer som brer seg utover. */
+.dgseq-crest { position: relative; width: 128px; height: 128px; margin: 0 auto 22px; display: grid; place-items: center; }
+.dgseq-crest .disc { position: relative; z-index: 3; width: 96px; height: 96px; border-radius: 30px; overflow: hidden;
+  display: grid; place-items: center; background: #fff;
+  box-shadow: 0 2px 4px rgba(4,10,24,.3), 0 22px 44px -16px rgba(4,10,24,.7); }
+.dgseq-crest .disc img { width: 100%; height: 100%; object-fit: contain; padding: 16%; display: block; }
+.dgseq-crest .disc b { font-size: 40px; font-weight: 900; letter-spacing: -.03em; color: var(--ae-purple-700); }
+.dgseq.in .dgseq-crest .disc { animation: dgseq-crest-in .92s cubic-bezier(.2,1.35,.36,1) both; }
+@keyframes dgseq-crest-in { 0% { opacity: 0; transform: translateY(22px) scale(.62); } 100% { opacity: 1; transform: none; } }
+.dgseq-crest .r1, .dgseq-crest .r2 { position: absolute; inset: 0; z-index: 1; border-radius: 34px;
+  border: 2px solid rgba(255,255,255,.42); opacity: 0; }
+.dgseq.in .dgseq-crest .r1 { animation: dgseq-ring 2.4s cubic-bezier(.2,.7,.3,1) .5s infinite; }
+.dgseq.in .dgseq-crest .r2 { animation: dgseq-ring 2.4s cubic-bezier(.2,.7,.3,1) 1.1s infinite; }
+@keyframes dgseq-ring { 0% { opacity: .6; transform: scale(.76); } 100% { opacity: 0; transform: scale(1.32); } }
+
+/* ---- Lagvalg = signering ----
+   Et skjold sa «innstilling lagret». Draktplaten med nummer, klubbmerke og
+   SIGNERT-stempel sier at spilleren er hentet — det er hele poenget med
+   lag-mekanikken, og øyeblikket skal bære det. */
+.dgseq-sign { position: relative; width: 168px; margin: 0 auto 22px; display: grid; place-items: center; }
+/* Scenelys ovenfra — draktplaten står i lyskjegle, som en presentasjon. */
+.dgseq-sign .beam { position: absolute; top: -46px; left: 50%; width: 230px; height: 250px; margin-left: -115px; z-index: 0;
+  background: radial-gradient(60% 52% at 50% 0%, rgba(255,255,255,.24), transparent 72%);
+  pointer-events: none; }
+.dgseq.in .dgseq-sign .beam { animation: dgseq-beam-in 1s ease-out .18s both; }
+@keyframes dgseq-beam-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* STØ-kortet i stedet for en oppdiktet drakt. Skalert ned så kortet, teksten og
+   kontraktlinjen får plass over hverandre på en 812px-skjerm. */
+.dgseq-sign { width: 300px; }
+.dgseq-sign .cardwrap { position: relative; z-index: 2; display: block; width: 300px;
+  transform: scale(.78); transform-origin: 50% 50%; margin: -30px 0 -26px;
+  filter: drop-shadow(0 22px 42px rgba(4,10,24,.62)); }
+/* Kortet faller inn og setter seg — det «leveres», som et signert dokument.
+   Egen keyframe: dgseq-plate-in ender på transform:none og ville slått ut
+   skaleringen, slik at kortet la seg over overskriften. */
+.dgseq.in .dgseq-sign .cardwrap { animation: dgseq-card-in .9s cubic-bezier(.2,1.3,.34,1) both; }
+@keyframes dgseq-card-in {
+  0% { opacity: 0; transform: translateY(-26px) rotate(-4deg) scale(.6); }
+  100% { opacity: 1; transform: scale(.78); }
+}
+.dgseq-sign .plate { position: relative; z-index: 2; width: 138px; padding: 14px 12px 16px; border-radius: 24px;
+  display: flex; flex-direction: column; align-items: center; overflow: hidden;
+  background: linear-gradient(165deg, rgba(255,255,255,.3), rgba(255,255,255,.1) 58%, rgba(255,255,255,.06));
+  border: 1px solid rgba(255,255,255,.34);
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 3px 6px rgba(4,10,24,.32), 0 24px 46px -16px rgba(4,10,24,.7); }
+@keyframes dgseq-plate-in { 0% { opacity: 0; transform: translateY(-30px) rotate(-6deg) scale(.78); } 100% { opacity: 1; transform: none; } }
+.dgseq-sign .crest { width: 30px; height: 30px; border-radius: 9px; overflow: hidden; background: #fff; display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(4,10,24,.3); }
+.dgseq-sign .crest img { width: 100%; height: 100%; object-fit: contain; padding: 14%; display: block; }
+.dgseq-sign .crest b { font-size: 14px; font-weight: 900; color: var(--ae-purple-700); }
+/* Draktnummeret er platens hovedsak — det er spillerens, ikke lagets. */
+.dgseq-sign .num { margin-top: 4px; font-size: 58px; font-weight: 900; letter-spacing: -.05em; line-height: 1; color: #fff;
+  font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(4,10,24,.25); }
+.dgseq.in .dgseq-sign .num { animation: dgseq-num-in .6s cubic-bezier(.2,1.6,.36,1) .34s both; }
+@keyframes dgseq-num-in { 0% { opacity: 0; transform: scale(.5); } 100% { opacity: 1; transform: none; } }
+.dgseq-sign .nm { margin-top: 2px; font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.7); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dgseq-sign .sweep { position: absolute; inset: 0; z-index: 3; border-radius: 22px; overflow: hidden; pointer-events: none; }
+.dgseq-sign .sweep::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 55%;
+  background: linear-gradient(100deg, transparent 24%, rgba(255,255,255,.72) 50%, transparent 76%); transform: translateX(-150%); }
+.dgseq.in .dgseq-sign .sweep::before { animation: dgseq-sweep 1s ease-out .66s both; }
+@keyframes dgseq-sweep { to { transform: translateX(260%); } }
+/* Stempelet slår ned på platen — bekreftelsen er en handling, ikke en etikett. */
+.dgseq-sign .stamp { position: absolute; z-index: 4; right: 6px; bottom: -2px;
+  font-size: 13px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  padding: 6px 12px; border-radius: 8px; transform: rotate(-11deg);
+  border: 2.5px solid rgba(255,255,255,.9); background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 88%, #000);
+  box-shadow: 0 6px 16px -6px rgba(4,10,24,.7); }
+.dgseq.in .dgseq-sign .stamp { animation: dgseq-stamp .46s cubic-bezier(.3,1.4,.4,1) 1.02s both; }
+@keyframes dgseq-stamp {
+  0% { opacity: 0; transform: rotate(-11deg) scale(2.6); }
+  70% { opacity: 1; transform: rotate(-11deg) scale(.94); }
+  100% { opacity: 1; transform: rotate(-11deg) scale(1); }
+}
+/* Kontraktlinjen lukker øyeblikket. */
+.dgseq-contract { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: rgba(255,255,255,.72);
+  background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 6px 12px; }
+.dgseq.in .dgseq-contract { animation: dgseq-rise .6s cubic-bezier(.22,.85,.3,1) 1.02s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dgcp.in .dgcp-crown .beam, .dgcp.in .dgcp-crown .ring, .dgcp.in .dgcp-crown .laurel i,
+  .dgcp.in .dgcp-stamp, .dgcp.in .dgcp-crown .disc { animation: none; }
+  .dgcp-crown .laurel i { opacity: .9; transform: rotate(var(--r,0deg)) translateY(-52px); }
+  .dgseq.in .dgseq-kicker, .dgseq.in .dgseq-name, .dgseq.in .dgseq-sub,
+  .dgseq.in .dgseq-crest .disc, .dgseq.in .dgseq-crest .r1, .dgseq.in .dgseq-crest .r2,
+  .dgseq.in .dgseq-sign .beam, .dgseq.in .dgseq-sign .cardwrap, .dgseq.in .dgseq-sign .plate, .dgseq.in .dgseq-sign .num,
+  .dgseq.in .dgseq-sign .sweep::before, .dgseq.in .dgseq-sign .stamp, .dgseq.in .dgseq-contract { animation: none; }
+}
+
+/* Premiesonen ved sesongslutt (2. og 3. plass). Samme høytidelige oppbygning som
+   vinnerkåringen — sesongstempel og laurbær — men platen tar medaljens metall,
+   ikke gull: gullet tilhører vinneren alene. */
+.dgcp-crown .medal { font-size: 38px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(20,12,40,.25)); }
+.dgcp-throne--p2 .dgcp-crown.season .disc { background: linear-gradient(150deg,#fdfefe 0%,#dfe5ec 46%,#bcc6d2 100%);
+  box-shadow: 0 1px 1px rgba(255,255,255,.9) inset, 0 -2px 3px rgba(90,105,125,.26) inset,
+              0 16px 34px -10px rgba(122,134,148,.7); }
+.dgcp-throne--p2 .dgcp-crown .laurel i { background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 62%, #a8b3c0); }
+.dgcp-throne--p2 .dgcp-stamp { color: #46525f; background: linear-gradient(135deg,#fbfcfe,#e6ebf1); border-color: rgba(122,134,148,.42); }
+.dgcp-throne--p2.dgcp-card::before { background: linear-gradient(90deg, transparent, #b6c0cc, transparent); }
+.dgcp-throne--p3 .dgcp-crown.season .disc { background: linear-gradient(150deg,#f6dcbd 0%,#dfa871 46%,#c1834b 100%);
+  box-shadow: 0 1px 1px rgba(255,255,255,.7) inset, 0 -2px 3px rgba(130,80,40,.26) inset,
+              0 16px 34px -10px rgba(157,95,48,.7); }
+.dgcp-throne--p3 .dgcp-crown .laurel i { background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 62%, #c1834b); }
+.dgcp-throne--p3 .dgcp-stamp { color: #6b431c; background: linear-gradient(135deg,#fdf1e4,#f2d9bd); border-color: rgba(157,95,48,.4); }
+.dgcp-throne--p3.dgcp-card::before { background: linear-gradient(90deg, transparent, #cf9260, transparent); }
+
+/* ---- «Velkommen i klubben» = signering ----
+   Kontraktkortet i stedet for en logo-presentasjon: klubbmerket i en kontrakt
+   som signeres foran brukeren, med samme SIGNERT-stempel som lagvalget. Det er
+   det samme øyeblikket ett nivå opp — spilleren signerer for klubben. */
+.dgseq-contract-card { position: relative; width: 200px; margin: 0 auto 24px; display: grid; place-items: center; }
+.dgseq-contract-card .beam { position: absolute; top: -50px; left: 50%; width: 260px; height: 280px; margin-left: -130px; z-index: 0;
+  background: radial-gradient(58% 50% at 50% 0%, rgba(255,255,255,.26), transparent 72%); pointer-events: none; }
+.dgseq.in .dgseq-contract-card .beam { animation: dgseq-beam-in 1s ease-out .16s both; }
+
+.dgseq-contract-card .card { position: relative; z-index: 2; width: 206px; padding: 0 0 14px; border-radius: 20px;
+  display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #fff;
+  box-shadow: 0 2px 5px rgba(4,10,24,.3), 0 26px 50px -18px rgba(4,10,24,.72); }
+/* Kortet legges ned på bordet — det er et dokument, ikke et merke som svever. */
+.dgseq.in .dgseq-contract-card .card { animation: dgseq-doc-in .88s cubic-bezier(.2,1.28,.34,1) both; }
+@keyframes dgseq-doc-in { 0% { opacity: 0; transform: translateY(-26px) rotate(-4deg) scale(.82); } 100% { opacity: 1; transform: none; } }
+/* Klubbfarget bånd i toppen: dokumentet tilhører klubben. */
+.dgseq-contract-card .band { width: 100%; height: 5px; flex-shrink: 0;
+  background: linear-gradient(90deg, var(--ae-purple-700), var(--club-accent, var(--ae-purple-600)), var(--ae-purple-700)); }
+/* Tittel og sesong på hver sin side — samlet på én linje ble de to linjer. */
+.dgseq-contract-card .hd { width: 100%; padding: 10px 13px 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid rgba(34,26,61,.08); }
+.dgseq-contract-card .hd b { font-size: 8.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--ae-purple-700); }
+.dgseq-contract-card .hd i { font-style: normal; font-size: 8.5px; font-weight: 900; letter-spacing: .06em; color: rgba(34,26,61,.4);
+  font-variant-numeric: tabular-nums; }
+.dgseq-contract-card .crest { width: 52px; height: 52px; margin: 13px 0 8px; border-radius: 16px; overflow: hidden;
+  display: grid; place-items: center; background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 10%, #fff);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 12%, transparent); }
+.dgseq-contract-card .crest img { width: 100%; height: 100%; object-fit: contain; padding: 12%; display: block; }
+.dgseq-contract-card .crest b { font-size: 23px; font-weight: 900; letter-spacing: -.03em; color: var(--ae-purple-700); }
+.dgseq.in .dgseq-contract-card .crest { animation: dgseq-num-in .6s cubic-bezier(.2,1.5,.36,1) .3s both; }
+.dgseq-contract-card .cname { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; color: #221a3d;
+  max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Partene som kontraktrader med punktert utfylling — det er slik et dokument
+   leses, og det gjør at brukeren står i det som en part. */
+.dgseq-contract-card .rows { width: 100%; padding: 11px 14px 4px; display: flex; flex-direction: column; gap: 5px; }
+.dgseq-contract-card .rows .r { display: flex; align-items: baseline; gap: 6px; font-size: 10px; }
+.dgseq-contract-card .rows em { font-style: normal; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgba(34,26,61,.4); flex-shrink: 0; }
+.dgseq-contract-card .rows .r::after { content: ""; flex: 1; order: 1; height: 0; border-bottom: 1px dotted rgba(34,26,61,.22); transform: translateY(-2px); }
+.dgseq-contract-card .rows b { order: 2; font-size: 10.5px; font-weight: 900; color: #221a3d; letter-spacing: -.01em;
+  max-width: 58%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dgseq.in .dgseq-contract-card .rows .r { animation: dgseq-rise .5s cubic-bezier(.22,.85,.3,1) both; }
+.dgseq.in .dgseq-contract-card .rows .r:nth-child(1) { animation-delay: .42s; }
+.dgseq.in .dgseq-contract-card .rows .r:nth-child(2) { animation-delay: .5s; }
+/* Signaturen: en SVG-strek som skriver seg selv. En CSS-bue kan ikke bytte
+   retning, og retningsendringene er det som leser som håndskrift. */
+.dgseq-contract-card .sig { position: relative; align-self: flex-start; width: 132px; height: 30px; margin: 8px 0 4px 17px; }
+.dgseq-contract-card .sig svg { position: absolute; left: 4px; top: 0; width: 124px; height: 34px; overflow: visible; }
+.dgseq-contract-card .sig path { fill: none; stroke: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 84%, #101c2e);
+  stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 320; stroke-dashoffset: 320; }
+.dgseq-contract-card .sig path.flick { stroke-width: 2.2; stroke-dasharray: 40; stroke-dashoffset: 40; }
+.dgseq.in .dgseq-contract-card .sig path { animation: dgseq-ink .72s cubic-bezier(.42,.02,.3,1) .62s both; }
+.dgseq.in .dgseq-contract-card .sig path.flick { animation: dgseq-ink .26s ease-out 1.3s both; }
+@keyframes dgseq-ink { to { stroke-dashoffset: 0; } }
+.dgseq-contract-card .sig .ln { position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; border-radius: 2px; background: rgba(34,26,61,.16); }
+/* Venstrestilt: sentrert nådde etiketten inn under stempelet i høyre hjørne. */
+.dgseq-contract-card .sigl { align-self: flex-start; padding-left: 17px; font-size: 8.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(34,26,61,.42); }
+.dgseq-contract-card .sweep { position: absolute; inset: 0; z-index: 3; border-radius: 20px; overflow: hidden; pointer-events: none; }
+.dgseq-contract-card .sweep::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 55%;
+  background: linear-gradient(100deg, transparent 24%, rgba(255,255,255,.8) 50%, transparent 76%); transform: translateX(-150%); }
+.dgseq.in .dgseq-contract-card .sweep::before { animation: dgseq-sweep 1s ease-out 1.7s both; }
+/* Stempelet slår ned etter signaturen — bekreftelsen kommer sist. */
+.dgseq-contract-card .stamp { position: absolute; z-index: 4; right: -16px; bottom: -14px;
+  font-size: 12.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  padding: 6px 12px; border-radius: 8px; transform: rotate(-12deg);
+  border: 2.5px solid rgba(255,255,255,.92); background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 88%, #000);
+  box-shadow: 0 6px 16px -6px rgba(4,10,24,.7); }
+.dgseq.in .dgseq-contract-card .stamp { animation: dgseq-stamp .46s cubic-bezier(.3,1.4,.4,1) 1.52s both; }
+@media (prefers-reduced-motion: reduce) {
+  .dgseq.in .dgseq-contract-card .beam, .dgseq.in .dgseq-contract-card .card,
+  .dgseq.in .dgseq-contract-card .crest, .dgseq.in .dgseq-contract-card .sig path,
+  .dgseq.in .dgseq-contract-card .rows .r,
+  .dgseq.in .dgseq-contract-card .sweep::before, .dgseq.in .dgseq-contract-card .stamp { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dgseq-contract-card .sig path { stroke-dashoffset: 0; } }
+
+/* =====================================================================
+   Sesongslutt-kåringer på storskjerm. Samme fullflate som velkomsten, men mer
+   ekstra: roterende lysstråler, laurbærkrans, gullplate og et frosset STØ-kort
+   på de individuelle kåringene. X og CTA, og ingen auto-avslutning — en kåring
+   med en knapp skal ikke forsvinne av seg selv.
+   ===================================================================== */
+.dgseq--final { padding: 26px 24px; }
+.dgseq--final .dgseq-in { position: relative; z-index: 3; width: 100%; max-width: 320px; }
+/* Lysstrålene: hele rommet er scenen denne ene gangen. */
+.dgseq-rays { position: absolute; left: 50%; top: 34%; width: 760px; height: 760px; margin: -380px 0 0 -380px; z-index: 0; pointer-events: none;
+  background: conic-gradient(from 0deg,
+    rgba(255,255,255,.13) 0 7deg, transparent 7deg 30deg,
+    rgba(255,255,255,.09) 30deg 36deg, transparent 36deg 60deg,
+    rgba(255,255,255,.12) 60deg 67deg, transparent 67deg 90deg,
+    rgba(255,255,255,.08) 90deg 96deg, transparent 96deg 120deg,
+    rgba(255,255,255,.13) 120deg 127deg, transparent 127deg 150deg,
+    rgba(255,255,255,.09) 150deg 156deg, transparent 156deg 180deg,
+    rgba(255,255,255,.12) 180deg 187deg, transparent 187deg 210deg,
+    rgba(255,255,255,.08) 210deg 216deg, transparent 216deg 240deg,
+    rgba(255,255,255,.13) 240deg 247deg, transparent 247deg 270deg,
+    rgba(255,255,255,.09) 270deg 276deg, transparent 276deg 300deg,
+    rgba(255,255,255,.12) 300deg 307deg, transparent 307deg 330deg,
+    rgba(255,255,255,.08) 330deg 336deg, transparent 336deg 360deg);
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 78%);
+  mask: radial-gradient(closest-side, #000 20%, transparent 78%); }
+.dgseq--final.in .dgseq-rays { animation: dgseq-rays-spin 34s linear infinite, dgseq-bg 1.1s ease-out .2s both; }
+@keyframes dgseq-rays-spin { to { transform: rotate(360deg); } }
+
+.dgseq-x { position: absolute; top: -6px; right: 0; z-index: 5; appearance: none; border: 0; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.14); color: #fff; transition: background .15s ease, transform .12s ease; }
+.dgseq-x:hover { background: rgba(255,255,255,.24); }
+.dgseq-x:active { transform: scale(.9); }
+
+/* Lagkåringene: pokal eller medalje i en laurbærkrans på fjorten blad. */
+.dgseq-cup { position: relative; width: 168px; height: 168px; margin: 34px auto 20px; display: grid; place-items: center; }
+.dgseq-cup .disc { position: relative; z-index: 3; width: 118px; height: 118px; border-radius: 50%; display: grid; place-items: center;
+  color: #4a3208; background: linear-gradient(150deg,#fff2c4 0%,#f7d27a 44%,#e0a93a 100%);
+  box-shadow: 0 1px 2px rgba(255,255,255,.85) inset, 0 -3px 5px rgba(150,100,10,.3) inset,
+              0 22px 46px -12px rgba(216,160,40,.8); }
+.dgseq-cup.p2 .disc { background: linear-gradient(150deg,#fdfefe 0%,#e2e8ef 44%,#bcc6d2 100%);
+  box-shadow: 0 1px 2px rgba(255,255,255,.95) inset, 0 -3px 5px rgba(90,105,125,.28) inset, 0 22px 46px -12px rgba(122,134,148,.8); }
+.dgseq-cup.p3 .disc { background: linear-gradient(150deg,#f8e2c8 0%,#e2ac76 44%,#c1834b 100%);
+  box-shadow: 0 1px 2px rgba(255,255,255,.8) inset, 0 -3px 5px rgba(130,80,40,.3) inset, 0 22px 46px -12px rgba(157,95,48,.8); }
+.dgseq-cup .medal { font-size: 58px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(20,12,40,.3)); }
+.dgseq--final.in .dgseq-cup .disc { animation: dgseq-cup-in 1s cubic-bezier(.2,1.42,.34,1) .1s both; }
+@keyframes dgseq-cup-in { 0% { opacity: 0; transform: scale(.4) rotate(-16deg); } 100% { opacity: 1; transform: none; } }
+.dgseq-cup .laurel { position: absolute; inset: 0; z-index: 2; }
+.dgseq-cup .laurel i { position: absolute; top: 50%; left: 50%; width: 8px; height: 17px; margin: -8px 0 0 -4px;
+  border-radius: 60% 60% 40% 40%; background: #e8c25c; opacity: 0; transform-origin: 50% 50%; }
+.dgseq-cup.p2 .laurel i { background: #c9d2dd; }
+.dgseq-cup.p3 .laurel i { background: #d79a63; }
+.dgseq--final.in .dgseq-cup .laurel i { animation: dgseq-laurel .62s cubic-bezier(.2,1.3,.4,1) both;
+  animation-delay: calc(.42s + var(--r,0deg) / 25.7deg * 24ms); }
+@keyframes dgseq-laurel {
+  0% { opacity: 0; transform: rotate(var(--r,0deg)) translateY(-40px) scale(.3); }
+  100% { opacity: .95; transform: rotate(var(--r,0deg)) translateY(-76px) scale(1); }
+}
+
+/* Individuelle kåringer: brukerens STØ-kort, frosset for sesongen, med et
+   sløyfemerke i hjørnet. Kortet ER beviset — en generisk pokal ville sagt mindre. */
+.dgseq-finalcard { position: relative; display: block; width: 300px; margin: 26px auto 14px;
+  transform: scale(.8); transform-origin: 50% 50%; filter: drop-shadow(0 24px 46px rgba(4,10,24,.7)); }
+.dgseq--final.in .dgseq-finalcard { animation: dgseq-fcard-in 1s cubic-bezier(.2,1.32,.34,1) .08s both; }
+@keyframes dgseq-fcard-in { 0% { opacity: 0; transform: translateY(-22px) rotate(-5deg) scale(.6); } 100% { opacity: 1; transform: scale(.8); } }
+.dgseq-finalcard .ribbon { position: absolute; z-index: 4; top: -10px; right: -6px; width: 74px; height: 74px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 34px; line-height: 1;
+  background: linear-gradient(150deg,#fff2c4,#f0c357 62%,#d89f2f);
+  box-shadow: 0 2px 4px rgba(255,255,255,.7) inset, 0 12px 26px -8px rgba(216,160,40,.85); }
+.dgseq--final.in .dgseq-finalcard .ribbon { animation: dgseq-stamp .5s cubic-bezier(.3,1.5,.4,1) .8s both; }
+
+.dgseq-stamp { display: inline-block; font-size: 10.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
+  color: #7a5410; background: linear-gradient(135deg,#fff6db,#f8e2ad); border: 1px solid rgba(216,160,40,.46);
+  border-radius: 999px; padding: 6px 13px; }
+.dgseq--p2 .dgseq-stamp { color: #46525f; background: linear-gradient(135deg,#fbfcfe,#e6ebf1); border-color: rgba(122,134,148,.44); }
+.dgseq--p3 .dgseq-stamp { color: #6b431c; background: linear-gradient(135deg,#fdf1e4,#f2d9bd); border-color: rgba(157,95,48,.42); }
+.dgseq--final.in .dgseq-stamp { animation: dgcp-stamp-in .54s cubic-bezier(.2,1.5,.4,1) .74s both; }
+.dgseq--final .dgseq-name { margin-top: 12px; font-size: 25px; }
+.dgseq--final.in .dgseq-name { animation: dgseq-rise .66s cubic-bezier(.22,.85,.3,1) .86s both; }
+.dgseq--final .dgseq-sub { max-width: 30ch; }
+.dgseq--final.in .dgseq-sub { animation: dgseq-rise .66s cubic-bezier(.22,.85,.3,1) .98s both; }
+
+.dgseq-cta { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.dgseq-cta .ae-btn { width: 100%; justify-content: center; }
+.dgseq-alt { appearance: none; border: 0; cursor: pointer; font: inherit; background: none;
+  font-size: 13.5px; font-weight: 800; color: rgba(255,255,255,.72); padding: 6px; }
+.dgseq-alt:hover { color: #fff; }
+.dgseq--final.in .dgseq-cta { animation: dgseq-rise .66s cubic-bezier(.22,.85,.3,1) 1.12s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dgseq--final.in .dgseq-rays, .dgseq--final.in .dgseq-cup .disc, .dgseq--final.in .dgseq-cup .laurel i,
+  .dgseq--final.in .dgseq-finalcard, .dgseq--final.in .dgseq-finalcard .ribbon,
+  .dgseq--final.in .dgseq-stamp, .dgseq--final.in .dgseq-name, .dgseq--final.in .dgseq-sub,
+  .dgseq--final.in .dgseq-cta { animation: none; }
+  .dgseq-cup .laurel i { opacity: .95; transform: rotate(var(--r,0deg)) translateY(-76px); }
+  .dgseq-finalcard { transform: scale(.8); }
+}
+
+/* =====================================================================
+   Kampanjekjøp — tracker, nedtelling, oversikt, metodebytte og arkiv.
+   Alt i klubbens tokens; tilstanden (AWAITING/LOCKED/ARCHIVED) styrer hva som
+   vises, aldri hardkodede datoer.
+   ===================================================================== */
+/* ---- Nedtelling ---- */
+.cp-count { display: inline-flex; align-items: baseline; gap: 7px; }
+.cp-count .cell { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 40px; }
+.cp-count .num { font-size: 23px; font-weight: 800; letter-spacing: .01em; line-height: 1; color: var(--ae-midnight);
+  font-variant-numeric: tabular-nums; animation: cp-num-in .34s cubic-bezier(.2,1.2,.4,1) both; }
+@keyframes cp-num-in { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: none; } }
+.cp-count .lbl { font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ae-gray-500); }
+.cp-count .sep { font-size: 19px; font-weight: 800; color: color-mix(in srgb, var(--ae-purple-600) 45%, transparent); transform: translateY(-7px); }
+/* Siste døgn: en rolig puls i klubbfargen — nærmere, ikke stress. */
+.cp-count.soon .num { color: var(--ae-purple-700); animation: cp-num-in .34s cubic-bezier(.2,1.2,.4,1) both, cp-soon 2.2s ease-in-out infinite; }
+@keyframes cp-soon { 0%, 100% { text-shadow: 0 0 0 transparent; } 50% { text-shadow: 0 0 14px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 45%, transparent); } }
+/* Rad-varianten: sifrene i klubbfargen ved siden av skiven. */
+.cp-count.row { display: inline-flex; align-items: baseline; gap: 6px; }
+.cp-count.row .cell { flex-direction: row; align-items: baseline; gap: 2px; min-width: 0; }
+.cp-count.row .num { font-size: 16px; font-weight: 800; color: var(--ae-purple-700); }
+.cp-count.row .lbl { font-size: 9.5px; letter-spacing: .05em; color: var(--ae-gray-500); }
+.cp-count.row .sep { display: none; }
+.cp-count.sm { gap: 4px; }
+.cp-count.sm .cell { min-width: 0; flex-direction: row; gap: 2px; align-items: baseline; }
+.cp-count.sm .num { font-size: 12.5px; color: inherit; animation: none; }
+.cp-count.sm .lbl { font-size: 8.5px; letter-spacing: .04em; color: inherit; opacity: .72; }
+.cp-count.sm .sep { display: none; }
+
+/* ---- Tracker ----
+   To knapper side om side i én pill: hovedflaten åpner oversikten, krysset
+   skjuler den. Krysset kan ikke ligge inne i hovedknappen — en knapp i en knapp
+   er ikke gyldig, og trykket ville boblet til begge. */
+.cp-tracker { position: absolute; left: 14px; right: 14px; bottom: 92px; z-index: 39;
+  display: flex; align-items: stretch; gap: 1px; border-radius: 18px; overflow: hidden; color: #fff;
+  background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 2px 4px rgba(20,12,40,.26),
+              0 16px 34px -12px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 80%, transparent);
+  animation: cp-tracker-in .5s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes cp-tracker-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.cp-tracker-main { flex: 1; min-width: 0; appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left;
+  display: flex; align-items: center; gap: 11px; padding: 10px 6px 10px 10px; background: none; color: inherit;
+  transition: background .15s ease; }
+.cp-tracker-main:active { background: rgba(0,0,0,.1); }
+.cp-tracker .ic { position: relative; width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+  display: grid; place-items: center; background: rgba(255,255,255,.18);
+  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset; }
+/* Hengelåsen som et lite merke på ikonet i stedet for en løs strek i raden:
+   den hører til kjøpets tilstand, ikke til pillen. */
+.cp-tracker .ic .lock { position: absolute; right: -4px; bottom: -4px; width: 17px; height: 17px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ae-purple-700); background: #fff;
+  box-shadow: 0 1px 3px rgba(20,12,40,.4); }
+.cp-tracker .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cp-tracker .tx .top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cp-tracker .tx b { font-size: 13px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-tracker .more { flex-shrink: 0; font-size: 10px; font-weight: 800; letter-spacing: .01em;
+  background: rgba(255,255,255,.2); border-radius: 999px; padding: 2px 6px; }
+.cp-tracker .chev { flex-shrink: 0; opacity: .62; display: grid; place-items: center; padding-right: 2px; }
+/* Krysset: egen flate med en hårfin skillelinje, så det leser som en egen
+   handling og ikke som en del av raden. */
+.cp-tracker-x { appearance: none; border: 0; cursor: pointer; flex-shrink: 0; width: 42px;
+  display: grid; place-items: center; color: rgba(255,255,255,.72);
+  background: rgba(0,0,0,.14); box-shadow: -1px 0 0 rgba(255,255,255,.14);
+  transition: background .15s ease, color .15s ease; }
+.cp-tracker-x:hover { color: #fff; background: rgba(0,0,0,.22); }
+.cp-tracker-x:active { background: rgba(0,0,0,.3); }
+
+/* ---- Oversikten ---- */
+.cp-seg { align-self: stretch; display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ae-purple-600) 10%, transparent);
+  box-shadow: inset 0 1.5px 3px rgba(20,12,40,.1); }
+.cp-seg button { appearance: none; border: 0; cursor: pointer; font: inherit; flex: 1;
+  border-radius: 999px; padding: 9px 10px; background: none;
+  font-size: 13px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-gray-500);
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease; }
+.cp-seg button.on { background: #fff; color: var(--ae-midnight);
+  box-shadow: 0 1px 2px rgba(20,12,40,.14), 0 3px 8px -2px rgba(20,12,40,.14), inset 0 1px 0 #fff; }
+.cp-seg, .cp-card, .cp-arch, .cp-archsum, .cp-empty { flex-shrink: 0; }
+/* Glidende brikke, som leveringsmåte-toggelen i kassen — pillen hoppet før. */
+.cp-seg { position: relative; }
+.cp-seg::before { content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+  border-radius: 999px; background: #fff;
+  box-shadow: 0 1px 2px rgba(20,12,40,.14), 0 3px 8px -2px rgba(20,12,40,.14), inset 0 1px 0 #fff;
+  transition: transform .36s cubic-bezier(.4,0,.2,1); }
+.cp-seg.on-1::before { transform: translateX(100%); }
+.cp-seg button { position: relative; z-index: 1; transition: color .22s ease, transform .14s ease; }
+.cp-seg button.on { background: none; box-shadow: none; }
+.cp-seg button:active { transform: scale(.97); }
+.cp-pane { display: flex; flex-direction: column; gap: 14px; }
+@media (prefers-reduced-motion: reduce) { .cp-seg::before { transition: none; } }
+.cp-card { position: relative;
+  filter: drop-shadow(0 1px 1px rgba(45,27,91,.13)) drop-shadow(0 13px 22px rgba(45,27,91,.2)); }
+/* Revet nederkant: tenner kuttet ut med maske. Skyggen må ligge på wrapperen —
+   en box-shadow her ville blitt klippet bort av masken. */
+.cp-card .paper { --zig: 9px; position: relative; background: #fff; border-radius: 20px 20px 3px 3px;
+  padding-bottom: var(--zig);
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--zig)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 17px var(--zig) repeat-x;
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--zig)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 17px var(--zig) repeat-x; }
+.cp-card .hd { display: flex; align-items: center; gap: 11px; padding: 15px 16px 13px; }
+.cp-card .hd .eb { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ae-purple-700); opacity: .8; margin-bottom: 3px; }
+.cp-card .crest, .cp-arch .crest { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+  background-size: contain; background-position: center; background-repeat: no-repeat;
+  background-color: var(--ae-purple-100); }
+.cp-card .hd .tx { flex: 1; min-width: 0; }
+.cp-card .hd .t { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-midnight); }
+.cp-card .hd .s { font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); margin-top: 2px; }
+/* Poengbrikken: stjernen i sin egen fylte skive, tallet stort og «poeng»
+   skrevet ut — «★ +55» alene sa ikke hva tallet var. */
+.cp-card .pts, .cp-arch .pts { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 999px; padding: 4px 11px 4px 4px;
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--ae-purple-600) 9%, #fff));
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(20,12,40,.1), 0 5px 12px -7px rgba(20,12,40,.32); }
+.cp-card .pts .pi, .cp-arch .pts .pi { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  flex-shrink: 0; color: #fff; background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset; }
+.cp-card .pts b, .cp-arch .pts b { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-midnight);
+  font-variant-numeric: tabular-nums; }
+.cp-card .pts i, .cp-arch .pts i { font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ae-gray-500); }
+/* Nedtellingsfeltet: klokkeskive til venstre, når/hvor til høyre. Et levende
+   sveip går over flaten, som ellers i appen. */
+.cp-card .count-wrap { position: relative; overflow: hidden; padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  border-top: 1.5px dashed color-mix(in srgb, var(--ae-purple-600) 26%, #fff);
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--ae-purple-600) 26%, #fff);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--ae-purple-600) 13%, #fff), color-mix(in srgb, var(--ae-purple-600) 7%, #fff)); }
+.cp-card .count-tx { position: relative; z-index: 1; min-width: 0; }
+.cp-card .count-tx .cp-count.row { margin: 3px 0 5px; }
+.cp-card .count-when { font-size: 15px; font-weight: 800; letter-spacing: -.015em; color: var(--ae-midnight); margin-top: 2px; }
+.cp-card .count-clock { display: flex; align-items: center; gap: 5px; margin-top: 4px;
+  font-size: 12px; font-weight: 700; color: var(--ae-gray-500); }
+
+/* ---- Klokkeskiven ----
+   Ringen viser ekte framdrift fra kjøpet til vinduet (--prog), og en sekundviser
+   går rundt hvert minutt. Det er viseren som gjør at det leser som en klokke og
+   ikke som en framdriftssirkel. */
+.cp-dial { position: relative; flex-shrink: 0; width: 92px; height: 92px; display: grid; place-items: center; }
+.cp-dial .ring { position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--ae-purple-600) calc(var(--prog, 0) * 360deg), color-mix(in srgb, var(--ae-purple-400) 42%, #fff) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7.5px), #000 calc(100% - 6.5px), #000 calc(100% - 0.5px), transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 7.5px), #000 calc(100% - 6.5px), #000 calc(100% - 0.5px), transparent 100%); }
+/* Skiven inni ringen — hvit så tallene bærer, med en myk fordypning. */
+.cp-dial .face { position: relative; z-index: 2; width: 74px; height: 74px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: #fff;
+  box-shadow: 0 0 0 1.5px #fff, 0 1px 2px rgba(20,12,40,.1), 0 6px 14px -7px rgba(20,12,40,.26); }
+.cp-dial .face b { font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--ae-midnight);
+  font-variant-numeric: tabular-nums; animation: cp-num-in .34s cubic-bezier(.2,1.2,.4,1) both; }
+.cp-dial .face i { font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase;
+  color: var(--ae-purple-700); margin-top: 3px; }
+/* Prikken er hodet på framdriftsbuen — den står der «nå» er og krysser
+   mållinjen i toppen når vinduet åpner. En roterende prikk uten sammenheng med
+   buen betydde ingenting; livet kommer fra pulsen og tallene i stedet. */
+.cp-dial .hand { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  transform: rotate(calc(var(--prog, 0) * 360deg)); transition: transform 1s linear; }
+/* Mållinjen: et hakk i toppen som prikken beveger seg mot. */
+.cp-dial .goal { position: absolute; top: -1px; left: 50%; z-index: 2; width: 2.5px; height: 9px; margin-left: -1.25px;
+  border-radius: 2px; background: color-mix(in srgb, var(--ae-purple-700) 55%, #fff); }
+.cp-dial .hand::before { content: ""; position: absolute; top: 0px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+  border-radius: 50%; background: var(--ae-purple-700);
+  box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(20,12,40,.45); }
+.cp-dial.soon .ring { background: conic-gradient(var(--club-accent, var(--ae-purple-600)) calc(var(--prog, 0) * 360deg), color-mix(in srgb, var(--ae-purple-400) 42%, #fff) 0); }
+.cp-dial.soon .face b { color: var(--ae-purple-700); }
+.cp-dial .hand::before { animation: cp-hand-pulse 2.6s ease-in-out infinite; }
+.cp-dial.soon .hand::before { animation-duration: 1.4s; }
+@keyframes cp-hand-pulse { 0%, 100% { box-shadow: 0 0 0 2.5px #fff, 0 1px 3px rgba(20,12,40,.4); } 50% { box-shadow: 0 0 0 2.5px #fff, 0 0 12px 2px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 70%, transparent); } }
+.cp-card .count-wrap::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%);
+  transform: translateX(-130%); animation: cp-shine 4.4s ease-in-out infinite; }
+@keyframes cp-shine { 0%, 62% { transform: translateX(-130%); } 88%, 100% { transform: translateX(130%); } }
+.cp-card .count-lbl { font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--ae-purple-700); margin-bottom: 7px; }
+.cp-card .rc-rows { padding: 12px 16px 11px; display: flex; flex-direction: column; gap: 7px; }
+.cp-card .rc-row { display: flex; align-items: baseline; gap: 7px; }
+.cp-card .rc-row .k { flex-shrink: 0; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ae-gray-500); }
+/* Prikkelederen binder nøkkel og verdi sammen og gjør oppstillingen lesbar
+   selv når verdiene har ulik lengde. */
+.cp-card .rc-row .ld { flex: 1; min-width: 12px; height: 0;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--ae-purple-600) 28%, #fff); transform: translateY(-3px); }
+.cp-card .rc-row .v { flex-shrink: 1; max-width: 62%; text-align: right; font-size: 12.5px; font-weight: 800;
+  letter-spacing: -.01em; line-height: 1.35; color: var(--ae-midnight); font-variant-numeric: tabular-nums; }
+.cp-card .rc-row .mtag { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 9px 3px 7px;
+  font-size: 11px; font-weight: 800; letter-spacing: .01em; color: var(--ae-purple-700);
+  background: var(--ae-purple-100); }
+.cp-card .rc-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px 13px; border-top: 1.5px dashed color-mix(in srgb, var(--ae-purple-600) 26%, #fff); }
+/* Poengstempelet: skjevt påført, stiplet ramme — belønningen er «stemplet» på
+   kvitteringen, ikke en knapp. */
+.cp-card .rc-stamp { display: inline-flex; align-items: center; gap: 6px; transform: rotate(-3.5deg);
+  border-radius: 11px; padding: 5px 11px 5px 6px;
+  border: 1.5px dashed color-mix(in srgb, var(--ae-purple-600) 42%, #fff);
+  background: color-mix(in srgb, var(--ae-purple-600) 7%, #fff); }
+.cp-card .rc-stamp .pi { width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+  color: #fff; background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset; }
+.cp-card .rc-stamp b { font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: var(--ae-purple-700);
+  font-variant-numeric: tabular-nums; }
+.cp-card .rc-stamp i { font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--ae-purple-700) 72%, #fff); }
+/* Endre: ikonet i egen fylt skive, som handlingsradene ellers i appen. Hevet med
+   kontaktskygge — den flate pillen forsvant inn i kortet. */
+.cp-card .chg { appearance: none; border: 1px solid color-mix(in srgb, var(--ae-purple-600) 22%, transparent);
+  cursor: pointer; font: inherit; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 6px; border-radius: 999px;
+  font-size: 12px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-purple-700);
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--ae-purple-600) 7%, #fff));
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(20,12,40,.12), 0 5px 12px -6px rgba(20,12,40,.34);
+  transition: transform .14s ease, box-shadow .16s ease; }
+.cp-card .chg .ci { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+  color: #fff; background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 1px 3px rgba(20,12,40,.28); }
+.cp-card .chg:not(.off):active { transform: translateY(1px) scale(.97);
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 1px 2px rgba(20,12,40,.2); }
+.cp-card .chg.off { cursor: not-allowed; color: var(--ae-gray-500); border-color: transparent;
+  background: var(--ae-gray-100); box-shadow: inset 0 1px 2px rgba(20,12,40,.08); }
+.cp-card .chg.off .ci { color: var(--ae-gray-500); background: #fff; box-shadow: inset 0 0 0 1px rgba(20,12,40,.08); }
+.cp-card .lockmsg { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; font-weight: 600; line-height: 1.45;
+  color: var(--ae-gray-600, #4b4458); background: var(--ae-gray-50, #f6f7f9); border-radius: 12px; padding: 10px 12px;
+  margin: 0 16px 13px; }
+.cp-card .lockmsg svg { flex-shrink: 0; margin-top: 1px; color: var(--ae-gray-500); }
+.cp-card .feenote { font-size: 11px; font-weight: 700; color: var(--ae-gray-500); padding: 0 16px 12px; }
+.cp-card .feenote.free { color: var(--ae-success, #22a769); }
+
+/* ---- Arkiv ---- */
+.cp-archsum { position: relative; overflow: hidden; display: flex; align-items: center; gap: 13px;
+  border-radius: 18px; padding: 15px 16px; background: #fff;
+  box-shadow: 0 1px 2px rgba(45,27,91,.06), 0 12px 26px -14px rgba(45,27,91,.34); }
+/* Klubbtonen som en smal stripe i kanten i stedet for en flate som blekner. */
+.cp-archsum::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--club-accent, var(--ae-purple-600)), color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 62%, #fff)); }
+.cp-archsum .ic { width: 42px; height: 42px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center;
+  color: #fff; background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 6px 14px -6px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 78%, transparent); }
+.cp-archsum .tx { flex: 1; min-width: 0; }
+.cp-archsum .lbl { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ae-purple-700); }
+/* Tallet er saken: stort, på egen linje, med enheten som en dempet etikett. */
+.cp-archsum .row { display: flex; align-items: baseline; gap: 6px; margin-top: 3px; }
+.cp-archsum .row b { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: .95;
+  color: var(--ae-midnight); font-variant-numeric: tabular-nums; }
+.cp-archsum .row i { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ae-gray-600, #4b4458); }
+.cp-archsum .cnt { flex-shrink: 0; align-self: center; font-size: 11px; font-weight: 800; letter-spacing: .01em;
+  color: var(--ae-purple-700); background: color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 11%, #fff);
+  border-radius: 999px; padding: 6px 11px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--club-accent, var(--ae-purple-600)) 22%, transparent); }
+
+.cp-arch { appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; width: 100%;
+  transition: transform .14s ease, box-shadow .16s ease;
+  display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 17px; padding: 12px 13px;
+  box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 10px 22px -14px rgba(45,27,91,.32); }
+.cp-arch .crest { width: 40px; height: 40px; align-self: center; }
+.cp-arch .tx { flex: 1; min-width: 0; }
+.cp-arch .tx b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-midnight);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Egne biter i stedet for én streng med punktum: strengen brøt ett ord per
+   linje så snart poengbrikken tok plassen. */
+.cp-arch .meta { display: flex; align-items: center; gap: 7px; margin-top: 5px; min-width: 0; }
+.cp-arch .meta em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Metoden er en tilstand, ikke løpende tekst — derfor en merkelapp. */
+.cp-arch .meta .tag { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 800; letter-spacing: .02em; border-radius: 999px; padding: 3px 8px;
+  color: var(--ae-gray-600, #4b4458); background: var(--ae-gray-100); }
+.cp-arch .meta .tag.levering { color: var(--ae-purple-700); background: var(--ae-purple-100); }
+/* Brikken er smalere i arkivet: «poeng» skrives ut i det aktive kortet, her er
+   raden for trang og stjernen sier alt. */
+.cp-arch:active { transform: scale(.985); box-shadow: 0 1px 2px rgba(45,27,91,.06), 0 5px 12px -8px rgba(45,27,91,.3); }
+.cp-arch .chev { flex-shrink: 0; color: var(--ae-gray-400, #a8a2b8); margin-left: -3px; display: grid; place-items: center; }
+.cp-arch .pts { padding: 3px 9px 3px 3px; gap: 5px; }
+.cp-arch .pts .pi { width: 20px; height: 20px; }
+.cp-arch .pts b { font-size: 12.5px; }
+
+.cp-empty { text-align: center; padding: 42px 24px; display: flex; flex-direction: column; align-items: center; }
+.cp-empty .ic { width: 58px; height: 58px; border-radius: 19px; display: grid; place-items: center; margin-bottom: 13px;
+  background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.cp-empty b { font-size: 15px; font-weight: 800; color: var(--ae-midnight); }
+.cp-empty p { margin: 6px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ae-gray-500); }
+
+/* ---- Metodebytte-arket ---- */
+/* Krysset: kittets .dg-msheet .x er scopet til egne ark, så det arvet ingenting
+   her og rendret som en nettleser-knapp. */
+.cp-sheet .x { position: absolute; top: 14px; right: 14px; z-index: 3; appearance: none; border: 0; cursor: pointer;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--ae-gray-500); background: var(--ae-gray-100);
+  box-shadow: inset 0 1px 2px rgba(20,12,40,.07); transition: background .15s ease, color .15s ease, transform .12s ease; }
+.cp-sheet .x:hover { color: var(--ae-midnight); background: color-mix(in srgb, var(--ae-gray-100) 70%, var(--ae-purple-100)); }
+.cp-sheet .x:active { transform: scale(.92); }
+.cp-sheet h3 { margin: 4px 0 0; font-size: 18px; letter-spacing: -.02em; color: var(--ae-midnight); }
+.cp-sheet-sub { margin: 5px 0 14px; font-size: 12.5px; font-weight: 700; color: var(--ae-gray-500); }
+.cp-sheet-opt { display: flex; gap: 11px; align-items: flex-start; border-radius: 15px; padding: 13px 14px; margin-bottom: 10px;
+  background: var(--ae-purple-100); }
+.cp-sheet-opt .ic { width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0; display: grid; place-items: center;
+  background: #fff; color: var(--ae-purple-700); }
+.cp-sheet-opt .tx b { display: block; font-size: 13.5px; font-weight: 800; color: var(--ae-midnight); }
+.cp-sheet-opt .tx span { display: block; font-size: 12px; font-weight: 600; color: var(--ae-gray-600, #4b4458); margin-top: 2px; }
+.cp-sheet-fee { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 11px 13px; margin-bottom: 14px;
+  background: linear-gradient(180deg, rgba(180,121,27,.1), rgba(180,121,27,.05));
+  box-shadow: inset 0 0 0 1px rgba(180,121,27,.18); }
+.cp-sheet-fee .fi { width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0; display: grid; place-items: center;
+  color: #fff; background: linear-gradient(180deg, #d9a040, #b4791b);
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 1px 3px rgba(120,80,10,.35); }
+.cp-sheet-fee .ft { flex: 1; min-width: 0; }
+.cp-sheet-fee .ft b { display: block; font-size: 13px; font-weight: 800; color: #6b4a10; }
+.cp-sheet-fee .ft span { display: block; font-size: 11.5px; font-weight: 700; color: rgba(107,74,16,.68); margin-top: 1px; }
+.cp-sheet-fee .amt { flex-shrink: 0; font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: #6b4a10;
+  font-variant-numeric: tabular-nums; }
+.cp-sheet-fee.free { background: linear-gradient(180deg, rgba(34,167,105,.1), rgba(34,167,105,.05));
+  box-shadow: inset 0 0 0 1px rgba(34,167,105,.2); }
+.cp-sheet-fee.free .fi { background: linear-gradient(180deg, #2fbb7a, #1f9660); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 1px 3px rgba(10,90,55,.3); }
+.cp-sheet-fee.free .ft b { color: #14663f; }
+.cp-sheet-fee.free .ft span { color: rgba(20,102,63,.7); }
+.cp-sheet-cancel { appearance: none; border: 0; background: none; cursor: pointer; font: inherit; width: 100%;
+  margin-top: 10px; font-size: 13.5px; font-weight: 800; color: var(--ae-gray-500); padding: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-count .num, .cp-count.soon .num, .cp-dial .face b { animation: none; }
+  .cp-dial .hand::before, .cp-dial.soon .hand::before { animation: none; }
+  .cp-dial .hand { transition: none; }
+  .cp-tracker { animation: none; }
+  .cp-card .count-wrap::before { animation: none; }
+}
+
+/* ---- Arkivkvitteringen: samme papir som det aktive kortet, i fullført form ---- */
+.dg-msheet.cp-arch-sheet { padding: 18px 16px 24px; }
+.cp-arch-sheet .cp-card { margin-top: 28px; }
+.cp-arch-sheet .cp-card { filter: drop-shadow(0 1px 1px rgba(45,27,91,.1)) drop-shadow(0 10px 20px rgba(45,27,91,.14)); }
+.cp-arch-sheet .rc-done { display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+  border-top: 1.5px dashed color-mix(in srgb, var(--ae-purple-600) 26%, #fff);
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--ae-purple-600) 26%, #fff);
+  background: linear-gradient(140deg, rgba(34,167,105,.1), rgba(34,167,105,.04)); }
+.cp-arch-sheet .rc-done .ic { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center;
+  color: #fff; background: linear-gradient(180deg, #2fbb7a, #1f9660);
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 2px 6px -2px rgba(10,90,55,.5); }
+.cp-arch-sheet .rc-done b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: #14663f; }
+.cp-arch-sheet .rc-done span { display: block; font-size: 11.5px; font-weight: 700; color: rgba(20,102,63,.7); margin-top: 1px; }
+.cp-arch-sheet .rc-ptnote { font-size: 11px; font-weight: 800; letter-spacing: .01em; color: var(--ae-gray-500); }
+.cp-arch-sheet .x { position: absolute; top: 15px; right: 16px; z-index: 3; appearance: none; border: 0; cursor: pointer;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--ae-gray-500); background: var(--ae-gray-100);
+  box-shadow: inset 0 1px 2px rgba(20,12,40,.07); transition: background .15s ease, color .15s ease, transform .12s ease; }
+.cp-arch-sheet .x:hover { color: var(--ae-midnight); background: color-mix(in srgb, var(--ae-gray-100) 70%, var(--ae-purple-100)); }
+.cp-arch-sheet .x:active { transform: scale(.92); }
+
+/* Historikk-inngangen står utenfor kvitteringen — den handler om alle kjøp, ikke
+   om dette ene. Kittets primærknapp, sentrert i bunnen av arket. */
+.cp-arch-sheet .cp-arch-hist.ae-btn { width: 100%; margin-top: 30px; justify-content: center; gap: 9px; }
+
+/* ---- Ordrehistorikk / Ordredetaljer (som i appen) ---- */
+.oh-mk { appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; width: 100%;
+  display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 17px; padding: 13px 14px;
+  box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 10px 22px -15px rgba(45,27,91,.34);
+  transition: transform .14s ease, box-shadow .16s ease; }
+.oh-mk:active { transform: scale(.985); box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 4px 10px -8px rgba(45,27,91,.3); }
+.oh-mk .ic { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center;
+  color: var(--ae-purple-700); background: var(--ae-purple-100); }
+.oh-mk .bd { flex: 1; min-width: 0; }
+.oh-mk .nm { font-size: 14px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-midnight);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oh-mk .who { font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.oh-mk .share { display: flex; align-items: center; gap: 5px; margin-top: 4px;
+  font-size: 11.5px; font-weight: 800; color: var(--ae-success, #22a769); }
+.oh-mk .amt { flex-shrink: 0; text-align: right; }
+.oh-mk .amt .v { font-size: 14px; font-weight: 800; letter-spacing: -.015em; color: var(--ae-midnight);
+  font-variant-numeric: tabular-nums; }
+.oh-mk .amt .st { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--ae-success, #22a769); }
+
+/* Detaljsiden: hodekort, seksjonskort med linjeposter, festet PDF-knapp. */
+.od-head { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 18px; padding: 13px 14px;
+  box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 10px 22px -15px rgba(45,27,91,.34); }
+.od-head .ic { width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0; display: grid; place-items: center;
+  color: var(--ae-purple-700); background: var(--ae-purple-100); }
+.od-head .tx { flex: 1; min-width: 0; }
+.od-head .t { font-size: 15px; font-weight: 800; letter-spacing: -.015em; color: var(--ae-midnight); }
+.od-head .s { font-size: 12px; font-weight: 700; color: var(--ae-gray-500); margin-top: 2px; }
+.od-head .pill { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 11px;
+  font-size: 11.5px; font-weight: 800; color: var(--ae-purple-700); background: var(--ae-purple-100); }
+.od-head .pill.done { color: var(--ae-success, #22a769); background: rgba(34,167,105,.12); }
+.od-card { background: #fff; border-radius: 18px; padding: 2px 14px;
+  box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 10px 22px -15px rgba(45,27,91,.34); }
+.od-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 13px 0;
+  box-shadow: inset 0 -1px 0 var(--ae-gray-100); }
+.od-row:last-child { box-shadow: none; }
+.od-row .k { flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--ae-gray-500); }
+.od-row .v { text-align: right; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35;
+  color: var(--ae-midnight); font-variant-numeric: tabular-nums; }
+.od-row.total .k, .od-row.total .v { font-size: 15px; font-weight: 800; color: var(--ae-midnight); }
+.od-row.plain .k { font-weight: 700; color: var(--ae-midnight); }
+/* Knappen er festet i bunnen — den skal ikke kreve rulling. */
+.od-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 18px calc(env(safe-area-inset-bottom,0) + 96px);
+  background: linear-gradient(180deg, rgba(238,242,249,0) 0%, var(--dg-bg, #eef2f9) 34%); pointer-events: none; }
+.od-foot .ae-btn { width: 100%; justify-content: center; gap: 9px; pointer-events: auto; }
+
+/* ---- Metodebytte: betaling og bekreftelse ---- */
+.cp-paylbl { font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--ae-purple-700); margin: 2px 2px 8px; }
+.cp-pays { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.cp-swipe { margin-bottom: 4px; }
+.cp-done { text-align: center; padding: 6px 0 2px; }
+.cp-done .ic { width: 62px; height: 62px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff;
+  background: linear-gradient(180deg, #2fbb7a, #1f9660);
+  box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 10px 24px -10px rgba(10,90,55,.6);
+  animation: cp-done-pop .46s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes cp-done-pop { 0% { opacity: 0; transform: scale(.6); } 100% { opacity: 1; transform: none; } }
+.cp-done h3 { margin: 12px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--ae-midnight); }
+.cp-done p { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--ae-gray-500); }
+.cp-done-card { margin: 16px 0 16px; background: #fff; border-radius: 16px; padding: 2px 14px;
+  box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 10px 22px -15px rgba(45,27,91,.34); }
+.cp-done-card .r { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 11px 0;
+  box-shadow: inset 0 -1px 0 var(--ae-gray-100); font-size: 12.5px; font-weight: 700; color: var(--ae-gray-500); }
+.cp-done-card .r:last-child { box-shadow: none; }
+.cp-done-card .r b { text-align: right; font-size: 13px; font-weight: 800; color: var(--ae-midnight); }
+.cp-done-card .r.tot b { font-size: 15px; }
+/* Betalingsradene: samme uttrykk som klubbshopens kasse, men definert her siden
+   shop.css bare lastes i Future-prototypen. */
+.cp-pay { display: flex; align-items: center; gap: 12px; width: 100%; background: #fff;
+  border: 1.5px solid var(--ae-gray-100); border-radius: 16px; padding: 13px 14px; cursor: pointer; font: inherit;
+  text-align: left; appearance: none; transition: border-color .15s ease, background .15s ease, transform .14s ease; }
+.cp-pay:active { transform: scale(.985); }
+.cp-pay.on { border-color: var(--ae-purple-600); background: var(--ae-purple-100); }
+.cp-pay .ic { width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0; display: grid; place-items: center;
+  background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.cp-pay.on .ic { background: #fff; }
+.cp-pay .nm { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-midnight); }
+.cp-pay .rad { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+  border: 2px solid var(--ae-gray-300, #cfd1d7); }
+.cp-pay.on .rad { border-color: var(--ae-purple-600); }
+.cp-pay.on .rad::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ae-purple-600); }
+
+/* Behandlingsoverlegget dekker arket, ikke skjermen. */
+.cp-processing { position: absolute; inset: 0; z-index: 6; border-radius: inherit; display: grid; place-items: center;
+  text-align: center; background: rgba(255,255,255,.9); backdrop-filter: blur(3px); }
+.cp-processing .spin { width: 34px; height: 34px; margin: 0 auto 12px; border-radius: 50%;
+  border: 3px solid var(--ae-purple-100); border-top-color: var(--ae-purple-600);
+  animation: cp-spin .8s linear infinite; }
+@keyframes cp-spin { to { transform: rotate(360deg); } }
+.cp-processing .t { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-midnight); }
+.cp-processing .s { font-size: 12px; font-weight: 700; color: var(--ae-gray-500); margin-top: 3px; }
+
+/* Trackerens utgang: den synker, krymper og toner ut i stedet for å kuttes bort. */
+.cp-tracker.leaving { animation: cp-tracker-out .42s cubic-bezier(.4,0,.6,1) both; pointer-events: none; }
+@keyframes cp-tracker-out {
+  0% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(16px) scale(.9); }
+}
+@media (prefers-reduced-motion: reduce) { .cp-tracker.leaving { animation-duration: .18s; } }
+
+/* ---- Trackerens leveringsskinne ----
+   Pakken står der «nå» er mellom kjøp og vindu, og rykker fremover med et lite
+   hopp — bevegelsen sier at noe er underveis, tallene sier hvor lenge. */
+.cp-rail { position: relative; display: block; height: 12px; margin: 5px 2px 1px; }
+.cp-rail::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2.5px; border-radius: 999px;
+  background: rgba(255,255,255,.22); }
+.cp-rail .fill { position: absolute; left: 0; top: 5px; height: 2.5px; border-radius: 999px;
+  width: calc(var(--prog, 0) * 100%); background: rgba(255,255,255,.85);
+  transition: width 1s linear; }
+/* Målet: hentestedet/døren i enden av skinnen. */
+.cp-rail .dest { position: absolute; right: 0; top: 2px; width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,.32); box-shadow: 0 0 0 2px rgba(255,255,255,.14); }
+.cp-rail .pkg { position: absolute; top: 0; left: calc(var(--prog, 0) * 100%); width: 18px; height: 18px; margin: -3px 0 0 -9px;
+  border-radius: 6px; display: grid; place-items: center; color: var(--ae-purple-700); background: #fff;
+  box-shadow: 0 1px 3px rgba(20,12,40,.4); transition: left 1s linear;
+  animation: cp-pkg-hop 2.6s cubic-bezier(.3,.8,.4,1) infinite; }
+.cp-rail .pkg.near { animation-duration: 1.5s; }
+@keyframes cp-pkg-hop {
+  0%, 62%, 100% { transform: translateY(0) rotate(0deg); }
+  70% { transform: translateY(-4px) rotate(-6deg); }
+  80% { transform: translateY(0) rotate(0deg); }
+  86% { transform: translateY(-1.5px) rotate(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .cp-rail .pkg { animation: none; } }
+
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* =====================================================================
+   STØ-ratingen steg (dgcp-rating)
+   Skiven er metallet, tallet klatrer, trinnene bak stiger — bevegelsen sier
+   «opp», ikke bare «nytt tall». Metallet gir aksenten; klubbfargen eier
+   kortet og konfettien som ellers i vokabularet.
+   ===================================================================== */
+.dgcp-rating { --m1: #e9edf2; --m2: #b9c2ce; --mi: #3f4a57; }
+.dgcp-rating.m-bronse { --m1: #f0d5ba; --m2: #c08a4e; --mi: #7a4a1f; }
+.dgcp-rating.m-solv { --m1: #eef1f5; --m2: #b4bdc9; --mi: #3f4a57; }
+.dgcp-rating.m-gull { --m1: #f9e7ae; --m2: #d9a72f; --mi: #7a5a12; }
+.dgcp-rating.m-platina { --m1: #eaf0fb; --m2: #a9b6d8; --mi: #38426b; }
+
+.dgcp-sto { position: relative; width: 108px; height: 108px; margin: 2px auto 16px; display: grid; place-items: center; }
+.dgcp-sto .glow { position: absolute; inset: -14%; border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--m2) 42%, transparent), transparent 68%); opacity: 0; }
+.dgcp.in .dgcp-sto .glow { animation: dgcp-sto-glow 1.5s ease-out .34s both; }
+@keyframes dgcp-sto-glow { 0% { opacity: 0; transform: scale(.7); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.24); } }
+
+/* Trinnene: fire streker som tennes oppover bak skiven. */
+.dgcp-sto .steps { position: absolute; inset: 0; z-index: 0; }
+.dgcp-sto .steps i { position: absolute; left: 50%; width: 30px; height: 3px; margin-left: -15px; border-radius: 3px;
+  background: color-mix(in srgb, var(--m2) 55%, transparent); opacity: 0;
+  bottom: calc(6px + var(--i) * 13px); }
+.dgcp.in .dgcp-sto .steps i { animation: dgcp-sto-step .9s cubic-bezier(.2,.9,.3,1) calc(.16s + var(--i) * .1s) both; }
+@keyframes dgcp-sto-step { 0% { opacity: 0; transform: translateY(10px) scaleX(.5); } 30% { opacity: .85; } 100% { opacity: 0; transform: translateY(-14px) scaleX(1.15); } }
+
+.dgcp-sto .disc { position: relative; z-index: 2; width: 92px; height: 92px; border-radius: 50%; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  /* Lagene, utenfra og inn: kantens mørke rand, den hvelvede flaten, og et
+     spekulært felt oppe til venstre der lyset treffer. */
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255,255,255,.92), rgba(255,255,255,0) 46%),
+    radial-gradient(circle at 66% 84%, color-mix(in srgb, var(--m2) 88%, #fff) 4%, transparent 52%),
+    conic-gradient(from 210deg, color-mix(in srgb, var(--m2) 62%, #000) 0deg, var(--m1) 92deg, var(--m2) 200deg, color-mix(in srgb, var(--m2) 55%, #000) 300deg, color-mix(in srgb, var(--m2) 62%, #000) 360deg),
+    linear-gradient(155deg, var(--m1), var(--m2));
+  box-shadow:
+    /* rand */ 0 0 0 1.5px color-mix(in srgb, var(--m2) 72%, #000),
+    /* hvelvet topp */ 0 2px 1px rgba(255,255,255,.85) inset,
+    /* varm bunnrefleks */ 0 -7px 12px -6px color-mix(in srgb, var(--m1) 80%, #fff) inset,
+    /* dyp indre skygge nede */ 0 9px 14px -8px rgba(60,34,6,.55) inset,
+    /* kontaktskygge + kastet skygge */ 0 2px 3px rgba(60,34,6,.28), 0 18px 34px -12px color-mix(in srgb, var(--m2) 82%, transparent); }
+/* Kanthøydelys: en tynn lys bue øverst som gir mynten tykkelse. */
+.dgcp-sto .disc::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 34%, rgba(90,52,10,.16)); }
+.dgcp.in .dgcp-sto .disc { animation: dgcp-sto-rise .68s cubic-bezier(.2,1.42,.4,1) both; }
+/* Skiven kommer NEDENFRA — den stiger inn, samme retning som ratingen. */
+@keyframes dgcp-sto-rise { 0% { opacity: 0; transform: translateY(26px) scale(.74); } 100% { opacity: 1; transform: none; } }
+
+/* Buen rundt tallet viser hvor langt inn i metallbåndet ratingen har kommet. */
+.dgcp-sto .arc { position: absolute; inset: 4px; border-radius: 50%; z-index: 1;
+  background: conic-gradient(#fff calc(var(--p, 0) * 360deg), rgba(255,255,255,.16) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px), #000 calc(100% - .5px), transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px), #000 calc(100% - .5px), transparent 100%);
+  opacity: .9; }
+.dgcp-sto .num { position: relative; z-index: 2; margin-top: -2px; font-size: 38px; font-weight: 900; letter-spacing: -.04em; line-height: 1;
+  color: var(--mi); font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+/* Odometer: sifferkolonnen skyves fysisk oppover. Et sifferbytte leser som et
+   bytte; en kolonne som flytter seg leser som en stigning. */
+.dgcp-roll { display: inline-flex; }
+/* Verdien for hjelpemidler: sifferkolonnene er skjult for dem, så denne er det
+   eneste som leses — «56», ikke hele kolonnen. */
+.dgcp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Vinduet er én rad høyt. 1.15 em, ikke 1 em: Nunitos sifre er høyere enn
+   em-boksen, og et 1 em-vindu klipper toppen av dem. */
+.dgcp-roll .d { position: relative; display: block; width: .62em; height: 1.15em; overflow: hidden; }
+.dgcp-roll .d i { position: absolute; top: 0; left: 0; right: 0; display: block; font-style: normal;
+  transition: transform 1.15s cubic-bezier(.32,.06,.24,1); }
+.dgcp-roll .d em { display: block; height: 1.15em; line-height: 1.15; font-style: normal; text-align: center; }
+
+/* Buen toner med samme lengde som rullen, så tall og bue lander samtidig. */
+.dgcp-sto .arc { transition: --p 1.15s cubic-bezier(.32,.06,.24,1) .09s; }
+.dgcp-sto .lbl { position: relative; z-index: 2; margin-top: 3px; font-size: 10px; font-weight: 900; letter-spacing: .2em;
+  color: color-mix(in srgb, var(--mi) 92%, #000);
+  /* Gravert: lys kant under bokstavene gjør dem preget i stedet for påmalt. */
+  text-shadow: 0 1px 0 rgba(255,255,255,.55), 0 -.5px 0 rgba(60,34,6,.3); }
+.dgcp-sto .sheen { position: absolute; inset: 0; z-index: 3; border-radius: 50%;
+  background: linear-gradient(108deg, transparent 30%, rgba(255,255,255,.28) 42%, rgba(255,255,255,.85) 50%, rgba(255,255,255,.28) 58%, transparent 70%);
+  transform: translateX(-130%); }
+/* To passeringer: én mens tallet ruller, én kort etter det lander. */
+.dgcp.in .dgcp-sto .sheen { animation: dgcp-sto-sheen 2.6s cubic-bezier(.36,.1,.3,1) .42s 2 both; }
+@keyframes dgcp-sto-sheen { 0% { transform: translateX(-130%); } 46%, 100% { transform: translateX(130%); } }
+
+/* Gammel rating: stiger opp og bort. */
+.dgcp-sto .was { position: absolute; z-index: 3; left: 50%; top: 30px; transform: translateX(-50%);
+  font-size: 17px; font-weight: 800; color: color-mix(in srgb, var(--mi) 60%, #fff); text-decoration: line-through;
+  text-decoration-thickness: 2px; opacity: 0; }
+.dgcp.in .dgcp-sto .was { animation: dgcp-sto-was 1.1s cubic-bezier(.25,.9,.3,1) .34s both; }
+@keyframes dgcp-sto-was { 0% { opacity: 0; transform: translate(-50%, 12px); } 24% { opacity: .95; } 100% { opacity: 0; transform: translate(-50%, -34px); } }
+
+/* Økningen: en brikke som skyter opp langs høyre kant. */
+.dgcp-sto .delta { position: absolute; z-index: 4; right: -4px; top: 26px; font-size: 13.5px; font-weight: 900;
+  letter-spacing: -.01em; color: #fff; border-radius: 999px; padding: 4px 10px; opacity: 0;
+  background: var(--ae-shiny-purple, var(--ae-purple-600));
+  box-shadow: 0 1px 0 rgba(255,255,255,.34) inset, 0 6px 14px -5px rgba(20,12,40,.5); }
+.dgcp.in .dgcp-sto .delta { animation: dgcp-sto-delta 1.9s cubic-bezier(.2,1.3,.35,1) .72s both; }
+@keyframes dgcp-sto-delta {
+  0% { opacity: 0; transform: translateY(16px) scale(.6); }
+  16% { opacity: 1; transform: translateY(0) scale(1.12); }
+  26% { transform: translateY(0) scale(1); }
+  78% { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-16px) scale(.94); }
+}
+
+/* Løftepilene: tre hakk som stiger langs venstre kant mens tallet ruller —
+   retningen skal være lest før tallet er ferdig. */
+.dgcp-sto .lift { position: absolute; z-index: 3; left: -2px; top: 0; bottom: 0; width: 16px; }
+.dgcp-sto .lift i { position: absolute; left: 3px; bottom: 26px; width: 9px; height: 9px; opacity: 0;
+  border-left: 2.5px solid var(--m2); border-top: 2.5px solid var(--m2); border-radius: 2px;
+  transform: rotate(45deg); }
+.dgcp.in .dgcp-sto .lift i { animation: dgcp-sto-lift 1.5s cubic-bezier(.3,.7,.3,1) calc(.5s + var(--i) * .17s) both; }
+@keyframes dgcp-sto-lift {
+  0% { opacity: 0; translate: 0 14px; }
+  28% { opacity: .95; }
+  100% { opacity: 0; translate: 0 -30px; }
+}
+
+/* Båndet mot neste metall — fylles i takt med at tallet klatrer. */
+.dgcp-stobar { position: relative; height: 11px; margin: 16px 4px 0; border-radius: 999px; overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--m2) 26%, #fff), color-mix(in srgb, var(--m2) 14%, #fff));
+  /* Senket spor: mørk kant øverst, lys kant nederst. */
+  box-shadow: inset 0 2px 3px rgba(60,34,6,.22), inset 0 -1px 0 rgba(255,255,255,.9),
+    inset 0 0 0 1px color-mix(in srgb, var(--m2) 26%, transparent); }
+.dgcp-stobar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; overflow: hidden;
+  /* Hvelvet metallstang: lys topp, mettet midte, mørk underkant. */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.12) 42%, rgba(60,34,6,.22)),
+    linear-gradient(90deg, color-mix(in srgb, var(--m2) 62%, #fff), var(--m2) 62%, color-mix(in srgb, var(--m2) 88%, #000));
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 0 12px -1px color-mix(in srgb, var(--m2) 75%, transparent);
+  transition: width 1.15s cubic-bezier(.32,.06,.24,1) .09s; }
+/* Lyst hode i enden: der stangen «vokser» fra. */
+.dgcp-stobar .fill::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 14px; border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.75)); }
+/* Skinn som løper gjennom stangen mens den vokser. */
+.dgcp-stobar .fill::after { content: ""; position: absolute; inset: 0; border-radius: 999px;
+  background: linear-gradient(100deg, transparent 34%, rgba(255,255,255,.7) 50%, transparent 66%);
+  transform: translateX(-100%); }
+.dgcp.in .dgcp-stobar .fill::after { animation: dgcp-bar-sheen 1.6s cubic-bezier(.36,.1,.3,1) .5s both; }
+@keyframes dgcp-bar-sheen { to { transform: translateX(140%); } }
+.dgcp-stonext { margin-top: 9px; font-size: 12px; font-weight: 700; color: var(--dgcp-sub); }
+.dgcp-stonext b { font-weight: 900; color: var(--dgcp-ink); }
+
+/* Nytt metallnivå er en større sak: skiven får en ekstra ring som slår ut. */
+.dgcp-rating.crossed .dgcp-sto::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; z-index: 1;
+  border: 2.5px solid color-mix(in srgb, var(--m2) 85%, #fff); opacity: 0; }
+.dgcp.in .dgcp-rating.crossed .dgcp-sto::after { animation: dgcp-sto-ring 1.05s cubic-bezier(.15,.8,.3,1) .46s both; }
+@keyframes dgcp-sto-ring { 0% { opacity: .95; transform: scale(.72); } 100% { opacity: 0; transform: scale(1.7); } }
+.dgcp-rating.crossed .dgcp-eyebrow { color: var(--mi); }
+/* Skiven løfter seg et hakk mens rullen går, og setter seg når tallet lander —
+   stigningen får en tydelig avslutning i stedet for å bare stoppe. */
+.dgcp-rating .dgcp-sto .disc { transition: transform .85s cubic-bezier(.34,1.3,.5,1) .1s, box-shadow .85s ease .1s; }
+.dgcp-rating.grown .dgcp-sto .disc { transform: translateY(-3px);
+  box-shadow: 0 1px 1px rgba(255,255,255,.75) inset, 0 22px 38px -12px color-mix(in srgb, var(--m2) 88%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dgcp.in .dgcp-sto .glow, .dgcp.in .dgcp-sto .steps i, .dgcp.in .dgcp-sto .sheen,
+  .dgcp.in .dgcp-sto .was, .dgcp.in .dgcp-rating.crossed .dgcp-sto::after { animation: none; opacity: 0; }
+  .dgcp.in .dgcp-sto .delta { animation-duration: .3s; }
+  .dgcp.in .dgcp-sto .lift i { animation: none; opacity: 0; }
+  .dgcp-roll .d i, .dgcp-sto .arc, .dgcp-stobar .fill, .dgcp-rating .dgcp-sto .disc { transition: none; }
+  .dgcp.in .dgcp-sto .sheen, .dgcp.in .dgcp-stobar .fill::after { animation: none; }
+}
+
+/* =====================================================================
+   METALLPALETTEN — én kilde for bronse/sølv/gull/platina
+   Samme fargesett som STØ-oppgang-poppen, og samme lagoppbygning: en lys
+   spekulær flate der lyset treffer, mettet metall i midten, mørkere mot
+   underkanten, og en varm refleks nederst. Flatene under arver bare paletten;
+   deres egne tekst- og prikkfarger er urørt.
+   ===================================================================== */
+.metal-bronse, .lvl-bronse { --m1: #f0d5ba; --m2: #c08a4e; --mi: #7a4a1f; --msh: 96,56,14; }
+.metal-solv, .lvl-solv { --m1: #eef1f5; --m2: #b4bdc9; --mi: #3f4a57; --msh: 62,74,90; }
+.metal-gull, .lvl-gull { --m1: #f9e7ae; --m2: #d9a72f; --mi: #7a5a12; --msh: 120,84,12; }
+.metal-platina, .lvl-platina { --m1: #eaf0fb; --m2: #a9b6d8; --mi: #38426b; --msh: 56,66,107; }
+
+/* Flatens oppskrift. Bare background, border-color og box-shadow settes — alt
+   annet (tekstfarger, prikker, framdriftsbaner) beholder sine egne regler. */
+.dg-playercard:is(.lvl-bronse, .lvl-solv, .lvl-gull, .lvl-platina),
+.dg-points-card:is(.metal-bronse, .metal-solv, .metal-gull, .metal-platina),
+.pc-rating-hero:is(.metal-bronse, .metal-solv, .metal-gull, .metal-platina),
+.dg-pc-entry:is(.metal-bronse, .metal-solv, .metal-gull, .metal-platina),
+.lb-level:is(.metal-bronse, .metal-solv, .metal-gull, .metal-platina) {
+  background:
+    /* spekulært felt oppe til venstre */
+    radial-gradient(130% 95% at 16% -14%, rgba(255,255,255,.95), rgba(255,255,255,0) 48%),
+    /* varm refleks langs underkanten */
+    radial-gradient(120% 70% at 84% 118%, color-mix(in srgb, var(--m1) 88%, #fff), transparent 60%),
+    /* selve metallet: lyst → mettet → mørkere */
+    linear-gradient(158deg, var(--m1) 0%, color-mix(in srgb, var(--m2) 74%, var(--m1)) 48%, var(--m2) 82%, color-mix(in srgb, var(--m2) 84%, #000) 100%);
+  border-color: color-mix(in srgb, var(--m2) 76%, #fff);
+  box-shadow:
+    /* hvelvet topp */ 0 2px 1px rgba(255,255,255,.85) inset,
+    /* dybde nede */ 0 -10px 16px -10px rgba(var(--msh), .3) inset,
+    /* rand */ 0 0 0 1px color-mix(in srgb, var(--m2) 46%, transparent) inset,
+    /* kontakt + kastet skygge i metallets egen tone */
+    0 2px 3px rgba(var(--msh), .2), 0 20px 36px -18px rgba(var(--msh), .62);
+}
+/* STØ-kortet er større, så skyggen skal bære mer. */
+.dg-playercard:is(.lvl-bronse, .lvl-solv, .lvl-gull, .lvl-platina) {
+  box-shadow: 0 2px 1px rgba(255,255,255,.9) inset, 0 -14px 22px -12px rgba(var(--msh), .32) inset,
+    0 0 0 1px color-mix(in srgb, var(--m2) 46%, transparent) inset,
+    0 3px 5px rgba(var(--msh), .22), 0 26px 46px -20px rgba(var(--msh), .7);
+}
+/* Skinnet over kortet: bredere og mykere, som i poppen. */
+.dg-playercard .pc-sheen {
+  background: linear-gradient(112deg, transparent 32%, rgba(255,255,255,.3) 43%, rgba(255,255,255,.82) 50%, rgba(255,255,255,.3) 57%, transparent 68%);
+}
+.dg-points-card .dg-pc-sheen {
+  background: linear-gradient(104deg, transparent 24%, rgba(255,255,255,.34) 40%, rgba(255,255,255,.8) 50%, rgba(255,255,255,.34) 60%, transparent 76%);
+}

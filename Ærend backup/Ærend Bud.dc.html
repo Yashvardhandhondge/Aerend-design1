@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#1E4F5C"></rect><circle cx="44" cy="78" r="11" fill="none" stroke="#F5F3EF" stroke-width="5"></circle><circle cx="80" cy="78" r="11" fill="none" stroke="#F5F3EF" stroke-width="5"></circle><path d="M44 78 L58 52 H74 L80 78" fill="none" stroke="#F5F3EF" stroke-width="5" stroke-linejoin="round"></path><path d="M56 52 H70" stroke="#F26D3D" stroke-width="6" stroke-linecap="round"></path><circle cx="80" cy="38" r="9" fill="#F26D3D"></circle></svg></template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF;}
+a{color:#1E4F5C;} a:hover{color:#B9441A;}
+@keyframes budStig{from{transform:translateY(24px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes budInn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@keyframes ringPuls{0%{transform:scale(1);opacity:.9;}100%{transform:scale(1.5);opacity:0;}}
+@keyframes budRegn{0%{transform:translateY(-12px);opacity:0;}15%{opacity:.6;}100%{transform:translateY(46px);opacity:0;}}
+@keyframes budPuls{0%,100%{opacity:.55;}50%{opacity:1;}}
+@keyframes budGli{0%{transform:translateX(-30px);}100%{transform:translateX(420px);}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;}}
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <symbol id="b-merke-flat" viewBox="-30 -14 172 138"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path></g></symbol>
+    <linearGradient id="b-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"></stop><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".08"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity=".26"></stop></linearGradient>
+    <linearGradient id="b-vann" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5F97A3"></stop><stop offset="1" stop-color="#2B5F6D"></stop></linearGradient>
+    <linearGradient id="b-vann-natt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23405C"></stop><stop offset="1" stop-color="#0F2630"></stop></linearGradient>
+    <symbol id="b-bryggen" viewBox="0 0 390 74" preserveAspectRatio="none">
+      <g transform="skewX(-2)"><path d="M0 70 V26 L12 12 L24 26 V70 Z" fill="#7A3A2A"></path><path d="M26 70 V30 L40 14 L54 30 V70 Z" fill="#8E3B2E"></path></g>
+      <path d="M56 70 V32 L70 16 L84 32 V70 Z" fill="#E1642E"></path><path d="M86 70 V36 L99 20 L112 36 V70 Z" fill="#C8443A"></path><path d="M114 70 V38 L127 23 L140 38 V70 Z" fill="#E9E2D2"></path><path d="M142 70 V40 L155 26 L168 40 V70 Z" fill="#F4F1EA"></path><path d="M170 70 V42 L182 29 L194 42 V70 Z" fill="#C8443A"></path><path d="M196 70 V44 L208 32 L220 44 V70 Z" fill="#E1642E"></path><path d="M222 70 V46 L234 34 L246 46 V70 Z" fill="#D9A254"></path><path d="M248 70 V47 L259 36 L270 47 V70 Z" fill="#F4F1EA"></path><path d="M272 70 V48 L283 38 L294 48 V70 Z" fill="#C8443A"></path><path d="M296 70 V50 L307 40 L318 50 V70 Z" fill="#E9E2D2"></path><path d="M320 70 V51 L331 42 L342 51 V70 Z" fill="#D9A254"></path><path d="M344 70 V52 L355 43 L366 52 V70 Z" fill="#E1642E"></path><path d="M368 70 V53 L379 44 L390 53 V70 Z" fill="#C8443A"></path>
+      <g fill="#FFCE7A" opacity=".95"><rect x="6" y="34" width="4" height="6"></rect><rect x="34" y="38" width="4" height="6"></rect><rect x="64" y="42" width="4" height="6"></rect><rect x="94" y="45" width="4" height="6"></rect><rect x="122" y="47" width="4" height="5"></rect><rect x="150" y="49" width="4" height="5"></rect><rect x="178" y="51" width="4" height="5"></rect><rect x="204" y="52" width="4" height="5"></rect><rect x="230" y="54" width="4" height="5"></rect><rect x="255" y="55" width="4" height="5"></rect><rect x="279" y="56" width="4" height="5"></rect><rect x="303" y="57" width="4" height="5"></rect><rect x="327" y="58" width="4" height="5"></rect><rect x="351" y="59" width="4" height="5"></rect><rect x="375" y="60" width="4" height="5"></rect></g>
+      <g fill="#3E3020"><rect x="4" y="60" width="10" height="10"></rect><rect x="62" y="62" width="8" height="8"></rect><rect x="120" y="63" width="7" height="7"></rect><rect x="176" y="64" width="6" height="6"></rect><rect x="228" y="65" width="6" height="5"></rect><rect x="277" y="65" width="5" height="5"></rect><rect x="325" y="66" width="5" height="4"></rect></g>
+      <rect y="69" width="390" height="5" fill="#2C2114"></rect>
+    </symbol>
+    <symbol id="b-fjell" viewBox="0 0 390 46" preserveAspectRatio="none"><path d="M0 46 C50 26 110 12 180 8 C250 4 320 14 390 26 V46 Z" fill="#2E5A4C"></path><path d="M0 46 C60 32 130 22 200 20 C270 18 330 26 390 36 V46 Z" fill="#24443C"></path><path d="M258 22 L300 2" stroke="#5C7268" stroke-width="3" stroke-dasharray="1.4 4" opacity=".8"></path></symbol>
+    <symbol id="b-merke-mono" viewBox="-30 -14 172 138"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"></path></g></symbol>
+  </defs>
+</svg>
+<div style="min-height:100vh;padding:34px 24px 60px;font-family:Inter,sans-serif;color:#23201D;display:flex;flex-direction:column;align-items:center;">
+  <div style="display:flex;align-items:center;gap:0;">
+    <svg width="40" height="32"><use href="#b-merke-flat" width="40" height="32"></use></svg>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.045em;margin-left:-5px;">rend Bud</span>
+  </div>
+  <div style="font-size:12.5px;color:#57534B;margin-top:5px;max-width:560px;text-align:center;line-height:1.5;">Arbeidsverktøy i Ærend-materialet: frostet glass, dybde og Bergen-scene — med høy kontrast, tabellsifre og 56 pt trykkflater for å kjøre med. Klikk deg gjennom: modusene, tilbudet, alle åtte etappene, bevis, problem, inntjening og onboarding.</div>
+  <div style="display:flex;gap:5px;margin-top:14px;flex-wrap:wrap;justify-content:center;">
+    <span onClick="{{ mAv }}" style="cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ nAvBg }};border:1px solid rgba(35,32,29,.14);font-size:11.5px;font-weight:800;color:{{ nAvC }};">Av vakt</span>
+    <span onClick="{{ bApneArk }}" style="cursor:pointer;border-radius:999px;padding:6px 13px;background:#23201D;border:1px solid #23201D;font-size:11.5px;font-weight:800;color:#FFFFFF;">Agent-tweaks</span>
+    <span onClick="{{ mPaa }}" style="cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ nPaaBg }};border:1px solid rgba(35,32,29,.14);font-size:11.5px;font-weight:800;color:{{ nPaaC }};">På vakt</span>
+    <span onClick="{{ mTilbud }}" style="cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ nTilBg }};border:1px solid rgba(35,32,29,.14);font-size:11.5px;font-weight:800;color:{{ nTilC }};">Tilbud</span>
+    <span onClick="{{ mOppdrag }}" style="cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ nOppBg }};border:1px solid rgba(35,32,29,.14);font-size:11.5px;font-weight:800;color:{{ nOppC }};">På oppdrag</span>
+    <span onClick="{{ mInntjening }}" style="cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ nInnBg }};border:1px solid rgba(35,32,29,.14);font-size:11.5px;font-weight:800;color:{{ nInnC }};">Inntjening</span>
+    <span onClick="{{ mOnboarding }}" style="cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ nOnbBg }};border:1px solid rgba(35,32,29,.14);font-size:11.5px;font-weight:800;color:{{ nOnbC }};">Onboarding</span>
+  </div>
+
+  <div style="width:390px;height:844px;border-radius:36px;overflow:hidden;position:relative;margin-top:18px;background:{{ bg }};box-shadow:0 0 0 1px rgba(35,32,29,.14),0 30px 70px -30px rgba(15,35,45,.55);">
+    <sc-if value="{{ bSpiller }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:90;background:#F4F2EC;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#23201D;">
+      <div style="display:flex;align-items:center;gap:8px;padding:52px 16px 10px;">
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;border-radius:8px;padding:5px 8px;background:#23201D;color:#FFFFFF;font-size:11px;font-weight:800;letter-spacing:.04em;flex:none;">{{ bSteg }}</span>
+        <span style="flex:1;min-width:0;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ bNavn }}</span>
+        <span onClick="{{ bForrige }}" style="cursor:pointer;width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+        <span onClick="{{ bNeste }}" style="cursor:pointer;width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
+        <span onClick="{{ bLukk }}" style="cursor:pointer;width:44px;height:44px;border-radius:12px;background:#23201D;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+      </div>
+      <sc-if value="{{ bAvNaa }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:flex-start;margin:0 16px 10px;border-radius:12px;padding:10px 12px;background:rgba(35,32,29,.06);"><span style="flex:none;border-radius:6px;padding:1px 6px;background:#23201D;color:#FFFFFF;font-size:9px;font-weight:800;margin-top:1px;">AV</span><span style="flex:1;font-size:12px;font-weight:600;color:#57534B;line-height:1.4;">Funksjonen {{ bGruppe }} er slått av i Tweaks. Slå den på for å spille av.</span></div></sc-if>
+      <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:0 12px 24px;">
+        <sc-if value="{{ bPaa }}" hint-placeholder-val="{{ true }}"><dc-import name="AErend-bud-B" steg="{{ bSteg }}" hint-size="100%,300px"></dc-import></sc-if>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ bArkAapent }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ bLukkArk }}" style="position:absolute;inset:0;z-index:91;background:rgba(15,25,30,.55);"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:640px;z-index:92;border-radius:26px 26px 0 0;background:#F4F2EC;font-family:Inter,system-ui,sans-serif;color:#23201D;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;gap:10px;padding:14px 16px 10px;">
+        <div style="flex:1;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;letter-spacing:-0.02em;">Agentfunksjoner</div><div style="font-size:12px;font-weight:700;color:#57534B;">{{ bPaaAntall }} av 4 på · trykk en rad for å spille av</div></div>
+        <span onClick="{{ bLukkArk }}" style="cursor:pointer;width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+      </div>
+      <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:0 16px 24px;">
+        <sc-for list="{{ bListe }}" as="t" hint-placeholder-count="4">
+          <sc-if value="{{ t.erSeksjon }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px;"><span style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#57534B;">{{ t.tekst }}</span><span onClick="{{ t.vend }}" style="cursor:pointer;position:relative;width:48px;height:28px;border-radius:999px;background:{{ t.brBg }};"><span style="position:absolute;top:3px;left:{{ t.knapp }}px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(35,32,29,.35);"></span></span></div></sc-if>
+          <sc-if value="{{ t.erRad }}" hint-placeholder-val="{{ true }}"><div onClick="{{ t.spill }}" style="cursor:pointer;display:flex;align-items:center;gap:10px;height:56px;border-radius:14px;padding:0 12px;margin-bottom:7px;background:{{ t.bg }};border:1px solid rgba(35,32,29,.1);"><span style="font-family:'Plus Jakarta Sans',sans-serif;border-radius:7px;padding:4px 7px;background:{{ t.idBg }};color:{{ t.idFg }};font-size:10.5px;font-weight:800;flex:none;">{{ t.id }}</span><span style="flex:1;min-width:0;font-size:13.5px;font-weight:800;color:{{ t.fg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ t.navn }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8C847C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div></sc-if>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+
+    <div style="position:absolute;left:0;right:0;top:0;height:112px;overflow:hidden;z-index:8;background:{{ himmel }};">
+      <svg width="390" height="46" viewBox="0 0 390 46" preserveAspectRatio="none" style="position:absolute;left:0;top:14px;opacity:{{ sceneOp }};"><use href="#b-fjell" width="390" height="46"></use></svg>
+      <svg width="390" height="74" viewBox="0 0 390 74" preserveAspectRatio="none" style="position:absolute;left:0;top:40px;opacity:{{ sceneOp }};"><use href="#b-bryggen" width="390" height="74"></use></svg>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:26px;background:{{ vannGrad }};"></div>
+      <svg width="390" height="26" style="position:absolute;left:0;bottom:0;"><path d="M0 8 H390 M0 18 H390" stroke="rgba(255,255,255,.12)" stroke-width="1.2"></path></svg>
+      <sc-if value="{{ regn }}" hint-placeholder-val="{{ true }}">
+      <span style="position:absolute;left:16%;top:4px;width:1px;height:11px;background:rgba(255,255,255,.5);animation:budRegn 1.5s .1s linear infinite;"></span>
+      <span style="position:absolute;left:52%;top:2px;width:1px;height:10px;background:rgba(255,255,255,.45);animation:budRegn 1.3s .6s linear infinite;"></span>
+      <span style="position:absolute;left:82%;top:6px;width:1px;height:11px;background:rgba(255,255,255,.5);animation:budRegn 1.6s 1s linear infinite;"></span>
+      </sc-if>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(180deg,rgba(0,0,0,0),{{ sceneFade }});"></div>
+    </div>
+    <div style="position:absolute;left:8px;right:8px;top:8px;height:56px;border-radius:18px;background:{{ glassBg }};backdrop-filter:blur(26px) saturate(1.4);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 14px 26px -14px rgba(8,24,32,.55);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:20;">
+      <span style="display:flex;align-items:center;gap:0;color:{{ tekst }};"><svg width="30" height="24"><use href="#b-merke-mono" width="30" height="24"></use></svg><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;letter-spacing:-0.05em;margin-left:-4px;">rend Bud</span></span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;font-weight:800;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">{{ klokke }}</span>
+        <span style="display:flex;align-items:center;gap:5px;border-radius:8px;padding:4px 9px;background:{{ modusBg }};font-size:11px;font-weight:800;color:{{ modusC }};"><span style="width:7px;height:7px;border-radius:99px;background:{{ modusDot }};"></span>{{ modusTx }}</span>
+      </span>
+    </div>
+
+    <sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ visKo }}" style="position:absolute;left:8px;right:8px;top:70px;height:40px;border-radius:14px;background:#8A5A12;box-shadow:0 10px 20px -12px rgba(8,24,32,.6);display:flex;align-items:center;gap:9px;padding:0 16px;cursor:pointer;z-index:19;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4-2.5M19 13a10 10 0 0 0-3-2.2"></path><circle cx="12" cy="20" r="1"></circle></svg>
+      <span style="flex:1;font-size:12.5px;font-weight:800;color:#FFFFFF;">Uten nett — {{ koAntall }} handlinger venter</span>
+      <span style="font-size:11.5px;font-weight:800;color:#FFE9BC;">Se køen ›</span>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erAv }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:14px 16px 96px;animation:budInn .18s ease-out both;">
+      <div style="border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:14px;">
+        <div style="font-size:11px;font-weight:800;color:{{ tekst2 }};">Ikke på vakt</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:{{ tekst }};margin-top:2px;">Didrik Hansen</div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <div style="flex:1;border-radius:17px;background:{{ flate }};padding:11px 13px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(120,150,165,.12),0 10px 18px -12px rgba(8,24,32,.55);">
+            <div style="font-size:10.5px;font-weight:800;color:{{ tekst2 }};">I dag</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ idag }} kr</div>
+            <div style="font-size:10.5px;font-weight:700;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">{{ turer }} turer · {{ timer }} t</div>
+          </div>
+          <div style="flex:1;border-radius:17px;background:{{ flate }};padding:11px 13px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(120,150,165,.12),0 10px 18px -12px rgba(8,24,32,.55);">
+            <div style="font-size:10.5px;font-weight:800;color:{{ tekst2 }};">Denne uken</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">3 940 kr</div>
+            <div style="font-size:10.5px;font-weight:700;color:{{ tekst2 }};">Utbetales fredag</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;position:relative;height:64px;border-radius:20px;background:{{ railBg }};border:1px solid {{ railKant }};box-shadow:inset 0 3px 8px rgba(8,24,32,.22),inset 0 -1px 0 {{ glassLys }};">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:{{ sveipW }}%;border-radius:20px;background:linear-gradient(90deg,#173E48,#2A6B7C);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22);transition:width .18s ease;"></div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:{{ sveipTxC }};pointer-events:none;">{{ sveipTx }}</div>
+          <div onPointerDown="{{ sveipNed }}" onPointerMove="{{ sveipFlytt }}" onPointerUp="{{ sveipOpp }}" style="position:absolute;top:5px;left:{{ sveipX }}px;width:82px;height:54px;border-radius:17px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 2px 3px -1px rgba(8,24,32,.3),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path><path d="M14 6l6 6-6 6" opacity=".45"></path></svg></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:{{ tekst2 }};text-align:center;margin-top:7px;">Sveip for å gå på nett — så du ikke går på vakt ved uhell i lomma.</div>
+      </div>
+
+      <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:12.5px;font-weight:800;color:{{ tekst }};">Forventet etterspørsel</span><span style="font-size:11px;font-weight:800;color:{{ tekst2 }};">Nå · 15:00</span></div>
+        <div style="display:flex;align-items:flex-end;gap:5px;height:88px;margin-top:10px;">
+          <sc-for list="{{ demand }}" as="d" hint-placeholder-count="0">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;">
+            <div style="width:100%;height:{{ d.h }}px;border-radius:6px 6px 3px 3px;background:{{ d.c }};"></div>
+            <span style="font-size:9.5px;font-weight:800;color:{{ d.tc }};font-variant-numeric:tabular-nums;">{{ d.t }}</span>
+          </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px;">
+          <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:{{ tekst2 }};"><span style="width:9px;height:9px;border-radius:3px;background:#B9CBD5;"></span>Lav</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:{{ tekst2 }};"><span style="width:9px;height:9px;border-radius:3px;background:#3A7D8C;"></span>Middels</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:{{ tekst2 }};"><span style="width:9px;height:9px;border-radius:3px;background:#1E4F5C;"></span>Høy</span>
+        </div>
+      </div>
+
+      <sc-if value="{{ visVaktslutt }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:12.5px;font-weight:800;color:{{ tekst }};">Vakten er avsluttet</span><span onClick="{{ lukkVaktslutt }}" style="cursor:pointer;font-size:11.5px;font-weight:800;color:{{ tekst2 }};">Lukk</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;">
+          <div style="border-radius:12px;background:{{ flate }};padding:9px 10px;"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Turer</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ turer }}</div></div>
+          <div style="border-radius:12px;background:{{ flate }};padding:9px 10px;"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Timer</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ timer }}</div></div>
+          <div style="border-radius:12px;background:{{ flate }};padding:9px 10px;"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Inntjent</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ idag }}</div></div>
+        </div>
+      </div>
+      </sc-if>
+
+      <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-for list="{{ avMeny }}" as="m" hint-placeholder-count="0">
+        <div onClick="{{ m.fn }}" style="cursor:pointer;display:flex;align-items:center;gap:11px;height:52px;border-bottom:1px solid {{ kant }};">
+          <span style="flex:1;font-size:13.5px;font-weight:700;color:{{ tekst }};">{{ m.navn }}</span>
+          <span style="font-size:11.5px;font-weight:800;color:{{ m.merkeC }};">{{ m.merke }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+        </div>
+        </sc-for>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:{{ tekst2 }};text-align:center;margin-top:14px;">Verifisert med BankID · dokumenter gyldige til 12.03.2027</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erPaa }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;background:{{ dybdeBg }};pointer-events:none;"></div>
+    <div style="position:absolute;left:-40px;right:-40px;top:{{ innTop }}px;height:210px;pointer-events:none;opacity:.5;filter:blur(1px);"><svg width="470" height="120" viewBox="0 0 390 74" preserveAspectRatio="none" style="position:absolute;left:0;top:72px;"><use href="#b-bryggen" width="390" height="74"></use></svg><div style="position:absolute;left:0;right:0;top:0;height:210px;background:linear-gradient(180deg,{{ dybdeTopp }} 0%,{{ dybdeTopp }} 30%,{{ dybdeBunn }} 100%);"></div></div>
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;padding:14px 16px 96px;animation:budInn .18s ease-out both;">
+      <div style="border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#2E7E4F;">På vakt · venter på oppdrag</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:{{ tekst }};margin-top:2px;">Bergenhus og Nordnes</div>
+          </div>
+          <span onClick="{{ avVakt }}" style="cursor:pointer;border-radius:14px;padding:11px 15px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.14),0 12px 20px -12px rgba(8,24,32,.5);font-size:12.5px;font-weight:800;color:{{ tekst }};" style-active="transform:scale(.96);">Av vakt</span>
+        </div>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end;">
+          <div><div style="font-size:11px;font-weight:800;color:{{ tekst2 }};">Tjent nå</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:40px;font-weight:800;letter-spacing:-0.03em;color:{{ tekst }};font-variant-numeric:tabular-nums;line-height:1;margin-top:2px;">{{ tjentNaa }} kr</div></div>
+          <div style="text-align:right;"><div style="font-size:11px;font-weight:800;color:{{ tekst2 }};">Tips</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#2E7E4F;font-variant-numeric:tabular-nums;">{{ tipsNaa }} kr</div><div style="font-size:10.5px;font-weight:700;color:{{ tekst2 }};margin-top:2px;">{{ vaktTimer }} på vakt · {{ vaktTurer }} turer</div></div>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid {{ kant }};">
+          <sc-if value="{{ harMaal }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:12px;font-weight:800;color:{{ tekst }};">Mitt mål i dag · {{ maalKr }} kr</span><span onClick="{{ endreMaal }}" style="cursor:pointer;font-size:11.5px;font-weight:800;color:{{ maalC }};">{{ maalTx }}</span></div>
+          <div style="margin-top:8px;height:6px;border-radius:3px;background:{{ flate }};overflow:hidden;box-shadow:inset 0 1px 2px rgba(8,24,32,.18);"><div style="height:100%;width:{{ maalPst }}%;border-radius:3px;background:linear-gradient(90deg,#2A6B7C,#3F8F5F);transition:width .6s cubic-bezier(.3,.9,.3,1);"></div></div>
+          </sc-if>
+          <sc-if value="{{ ingenMaal }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ settMaal }}" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:700;color:{{ tekst2 }};">Sett et mål for i dag om du vil — bare du ser det</span><span style="font-size:11.5px;font-weight:800;color:#1E4F5C;">Sett mål</span></div>
+          </sc-if>
+        </div>
+        <sc-if value="{{ visNesteTime }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:12px;border-radius:17px;background:{{ flate }};padding:11px 13px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(120,150,165,.12),0 10px 18px -12px rgba(8,24,32,.55);display:flex;align-items:center;gap:12px;">
+          <span style="width:40px;height:40px;border-radius:13px;background:rgba(30,79,92,.12);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 5-8 4 5"></path></svg></span>
+          <div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:800;color:{{ tekst }};">Neste gode time: Bergenhus 17–19</div><div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;line-height:1.4;">Vanligvis 28 % mer å tjene · turer hvert 6.–8. minutt · ca. 96 kr per tur</div></div>
+          <span onClick="{{ visKart }}" style="cursor:pointer;font-size:11.5px;font-weight:800;color:#1E4F5C;white-space:nowrap;">Vis kart</span>
+        </div>
+        </sc-if>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <sc-if value="{{ visVaer }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;border-radius:17px;background:rgba(30,79,92,.1);border:1px solid rgba(30,79,92,.2);padding:11px 13px;"><div style="font-size:10.5px;font-weight:800;color:#1E4F5C;">Regnvær i kveld</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:{{ tekst }};margin-top:3px;">+15 kr per tur</div></div>
+          </sc-if>
+          <div onClick="{{ apneKjoretoy }}" style="cursor:pointer;flex:1;border-radius:17px;background:{{ flate }};padding:11px 13px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(120,150,165,.12),0 10px 18px -12px rgba(8,24,32,.55);"><div style="font-size:10.5px;font-weight:800;color:{{ tekst2 }};">Kjøretøy</div><div style="display:flex;align-items:center;gap:5px;margin-top:3px;"><span style="font-size:14px;font-weight:800;color:{{ tekst }};">{{ kjoretoy }}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg></div></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;border-radius:24px;background:{{ kortGlass }};backdrop-filter:blur(24px) saturate(1.35);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 24px 40px -22px rgba(8,24,32,.6);padding:26px 16px;text-align:center;">
+        <div style="position:relative;width:104px;height:104px;margin:0 auto;">
+          <span style="position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:radial-gradient(circle at 34% 26%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.4) 16%, rgba(220,233,236,.22) 55%, rgba(255,255,255,.5) 92%);border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 3px 9px rgba(255,255,255,.95),inset 0 -12px 20px rgba(120,175,190,.4),0 2px 3px -1px rgba(8,24,32,.2),0 22px 30px -14px rgba(15,31,43,.55);"></span>
+          <span style="position:absolute;left:12%;top:8%;width:38%;height:20%;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(2px);transform:rotate(-22deg);"></span>
+          <span style="position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:2px solid #1E4F5C;opacity:.28;"></span>
+          <span style="position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:2px solid #2E7E4F;animation:ringPuls 2.4s ease-out infinite;"></span>
+          <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};text-shadow:0 1px 0 rgba(255,255,255,.8);">Klar</span>
+          <span style="position:absolute;left:50%;bottom:-14px;width:74px;height:12px;margin-left:-37px;border-radius:50%;background:radial-gradient(ellipse at center, rgba(8,24,32,.32), rgba(8,24,32,0) 70%);filter:blur(2px);"></span>
+        </div>
+        <div style="font-size:13.5px;font-weight:700;color:{{ tekst }};margin-top:12px;">Venter på tilbud i området ditt</div>
+        <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:3px;">Skjermen holdes rolig og mørk for å spare batteri. Kart åpnes først når du har et oppdrag.</div>
+        <div onClick="{{ mTilbud }}" style="cursor:pointer;margin-top:16px;height:54px;border-radius:16px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.14),0 14px 24px -12px rgba(8,24,32,.5);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:800;color:{{ tekst }};" style-active="transform:scale(.98);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 21h4"></path></svg>Simuler innkommende tilbud</div>
+      </div>
+      <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:12px 14px;display:flex;align-items:center;gap:11px;">
+        <span style="width:9px;height:9px;border-radius:99px;background:#2E7E4F;flex:none;"></span>
+        <span style="flex:1;font-size:12px;font-weight:700;color:{{ tekst }};">Posisjon deles bare mens du er på vakt</span>
+        <span onClick="{{ tilInnstillinger }}" style="cursor:pointer;font-size:11.5px;font-weight:800;color:#1E4F5C;">Innstillinger</span>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erTilbud }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;padding:14px 16px 96px;animation:budInn .18s ease-out both;">
+      <div style="border-radius:22px;background:{{ kortGlass }};backdrop-filter:blur(24px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 22px 38px -20px rgba(8,24,32,.55);padding:16px;">
+        <div onClick="{{ demp }}" style="cursor:pointer;margin:-4px 0 10px;border-radius:12px;background:{{ dempBg }};border:1px solid {{ kant }};padding:9px 11px;display:flex;align-items:center;gap:9px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ dempC }}" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 21h4"></path></svg>
+          <span style="flex:1;font-size:11.5px;font-weight:800;color:{{ dempC }};">{{ dempTx }}</span>
+          <span style="font-size:11px;font-weight:800;color:{{ tekst2 }};">{{ dempCta }}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:{{ tekst }};letter-spacing:-0.02em;">Nytt oppdrag</span>
+          <span style="display:flex;align-items:center;gap:5px;border-radius:999px;padding:5px 10px;background:rgba(30,79,92,.12);font-size:11.5px;font-weight:800;color:#1E4F5C;white-space:nowrap;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"></path></svg>Flerstopp</span>
+          <span style="flex:1;"></span>
+          <span style="display:flex;align-items:center;gap:6px;">
+            <svg width="30" height="30" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="{{ kant }}" stroke-width="4"></circle><circle cx="18" cy="18" r="15" fill="none" stroke="#1E4F5C" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="{{ ringOff }}" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
+            <span style="font-size:12px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ nedtelling }} s</span>
+          </span>
+        </div>
+        <div onClick="{{ settTilbud }}" style="cursor:pointer;margin-top:11px;">
+          <div style="height:8px;border-radius:5px;background:{{ flate }};box-shadow:inset 0 2px 4px rgba(8,24,32,.2);overflow:hidden;"><span style="display:block;height:100%;width:{{ settPst }}%;border-radius:5px;background:{{ settFarge }};transition:width 1s linear;"></span></div>
+          <div style="font-size:11px;font-weight:700;color:{{ tekst2 }};text-align:center;margin-top:6px;">{{ settTx }}</div>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+          <div style="font-size:12px;font-weight:700;color:{{ tekst2 }};">Anslått betaling</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:38px;font-weight:800;color:{{ tekst }};letter-spacing:-0.03em;line-height:1.05;font-variant-numeric:tabular-nums;">148 kr</div>
+          <div style="font-size:12px;font-weight:800;color:#2E7E4F;margin-top:2px;">Tips beholder du i sin helhet</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:13px;">
+          <div style="flex:1;border-radius:15px;background:{{ flate }};padding:11px 10px;text-align:center;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 14px -10px rgba(8,24,32,.5);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg><div style="font-size:9.5px;font-weight:800;color:{{ tekst2 }};letter-spacing:.06em;margin-top:5px;">STOPP</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};">2 leveringer</div></div>
+          <div style="flex:1;border-radius:15px;background:{{ flate }};padding:11px 10px;text-align:center;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 14px -10px rgba(8,24,32,.5);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"></path></svg><div style="font-size:9.5px;font-weight:800;color:{{ tekst2 }};letter-spacing:.06em;margin-top:5px;">DISTANSE</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">5,2 km</div></div>
+          <div style="flex:1;border-radius:15px;background:{{ flate }};padding:11px 10px;text-align:center;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 14px -10px rgba(8,24,32,.5);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V12l3.5 2"></path></svg><div style="font-size:9.5px;font-weight:800;color:{{ tekst2 }};letter-spacing:.06em;margin-top:5px;">EST. TID</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">34 min</div></div>
+        </div>
+        <div style="margin-top:14px;">
+          <sc-for list="{{ stoppListe }}" as="p" hint-placeholder-count="3">
+          <div style="display:flex;gap:11px;">
+            <div style="width:26px;flex:none;display:flex;flex-direction:column;align-items:center;">
+              <span style="width:24px;height:24px;border-radius:99px;background:{{ p.pinBg }};border:2.5px solid #1E4F5C;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:{{ p.pinC }};">{{ p.pin }}</span>
+              <sc-if value="{{ p.harLinje }}" hint-placeholder-val="{{ true }}"><span style="flex:1;width:2px;margin:3px 0;border-left:2px dotted {{ kant }};min-height:22px;"></span></sc-if>
+            </div>
+            <div style="flex:1;min-width:0;padding-bottom:12px;">
+              <div style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};">{{ p.rolle }}</div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};line-height:1.25;">{{ p.adr }}</div>
+            </div>
+          </div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <div style="flex:1;border-radius:15px;background:{{ flate }};padding:10px 12px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 14px -10px rgba(8,24,32,.5);"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Avstand</div><div style="font-size:15px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">3,4 km</div></div>
+          <div style="flex:1;border-radius:15px;background:{{ flate }};padding:10px 12px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 14px -10px rgba(8,24,32,.5);"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Anslått tid</div><div style="font-size:15px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">18 min</div></div>
+          <div style="flex:1;border-radius:15px;background:{{ flate }};padding:10px 12px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 14px -10px rgba(8,24,32,.5);"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Bevis</div><div style="font-size:15px;font-weight:800;color:{{ tekst }};">Kode</div></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;position:relative;height:68px;border-radius:22px;background:{{ railBg }};border:1px solid {{ railKant }};box-shadow:inset 0 3px 8px rgba(8,24,32,.22),inset 0 -1px 0 {{ glassLys }};">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:{{ osveipW }}%;border-radius:22px;background:linear-gradient(90deg,#173E48,#2A6B7C);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22);transition:width .18s ease;"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:{{ osveipTxC }};pointer-events:none;">Sveip for å ta imot</div>
+        <div onPointerDown="{{ osveipNed }}" onPointerMove="{{ osveipFlytt }}" onPointerUp="{{ osveipOpp }}" style="position:absolute;top:6px;left:{{ osveipX }}px;width:88px;height:56px;border-radius:18px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 2px 3px -1px rgba(8,24,32,.3),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path><path d="M14 6l6 6-6 6" opacity=".45"></path></svg></div>
+      </div>
+      <div onClick="{{ avslaa }}" style="cursor:pointer;margin-top:9px;height:56px;border-radius:16px;background:{{ knappBg }};border:1.5px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.14),0 14px 24px -12px rgba(8,24,32,.5);display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:800;color:{{ tekst }};" style-active="transform:scale(.99);">Avslå</div>
+      <div style="font-size:11px;font-weight:600;color:{{ tekst2 }};text-align:center;margin-top:12px;line-height:1.45;">Å avslå påvirker ikke hvor mange tilbud du får. Nedtellingen er ekte — den viser hvor lenge tilbudet er ditt.</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erOppdrag }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;animation:budInn .18s ease-out both;">
+      <sc-if value="{{ stablet }}" hint-placeholder-val="{{ false }}">
+      <div style="height:52px;border-bottom:1px solid {{ kant }};display:flex;align-items:center;gap:6px;padding:0 12px;overflow-x:auto;scrollbar-width:none;">
+        <sc-for list="{{ ruteStopp }}" as="s" hint-placeholder-count="0">
+        <span style="flex:none;display:flex;align-items:center;gap:6px;border-radius:10px;padding:7px 10px;background:{{ s.bg }};border:1px solid {{ s.bd }};font-size:11px;font-weight:800;color:{{ s.c }};white-space:nowrap;">{{ s.nr }}<span style="font-weight:700;">{{ s.navn }}</span></span>
+        </sc-for>
+      </div>
+      </sc-if>
+      <div style="position:absolute;left:0;right:0;top:0;bottom:150px;overflow-y:auto;scrollbar-width:none;padding:12px 16px 8px;">
+        <sc-if value="{{ harLegPill }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+          <span style="display:flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;background:rgba(30,79,92,.12);border:1px solid rgba(30,79,92,.2);font-size:12px;font-weight:800;color:#1E4F5C;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"></path></svg>{{ legPill }}</span>
+        </div>
+        </sc-if>
+        <div style="display:flex;gap:3px;margin-bottom:12px;">
+          <sc-for list="{{ stepper }}" as="s" hint-placeholder-count="8">
+          <div onClick="{{ s.fn }}" style="cursor:pointer;flex:{{ s.flex }};height:6px;border-radius:3px;background:{{ s.bg }};transition:all .25s ease;"></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="border-radius:8px;padding:4px 9px;background:{{ etBg }};font-size:11px;font-weight:800;color:{{ etC }};">{{ etappeTx }}</span>
+          <sc-if value="{{ stablet }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:5px;border-radius:8px;padding:4px 9px;background:rgba(30,79,92,.14);font-size:11px;font-weight:800;color:#1E4F5C;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l8 18-8-5-8 5z"></path></svg>Stablet tur · 3 stopp</span></sc-if>
+          <span style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">Steg {{ etappeNr }} av 8 · ordre #AE-2210</span>
+          <span style="margin-left:auto;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ tjentNaa }} kr</span>
+        </div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:800;color:{{ tekst2 }};"><span>Turen betaler</span><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:{{ tekst }};font-variant-numeric:tabular-nums;">98 kr</span><span style="font-weight:700;">grunn 62 · avstand 24 · 2 stopp 12</span><sc-if value="{{ venterNaa }}" hint-placeholder-val="{{ false }}"><span style="border-radius:7px;padding:2px 7px;background:rgba(46,126,79,.14);font-size:10.5px;color:#2E7E4F;">+{{ venteKr }} kr ventetillegg</span></sc-if></div>
+        <sc-if value="{{ visAutoKvitt }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:10px;border-radius:16px;background:rgba(46,126,79,.12);border:1px solid rgba(46,126,79,.28);padding:10px 12px;display:flex;align-items:center;gap:10px;">
+          <span style="width:8px;height:8px;border-radius:99px;background:#2E7E4F;flex:none;"></span>
+          <span style="flex:1;font-size:12px;font-weight:800;color:#22643C;">Tatt automatisk · 98 kr · innenfor grensene dine</span>
+          <span onClick="{{ slipp }}" style="cursor:pointer;border-radius:10px;padding:7px 11px;background:{{ knappBg }};border:1px solid {{ glassKant }};font-size:11.5px;font-weight:800;color:#B9441A;white-space:nowrap;">Slipp · {{ slippSek }} s</span>
+        </div>
+        </sc-if>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <div style="flex:1;border-radius:13px;background:{{ flate }};padding:8px 10px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6);"><div style="font-size:9.5px;font-weight:800;color:{{ tekst2 }};letter-spacing:.05em;">BUTIKKEN SER</div><div style="font-size:12px;font-weight:800;color:{{ tekst }};margin-top:2px;">{{ butikkSer }}</div></div>
+          <div style="flex:1;border-radius:13px;background:{{ flate }};padding:8px 10px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6);"><div style="font-size:9.5px;font-weight:800;color:{{ tekst2 }};letter-spacing:.05em;">KUNDEN SER</div><div style="font-size:12px;font-weight:800;color:{{ tekst }};margin-top:2px;">{{ kundenSer }}</div></div>
+        </div>
+        <div style="margin-top:12px;border-radius:22px;background:{{ kortGlass }};backdrop-filter:blur(24px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.14),0 22px 38px -20px rgba(8,24,32,.5);padding:14px 16px 16px;">
+          <div style="font-size:12px;font-weight:800;color:{{ tekst2 }};">{{ maalTx }}</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:{{ adrStr }}px;font-weight:800;color:{{ tekst }};letter-spacing:-0.03em;line-height:1.05;margin-top:3px;">{{ adresse }}</div>
+          <div style="font-size:{{ subStr }}px;font-weight:700;color:{{ tekst2 }};margin-top:6px;line-height:1.4;">{{ underlinje }}</div>
+          <div style="display:flex;gap:7px;margin-top:12px;">
+            <span style="display:flex;align-items:center;gap:6px;border-radius:11px;padding:8px 11px;background:{{ chipBg }};font-size:11.5px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V12l3 2"></path></svg>{{ etaTx }}</span>
+            <span style="display:flex;align-items:center;gap:6px;border-radius:11px;padding:8px 11px;background:{{ chipBg }};font-size:11.5px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l8 18-8-5-8 5z"></path></svg>{{ kmTx }}</span>
+            <span style="display:flex;align-items:center;gap:6px;border-radius:11px;padding:8px 11px;background:{{ chipBg }};font-size:11.5px;font-weight:800;color:{{ tekst }};"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12l2 18H4z"></path></svg>{{ beviTx }}</span>
+          </div>
+        </div>
+        <div onClick="{{ naviger }}" style="cursor:pointer;margin-top:11px;position:relative;height:150px;border-radius:22px;overflow:hidden;background:{{ kartBg }};border:1px solid {{ glassKant }};box-shadow:0 18px 32px -20px rgba(8,24,32,.55);">
+          <svg width="390" height="150" style="position:absolute;inset:0;">
+            <g stroke="{{ kartVei }}" stroke-width="13" stroke-linecap="round" fill="none"><path d="M-10 116 H92 M92 116 V56 M92 56 H250 M250 56 V-10 M250 96 H400"></path></g>
+            <g stroke="{{ kartVei2 }}" stroke-width="6" stroke-linecap="round" fill="none"><path d="M40 150 V116 M160 150 V96 M160 96 H250 M310 150 V96 M92 20 H250"></path></g>
+            <path d="M30 132 L92 116 L92 56 L250 56 L250 10" stroke="#1E4F5C" stroke-width="8" stroke-linecap="round" fill="none" opacity=".92"></path>
+            <circle cx="250" cy="12" r="8" fill="#B9441A" stroke="#FFFFFF" stroke-width="3"></circle>
+            <g transform="translate({{ budX }},{{ budY }})"><circle r="11" fill="#1E4F5C" stroke="#FFFFFF" stroke-width="3"></circle><path d="M0 -5 L4 3.5 L0 1.5 L-4 3.5 Z" fill="#FFFFFF"></path></g>
+          </svg>
+          <span style="position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;border-radius:12px;padding:7px 11px;background:{{ glassBg }};backdrop-filter:blur(18px);border:1px solid {{ glassKant }};font-size:11.5px;font-weight:800;color:{{ tekst }};">Åpne navigasjon<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{ tekst }}" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg></span>
+          <span style="position:absolute;right:12px;bottom:12px;border-radius:12px;padding:7px 11px;background:{{ glassBg }};backdrop-filter:blur(18px);border:1px solid {{ glassKant }};font-size:11.5px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ etaTx }} · {{ kmTx }}</span>
+        </div>
+        <div style="margin-top:11px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(20px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 16px 28px -20px rgba(8,24,32,.5);padding:13px 15px;">
+          <div style="display:flex;align-items:center;gap:11px;">
+            <span style="width:42px;height:42px;border-radius:14px;background:{{ ordreIkonBg }};display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 14px -8px rgba(60,35,10,.5);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.2" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13.5px;font-weight:800;color:{{ tekst }};">{{ ordreTittel }}</div>
+              <div style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">{{ ordreUnder }}</div>
+            </div>
+            <span onClick="{{ apneOrdre }}" style="cursor:pointer;border-radius:11px;padding:8px 11px;background:{{ chipBg }};font-size:11.5px;font-weight:800;color:#1E4F5C;">Detaljer</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-top:11px;padding-top:11px;border-top:1px solid {{ kant }};">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A5A12" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px;"><path d="M12 8v5M12 16.5h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>
+            <span style="flex:1;font-size:12px;font-weight:700;color:{{ tekst }};line-height:1.4;">{{ notatTx }}</span>
+          </div>
+        </div>
+        <sc-if value="{{ visSjekk }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:2px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 4px;">
+            <span style="font-size:10px;font-weight:800;color:{{ tekst2 }};letter-spacing:.07em;">ORDREINNHOLD</span>
+            <span style="font-size:12px;font-weight:800;color:#1E4F5C;font-variant-numeric:tabular-nums;">{{ kolliTx }}</span>
+          </div>
+          <sc-for list="{{ levGrupper }}" as="g" hint-placeholder-count="2">
+          <div style="margin:8px 0 10px;border-radius:15px;overflow:hidden;background:{{ flate }};box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5);">
+            <div style="display:flex;align-items:center;gap:9px;padding:9px 11px;background:rgba(30,79,92,.1);">
+              <span style="width:22px;height:22px;border-radius:99px;background:#1E4F5C;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#FFFFFF;flex:none;">{{ g.pin }}</span>
+              <span style="font-size:13px;font-weight:800;color:{{ tekst }};">{{ g.kunde }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:11px 11px;border-bottom:1px solid {{ kant }};">
+              <span style="min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:{{ kort }};display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#1E4F5C;font-variant-numeric:tabular-nums;flex:none;">{{ g.l1a }}</span>
+              <span style="flex:1;font-size:13.5px;font-weight:700;color:{{ tekst }};">{{ g.l1n }}</span>
+              <sc-if value="{{ g.l1k }}" hint-placeholder-val="{{ false }}"><span style="border-radius:7px;padding:3px 8px;background:rgba(58,125,140,.16);font-size:10px;font-weight:800;color:#2E6E80;white-space:nowrap;">Kjølevare</span></sc-if>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:11px 11px;">
+              <span style="min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:{{ kort }};display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#1E4F5C;font-variant-numeric:tabular-nums;flex:none;">{{ g.l2a }}</span>
+              <span style="flex:1;font-size:13.5px;font-weight:700;color:{{ tekst }};">{{ g.l2n }}</span>
+              <sc-if value="{{ g.l2k }}" hint-placeholder-val="{{ false }}"><span style="border-radius:7px;padding:3px 8px;background:rgba(58,125,140,.16);font-size:10px;font-weight:800;color:#2E6E80;white-space:nowrap;">Kjølevare</span></sc-if>
+            </div>
+          </div>
+          </sc-for>
+        </div>
+        <div onClick="{{ kjolBytt }}" style="cursor:pointer;margin-top:10px;border-radius:14px;background:{{ kjolBg }};border:1.5px solid {{ kjolBd }};padding:12px 13px;display:flex;align-items:flex-start;gap:10px;">
+          <span style="width:24px;height:24px;border-radius:7px;background:{{ kjolBoks }};border:1.5px solid {{ kjolBd }};display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity:{{ kjolOp }};"><path d="M4.5 12.5l5 5 10-11"></path></svg></span>
+          <div style="flex:1;"><div style="font-size:13px;font-weight:800;color:{{ tekst }};">Kjølekjede bekreftet</div><div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;line-height:1.4;">Kjølevarene er kjølige og pakket i kjølebag. Hold kjølekjeden hele veien til kunden.</div></div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ visKode }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:14px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;letter-spacing:-0.02em;color:{{ tekst }};font-variant-numeric:tabular-nums;">Æ-10K</span>
+            <span style="border-radius:10px;padding:5px 10px;background:rgba(30,79,92,.12);font-size:12px;font-weight:800;color:#1E4F5C;">Hylle C</span>
+          </div>
+          <div style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};text-align:center;margin-top:3px;">Forstandsby Store · skann QR på Henting-skjermen når posen leveres</div>
+          <sc-if value="{{ posenErKlar }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ skann }}" style="cursor:pointer;margin-top:12px;height:64px;border-radius:18px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:800;color:#FFFFFF;" style-active="transform:scale(.98);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"></path></svg>Skann</div>
+          </sc-if>
+          <sc-if value="{{ posenVenter }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;border-radius:16px;background:{{ venteBg }};border:1px solid {{ venteKant }};padding:12px 13px;display:flex;align-items:center;gap:11px;">
+            <span style="width:40px;height:40px;border-radius:13px;background:{{ knappBg }};display:flex;align-items:center;justify-content:center;flex:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ venteC }};font-variant-numeric:tabular-nums;">{{ venteMin }}</span>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:800;color:{{ venteC }};">{{ venteTittel }}</div><div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;line-height:1.4;">{{ venteUnder }}</div></div>
+          </div>
+          </sc-if>
+          <sc-if value="{{ visGronn }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;border-radius:16px;background:linear-gradient(168deg,#41A06A,#2E7E4F 60%,#22643C);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 16px 28px -12px rgba(34,100,60,.7);padding:14px;display:flex;align-items:center;gap:11px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg><div><div style="font-size:14px;font-weight:800;color:#FFFFFF;">Hentet · Æ-10K</div><div style="font-size:11.5px;font-weight:700;color:rgba(255,255,255,.85);">Butikken ser «Hentet av Didrik 22:52» · kunden ser «På vei»</div></div></div>
+          </sc-if>
+          <div style="font-size:11px;font-weight:800;color:{{ tekst2 }};text-align:center;margin-top:14px;">Fallback: tast koden på skjermen — virker uten nett</div>
+          <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+            <sc-for list="{{ kodeFelt }}" as="k" hint-placeholder-count="4">
+            <span style="width:56px;height:66px;border-radius:14px;background:{{ flate }};border:2px solid {{ k.bd }};display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ k.v }}</span>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;">
+            <sc-for list="{{ tastatur }}" as="t" hint-placeholder-count="12">
+            <div onClick="{{ t.fn }}" style="cursor:pointer;height:52px;border-radius:12px;background:{{ t.bg }};border:1px solid {{ kant }};display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:{{ tekst }};" style-active="transform:scale(.96);">{{ t.tx }}</div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ visBevis }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:14px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:14px;">
+          <div style="font-size:12px;font-weight:800;color:{{ tekst }};">Bevis: foto ved døren</div>
+          <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:3px;">Leveres til {{ levKunde }} · {{ levAdr }}<sc-if value="{{ erKodeOrdre }}" hint-placeholder-val="{{ false }}"> · <b style="color:#1E4F5C;">kode kreves</b></sc-if></div>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:8px;border-radius:12px;padding:8px 11px;background:rgba(30,79,92,.1);border:1px solid rgba(30,79,92,.2);"><span style="font-size:10px;font-weight:800;color:#1E4F5C;letter-spacing:.05em;">KRAV</span><span style="font-size:12.5px;font-weight:800;color:#1E4F5C;">{{ bevisKrav }}</span><span style="flex:1;"></span><span style="font-size:11px;font-weight:700;color:#2E5A66;">{{ bevisForklar }}</span></div>
+          <div style="margin-top:10px;display:flex;gap:10px;">
+            <div style="width:92px;height:76px;border-radius:14px;flex:none;position:relative;overflow:hidden;background:linear-gradient(180deg,#8FA3B0,#5E7280);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4);"><span style="position:absolute;left:30px;top:22px;width:32px;height:54px;border-radius:4px 4px 0 0;background:#3E3020;"></span><span style="position:absolute;left:36px;top:30px;width:20px;height:14px;background:#FFCE7A;opacity:.8;"></span><span style="position:absolute;left:6px;bottom:6px;border-radius:6px;padding:2px 6px;background:rgba(15,31,43,.6);font-size:8.5px;font-weight:800;color:#FFFFFF;">Inngang · forrige levering</span></div>
+            <div style="flex:1;min-width:0;"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};letter-spacing:.05em;">DØREN</div><div style="font-size:13px;font-weight:800;color:{{ tekst }};margin-top:2px;">{{ dorLinje }}</div><div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:3px;line-height:1.4;">Forrige bud: «{{ dorNotat }}»</div></div>
+          </div>
+          <sc-if value="{{ levKontaktlos }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:11px;border-radius:14px;background:rgba(30,79,92,.1);border:1px solid rgba(30,79,92,.2);padding:11px 12px;display:flex;gap:10px;align-items:flex-start;">
+            <span style="width:32px;height:32px;border-radius:11px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span>
+            <div><div style="font-size:13px;font-weight:800;color:#1E4F5C;">Kontaktløs levering</div><div style="font-size:11.5px;font-weight:600;color:#2E5A66;margin-top:2px;line-height:1.4;">Sett fra deg ved døren, ta bilde og gi kunden beskjed.</div></div>
+          </div>
+          </sc-if>
+          <div style="margin-top:10px;border-radius:14px;background:{{ flate }};padding:11px 12px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5);">
+            <div style="display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:{{ tekst2 }};letter-spacing:.07em;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-4.2A8 8 0 1 1 21 12z"></path></svg>MELDING FRA KUNDE</div>
+            <div style="font-size:14px;font-weight:700;color:{{ tekst }};margin-top:5px;line-height:1.35;">{{ levMelding }}</div>
+          </div>
+          <div style="font-size:10px;font-weight:800;color:{{ tekst2 }};letter-spacing:.07em;margin:13px 0 8px;">LEVERINGSBEVIS</div>
+          <sc-if value="{{ erKodeOrdre }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ kodeIkkeLaast }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ skannKode }}" style="cursor:pointer;height:64px;border-radius:18px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:800;color:#FFFFFF;" style-active="transform:scale(.98);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"></path></svg>Skann kundens kode</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px;"><span style="font-size:12px;font-weight:800;color:{{ tekst }};">Tast PIN</span><span style="font-size:11.5px;font-weight:800;color:{{ pinForsokC }};">{{ pinForsokTx }}</span></div>
+          <div style="display:flex;justify-content:center;gap:10px;">
+            <sc-for list="{{ pinFelt }}" as="k" hint-placeholder-count="4">
+            <span style="width:56px;height:66px;border-radius:14px;background:{{ flate }};border:2px solid {{ k.bd }};display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ k.v }}</span>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;">
+            <sc-for list="{{ pinTastatur }}" as="t" hint-placeholder-count="12">
+            <div onClick="{{ t.fn }}" style="cursor:pointer;height:64px;border-radius:14px;background:{{ t.bg }};border:1px solid {{ t.bd }};box-shadow:{{ t.sh }};display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:{{ tekst }};" style-active="transform:scale(.96);">{{ t.tx }}</div>
+            </sc-for>
+          </div>
+          </sc-if>
+          <sc-if value="{{ kodeLaast }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:16px;background:rgba(138,90,18,.12);border:1px solid rgba(138,90,18,.3);padding:12px 13px;">
+            <div style="font-size:13px;font-weight:800;color:#8A5A12;">Tre feil forsøk — koden er låst</div>
+            <div style="font-size:12px;font-weight:600;color:{{ tekst }};margin-top:3px;line-height:1.45;">Ta bilde og skriv fornavnet til den som tok imot. Bestillingen merkes for gjennomgang.</div>
+            <div style="display:flex;gap:9px;margin-top:11px;">
+              <div onClick="{{ taBilde }}" style="cursor:pointer;flex:1;height:52px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:{{ tekst }};">Ta bilde</div>
+              <div style="flex:1.4;height:52px;border-radius:14px;background:{{ flate }};border:1px solid {{ kant }};display:flex;align-items:center;padding:0 12px;font-size:13px;font-weight:700;color:{{ tekst2 }};">Fornavn …</div>
+            </div>
+          </div>
+          </sc-if>
+          </sc-if>
+          <sc-if value="{{ erKodeOrdreIkke }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:9px;">
+            <div onClick="{{ taBilde }}" style="cursor:pointer;flex:1;height:104px;border-radius:15px;background:{{ flate }};border:1.5px dashed {{ kant }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;"><span style="width:40px;height:40px;border-radius:13px;background:rgba(30,79,92,.12);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg></span><span style="font-size:13px;font-weight:800;color:{{ tekst }};">Ta bilde</span><span style="font-size:11px;font-weight:600;color:{{ tekst2 }};">Foto ved døren</span></div>
+            <div onClick="{{ signatur }}" style="cursor:pointer;flex:1;height:104px;border-radius:15px;background:{{ flate }};border:1.5px dashed {{ kant }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;"><span style="width:40px;height:40px;border-radius:13px;background:rgba(30,79,92,.12);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"></path></svg></span><span style="font-size:13px;font-weight:800;color:{{ tekst }};">Signatur</span><span style="font-size:11px;font-weight:600;color:{{ tekst2 }};">Ved overlevering</span></div>
+          </div>
+          </sc-if>
+          <sc-if value="{{ visKodeGronn }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:10px;border-radius:16px;background:linear-gradient(168deg,#41A06A,#2E7E4F 60%,#22643C);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 16px 28px -12px rgba(34,100,60,.7);padding:14px;display:flex;align-items:center;gap:11px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg><div><div style="font-size:14px;font-weight:800;color:#FFFFFF;">Levert · kode bekreftet</div><div style="font-size:11.5px;font-weight:700;color:rgba(255,255,255,.85);">Kunden ser «Levert til deg»</div></div></div>
+          </sc-if>
+          <div onClick="{{ dorNotatFn }}" style="cursor:pointer;margin-top:10px;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:#1E4F5C;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"></path></svg>Legg til dørnotat eller inngangsfoto for neste bud (valgfritt)</div>
+          <div onClick="{{ bekode }}" style="cursor:pointer;margin-top:11px;height:52px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:800;color:{{ tekst }};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l8-8M16 4h4v4"></path></svg>Be om kode i stedet</div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ visLevert }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:16px;">
+          <div style="display:flex;align-items:center;gap:9px;"><span style="width:32px;height:32px;border-radius:10px;background:linear-gradient(168deg,#41A06A,#2E7E4F 60%,#22643C);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,26,12,.3),0 16px 28px -12px rgba(34,100,60,.7);display:flex;align-items:center;justify-content:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg></span><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};">Levert 18:11</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 0 0;font-size:13px;font-weight:700;color:{{ tekst2 }};"><span>Grunnbetaling</span><span style="color:{{ tekst }};font-variant-numeric:tabular-nums;">118 kr</span></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;font-weight:700;color:{{ tekst2 }};"><span>Avstand og vær</span><span style="color:{{ tekst }};font-variant-numeric:tabular-nums;">30 kr</span></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;font-weight:700;color:#2E7E4F;"><span>Tips fra kunden</span><span style="font-variant-numeric:tabular-nums;">40 kr</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0 0;margin-top:6px;border-top:1px solid {{ kant }};font-size:15px;font-weight:800;color:{{ tekst }};"><span>Til deg</span><span style="font-variant-numeric:tabular-nums;">188 kr</span></div>
+        </div>
+
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ visProblem }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:0;right:0;bottom:0;top:0;background:rgba(15,25,30,.55);backdrop-filter:blur(3px);z-index:22;" onClick="{{ lukkProblem }}"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;z-index:23;border-radius:26px 26px 0 0;background:{{ glassArk }};backdrop-filter:blur(34px) saturate(1.4);border-top:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 -20px 40px -18px rgba(8,24,32,.6);padding:16px 16px 26px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};">Meld problem</div>
+        <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;">Vi tar det videre — du skal ikke stå i det alene.</div>
+        <sc-if value="{{ visB2 }}" hint-placeholder-val="{{ false }}"><div onClick="{{ spillB2 }}" style="cursor:pointer;margin-top:10px;display:flex;align-items:center;gap:12px;height:64px;border-radius:16px;padding:0 8px 0 14px;background:#F26D3D;color:#FFFFFF;"><span style="flex:1;font-size:15px;font-weight:800;">Hold for å si hva som er galt</span><span style="width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></span></div></sc-if>
+        <sc-for list="{{ problemer }}" as="p" hint-placeholder-count="0">
+        <div onClick="{{ p.fn }}" style="cursor:pointer;margin-top:9px;border-radius:14px;background:{{ flate }};border:1px solid {{ kant }};padding:12px 13px;">
+          <div style="font-size:13.5px;font-weight:800;color:{{ tekst }};">{{ p.navn }}</div>
+          <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;">{{ p.konsekvens }}</div>
+        </div>
+        </sc-for>
+        <div onClick="{{ lukkProblem }}" style="cursor:pointer;margin-top:12px;height:52px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:{{ tekst }};">Avbryt</div>
+      </div>
+      </sc-if>
+
+      <div style="position:absolute;left:8px;right:8px;bottom:8px;border-radius:22px;background:{{ glassBg }};backdrop-filter:blur(30px) saturate(1.4);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 -6px 20px -12px rgba(8,24,32,.4),0 18px 34px -16px rgba(8,24,32,.6);padding:10px 12px 12px;">
+        <div style="display:flex;gap:8px;">
+          <div onClick="{{ naviger }}" style="cursor:pointer;flex:1;height:56px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;color:{{ tekst }};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 18-8-5-8 5z"></path></svg>Naviger</div>
+          <div onClick="{{ ring }}" style="cursor:pointer;flex:1;height:56px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;color:{{ tekst }};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5.5 4.5h4l2 5-2.5 1.5a10 10 0 0 0 4.5 4.5L15 17l5 2v4h-1A15.5 15.5 0 0 1 3.5 7.5v-3z"></path></svg>Ring</div>
+          <div onClick="{{ apneChat }}" style="cursor:pointer;position:relative;width:56px;height:56px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ tekst }}" stroke-width="2.2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-4.2A8 8 0 1 1 21 12z"></path></svg><sc-if value="{{ chatUlest }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:99px;background:#B9441A;"></span></sc-if></div>
+          <div onClick="{{ apneId }}" style="cursor:pointer;width:56px;height:56px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="12" r="2.5"></circle><path d="M14 10h4M14 14h4"></path></svg></div>
+          <div onClick="{{ apneProblem }}" style="cursor:pointer;width:56px;height:56px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#B9441A" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 16.5h.01"></path><path d="M10.3 3.9L2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></div>
+        </div>
+        <div onClick="{{ nesteEtappe }}" style="cursor:pointer;margin-top:9px;height:64px;border-radius:16px;background:{{ ctaBg }};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:{{ ctaC }};" style-active="transform:scale(.99);">{{ ctaTx }}</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erInntjening }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;background:{{ dybdeBg }};pointer-events:none;"></div>
+    <div style="position:absolute;left:-40px;right:-40px;top:{{ innTop }}px;height:190px;pointer-events:none;opacity:.5;filter:blur(1px);"><svg width="470" height="120" viewBox="0 0 390 74" preserveAspectRatio="none" style="position:absolute;left:0;top:56px;"><use href="#b-bryggen" width="390" height="74"></use></svg><div style="position:absolute;left:0;right:0;top:0;height:190px;background:linear-gradient(180deg,{{ dybdeTopp }} 0%,{{ dybdeTopp }} 30%,{{ dybdeBunn }} 100%);"></div></div>
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:14px 16px 96px;animation:budInn .18s ease-out both;">
+      <div style="display:flex;gap:4px;padding:5px;border-radius:18px;background:{{ railBg }};border:1px solid {{ railKant }};box-shadow:inset 0 3px 8px rgba(8,24,32,.22),inset 0 -1px 0 {{ glassLys }};">
+        <div onClick="{{ omfangUke }}" style="cursor:pointer;flex:1;height:44px;border-radius:14px;background:{{ ukeBg }};box-shadow:{{ ukeSh }};display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:{{ ukeC }};transition:all .2s ease;">Denne uken</div>
+        <div onClick="{{ omfangTotalt }}" style="cursor:pointer;flex:1;height:44px;border-radius:14px;background:{{ totBg }};box-shadow:{{ totSh }};display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:{{ totC }};transition:all .2s ease;">Totalt</div>
+      </div>
+      <div style="position:relative;margin-top:12px;border-radius:22px;overflow:hidden;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 55%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.32),inset 0 -14px 26px rgba(0,20,26,.35),0 2px 3px -1px rgba(8,24,32,.3),0 26px 44px -20px rgba(23,62,72,.8);padding:16px;">
+        <div style="position:absolute;inset:0;background:radial-gradient(90% 70% at 20% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%);pointer-events:none;"></div>
+        <div style="font-size:11.5px;font-weight:800;color:#B9CBD5;">{{ heroTittel }}</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;color:#FFFFFF;letter-spacing:-0.03em;margin-top:2px;font-variant-numeric:tabular-nums;">{{ heroSum }}</div>
+        <div style="display:flex;gap:10px;margin-top:14px;">
+          <div style="flex:1;border-radius:13px;background:rgba(255,255,255,.12);padding:10px 12px;"><div style="font-size:10.5px;font-weight:800;color:#B9CBD5;">Leveringer</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#FFFFFF;font-variant-numeric:tabular-nums;">{{ heroLev }}</div></div>
+          <div style="flex:1;border-radius:13px;background:rgba(255,255,255,.12);padding:10px 12px;"><div style="font-size:10.5px;font-weight:800;color:#B9CBD5;">Tips (100 % til deg)</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#FFFFFF;font-variant-numeric:tabular-nums;">{{ heroTips }}</div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:10px;">
+        <div style="flex:1;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:12px 13px;"><div style="font-size:10.5px;font-weight:800;color:{{ tekst2 }};">Snitt per levering</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ perLev }}</div></div>
+        <div style="flex:1;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:12px 13px;"><div style="font-size:10.5px;font-weight:800;color:{{ tekst2 }};">Per kilometer</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ perKm }}</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 8px;"><span style="font-size:12px;font-weight:800;color:{{ tekst2 }};">Fullførte leveringer</span><span onClick="{{ tomLev }}" style="cursor:pointer;font-size:11px;font-weight:800;color:{{ tekst2 }};">{{ tomLevCta }}</span></div>
+      <div style="border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-if value="{{ harLev }}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{ levRader }}" as="r" hint-placeholder-count="0">
+        <div style="display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid {{ kant }};">
+          <span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(165deg,#F6EEE1,#E4D7C4);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 6px 12px -8px rgba(60,35,10,.5);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l2 18H4z"></path><path d="M9 8h6"></path></svg></span>
+          <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;color:{{ tekst }};">{{ r.butikk }}</div><div style="font-size:11px;font-weight:700;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">{{ r.nar }} · {{ r.km }}</div></div>
+          <div style="text-align:right;"><div style="font-size:14px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ r.sum }}</div><div style="font-size:10.5px;font-weight:800;color:{{ r.tipsC }};">{{ r.tips }}</div></div>
+          <sc-if value="{{ visB4 }}" hint-placeholder-val="{{ false }}"><span onClick="{{ spillB4 }}" style="cursor:pointer;display:inline-flex;align-items:center;height:44px;padding:0 8px 0 10px;border-radius:10px;font-size:13.5px;font-weight:800;color:#1E4F5C;">Forklar</span></sc-if>
+        </div>
+        </sc-for>
+        </sc-if>
+        <sc-if value="{{ ingenLev }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:26px 8px;text-align:center;">
+          <span style="display:inline-flex;width:44px;height:44px;border-radius:14px;background:{{ flate }};align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l2 18H4z"></path><path d="M9 8h6M9 13h6"></path></svg></span>
+          <div style="font-size:13.5px;font-weight:800;color:{{ tekst }};margin-top:9px;">{{ tomLevTittel }}</div>
+          <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:3px;">Fullførte turer og tips vises her etter hvert som du kjører.</div>
+        </div>
+        </sc-if>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 8px;"><span style="font-size:12px;font-weight:800;color:{{ tekst2 }};">Utbetalinger</span><span onClick="{{ tomUt }}" style="cursor:pointer;font-size:11px;font-weight:800;color:{{ tekst2 }};">{{ tomUtCta }}</span></div>
+      <div style="border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-if value="{{ harUt }}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{ utRader }}" as="u" hint-placeholder-count="0">
+        <div style="display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid {{ kant }};">
+          <span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(165deg,#F6EEE1,#E4D7C4);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 6px 12px -8px rgba(60,35,10,.5);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M16 12h3"></path></svg></span>
+          <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;color:{{ tekst }};">{{ u.navn }}</div><div style="font-size:11px;font-weight:700;color:{{ tekst2 }};">{{ u.nar }}</div></div>
+          <span style="font-size:14px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ u.sum }}</span>
+        </div>
+        </sc-for>
+        </sc-if>
+        <sc-if value="{{ ingenUt }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:26px 8px;text-align:center;">
+          <span style="display:inline-flex;width:44px;height:44px;border-radius:14px;background:{{ flate }};align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M16 12h3"></path></svg></span>
+          <div style="font-size:13.5px;font-weight:800;color:{{ tekst }};margin-top:9px;">Ingen utbetalinger ennå</div>
+          <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:3px;">Oppgjøret kommer hver fredag til konto •• 4471.</div>
+        </div>
+        </sc-if>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:{{ tekst2 }};text-align:center;margin-top:14px;line-height:1.45;">Tips går i sin helhet til deg. Beløp til behandling er ikke utbetalt — ingen anslag vises som inntjening.</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erOnboarding }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:14px 16px 96px;animation:budInn .18s ease-out both;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:{{ tekst }};">Bli bud i Bergen</div>
+      <div style="font-size:12px;font-weight:600;color:{{ tekst2 }};margin-top:3px;">Åtte steg. Du kan gå ut og fortsette senere — vi husker hvor du var.</div>
+      <sc-if value="{{ visPnr }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:12px;border-radius:16px;background:{{ kort }};border:1.5px solid #1E4F5C;padding:14px;">
+        <div style="font-size:11px;font-weight:800;color:#1E4F5C;">Steg 3 · BankID</div>
+        <div style="font-size:13.5px;font-weight:800;color:{{ tekst }};margin-top:2px;">Personnummer (11 siffer)</div>
+        <div style="margin-top:9px;height:52px;border-radius:13px;background:{{ flate }};border:1px solid {{ kant }};display:flex;align-items:center;padding:0 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};letter-spacing:.06em;font-variant-numeric:tabular-nums;">120593 •••••</div>
+        <div onClick="{{ onbVerifiser }}" style="cursor:pointer;margin-top:10px;height:50px;border-radius:13px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 2px 3px -1px rgba(8,24,32,.3),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#FFFFFF;">Verifiser med BankID</div>
+        <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:8px;line-height:1.45;">Brukes bare til å bekrefte identitet og til skatteopplysninger. Vi lagrer ikke BankID-koden.</div>
+      </div>
+      </sc-if>
+      <div style="margin-top:14px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-for list="{{ onbSteg }}" as="s" hint-placeholder-count="0">
+        <div onClick="{{ s.fn }}" style="cursor:pointer;display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-bottom:1px solid {{ kant }};">
+          <span style="width:26px;height:26px;border-radius:99px;background:{{ s.nrBg }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:{{ s.nrC }};flex:none;">{{ s.nr }}</span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:13.5px;font-weight:800;color:{{ tekst }};">{{ s.navn }}</div>
+            <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;line-height:1.4;">{{ s.hvorfor }}</div>
+          </div>
+          <span style="font-size:11px;font-weight:800;color:{{ s.stC }};white-space:nowrap;">{{ s.status }}</span>
+        </div>
+        </sc-for>
+      </div>
+      <div onClick="{{ onbNeste }}" style="cursor:pointer;margin-top:14px;height:60px;border-radius:16px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 2px 3px -1px rgba(8,24,32,.3),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:800;color:#FFFFFF;">{{ onbCta }}</div>
+      <div style="font-size:11px;font-weight:600;color:{{ tekst2 }};text-align:center;margin-top:10px;">Til godkjenning tar normalt én arbeidsdag.</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visLevertMoment }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:16px;right:16px;bottom:110px;z-index:58;border-radius:22px;background:{{ kortGlass }};backdrop-filter:blur(30px) saturate(1.4);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 24px 44px -18px rgba(8,24,32,.6);padding:14px 16px;animation:budStig .45s cubic-bezier(.3,1.15,.5,1) both;">
+      <div style="display:flex;align-items:center;gap:10px;"><span style="width:34px;height:34px;border-radius:12px;background:linear-gradient(168deg,#41A06A,#2E7E4F);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg></span><span style="font-size:13px;font-weight:800;color:{{ tekst }};">Levert</span><span style="margin-left:auto;font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;color:#2E7E4F;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;">+{{ turKr }} kr</span></div>
+      <div style="font-size:12px;font-weight:700;color:{{ tekst2 }};margin-top:6px;font-variant-numeric:tabular-nums;">{{ turDeler }}</div>
+      <sc-if value="{{ visTipsPing }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#2E7E4F;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>+30 kr i tips fra Kari</div></sc-if>
+      <sc-if value="{{ maalNaadd }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:12.5px;font-weight:800;color:#1E4F5C;">Målet ditt for i dag er nådd.</div></sc-if>
+      <sc-if value="{{ maalIgjenVis }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:12px;font-weight:700;color:{{ tekst2 }};">{{ maalTx }}</div></sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visId }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ lukkId }}" style="position:absolute;inset:0;z-index:60;background:#F5F3EF;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;cursor:pointer;animation:budInn .18s ease-out both;">
+      <div style="width:120px;height:120px;border-radius:40px;background:linear-gradient(165deg,#DCE9EC,#9FB6C2);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 30px -16px rgba(30,79,92,.6);"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></div>
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;color:#23201D;letter-spacing:-0.03em;margin-top:22px;">Didrik</div>
+      <div style="display:flex;align-items:center;gap:7px;margin-top:8px;border-radius:999px;padding:8px 14px;background:#1E4F5C;color:#FFFFFF;font-size:14px;font-weight:800;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>BankID-verifisert</div>
+      <div style="margin-top:28px;font-size:13px;font-weight:800;color:#6E6862;letter-spacing:.06em;">ORDRE</div>
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:44px;font-weight:800;color:#23201D;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.1;">Æ-10K</div>
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#6E6862;font-variant-numeric:tabular-nums;margin-top:6px;">{{ klokke }}</div>
+      <div style="font-size:13px;font-weight:700;color:#8C847C;margin-top:30px;">Alle bud hos Ærend er identitetsbekreftet med BankID · trykk for å lukke</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erFullfort }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:16px 16px 30px;animation:budInn .18s ease-out both;">
+      <div style="text-align:center;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:{{ tekst }};letter-spacing:-0.02em;">Oppdrag fullført</div>
+        <div style="display:inline-flex;width:86px;height:86px;border-radius:99px;background:rgba(46,126,79,.14);align-items:center;justify-content:center;margin-top:14px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5);"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2E7E4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg></div>
+        <div style="font-size:13px;font-weight:700;color:{{ tekst2 }};margin-top:14px;">Du tjente</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:40px;font-weight:800;color:#1E4F5C;letter-spacing:-0.03em;line-height:1.05;font-variant-numeric:tabular-nums;">98 kr</span><sc-if value="{{ visB4 }}" hint-placeholder-val="{{ false }}"><span onClick="{{ spillB4 }}" style="cursor:pointer;display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:10px;font-size:13.5px;font-weight:800;color:#1E4F5C;">Forklar</span></sc-if></div>
+        <div style="font-size:14px;font-weight:800;color:{{ tekst }};margin-top:12px;">Ordre #AE-2210 · 2 leveringer</div>
+        <div style="font-size:12px;font-weight:600;color:{{ tekst2 }};margin-top:2px;font-variant-numeric:tabular-nums;">I dag · 13:58 · 5,2 km · 34 min</div>
+      </div>
+      <div style="margin-top:16px;border-radius:18px;background:{{ flate }};padding:14px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5);">
+        <sc-for list="{{ fullfortStopp }}" as="p" hint-placeholder-count="3">
+        <div style="display:flex;gap:11px;">
+          <div style="width:22px;flex:none;display:flex;flex-direction:column;align-items:center;">
+            <span style="width:20px;height:20px;border-radius:99px;border:2.5px solid #1E4F5C;background:{{ kort }};flex:none;"></span>
+            <sc-if value="{{ p.harLinje }}" hint-placeholder-val="{{ true }}"><span style="flex:1;width:2px;margin:3px 0;border-left:2px dotted {{ kant }};min-height:18px;"></span></sc-if>
+          </div>
+          <div style="flex:1;min-width:0;padding-bottom:11px;">
+            <div style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};">{{ p.rolle }}</div>
+            <div style="font-size:14px;font-weight:800;color:{{ tekst }};line-height:1.3;">{{ p.adr }}</div>
+          </div>
+        </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ visB3 }}" hint-placeholder-val="{{ false }}"><div onClick="{{ spillB3 }}" style="cursor:pointer;margin-top:12px;display:flex;align-items:center;gap:12px;height:64px;border-radius:16px;padding:0 8px 0 14px;background:{{ flate }};border:1px solid {{ kant }};"><span style="flex:1;font-size:15px;font-weight:800;color:{{ tekst }};">Si noe om døren for neste bud</span><span style="width:48px;height:48px;border-radius:12px;background:#1E4F5C;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></span></div></sc-if>
+      <div style="margin-top:12px;border-radius:18px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-for list="{{ fullfortRader }}" as="r" hint-placeholder-count="3">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid {{ kant }};">
+          <span style="font-size:13.5px;font-weight:800;color:{{ tekst }};">{{ r.navn }}</span>
+          <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:{{ r.c }};font-variant-numeric:tabular-nums;">{{ r.sum }}</span>
+        </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:12px;border-radius:16px;background:rgba(46,126,79,.12);border:1px solid rgba(46,126,79,.24);padding:12px 13px;display:flex;gap:11px;align-items:center;">
+        <span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(168deg,#41A06A,#2E7E4F);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M16 12h3"></path></svg></span>
+        <div><div style="font-size:13.5px;font-weight:800;color:#22643C;">Lagt til i lommeboken</div><div style="font-size:11.5px;font-weight:600;color:#2E6B47;margin-top:1px;">Utbetales fredag 11. september</div></div>
+      </div>
+      <div onClick="{{ tilbakeTilOppdrag }}" style="cursor:pointer;margin-top:14px;height:60px;border-radius:16px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:800;color:#FFFFFF;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>Tilbake til oppdrag</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erNav }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;background:{{ navBg }};animation:budInn .18s ease-out both;">
+      <svg width="390" height="500" viewBox="0 0 390 500" style="position:absolute;left:0;top:120px;">
+        <g stroke="{{ navVei }}" stroke-width="14" stroke-linecap="round" fill="none"><path d="M-20 420 H120 M120 420 V240 M120 240 H300 M300 240 V90"></path></g>
+        <g stroke="{{ navVei2 }}" stroke-width="7" stroke-linecap="round" fill="none"><path d="M40 500 V300 M40 300 H-20 M200 500 V420 M300 420 H410 M120 130 H300"></path></g>
+        <path d="M60 470 L60 420 L120 420 L120 240 L300 240 L300 120" stroke="#1E4F5C" stroke-width="9" stroke-linecap="round" fill="none" opacity=".9"></path>
+        <circle cx="300" cy="120" r="9" fill="#B9441A" stroke="#FFFFFF" stroke-width="3"></circle>
+        <g transform="translate(60,{{ navY }})"><circle r="13" fill="#1E4F5C" stroke="#FFFFFF" stroke-width="3"></circle><path d="M0 -6 L4.5 4 L0 1.5 L-4.5 4 Z" fill="#FFFFFF"></path></g>
+      </svg>
+      <div style="position:absolute;left:12px;right:12px;top:12px;border-radius:18px;background:{{ navKort }};border:1px solid {{ navKant }};padding:14px;box-shadow:0 12px 24px -14px rgba(0,20,26,.5);">
+        <div style="display:flex;align-items:center;gap:13px;">
+          <span style="width:52px;height:52px;border-radius:14px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 2px 3px -1px rgba(8,24,32,.3),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;flex:none;color:#FFFFFF;">{{ manoverIkon }}</span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;color:{{ navTekst }};letter-spacing:-0.02em;font-variant-numeric:tabular-nums;">{{ tilSving }}</div>
+            <div style="font-size:13.5px;font-weight:700;color:{{ navTekst }};line-height:1.3;">{{ manoverTx }}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid {{ navKant }};">
+          <span style="font-size:10.5px;font-weight:800;color:{{ navTekst2 }};">Deretter</span>
+          <span style="font-size:11.5px;font-weight:700;color:{{ navTekst }};">{{ deretter }}</span>
+        </div>
+      </div>
+      <sc-if value="{{ harLegPill }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;right:12px;top:-38px;z-index:22;"><span style="display:flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;background:{{ navKort }};border:1px solid {{ navKant }};box-shadow:0 10px 18px -10px rgba(0,20,26,.5);font-size:12px;font-weight:800;color:#1E4F5C;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"></path></svg>{{ legPill }}</span></div>
+      </sc-if>
+      <div style="position:absolute;right:12px;top:150px;display:flex;flex-direction:column;gap:8px;">
+        <div onClick="{{ stemme }}" style="cursor:pointer;width:48px;height:48px;border-radius:14px;background:{{ stemmeBg }};border:1px solid {{ navKant }};display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ stemmeC }}" stroke-width="2.2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4zM19 9a5 5 0 0 1 0 6"></path></svg></div>
+        <div onClick="{{ folg }}" style="cursor:pointer;width:48px;height:48px;border-radius:14px;background:{{ folgBg }};border:1px solid {{ navKant }};display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ folgC }}" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 18-8-5-8 5z"></path></svg></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:{{ navKort }};border-top:1px solid {{ navKant }};padding:12px 16px 16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div><div style="font-size:10.5px;font-weight:800;color:{{ navTekst2 }};">Igjen</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:{{ navTekst }};font-variant-numeric:tabular-nums;">{{ igjenKm }} · {{ igjenMin }}</div></div>
+          <div style="text-align:right;"><div style="font-size:10.5px;font-weight:800;color:{{ navTekst2 }};">Ankomst</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:{{ navTekst }};font-variant-numeric:tabular-nums;">{{ navAnkomst }}</div></div>
+        </div>
+        <div onClick="{{ visSteg }}" style="cursor:pointer;margin-top:10px;font-size:11.5px;font-weight:800;color:#1E4F5C;">{{ stegCta }}</div>
+        <sc-if value="{{ stegListe }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:8px;border-radius:12px;background:{{ navFlate }};padding:2px 12px;max-height:150px;overflow-y:auto;scrollbar-width:none;">
+          <sc-for list="{{ navSteg }}" as="s" hint-placeholder-count="0">
+          <div style="display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid {{ navKant }};"><span style="width:22px;height:22px;border-radius:7px;background:{{ s.bg }};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:{{ s.c }};flex:none;">{{ s.n }}</span><span style="flex:1;font-size:12px;font-weight:700;color:{{ s.tc }};">{{ s.tx }}</span><span style="font-size:11px;font-weight:800;color:{{ navTekst2 }};font-variant-numeric:tabular-nums;">{{ s.d }}</span></div>
+          </sc-for>
+        </div>
+        </sc-if>
+        <div style="margin-top:10px;border-radius:14px;background:{{ navFlate }};padding:11px 13px;display:flex;align-items:center;gap:9px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linejoin="round" style="flex:none;"><path d="M12 21.5S5.5 15.5 5.5 10.5a6.5 6.5 0 1 1 13 0c0 5-6.5 11-6.5 11z"></path><circle cx="12" cy="10.5" r="2.3"></circle></svg>
+          <span style="font-size:13px;font-weight:800;color:{{ navTekst }};">{{ navMaal }}</span>
+          <span style="font-size:12.5px;font-weight:700;color:{{ navTekst2 }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">· {{ navAdr }}</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:9px;">
+          <div onClick="{{ ring }}" style="cursor:pointer;flex:1;height:56px;border-radius:14px;background:{{ navFlate }};border:1px solid {{ navKant }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5h4l2 5-2.5 1.5a10 10 0 0 0 4.5 4.5L15 17l5 2v4h-1A15.5 15.5 0 0 1 3.5 7.5v-3z"></path></svg><span style="font-size:11.5px;font-weight:800;color:{{ navTekst }};">Ring</span></div>
+          <div onClick="{{ apneChat }}" style="cursor:pointer;flex:1;height:56px;border-radius:14px;background:{{ navFlate }};border:1px solid {{ navKant }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-4.2A8 8 0 1 1 21 12z"></path></svg><span style="font-size:11.5px;font-weight:800;color:{{ navTekst }};">Chat</span></div>
+          <div onClick="{{ googleKart }}" style="cursor:pointer;flex:1;height:56px;border-radius:14px;background:{{ navFlate }};border:1px solid {{ navKant }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"></path></svg><span style="font-size:11.5px;font-weight:800;color:{{ navTekst }};">Google Kart</span></div>
+        </div>
+        <div onClick="{{ framme }}" style="cursor:pointer;margin-top:9px;height:58px;border-radius:16px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:800;color:#FFFFFF;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21.5S5.5 15.5 5.5 10.5a6.5 6.5 0 1 1 13 0c0 5-6.5 11-6.5 11z"></path><circle cx="12" cy="10.5" r="2.3"></circle></svg>Jeg er framme</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erChat }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;display:flex;flex-direction:column;animation:budInn .18s ease-out both;">
+      <div style="flex:none;padding:12px 16px;border-bottom:1px solid {{ kant }};display:flex;align-items:center;gap:10px;">
+        <span onClick="{{ lukkChat }}" style="cursor:pointer;width:34px;height:34px;border-radius:11px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ tekst }}" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+        <div style="flex:1;"><div style="font-size:14px;font-weight:800;color:{{ tekst }};">{{ chatNavn }}</div><div style="font-size:11px;font-weight:700;color:{{ tekst2 }};">{{ chatRolle }}</div></div>
+        <span onClick="{{ chatBytt }}" style="cursor:pointer;border-radius:10px;padding:8px 11px;background:{{ flate }};border:1px solid {{ kant }};font-size:11.5px;font-weight:800;color:{{ tekst }};">{{ chatBytteTx }}</span>
+      </div>
+      <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:14px 16px;display:flex;flex-direction:column;gap:9px;">
+        <sc-for list="{{ chatMeldinger }}" as="c" hint-placeholder-count="0">
+        <div style="align-self:{{ c.side }};max-width:78%;border-radius:{{ c.radius }};background:{{ c.bg }};padding:10px 13px;">
+          <div style="font-size:13px;font-weight:600;color:{{ c.c }};line-height:1.4;">{{ c.tx }}</div>
+          <div style="font-size:10px;font-weight:700;color:{{ c.tc }};margin-top:3px;font-variant-numeric:tabular-nums;">{{ c.tid }}</div>
+        </div>
+        </sc-for>
+      </div>
+      <div style="flex:none;padding:10px 16px 16px;border-top:1px solid {{ kant }};">
+        <div style="display:flex;gap:7px;margin-bottom:9px;overflow-x:auto;scrollbar-width:none;">
+          <sc-for list="{{ hurtigsvar }}" as="q" hint-placeholder-count="0">
+          <span onClick="{{ q.fn }}" style="cursor:pointer;flex:none;border-radius:999px;padding:8px 12px;background:{{ flate }};border:1px solid {{ kant }};font-size:11.5px;font-weight:700;color:{{ tekst }};white-space:nowrap;">{{ q.tx }}</span>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" value="{{ chatInn }}" onChange="{{ chatSkriv }}" onKeyDown="{{ chatTast }}" placeholder="Skriv en melding" style="flex:1;min-width:0;height:52px;border-radius:14px;border:1px solid {{ kant }};background:{{ flate }};padding:0 14px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:{{ tekst }};outline:none;">
+          <div onClick="{{ chatSend }}" style="cursor:pointer;width:52px;height:52px;border-radius:14px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 2px 3px -1px rgba(8,24,32,.3),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"></path></svg></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erSub }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:{{ innTop }}px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:12px 16px 96px;animation:budInn .18s ease-out both;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span onClick="{{ mAv }}" style="cursor:pointer;width:34px;height:34px;border-radius:11px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ tekst }}" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};">{{ subTittel }}</span>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:{{ tekst2 }};margin-top:8px;line-height:1.45;">{{ subLinje }}</div>
+      <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-for list="{{ subRader }}" as="r" hint-placeholder-count="0">
+        <div style="display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid {{ kant }};">
+          <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;color:{{ tekst }};">{{ r.navn }}</div><div style="font-size:11px;font-weight:600;color:{{ tekst2 }};margin-top:2px;">{{ r.under }}</div></div>
+          <span style="font-size:12.5px;font-weight:800;color:{{ r.vC }};font-variant-numeric:tabular-nums;white-space:nowrap;">{{ r.verdi }}</span>
+        </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ subHarCta }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ subCtaFn }}" style="cursor:pointer;margin-top:12px;height:56px;border-radius:16px;background:linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.35),0 2px 3px -1px rgba(8,24,32,.3),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#FFFFFF;">{{ subCta }}</div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visKjoretoy }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ lukkKjoretoy }}" style="position:absolute;inset:0;background:rgba(15,25,30,.55);z-index:32;"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;z-index:33;border-radius:26px 26px 0 0;background:{{ glassArk }};backdrop-filter:blur(34px) saturate(1.4);border-top:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 -20px 40px -18px rgba(8,24,32,.6);padding:16px 16px 26px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};">Bytt kjøretøy</span><span onClick="{{ lukkKjoretoy }}" style="cursor:pointer;font-size:12px;font-weight:800;color:{{ tekst2 }};">Lukk</span></div>
+      <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;">Vi gir deg turer som passer kjøretøyet.</div>
+      <sc-for list="{{ kjoretoyValg }}" as="k" hint-placeholder-count="0">
+      <div onClick="{{ k.fn }}" style="cursor:pointer;margin-top:9px;border-radius:14px;background:{{ k.bg }};border:1.5px solid {{ k.bd }};padding:13px;display:flex;align-items:center;gap:12px;">
+        <span style="width:40px;height:40px;border-radius:12px;background:{{ k.ikonBg }};display:flex;align-items:center;justify-content:center;flex:none;font-size:11px;font-weight:800;color:{{ k.ikonC }};">{{ k.kort }}</span>
+        <div style="flex:1;"><div style="font-size:14px;font-weight:800;color:{{ tekst }};">{{ k.navn }}</div><div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};">{{ k.under }}</div></div>
+        <sc-if value="{{ k.valgt }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg></sc-if>
+      </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visNavbar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;left:10px;right:10px;bottom:10px;height:68px;z-index:26;border-radius:26px;background:{{ navGlass }};backdrop-filter:blur(40px) saturate(1.6);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},inset 0 -10px 20px {{ navInner }},0 2px 3px -1px rgba(8,24,32,.18),0 22px 40px -16px rgba(8,24,32,.7);display:flex;align-items:center;justify-content:space-around;padding:0 7px;overflow:hidden;">
+      <div style="position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none;"></div>
+      <sc-for list="{{ navbar }}" as="n" hint-placeholder-count="5">
+      <div onClick="{{ n.fn }}" style="cursor:pointer;position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border-radius:18px;background:{{ n.bg }};box-shadow:{{ n.sh }};transition:all .2s cubic-bezier(.3,1.1,.5,1);" style-active="transform:scale(.94);">
+        <span style="color:{{ n.c }};filter:{{ n.glow }};">{{ n.ikon }}</span>
+        <span style="font-size:9.5px;font-weight:800;color:{{ n.c }};white-space:nowrap;">{{ n.navn }}</span>
+        <sc-if value="{{ n.harBadge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:2px;right:16px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#B9441A;box-shadow:0 3px 6px -2px rgba(185,68,26,.8);color:#FFFFFF;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;">{{ n.badge }}</span></sc-if>
+      </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visKoAark }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ lukkKo }}" style="position:absolute;inset:0;background:rgba(15,25,30,.55);z-index:30;"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;z-index:31;border-radius:26px 26px 0 0;background:{{ glassArk }};backdrop-filter:blur(34px) saturate(1.4);border-top:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 -20px 40px -18px rgba(8,24,32,.6);padding:16px 16px 26px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};">Venter på nett</span><span onClick="{{ lukkKo }}" style="cursor:pointer;font-size:12px;font-weight:800;color:{{ tekst2 }};">Lukk</span></div>
+      <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;">Ingenting er tapt. Alt sendes automatisk når du får nett igjen.</div>
+      <div style="margin-top:10px;border-radius:14px;background:{{ flate }};border:1px solid {{ kant }};padding:2px 12px;">
+        <div style="display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid {{ kant }};"><span style="width:8px;height:8px;border-radius:99px;background:#8A5A12;"></span><span style="flex:1;font-size:12.5px;font-weight:700;color:{{ tekst }};">Ankommet henting · 17:52</span></div>
+        <div style="display:flex;align-items:center;gap:9px;padding:11px 0;"><span style="width:8px;height:8px;border-radius:99px;background:#8A5A12;"></span><span style="flex:1;font-size:12.5px;font-weight:700;color:{{ tekst }};">Foto av levering · 18:09</span></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visToast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:16px;right:16px;bottom:{{ toastBunn }}px;z-index:40;border-radius:12px;background:#23201D;padding:11px 14px;font-size:12.5px;font-weight:700;color:#F5F3EF;">{{ toast }}</div>
+    </sc-if>
+  </div>
+
+  <div style="max-width:560px;font-size:12px;color:#57534B;line-height:1.55;margin-top:16px;">Alt fra registeret er med: tilbud med full betaling og ekte nedtelling, åtte etapper med neste-handling-bar, rutestripe for stablede turer, kode og fotobevis, problemmelding med konsekvens, inntjening med tips og ventende beløp, seks-stegs onboarding med BankID, offline-kø og nattmodus. Tweaks: nattmodus, uværsmodus, offline og stablet tur.</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;nattmodus&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Forhold&quot;},&quot;uvaersmodus&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Forhold&quot;},&quot;regn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Forhold&quot;},&quot;offline&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Forhold&quot;},&quot;stabletTur&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Forhold&quot;},&quot;autopilot&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Autopilot&quot;},&quot;posenKlar&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Klar&quot;,&quot;options&quot;:[&quot;Klar&quot;,&quot;Klar om 4 min&quot;,&quot;Ventetillegg påløper&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Henting&quot;},&quot;bevistype&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Ved døren&quot;,&quot;options&quot;:[&quot;Ved døren&quot;,&quot;Til person&quot;,&quot;Med kode&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Levering&quot;},&quot;B1 Flerspråklig live-modus&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;},&quot;B2 Problem med stemme og bilde&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;},&quot;B3 Dørnotat med stemme&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;},&quot;B4 Forklar turen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;},&quot;Språk i live-modus&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Bokmål&quot;,&quot;Polski&quot;,&quot;English&quot;],&quot;default&quot;:&quot;Bokmål&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;}}">
+class Component extends DCLogic {
+  state = { modus: 'av', etappe: 0, problem: false, ko: false, toast: '', vaktslutt: false, ned: 42, onb: 5,
+    vakt: 'av', sveip: 0, osveip: 0, dempet: false, kjol: false, varer: [false, false, false], kode: ['', '', '', ''],
+    navT: 0, stemme: false, folg: true, steg: false, stopp: 0, kjoretoy: 'Sykkel', kjSheet: false,
+    chat: false, chatPart: 'butikk', chatInn: '', chatMeld: null, sub: null, forrigeModus: 'oppdrag' };
+  componentDidMount() {
+    this._t = setInterval(() => {
+      const s = this.state;
+      if (s.modus === 'tilbud') this.setState({ ned: s.ned > 0 ? s.ned - 1 : 0 });
+      if (s.modus === 'nav') this.setState({ navT: Math.min(1, s.navT + 0.012) });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._m); }
+  dra(felt, e, maks, ferdig) {
+    if (!this['_d' + felt]) return;
+    const x = Math.max(0, Math.min(maks, e.clientX - this['_d' + felt]));
+    this.setState({ [felt]: x });
+  }
+  MELD = {
+    butikk: [
+      { fra: 'dem', tx: 'Hei! Ordren er straks klar, vi mangler bare focacciaen.', tid: '17:48' },
+      { fra: 'meg', tx: 'Greit, jeg står ved luken.', tid: '17:49' },
+      { fra: 'dem', tx: 'Nå er den pakket — kjølevarene ligger i egen bag.', tid: '17:51' }
+    ],
+    kunde: [
+      { fra: 'dem', tx: 'Portkoden er 1978, ring på hos Hansen i 3.', tid: '17:40' },
+      { fra: 'meg', tx: 'Takk, jeg er der om ti minutter.', tid: '17:52' }
+    ],
+    admin: [
+      { fra: 'dem', tx: 'Hei Didrik, du snakker med Ærend support. Hva trenger du hjelp med?', tid: '17:30' },
+      { fra: 'meg', tx: 'Butikken hadde stengt da jeg kom på forrige tur.', tid: '17:33' },
+      { fra: 'dem', tx: 'Vi har registrert det og betaler deg for turen ut. Ingenting du trenger å gjøre.', tid: '17:35' }
+    ]
+  };
+  NAVSTEG = [
+    ['Sving til høyre inn på Folke Bernadottes vei', '540 m', 'hoyre'],
+    ['Ta til venstre mot Fyllingsdalen', '1,1 km', 'venstre'],
+    ['I rundkjøringen, ta 2. avkjørsel', '1,9 km', 'rundkj'],
+    ['Følg Dag Hammarskjolds vei', '2,6 km', 'rett'],
+    ['Framme ved Dag Hammarskjolds v. 7', '3,1 km', 'maal']
+  ];
+  NAVSTEG_LEV1 = [
+    ['I rundkjøringen, ta 2. avkjørsel', '710 m', 'rundkj'],
+    ['Sving til høyre inn på Strømgaten', '1,4 km', 'hoyre'],
+    ['Følg Nygårdsgaten mot Nordnes', '2,0 km', 'rett'],
+    ['Ta til venstre inn på Vestre Strømkaien', '2,6 km', 'venstre'],
+    ['Framme hos Didrik H.', '2,8 km', 'maal']
+  ];
+  NAVSTEG_LEV2 = [
+    ['Ta til venstre inn på Konsul Børs gate', '310 m', 'venstre'],
+    ['Følg Nygårdsgaten', '620 m', 'rett'],
+    ['Hold høyre mot Byparken', '900 m', 'hoyre'],
+    ['Framme hos Ingrid S.', '1,2 km', 'maal'],
+    ['Framme hos Ingrid S.', '1,2 km', 'maal']
+  ];
+  SUB = {
+    profil: ['Profil', 'Navnet og bildet kunden ser, og hvordan du kontaktes.', [
+      ['Navn', 'Som vist til kunden', 'Didrik H.'], ['Telefon', 'Skjules bak vår linje', '•• 47 21'],
+      ['E-post', 'For kvitteringer', 'didrik@…'], ['Passord', 'Sist endret i mai', 'Endre'],
+      ['Verifisert', 'BankID 12.03.2026', 'Ja']
+    ], 'Rediger profil'],
+    historikk: ['Historikk', 'Fullførte turer med butikk, tid og betaling — som i dagens historikkliste.', [
+      ['AE-2207 · Forstandsby Store', 'I dag · 13:58 · Fullført', '58 kr'],
+      ['AE-2206 · Casa Maria', 'I dag · 12:41 · Fullført', '148 kr'],
+      ['AE-2204 · Torgboden', 'I går · 18:22 · Fullført', '132 kr'],
+      ['AE-2201 · Sandviken Bakeri', 'I går · 15:10 · Avbrutt av butikk', '40 kr'],
+      ['Totalt 2026', '148 turer', '22 480 kr']
+    ], 'Filtrer'],
+    lommebok: ['Lommebok', 'Saldo og bevegelser inn og ut, som i dagens lommebok.', [
+      ['Levering #AE-2207', 'I dag · 13:58', '+58 kr'], ['Tips · Møhlenpris', 'I dag · 13:59', '+40 kr'],
+      ['Levering #AE-2206', 'I dag · 12:41', '+148 kr'], ['Utbetaling til bank', '04.09 · fullført', '−4 720 kr'],
+      ['Saldo', 'Tilgjengelig nå', '188 kr'], ['Til behandling', 'Siste tur', '188 kr']
+    ], 'Se alle bevegelser'],
+    bank: ['Bankkonto', 'Hit går oppgjøret hver fredag.', [
+      ['Konto', 'Sparebanken Vest', '•• 4471'], ['Kontoeier', 'Må stemme med BankID', 'Didrik Hansen'],
+      ['Utbetaling', 'Fast dag', 'Fredag'], ['Neste', '11.09.2026', '3 940 kr']
+    ], 'Endre konto'],
+    kjoretoy: ['Kjøretøy', 'Fire typer, som i dagens kjøretøyvalg. Vi gir deg turer som passer.', [
+      ['Sykkel', 'Miljøvennlig · kortere ruter', 'Aktivt'], ['El-sykkel', 'Raskere · mindre slit', 'Klar'],
+      ['Bil', 'Større ordrer · lengre ruter', 'Ufullstendig'], ['Til fots', 'Sentrum · korte avstander', 'Klar']
+    ], 'Bytt kjøretøy'],
+    preferanser: ['Preferanser', 'Bryterne fra dagens preferanseskjerm, pluss nattmodus og uværsmodus.', [
+      ['Nye ordrevarsler', 'Få beskjed når en ordre er i nærheten', 'På'],
+      ['Utbetalingsvarsler', 'Bekreftelser på utbetalinger', 'På'],
+      ['Nyheter fra Ærend', 'Tilbud og oppdateringer', 'Av'],
+      ['Lyd ved varsel', 'Eskalerende lyd og vibrasjon', 'På'],
+      ['Språk', 'Norsk bokmål', 'Endre'],
+      ['Nattmodus', 'Automatisk etter mørkets frembrudd', 'På'],
+      ['Uværsmodus', 'Større tekst i live-modus', 'Av'],
+      ['Posisjon', 'Bare mens du er på vakt', 'På vakt']
+    ], false],
+    dokumenter: ['Dokumenter', 'Vi varsler deg 30 dager før noe utløper.', [
+      ['Førerkort', 'Godkjent 12.03.2026', 'Gyldig'], ['ID / BankID', 'Verifisert', 'Gyldig'],
+      ['Forsikring sykkel', 'Utløper 12.03.2027', 'Gyldig'], ['Skatteopplysninger', 'For 2026', 'Levert']
+    ], 'Last opp nytt'],
+    varsler: ['Varsler', 'Lyd og haptikk bærer informasjon når øynene er andre steder.', [
+      ['Nye ordrevarsler', 'Eskalerende lyd + vibrasjon', 'På'], ['Utbetalingsvarsler', 'Stille varsel', 'På'],
+      ['Butikken svarer', 'Kort lyd', 'På'], ['Kunden ringer', 'Ring gjennom', 'På'], ['Nyheter fra Ærend', 'Ingen lyd', 'Av']
+    ], false],
+    hjelp: ['Brukerstøtte', 'De vanligste spørsmålene fra dagens brukerstøtte, og en tråd til admin.', [
+      ['Hvordan godtar jeg en ordre?', 'Sveip på tilbudet innen tiden går ut', ''],
+      ['Hvordan får jeg utbetaling?', 'Hver fredag til konto •• 4471', ''],
+      ['Hva om butikken er stengt?', 'Meld problem — du får betalt for turen ut', ''],
+      ['Hvordan endrer jeg kjøretøy?', 'Fra dokken på vakt, eller Kjøretøy i menyen', '']
+    ], 'Chat med administrator'],
+    tilbakemelding: ['Tilbakemeldinger', 'Fra kunder du har levert til. Vises som tall og tekst — aldri som press.', [
+      ['Snitt', '212 leveringer', '4,9'], ['«Rask og blid»', 'Møhlenpris · i dag', ''],
+      ['«Ringte da han var nede»', 'Nordnes · i går', ''], ['«Maten var varm»', 'Årstad · 02.09', '']
+    ], false]
+  };
+  si(m) { this.setState({ toast: m }); clearTimeout(this._m); this._m = setTimeout(() => this.setState({ toast: '' }), 1900); }
+  aapneSub(id) { this.setState({ modus: 'sub', sub: id }); }
+  chatSend() {
+    const st = this.state, tx = (st.chatInn || '').trim();
+    if (!tx) return;
+    const liste = (st.chatMeld || this.MELD[st.chatPart]).concat([{ fra: 'meg', tx, tid: '17:53' }]);
+    this.setState({ chatMeld: liste, chatInn: '' });
+    setTimeout(() => {
+      const svar = st.chatPart === 'admin' ? 'Vi ser på det nå og kommer tilbake til deg her.' : (st.chatPart === 'butikk' ? 'Skjønner — vi legger den i luken.' : 'Supert, jeg åpner.');
+      this.setState(s => ({ chatMeld: (s.chatMeld || []).concat([{ fra: 'dem', tx: svar, tid: '17:54' }]) }));
+    }, 1100);
+  }
+  BFUNK = [["B1.1","Tilbudskort · Polski"],["B1.2","Offer card · English"],["B1.3","Etappe · Polski, kundenotat oversatt"],["B1.4","Stage · English, Vis original på"],["B1.5","Fallback · oversettelse ikke klar"],["B1.6","Innstillinger · Språk"],["B1.7","ID-kort · Polski"],["B2.1","Hold for å snakke"],["B2.2","Transkript i stor skrift"],["B2.3","Høy sikkerhet · forhåndsfylt ark"],["B2.4","Lav sikkerhet · to typer"],["B2.5","Bilde · hint og miniatyr"],["B2.6","Sendt"],["B2.7","Uten nett · venter"],["B3.1","Raden på tur-oppsummeringen"],["B3.2","Hold og transkript"],["B3.3","Chips · redigerbare"],["B3.4","Kunden har samtykket"],["B3.5","Lagret"],["B3.6","Neste bud · etappen med notat"],["B4.1","Forklar på oppsummeringen og i Inntekt"],["B4.2","Arket · bokmål"],["B4.3","Arket · Polski"],["B4.4","Oppfølging · én besvart"],["B4.5","Fallback · uten setninger"],["B4.6","«Noe er feil» → problemflyt"],["E.1","Nattmodus · hold for å snakke"],["E.2","Storvær · 64 pt trykkflater"]];
+  BSEK = { B1: 'B1 · Flerspråklig live-modus', B2: 'B2 · Problem med stemme og bilde', B3: 'B3 · Dørnotat med stemme', B4: 'B4 · Forklar turen', E: 'Natt og storvær' };
+  bGruppeAv(id) { const g = id.split('.')[0]; return g === 'E' ? 'B2' : g; }
+  BPROP = {"B1":"B1 Flerspråklig live-modus","B2":"B2 Problem med stemme og bilde","B3":"B3 Dørnotat med stemme","B4":"B4 Forklar turen","sprak":"Språk i live-modus"};
+  bPaaFor(st, id) { const g = this.bGruppeAv(id); const ov = st.bAv || {}; if (ov[g] !== undefined) return !ov[g]; return this.props[this.BPROP[g]] !== false; }
+  spillB(id) { if (!this.bPaaFor(this.state, id)) { this.si('Slått av i Tweaks: ' + this.bGruppeAv(id)); } this.setState({ bSteg: id, bArk: false, problem: false }); }
+  bGaa(r) { const i = this.BFUNK.findIndex(t => t[0] === this.state.bSteg); const n = (i < 0 ? 0 : (i + r + this.BFUNK.length) % this.BFUNK.length); this.setState({ bSteg: this.BFUNK[n][0] }); }
+  budAgentVals(st) {
+    const steg = st.bSteg || null, rad = this.BFUNK.find(t => t[0] === steg);
+    let liste = [], sist = null;
+    this.BFUNK.forEach(([id, navn]) => {
+      const g = id.split('.')[0];
+      if (g !== sist) { const gg = this.bGruppeAv(id); const paa = this.bPaaFor(st, id); liste.push({ id: 'S' + g, erSeksjon: true, erRad: false, tekst: this.BSEK[g].toUpperCase(), brBg: paa ? '#1E4F5C' : 'rgba(35,32,29,.2)', knapp: paa ? 23 : 3, vend: () => this.setState(s2 => ({ bAv: Object.assign({}, s2.bAv, { [gg]: this.bPaaFor(s2, id) }) })) }); sist = g; }
+      const paa = this.bPaaFor(st, id), aktiv = id === steg;
+      liste.push({ id, navn, erSeksjon: false, erRad: true, bg: aktiv ? '#1E4F5C' : '#FFFFFF', fg: aktiv ? '#FFFFFF' : (paa ? '#23201D' : '#8C847C'), idBg: aktiv ? 'rgba(255,255,255,.2)' : (paa ? '#23201D' : 'rgba(35,32,29,.12)'), idFg: aktiv || paa ? '#FFFFFF' : '#57534B', spill: () => this.spillB(id) });
+    });
+    return {
+      bSpiller: !!rad, bSteg: steg || 'B2.1', bNavn: rad ? rad[1] : '', bPaa: !!rad && this.bPaaFor(st, rad[0]), bAvNaa: !!rad && !this.bPaaFor(st, rad[0]), bGruppe: rad ? this.bGruppeAv(rad[0]) : '',
+      bLukk: () => this.setState({ bSteg: null }), bNeste: () => this.bGaa(1), bForrige: () => this.bGaa(-1),
+      bArkAapent: !!st.bArk, bApneArk: () => this.setState({ bArk: true }), bLukkArk: () => this.setState({ bArk: false }),
+      bListe: liste, bPaaAntall: ['B1', 'B2', 'B3', 'B4'].filter(g => this.bPaaFor(st, g + '.1')).length,
+      visB2: this.bPaaFor(st, 'B2.1'), visB3: this.bPaaFor(st, 'B3.1'), visB4: this.bPaaFor(st, 'B4.1'),
+      spillB2: () => this.spillB('B2.1'), spillB3: () => this.spillB('B3.1'), spillB4: () => this.spillB('B4.2')
+    };
+  }
+  levertMoment(medTips) {
+    const kr = 98 + ((this.props.posenKlar || 'Klar') === 'Ventetillegg påløper' ? 12 : 0);
+    this.setState({ levertMoment: true, tipsPing: false });
+    const start = this.state.tjent === undefined ? 612 : this.state.tjent, slutt = start + kr, t0 = Date.now();
+    clearInterval(this._tell);
+    this._tell = setInterval(() => {
+      const p = Math.min(1, (Date.now() - t0) / 600);
+      this.setState({ tjent: Math.round(start + (slutt - start) * p) });
+      if (p >= 1) { clearInterval(this._tell); if (medTips) this.setState({ tipsPing: true, tips: (this.state.tips === undefined ? 70 : this.state.tips) + 30 }); }
+    }, 40);
+    setTimeout(() => this.setState({ levertMoment: false, tipsPing: false, turer: (this.state.turer === undefined ? 7 : this.state.turer) + 1 }), 2600);
+  }
+  gaa(m) { this.setState({ modus: m, problem: false, ko: false }); }
+  ETAPPER_NY = [
+    ['Hentested', 'Kjør til henting', 'Forstandsby Store', 'Dag Hammarskjolds v. 7, 5144 Fyllingsdalen', 'Jeg er framme'],
+    ['Bekreft henting', 'Sjekk ordreinnholdet', 'Ordre #AE-2210', '5 kolli · 4 varelinjer · to leveringer', 'Alt hentet — start levering'],
+    ['Skann', 'Skann QR på Henting-skjermen', 'Æ-10K · Hylle C', 'Forstandsby Store · posen leveres når du skanner', 'Hentet'],
+    ['Levering 1', 'Kjør til Didrik H.', 'Vestre Strømkaien 7', '5012 Bergen · 3. etasje', 'Jeg er framme'],
+    ['Framme hos Didrik', 'Lever til kunden', 'Vestre Strømkaien 7', 'Didrik H. · kontaktløs levering', 'Ta bevis'],
+    ['Bekreft levering', 'Bevis for levering 1', 'Vestre Strømkaien 7', 'Foto ved døren eller signatur', 'Levert — neste stopp'],
+    ['Levering 2', 'Kjør til Ingrid S.', 'Konsul Børs gate 4', '5006 Bergen · 2. etasje', 'Jeg er framme'],
+    ['Bekreft levering', 'Bevis for levering 2', 'Konsul Børs gate 4', 'Ingrid S. · siste stopp', 'Fullfør oppdraget']
+  ];
+  renderVals() {
+    const st = this.state, natt = this.props.nattmodus ?? false, uvaer = this.props.uvaersmodus ?? false;
+    const off = this.props.offline ?? false, stablet = this.props.stabletTur ?? false;
+    const e = Math.min(st.etappe, 7), E = this.ETAPPER_NY[e];
+    const stoppNr = e >= 6 ? 2 : (e >= 3 ? 1 : 0);
+    const T = natt
+      ? { bg: '#0F1418', topp: '#151B21', kort: '#1A2228', flate: '#212B32', kant: '#2E3A42', tekst: '#F2F5F6', tekst2: '#9BA8B0' }
+      : { bg: '#F1EFEA', topp: '#FFFFFF', kort: '#FFFFFF', flate: '#F4F2EC', kant: 'rgba(35,32,29,.14)', tekst: '#23201D', tekst2: '#6E6862' };
+    const m = st.modus;
+    const pill = (on) => ({ bg: on ? '#23201D' : '#FFFFFF', c: on ? '#F5F3EF' : '#57534B' });
+    const p1 = pill(m === 'av'), p2 = pill(m === 'paa'), p3 = pill(m === 'tilbud'), p4 = pill(m === 'oppdrag'), p5 = pill(m === 'inntjening'), p6 = pill(m === 'onboarding');
+    const modus = st.vakt === 'oppdrag' ? ['På oppdrag', '#1E4F5C', 'rgba(30,79,92,.14)', '#1E4F5C']
+      : (st.vakt === 'paa' ? ['På vakt', '#2E7E4F', 'rgba(46,126,79,.16)', '#2E7E4F'] : ['Av vakt', T.tekst2, T.flate, '#9BA8B0']);
+    const mnu = (navn, fn, merke, merkeC) => ({ navn, fn, merke: merke || '', merkeC: merkeC || T.tekst2 });
+    const onbData = [
+      ['Velkommen', 'Kort om hva jobben er: du henter og leverer, vi tar resten.'],
+      ['Konto', 'Navn, telefon og e-post.'],
+      ['BankID', 'Personnummer og BankID-verifisering. Vi må vite at du er deg — krav for å kjøre for oss.'],
+      ['Kjøretøy', 'Sykkel, el-sykkel, bil eller til fots — så turene passer.'],
+      ['Første oppdrag', 'Gjennomgang av de åtte etappene før du kjører den første.'],
+      ['Trygg mathåndtering', 'Kunden skal få maten slik den forlot butikken: kjølekjede, hygiene og forsegling.'],
+      ['Dokumenter', 'Førerkort eller ID, og forsikring hvis du kjører bil.'],
+      ['Bankkonto', 'Dit oppgjøret går hver fredag.']
+    ];
+    return {
+      bg: T.bg, topp: T.topp, kort: T.kort, flate: T.flate, kant: T.kant, tekst: T.tekst, tekst2: T.tekst2,
+      visNavbar: ['oppdrag', 'nav', 'tilbud', 'chat'].indexOf(m) < 0,
+      navbar: [
+        ['Vakt', 'av', 'M4 10.5L12 4l8 6.5M6 9.5V20h12V9.5'],
+        ['Kjør', st.vakt === 'oppdrag' ? 'oppdrag' : 'paa', 'M12 3l8 18-8-5-8 5z'],
+        ['Inntjening', 'inntjening', 'M4 18V9M10 18V5M16 18v-6M22 18H2'],
+        ['Historikk', 'sub:historikk', 'M12 7.5V12l3.5 2M12 3a9 9 0 1 0 9 9'],
+        ['Hjelp', 'sub:hjelp', 'M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-4.2A8 8 0 1 1 21 12z']
+      ].map(item => {
+        const mål = item[1], erSub = mål.indexOf('sub:') === 0, id = erSub ? mål.slice(4) : mål;
+        const aktiv = erSub ? (m === 'sub' && st.sub === id) : (m === id || (id === 'paa' && m === 'oppdrag'));
+        return {
+          navn: item[0],
+          bg: aktiv ? 'linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%)' : 'transparent',
+          sh: aktiv ? 'inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -7px 12px rgba(0,20,26,.3),0 2px 3px -1px rgba(8,24,32,.28),0 12px 20px -10px rgba(23,62,72,.75)' : 'none',
+          glow: aktiv ? 'drop-shadow(0 2px 3px rgba(0,20,26,.45))' : 'none',
+          c: aktiv ? '#FFFFFF' : T.tekst2,
+          ikon: React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('path', { d: item[2] })),
+          fn: () => {
+            if (erSub) { this.aapneSub(id); return; }
+            if (id === 'oppdrag') { this.setState({ modus: 'oppdrag' }); return; }
+            if (id === 'paa') { this.setState({ vakt: this.state.vakt === 'av' ? 'paa' : this.state.vakt }); this.gaa('paa'); return; }
+            this.gaa(id);
+          }
+        };
+      }),
+      klokke: '17:52', offline: off, koAntall: 2, innTop: off ? 154 : 112,
+      regn: this.props.regn ?? true, sceneOp: natt ? .8 : 1,
+      himmel: natt ? 'linear-gradient(180deg,#0F1F2B,#1A3345)' : 'linear-gradient(180deg,#7E93A3,#98AAB4)',
+      vannGrad: natt ? 'linear-gradient(180deg,#23405C,#0F2630)' : 'linear-gradient(180deg,#5F97A3,#2B5F6D)',
+      sceneFade: natt ? 'rgba(15,20,24,.75)' : 'rgba(241,239,234,.6)',
+      glassBg: natt ? 'rgba(21,27,33,.62)' : 'rgba(255,255,255,.62)',
+      glassKant: natt ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.9)',
+      glassLys: natt ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.95)',
+      kjoretoy: st.kjoretoy,
+      sveipX: 4 + st.sveip, sveipW: Math.round(4 + (st.sveip / 262) * 96), sveipTx: st.sveip > 250 ? 'På nett' : 'Sveip for å gå på nett', sveipTxC: st.sveip > 130 ? '#FFFFFF' : T.tekst,
+      sveipNed: (ev) => { this._dsveip = ev.clientX - st.sveip; try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (x) {} },
+      sveipFlytt: (ev) => this.dra('sveip', ev, 262),
+      sveipOpp: () => { this._dsveip = null; if (this.state.sveip > 238) { this.setState({ sveip: 0, modus: 'paa', vakt: 'paa' }); this.si('Du er på vakt i Bergenhus og Nordnes'); } else this.setState({ sveip: 0 }); },
+      settPst: st.settTilbud ? 100 : Math.round((st.ned / 42) * 100),
+      settFarge: st.settTilbud ? '#2E7E4F' : (st.ned < 15 ? '#B9441A' : '#1E4F5C'),
+      settTx: st.settTilbud ? 'Kvittert — du har sett oppdraget' : 'Trykk hvor som helst for å bekrefte at du har sett oppdraget',
+      settTilbud: () => { this.setState({ settTilbud: true }); this.si('Kvittert — oppdraget er sett'); },
+      stoppListe: [
+        ['0', 'Hent hos · Forstandsby Store', 'Dag Hammarskjolds v. 7, 5144 Fyllingsdalen', true],
+        ['1', 'Levering 1 · Didrik H.' + ((this.props.bevistype || 'Ved døren') === 'Med kode' ? ' · kode kreves' : ''), 'Vestre Strømkaien 7, 5012 Bergen', true],
+        ['2', 'Levering 2 · Ingrid S.' + ((this.props.bevistype || 'Ved døren') === 'Med kode' ? ' · kode kreves' : ''), 'Konsul Børs gate 4, 5006 Bergen', false]
+      ].map(p => ({ pin: p[0] === '0' ? '' : p[0], pinBg: p[0] === '0' ? 'transparent' : '#1E4F5C', pinC: '#FFFFFF', rolle: p[1], adr: p[2], harLinje: p[3] })),
+      osveipX: 4 + st.osveip, osveipW: Math.round(4 + (st.osveip / 252) * 96), osveipTxC: st.osveip > 130 ? '#FFFFFF' : T.tekst,
+      osveipNed: (ev) => { this._dosveip = ev.clientX - st.osveip; try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (x) {} },
+      osveipFlytt: (ev) => this.dra('osveip', ev, 252),
+      osveipOpp: () => { this._dosveip = null; if (this.state.osveip > 230) { this.setState({ osveip: 0, modus: 'oppdrag', vakt: 'oppdrag', etappe: 0 }); this.si('Tur tatt — kjør til Bryggen 11'); } else this.setState({ osveip: 0 }); },
+      dempet: st.dempet, dempTx: st.dempet ? 'Varsel dempet' : 'Nytt oppdrag · lyd og vibrasjon på',
+      dempC: st.dempet ? T.tekst2 : '#1E4F5C', dempBg: st.dempet ? T.flate : 'rgba(30,79,92,.1)', dempCta: st.dempet ? 'Slå på' : 'Demp',
+      demp: () => this.setState(s => ({ dempet: !s.dempet })),
+      demand: [['09', 30, 'lo'], ['10', 42, 'md'], ['11', 58, 'md'], ['12', 88, 'hi'], ['13', 72, 'hi'], ['14', 46, 'md'], ['15', 62, 'md'], ['16', 84, 'hi'], ['17', 96, 'hi'], ['18', 78, 'hi'], ['19', 52, 'md'], ['20', 34, 'lo']].map((d, i) => ({
+        t: d[0], h: Math.round(d[1] * 0.62), c: d[2] === 'hi' ? '#1E4F5C' : (d[2] === 'md' ? '#3A7D8C' : '#B9CBD5'), tc: i === 6 ? T.tekst : T.tekst2
+      })),
+      apneKjoretoy: () => this.setState({ kjSheet: true }), lukkKjoretoy: () => this.setState({ kjSheet: false }), visKjoretoy: st.kjSheet,
+      kjoretoyValg: [['Sykkel', 'Miljøvennlig · kortere ruter', 'SY'], ['El-sykkel', 'Raskere · mindre slit', 'EL'], ['Bil', 'Større ordrer · lengre ruter', 'BIL'], ['Til fots', 'Sentrum · korte avstander', 'GÅ']].map(k => ({
+        navn: k[0], under: k[1], kort: k[2], valgt: st.kjoretoy === k[0],
+        bg: st.kjoretoy === k[0] ? 'rgba(30,79,92,.1)' : T.flate, bd: st.kjoretoy === k[0] ? '#1E4F5C' : T.kant,
+        ikonBg: st.kjoretoy === k[0] ? '#1E4F5C' : T.kort, ikonC: st.kjoretoy === k[0] ? '#FFFFFF' : T.tekst2,
+        fn: () => { this.setState({ kjoretoy: k[0], kjSheet: false }); this.si(k[0] + ' er nå aktivt kjøretøy'); }
+      })),
+      modusTx: modus[0], modusC: modus[1], modusBg: modus[2], modusDot: modus[3],
+      nAvBg: p1.bg, nAvC: p1.c, nPaaBg: p2.bg, nPaaC: p2.c, nTilBg: p3.bg, nTilC: p3.c, nOppBg: p4.bg, nOppC: p4.c, nInnBg: p5.bg, nInnC: p5.c, nOnbBg: p6.bg, nOnbC: p6.c,
+      mAv: () => this.gaa('av'), mPaa: () => { this.setState({ vakt: 'paa' }); this.gaa('paa'); }, mTilbud: () => this.setState({ modus: 'tilbud', vakt: 'paa', ned: 42 }), mOppdrag: () => this.setState({ modus: 'oppdrag', vakt: 'oppdrag', etappe: 0 }), mInntjening: () => this.gaa('inntjening'), mOnboarding: () => this.gaa('onboarding'),
+      erAv: m === 'av', erPaa: m === 'paa', erTilbud: m === 'tilbud', erOppdrag: m === 'oppdrag', erInntjening: m === 'inntjening', erOnboarding: m === 'onboarding',
+      idag: '1 284', turer: 7, timer: '5,5',
+      paaVakt: () => { this.setState({ vakt: 'paa' }); this.gaa('paa'); this.si('Du er på vakt i Bergenhus og Nordnes'); },
+      avVakt: () => { this.setState({ modus: 'av', vakt: 'av', vaktslutt: true }); this.si('Vakten er avsluttet'); },
+      visVaktslutt: st.vaktslutt, lukkVaktslutt: () => this.setState({ vaktslutt: false }),
+      avMeny: [
+        mnu('Inntjening og utbetaling', () => this.gaa('inntjening'), '3 940 kr', T.tekst),
+        mnu('Profil', () => this.aapneSub('profil')),
+        mnu('Historikk', () => this.aapneSub('historikk'), '148 turer', T.tekst2),
+        mnu('Lommebok', () => this.aapneSub('lommebok'), '188 kr', T.tekst),
+        mnu('Bankkonto', () => this.aapneSub('bank'), '•• 4471', T.tekst2),
+        mnu('Dokumenter', () => this.aapneSub('dokumenter'), 'Gyldige', '#2E7E4F'),
+        mnu('Kjøretøy', () => this.aapneSub('kjoretoy'), st.kjoretoy, T.tekst),
+        mnu('Tilbakemeldinger', () => this.aapneSub('tilbakemelding'), '4,9', T.tekst),
+        mnu('Varsler', () => this.aapneSub('varsler')),
+        mnu('Preferanser', () => this.aapneSub('preferanser')),
+        mnu('Språk', () => this.spillB('B1.6'), this.props['Språk i live-modus'] || 'Bokmål', T.tekst),
+        mnu('Chat med support', () => this.setState({ modus: 'chat', chatPart: 'admin', chatMeld: null, forrigeModus: 'av' })),
+        mnu('Brukerstøtte', () => this.aapneSub('hjelp')),
+        mnu('Onboarding-status', () => this.gaa('onboarding'), 'Fullført', '#2E7E4F')
+      ],
+      tilInnstillinger: () => this.aapneSub('preferanser'),
+      ...this.budAgentVals(st),
+      nedtelling: st.ned, ringOff: 94 - Math.round(94 * (st.ned / 42)),
+      taImot: () => { this.setState({ modus: 'oppdrag', vakt: 'oppdrag', etappe: 0 }); this.si('Tur tatt — kjør til Bryggen 11'); },
+      avslaa: () => { this.setState({ vakt: 'paa' }); this.gaa('paa'); this.si('Avslått. Det påvirker ikke tilbudene dine.'); },
+      stablet: stablet,
+      ruteStopp: stablet ? ['Forstandsby Store', 'Vestre Strømkaien 7', 'Konsul Børs gate 4'].map((n, i) => {
+        const aktiv = e < 3 ? 0 : (e >= 6 ? 2 : 1), paa = i === aktiv;
+        return { nr: (i + 1) + '', navn: n, bg: paa ? 'rgba(30,79,92,.14)' : T.flate, bd: paa ? '#1E4F5C' : T.kant, c: paa ? '#1E4F5C' : T.tekst2 };
+      }) : [],
+      etappeTx: E[0], etappeNr: e + 1, maalTx: E[1], adresse: E[2],
+      underlinje: E[3] + (((this.props.bevistype || 'Ved døren') === 'Med kode' && e >= 3) ? ' · kode kreves' : ''),
+      adrStr: uvaer ? 34 : 28, subStr: uvaer ? 15 : 13.5,
+      kortGlass: natt ? 'rgba(26,34,40,.72)' : 'rgba(255,255,255,.72)',
+      knappBg: natt ? 'linear-gradient(180deg,rgba(46,58,66,.9),rgba(30,40,47,.9))' : 'linear-gradient(180deg,#FFFFFF,#F1EEE7)',
+      dybdeBg: natt ? 'linear-gradient(180deg,#12181D 0%,#0F1418 40%,#0C1115 100%)' : 'linear-gradient(180deg,#DCE4E6 0%,#EAE7E0 34%,#F1EFEA 100%)',
+      navGlass: natt ? 'rgba(21,27,33,.6)' : 'rgba(255,255,255,.58)',
+      navInner: natt ? 'rgba(0,0,0,.35)' : 'rgba(150,180,195,.25)',
+      dybdeTopp: natt ? 'rgba(18,24,29,.55)' : 'rgba(220,228,230,.45)',
+      dybdeBunn: natt ? '#0F1418' : '#F1EFEA',
+      ukeSh: (st.omfang || 'uke') === 'uke' ? 'inset 0 1.5px 0 rgba(255,255,255,.3),0 2px 3px -1px rgba(8,24,32,.25),0 12px 20px -10px rgba(23,62,72,.7)' : 'none',
+      totSh: st.omfang === 'totalt' ? 'inset 0 1.5px 0 rgba(255,255,255,.3),0 2px 3px -1px rgba(8,24,32,.25),0 12px 20px -10px rgba(23,62,72,.7)' : 'none',
+      railBg: natt ? 'rgba(12,17,21,.85)' : 'rgba(226,222,213,.9)',
+      railKant: natt ? 'rgba(255,255,255,.1)' : 'rgba(35,32,29,.12)',
+      glassArk: natt ? 'rgba(21,27,33,.9)' : 'rgba(255,255,255,.88)',
+      chipBg: natt ? 'rgba(255,255,255,.09)' : 'rgba(30,79,92,.09)',
+      kartBg: natt ? '#0B1014' : '#E4E1D9', kartVei: natt ? '#22303A' : '#D3D0C8', kartVei2: natt ? '#1A242C' : '#DEDBD3',
+      ordreIkonBg: 'linear-gradient(165deg,#F6D9B4,#D2854A)',
+      budX: 30 + Math.round(st.navT * 220), budY: 132 - Math.round(st.navT * 120),
+      stepper: this.ETAPPER_NY.map((_, n) => ({
+        flex: n === e ? 2.4 : 1,
+        bg: n < e ? '#2E7E4F' : (n === e ? '#1E4F5C' : (natt ? '#2E3A42' : 'rgba(35,32,29,.16)')),
+        fn: () => this.setState({ etappe: n })
+      })),
+      etaTx: ['22:51', '22:51', '22:52', '22:54', '22:54', '22:55', '22:52', '22:53'][e],
+      kmTx: ['1,8 km', 'Framme', 'Framme', '2,8 km', 'Framme', 'Framme', '1,2 km', 'Framme'][e],
+      beviTx: 'Æ-10K',
+      visAutoKvitt: (this.props.autopilot ?? false) && e === 0 && (st.slippSek === undefined || st.slippSek > 0),
+      slippSek: st.slippSek === undefined ? 20 : st.slippSek,
+      slipp: () => { this.setState({ vakt: 'paa', slippSek: 0 }); this.gaa('paa'); this.si('Turen er sluppet — ingen konsekvens for deg'); },
+      butikkSer: e <= 0 ? 'Bud kommer 22:51' : (e === 1 ? 'Bud er her' : (e === 2 ? (this.props.posenKlar === 'Ventetillegg påløper' ? 'Bud venter · 3 min' : 'Bud er her') : 'Hentet · av Didrik 22:52')),
+      kundenSer: e <= 2 ? 'Tilberedes · 22:55–23:05' : (e === 3 || e === 6 ? 'På vei · kommer 22:55–23:05' : (e === 4 || e === 5 ? 'Budet er ved døren' : (e === 7 ? 'Budet er ved døren' : 'Levert'))),
+      posenErKlar: (this.props.posenKlar || 'Klar') === 'Klar' && !st.skannet, posenVenter: (this.props.posenKlar || 'Klar') !== 'Klar' && !st.skannet,
+      visGronn: !!st.skannet,
+      skann: () => { this.setState({ skannet: true }); this.si('Skann godkjent — server bekreftet innen 150 m'); setTimeout(() => this.setState({ etappe: 3, skannet: false, kjol: false }), 1400); },
+      venteMin: this.props.posenKlar === 'Ventetillegg påløper' ? '3' : '4',
+      venteTittel: this.props.posenKlar === 'Ventetillegg påløper' ? 'Ventetillegg påløper · 3 min' : 'Klar om 4 min',
+      venteUnder: this.props.posenKlar === 'Ventetillegg påløper' ? 'Betales automatisk fra ankomst-tidsstempelet. Butikken ser «Bud venter».' : 'Butikkens forutsagte tid. Du trenger ikke gjøre noe — ventetid fanges av ankomsten.',
+      venteBg: this.props.posenKlar === 'Ventetillegg påløper' ? 'rgba(185,68,26,.12)' : T.flate, venteKant: this.props.posenKlar === 'Ventetillegg påløper' ? 'rgba(185,68,26,.3)' : T.kant, venteC: this.props.posenKlar === 'Ventetillegg påløper' ? '#B9441A' : T.tekst,
+      bevisKrav: this.props.bevistype || 'Ved døren',
+      bevisForklar: (this.props.bevistype || 'Ved døren') === 'Med kode' ? 'kundens kode · høy verdi' : ((this.props.bevistype || 'Ved døren') === 'Til person' ? 'fornavn bekreftes' : 'foto ved døren'),
+      dorLinje: e >= 6 ? '2. etasje · portkode 4411 · heis til høyre' : '3. etasje · ring på hos Hansen · dørklokke virker ikke',
+      dorNotat: e >= 6 ? 'Inngang på baksiden — gå gjennom porten' : 'Bruk trappa til venstre, heisen er treg',
+      dorNotatFn: () => this.si('Dørnotat lagret for neste bud — takk'),
+      erKodeOrdre: (this.props.bevistype || 'Ved døren') === 'Med kode', erKodeOrdreIkke: (this.props.bevistype || 'Ved døren') !== 'Med kode',
+      kodeIkkeLaast: (st.pinFeil || 0) < 3 && !st.kodeOk, kodeLaast: (st.pinFeil || 0) >= 3 && !st.kodeOk,
+      visKodeGronn: !!st.kodeOk,
+      pinForsokTx: (st.pinFeilTx || '') + (3 - (st.pinFeil || 0)) + (3 - (st.pinFeil || 0) === 1 ? ' forsøk igjen' : ' forsøk igjen'),
+      pinForsokC: (st.pinFeil || 0) > 0 ? '#B9441A' : T.tekst2,
+      skannKode: () => { this.setState({ kodeOk: true }); this.si('Levert · kode bekreftet — kunden ser «Levert til deg»'); setTimeout(() => { this.setState({ kodeOk: false, pinFeil: 0, pin: ['', '', '', ''] }); if (e === 5) this.setState({ etappe: 6, stopp: 1 }); else this.setState({ modus: 'fullfort' }); }, 1500); },
+      pinFelt: [0, 1, 2, 3].map(n => ({ v: (st.pin || ['', '', '', ''])[n] || '', bd: (st.pin || ['', '', '', '']).findIndex(c => !c) === n ? '#1E4F5C' : T.kant })),
+      pinTastatur: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(t => ({
+        tx: t, bg: t === '' ? 'transparent' : (natt ? 'linear-gradient(180deg,rgba(46,58,66,.9),rgba(30,40,47,.9))' : 'linear-gradient(180deg,#FFFFFF,#F1EEE7)'), bd: t === '' ? 'transparent' : (natt ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.9)'),
+        sh: t === '' ? 'none' : 'inset 0 1.5px 0 ' + (natt ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.95)') + ',0 8px 14px -10px rgba(8,24,32,.45)',
+        fn: () => {
+          if (t === '') return;
+          const k = (this.state.pin || ['', '', '', '']).slice();
+          if (t === '⌫') { const i = k.filter(Boolean).length - 1; if (i >= 0) k[i] = ''; }
+          else { const i = k.findIndex(c => !c); if (i >= 0) k[i] = t; }
+          this.setState({ pin: k, pinFeilTx: '' });
+          if (k.every(Boolean)) {
+            if (k.join('') === '4729') { this.setState({ kodeOk: true }); this.si('Levert · kode bekreftet'); setTimeout(() => { this.setState({ kodeOk: false, pinFeil: 0, pin: ['', '', '', ''] }); if (e === 5) this.setState({ etappe: 6, stopp: 1 }); else this.setState({ modus: 'fullfort' }); }, 1500); }
+            else { const f = (this.state.pinFeil || 0) + 1; setTimeout(() => this.setState({ pin: ['', '', '', ''], pinFeil: f, pinFeilTx: 'Feil kode · ' }), 350); }
+          }
+        }
+      })),
+      visId: !!st.visId, apneId: () => this.setState({ visId: true }), lukkId: () => this.setState({ visId: false }),
+      tjentNaa: st.tjent === undefined ? 612 : st.tjent, tipsNaa: st.tips === undefined ? 70 : st.tips, vaktTimer: '4,2 t', vaktTurer: st.turer === undefined ? 7 : st.turer,
+      harMaal: st.maal !== null && st.maal !== undefined ? true : (st.maal === null ? false : true), ingenMaal: st.maal === null,
+      maalKr: st.maal || 900,
+      maalPst: Math.min(100, Math.round(((st.tjent === undefined ? 612 : st.tjent) + (st.tips === undefined ? 70 : st.tips)) / (st.maal || 900) * 100)),
+      maalTx: ((st.tjent === undefined ? 612 : st.tjent) + (st.tips === undefined ? 70 : st.tips)) >= (st.maal || 900) ? 'Målet ditt for i dag er nådd.' : ((st.maal || 900) - (st.tjent === undefined ? 612 : st.tjent) - (st.tips === undefined ? 70 : st.tips)) + ' kr igjen',
+      maalC: ((st.tjent === undefined ? 612 : st.tjent) + (st.tips === undefined ? 70 : st.tips)) >= (st.maal || 900) ? '#2E7E4F' : T.tekst2,
+      maalNaadd: ((st.tjent === undefined ? 612 : st.tjent) + (st.tips === undefined ? 70 : st.tips)) >= (st.maal || 900) && st.maal !== null,
+      maalIgjenVis: ((st.tjent === undefined ? 612 : st.tjent) + (st.tips === undefined ? 70 : st.tips)) < (st.maal || 900) && st.maal !== null,
+      endreMaal: () => { const v = [700, 900, 1200, null]; const i = v.indexOf(st.maal === undefined ? 900 : st.maal); this.setState({ maal: v[(i + 1) % 4] }); },
+      settMaal: () => this.setState({ maal: 900 }),
+      visNesteTime: !(this.props.lavTillit ?? false), visKart: () => this.si('Varmekart for Bergenhus 17–19 — kun historiske tall'),
+      visVaer: this.props.regn ?? true,
+      venterNaa: (this.props.posenKlar || 'Klar') === 'Ventetillegg påløper' && e <= 2, venteKr: 12,
+      visLevertMoment: !!st.levertMoment, turKr: 98 + ((this.props.posenKlar || 'Klar') === 'Ventetillegg påløper' ? 12 : 0),
+      turDeler: 'grunn 62 · avstand 24 · 2 stopp 12' + ((this.props.posenKlar || 'Klar') === 'Ventetillegg påløper' ? ' · venting 12' : ''),
+      visTipsPing: !!st.tipsPing,
+      ordreTittel: ['5 kolli · Forstandsby Store', '5 kolli · sjekk mot listen', 'Skann ved henting', '5 kolli i sekken', 'Lever til Didrik H.', 'Bevis for levering 1', 'Lever til Ingrid S.', 'Bevis for levering 2'][e],
+      ordreUnder: ['Ordre #AE-2210 · Vipps betalt', 'Ordre #AE-2210 · 4 varelinjer', 'Ordre #AE-2210', 'Didrik H. · Vestre Strømkaien 7', 'Didrik H. · 3. etasje', 'Kontaktløs · foto eller signatur', 'Ingrid S. · Konsul Børs gate 4', 'Ingrid S. · siste stopp'][e],
+      apneOrdre: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.si('Ordre #AE-2210 · 5 kolli · 2 leveringer · Vipps betalt'); },
+      visSjekk: e === 1, visKode: e === 1 || e === 2, visBevis: e === 5 || e === 7, visLevert: false,
+      erFullfort: st.modus === 'fullfort',
+      harLegPill: stoppNr > 0, legPill: 'Levering ' + stoppNr + ' av 2',
+      kolliTx: '5 kolli · 4 varelinjer',
+      levGrupper: [
+        { pin: '1', kunde: 'Til Didrik H.', v: [['1×', 'Margherita pizza', false], ['1×', 'Brus 0,5 l', true]] },
+        { pin: '2', kunde: 'Til Ingrid S.', v: [['2×', 'Sushi 12 stk', true], ['1×', 'Edamame', true]] }
+      ].map(g => ({ pin: g.pin, kunde: g.kunde, l1a: g.v[0][0], l1n: g.v[0][1], l1k: g.v[0][2], l2a: g.v[1][0], l2n: g.v[1][1], l2k: g.v[1][2] })),
+      levKunde: e >= 6 ? 'Ingrid S.' : 'Didrik H.',
+      levAdr: e >= 6 ? 'Konsul Børs gate 4, 5006 Bergen' : 'Vestre Strømkaien 7, 5012 Bergen',
+      levMelding: e >= 6 ? '«Ring på — jeg er hjemme.»' : '«Sett posen på matten hvis jeg ikke åpner.»',
+      levKontaktlos: e < 6,
+      taBilde: () => this.si('Bilde tatt ved døren — lagt ved leveringen'),
+      signatur: () => this.si('Signatur registrert ved overlevering'),
+      bekode: () => { this.setState({ etappe: 2 }); this.si('Ber om kode i stedet — kunden får den i appen'); },
+      fullfortRader: [['Levering 1 · Didrik H.', '50 kr', false], ['Levering 2 · Ingrid S.', '48 kr', false], ['Herav tips (100 % til deg)', '26 kr', true]].map(r => ({ navn: r[0], sum: r[1], c: r[2] ? '#2E7E4F' : T.tekst })),
+      fullfortStopp: [['Hentet', 'Forstandsby Store, Fyllingsdalen', true], ['Levert til Didrik H.', 'Vestre Strømkaien 7, 5012 Bergen', true], ['Levert til Ingrid S.', 'Konsul Børs gate 4, 5006 Bergen', false]].map(s2 => ({ rolle: s2[0], adr: s2[1], harLinje: s2[2] })),
+      tilbakeTilOppdrag: () => { this.setState({ etappe: 0, stopp: 0, kjol: false, vakt: 'paa' }); this.gaa('paa'); this.si('Klar for neste oppdrag'); },
+      varer: [['Dobbel cheeseburger', 2, false], ['Pommes frites, stor', 1, false], ['Milkshake vanilje', 1, true]].map((v, n) => ({
+        navn: v[0], q: v[1], kjol: v[2], op: st.varer[n] ? 1 : 0,
+        bg: st.varer[n] ? '#1E4F5C' : T.flate, bd: st.varer[n] ? '#1E4F5C' : T.kant,
+        fn: () => { const a = st.varer.slice(); a[n] = !a[n]; this.setState({ varer: a }); }
+      })),
+      kjol: st.kjol, kjolOp: st.kjol ? 1 : 0, kjolBg: st.kjol ? 'rgba(30,79,92,.1)' : T.kort,
+      kjolBd: st.kjol ? '#1E4F5C' : T.kant, kjolBoks: st.kjol ? '#1E4F5C' : T.flate,
+      kjolBytt: () => this.setState(s => ({ kjol: !s.kjol })),
+      kodeFelt: [0, 1, 2, 3].map(n => ({ v: st.kode[n] || '', bd: st.kode.findIndex(c => !c) === n ? '#1E4F5C' : T.kant })),
+      tastatur: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(t => ({
+        tx: t, bg: t === '' ? 'transparent' : T.flate,
+        fn: () => {
+          if (t === '') return;
+          const k = this.state.kode.slice();
+          if (t === '⌫') { const i = k.filter(Boolean).length - 1; if (i >= 0) k[i] = ''; }
+          else { const i = k.findIndex(c => !c); if (i >= 0) k[i] = t; }
+          this.setState({ kode: k });
+          if (k.every(Boolean)) { this.setState({ kodeFull: true }); this.si('Kode godkjent — samme hendelse som en skann'); setTimeout(() => this.setState({ etappe: 3, kode: ['', '', '', ''], kodeFull: false }), 900); }
+        }
+      })),
+      stoppNr: st.stopp + 1,
+      erNav: m === 'nav', navBg: natt ? '#0B1014' : '#E6E3DC', navKort: natt ? '#151B21' : '#FFFFFF',
+      navKant: natt ? '#2E3A42' : 'rgba(35,32,29,.14)', navTekst: natt ? '#F2F5F6' : '#23201D',
+      navTekst2: natt ? '#9BA8B0' : '#6E6862', navFlate: natt ? '#212B32' : '#F4F2EC',
+      navVei: natt ? '#22303A' : '#D3D0C8', navVei2: natt ? '#1A242C' : '#DEDBD3',
+      navY: 470 - Math.round(st.navT * 350),
+      tilSving: (e >= 6 ? ['310 m', '620 m', '900 m', 'Framme', 'Framme'] : (e >= 3 ? ['710 m', '1,4 km', '2,0 km', '2,6 km', 'Framme'] : ['540 m', '1,1 km', '1,9 km', '2,6 km', 'Framme']))[Math.min(4, Math.floor(st.navT * 5))],
+      manoverTx: (e >= 6 ? this.NAVSTEG_LEV2 : (e >= 3 ? this.NAVSTEG_LEV1 : this.NAVSTEG))[Math.min(4, Math.floor(st.navT * 5))][0],
+      manoverIkon: React.createElement('svg', { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' },
+        React.createElement('path', { d: ['M12 21V6', 'M8 21v-9a3 3 0 0 1 3-3h6', 'M12 21V9a4 4 0 0 1 8 0v3', 'M16 21v-9a3 3 0 0 0-3-3H7', 'M12 3v14'][Math.min(4, Math.floor(st.navT * 5))] }),
+        React.createElement('path', { d: ['M8 10l4-5 4 5', 'M14 6l4 3-4 3', 'M17 9l3 3-3 3', 'M10 6l-4 3 4 3', 'M7 13l5 5 5-5'][Math.min(4, Math.floor(st.navT * 5))] })),
+      deretter: (e >= 6 ? this.NAVSTEG_LEV2 : (e >= 3 ? this.NAVSTEG_LEV1 : this.NAVSTEG))[Math.min(4, Math.floor(st.navT * 5) + 1)][0],
+      igjenKm: ((1 - st.navT) * (e <= 2 ? 1.8 : (e >= 6 ? 1.2 : 2.8))).toFixed(1).replace('.', ',') + ' km',
+      igjenMin: Math.max(1, Math.round((1 - st.navT) * (e <= 2 ? 7 : (e >= 6 ? 7 : 10)))) + ' min',
+      stemme: () => { this.setState(s => ({ stemme: !s.stemme })); this.si(this.state.stemme ? 'Taleveiledning av' : 'Taleveiledning på — «Om 120 meter, følg Bryggen»'); },
+      stemmeBg: st.stemme ? '#1E4F5C' : (natt ? '#151B21' : '#FFFFFF'), stemmeC: st.stemme ? '#FFFFFF' : (natt ? '#9BA8B0' : '#6E6862'),
+      folg: () => { this.setState(s => ({ folg: !s.folg })); this.si('Kartet følger deg'); },
+      folgBg: st.folg ? '#1E4F5C' : (natt ? '#151B21' : '#FFFFFF'), folgC: st.folg ? '#FFFFFF' : (natt ? '#9BA8B0' : '#6E6862'),
+      navMaal: e <= 2 ? 'Hent hos Forstandsby' : (e >= 6 ? 'Lever til Ingrid S.' : 'Lever til Didrik H.'),
+      navAdr: e <= 2 ? 'Dag Hammarskjolds v. 7' : (e >= 6 ? 'Konsul Børs gate 4' : 'Vestre Strømkaien 7'),
+      navAnkomst: e <= 2 ? '22:51' : (e >= 6 ? '22:52' : '22:54'),
+      notatTx: e <= 2 ? 'Butikknotat: «spør etter pass i luken — kjølevarer i egen bag»' : (e >= 6 ? 'Kundenotat: «Ring på — jeg er hjemme.»' : 'Kundenotat: «Sett posen på matten hvis jeg ikke åpner.»'),
+      ring: () => this.si(e <= 2 ? 'Ringer Forstandsby Store …' : 'Ringer kunden — nummeret er skjult'),
+      googleKart: () => this.si('Åpner Google Kart med samme rute'),
+      framme: () => { this.setState({ modus: 'oppdrag', etappe: e <= 2 ? 1 : 4 }); this.si('Registrert framme — bekreft neste steg'); },
+      visSteg: () => this.setState(s => ({ steg: !s.steg })), stegListe: st.steg, stegCta: st.steg ? 'Skjul rutebeskrivelsen' : 'Vis hele rutebeskrivelsen',
+      navSteg: (e >= 6 ? this.NAVSTEG_LEV2 : (e >= 3 ? this.NAVSTEG_LEV1 : this.NAVSTEG)).map((s, n) => {
+        const na = Math.min(4, Math.floor(st.navT * 5));
+        return { n: n + 1, tx: s[0], d: s[1], bg: n === na ? '#1E4F5C' : (n < na ? '#2E7E4F' : (natt ? '#212B32' : '#F4F2EC')),
+          c: n <= na ? '#FFFFFF' : (natt ? '#9BA8B0' : '#6E6862'), tc: n === na ? (natt ? '#F2F5F6' : '#23201D') : (natt ? '#9BA8B0' : '#6E6862') };
+      }),
+      lukkNav: () => this.setState({ modus: 'oppdrag' }),
+      erChat: m === 'chat', chatUlest: !st.chatMeld,
+      chatNavn: st.chatPart === 'butikk' ? 'Forstandsby Store' : (st.chatPart === 'kunde' ? (e >= 6 ? 'Ingrid S. (kunde)' : 'Didrik H. (kunde)') : 'Ærend support'),
+      chatRolle: st.chatPart === 'butikk' ? 'Butikk · ordre #AE-2210' : (st.chatPart === 'kunde' ? (e >= 6 ? 'Kunde · Konsul Børs gate 4' : 'Kunde · Vestre Strømkaien 7') : 'Support · svarer normalt på 2 min'),
+      chatBytteTx: st.chatPart === 'butikk' ? 'Til kunde' : (st.chatPart === 'kunde' ? 'Til butikk' : 'Til butikk'),
+      chatBytt: () => this.setState({ chatPart: st.chatPart === 'butikk' ? 'kunde' : 'butikk', chatMeld: null }),
+      chatMeldinger: (st.chatMeld || this.MELD[st.chatPart]).map(c => ({
+        tx: c.tx, tid: c.tid, side: c.fra === 'meg' ? 'flex-end' : 'flex-start',
+        radius: c.fra === 'meg' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
+        bg: c.fra === 'meg' ? '#1E4F5C' : T.flate, c: c.fra === 'meg' ? '#FFFFFF' : T.tekst, tc: c.fra === 'meg' ? '#B9CBD5' : T.tekst2
+      })),
+      chatInn: st.chatInn, chatSkriv: (ev) => this.setState({ chatInn: ev.target.value }),
+      chatTast: (ev) => { if (ev.key === 'Enter') this.chatSend(); },
+      chatSend: () => this.chatSend(),
+      hurtigsvar: (st.chatPart === 'admin' ? ['Butikken var stengt', 'Kunden svarer ikke', 'Feil i oppgjøret'] : ['Jeg er utenfor', 'Er ordren klar?', 'Fem minutter unna']).map(q => ({ tx: q, fn: () => { this.setState({ chatInn: q }); } })),
+      apneChat: () => this.setState({ modus: 'chat', chatPart: 'butikk', chatMeld: null, forrigeModus: 'oppdrag' }),
+      lukkChat: () => this.setState({ modus: st.forrigeModus || 'oppdrag' }),
+      erSub: m === 'sub' && !!st.sub,
+      subTittel: st.sub ? this.SUB[st.sub][0] : '', subLinje: st.sub ? this.SUB[st.sub][1] : '',
+      subRader: st.sub ? this.SUB[st.sub][2].map(r => ({ navn: r[0], under: r[1], verdi: r[2], vC: r[2] === 'Ufullstendig' ? '#B9441A' : (r[2] === 'Gyldig' || r[2] === 'Ja' || r[2] === 'Aktivt' ? '#2E7E4F' : T.tekst) })) : [],
+      subHarCta: !!(st.sub && this.SUB[st.sub][3]), subCta: st.sub && this.SUB[st.sub][3] ? this.SUB[st.sub][3] : '',
+      subCtaFn: () => {
+        if (st.sub === 'kjoretoy') { this.setState({ modus: 'paa', kjSheet: true }); return; }
+        if (st.sub === 'hjelp') { this.setState({ modus: 'chat', chatPart: 'admin', chatMeld: null, forrigeModus: 'av' }); return; }
+        this.si(this.SUB[st.sub][3] + ' — åpnet');
+      },
+      ctaTx: E[4], ctaBg: (e === 5 || e === 7) ? '#2E7E4F' : '#1E4F5C', ctaC: '#FFFFFF',
+      nesteEtappe: () => {
+        if (e === 1 && !st.kjol) { this.si('Bekreft kjølekjeden før du henter'); return; }
+        if ((e === 1 || e === 2) && !st.skannet && !st.kodeFull) { this.si('Skann QR-en på Henting-skjermen eller tast koden før du starter leveringen'); return; }
+        if ((e === 5 || e === 7) && (this.props.bevistype || 'Ved døren') === 'Med kode' && !st.kodeOk) { this.si('Skann kundens kode eller tast PIN før levering — kode-ordrer kan ikke settes ved døren'); return; }
+        if (e === 5) { this.setState({ etappe: 6, stopp: 1 }); this.levertMoment(true); return; }
+        if (e === 7) { this.levertMoment(false); setTimeout(() => this.setState({ modus: 'fullfort' }), 2600); return; }
+        this.setState({ etappe: e + 1 });
+        this.si(off ? E[4] + ' — lagt i kø' : E[4] + ' registrert');
+      },
+      naviger: () => this.setState({ modus: 'nav', forrigeModus: 'oppdrag', navT: 0, steg: false }),
+      apneProblem: () => this.setState({ problem: true }), lukkProblem: () => this.setState({ problem: false }), visProblem: st.problem,
+      problemer: [
+        { navn: 'Butikken er stengt', konsekvens: 'Vi kontakter butikken og kunden. Du får betalt for turen ut.', fn: () => { this.setState({ problem: false }); this.si('Meldt: butikken er stengt. Vi tar det videre.'); } },
+        { navn: 'Feil ordre i posen', konsekvens: 'Butikken får beskjed nå. Vent på svar før du kjører.', fn: () => { this.setState({ problem: false }); this.si('Meldt: feil ordre. Butikken varslet.'); } },
+        { navn: 'Kunden svarer ikke', konsekvens: 'Vi ringer kunden. Etter 5 minutter kan du legge igjen eller returnere.', fn: () => { this.setState({ problem: false }); this.si('Meldt: kunden svarer ikke. Vi ringer.'); } },
+        { navn: 'Jeg må avbryte turen', konsekvens: 'Turen gis til et annet bud. Du beholder betalingen for strekningen du har kjørt.', fn: () => { this.setState({ problem: false, modus: 'paa' }); this.si('Turen er overført til et annet bud.'); } }
+      ],
+      omfangUke: () => this.setState({ omfang: 'uke' }), omfangTotalt: () => this.setState({ omfang: 'totalt' }),
+      ukeBg: (st.omfang || 'uke') === 'uke' ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48)' : 'transparent', ukeC: (st.omfang || 'uke') === 'uke' ? '#FFFFFF' : T.tekst2,
+      totBg: st.omfang === 'totalt' ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48)' : 'transparent', totC: st.omfang === 'totalt' ? '#FFFFFF' : T.tekst2,
+      heroTittel: st.omfang === 'totalt' ? 'Inntjening totalt' : 'Din inntjening denne uken',
+      heroSum: st.omfang === 'totalt' ? '48 920 kr' : '2 640 kr',
+      heroLev: st.omfang === 'totalt' ? 612 : 34,
+      heroTips: st.omfang === 'totalt' ? '3 740 kr' : '180 kr',
+      perLev: st.omfang === 'totalt' ? '68 kr' : '72 kr',
+      perKm: st.omfang === 'totalt' ? '13 kr' : '14 kr',
+      harLev: !st.tomLev, ingenLev: !!st.tomLev,
+      tomLev: () => this.setState(s => ({ tomLev: !s.tomLev })), tomLevCta: st.tomLev ? 'Vis leveringer' : 'Vis tomtilstand',
+      tomLevTittel: st.omfang === 'totalt' ? 'Ingen leveringer ennå' : 'Ingen leveringer denne uken',
+      levRader: [
+        ['Forstandsby Store', 'I dag · 13:58', '3,4 km', '58 kr', '+16 kr tips'],
+        ['Sushi no Midori', 'I dag · 12:14', '4,1 km', '64 kr', '+22 kr tips'],
+        ['Pizza Forno', 'I dag · 11:02', '2,2 km', '47 kr', ''],
+        ['Mola Udon', 'I går · 19:40', '5,0 km', '72 kr', '+30 kr tips'],
+        ['Kaffemisjonen', 'I går · 16:40', '1,8 km', '41 kr', '+12 kr tips']
+      ].map(r => ({ butikk: r[0], nar: r[1], km: r[2], sum: r[3], tips: r[4] || 'Uten tips', tipsC: r[4] ? '#2E7E4F' : T.tekst2 })),
+      harUt: !st.tomUt, ingenUt: !!st.tomUt,
+      tomUt: () => this.setState(s => ({ tomUt: !s.tomUt })), tomUtCta: st.tomUt ? 'Vis utbetalinger' : 'Vis tomtilstand',
+      utRader: [
+        ['Utbetaling til bank', 'Fredag 30. mai', '2 480 kr'],
+        ['Utbetaling til bank', 'Fredag 23. mai', '2 210 kr'],
+        ['Utbetaling til bank', 'Fredag 16. mai', '2 640 kr']
+      ].map(u => ({ navn: u[0], nar: u[1], sum: u[2] })),
+      turListe: [
+        { navn: 'Casa Maria → Møhlenpris', tid: '17:24', km: '3,4 km', sum: '188 kr', tips: '+40 kr tips', tipsC: '#2E7E4F' },
+        { navn: 'Torgboden → Nordnes', tid: '16:48', km: '1,9 km', sum: '132 kr', tips: 'Uten tips', tipsC: T.tekst2 },
+        { navn: 'Sandviken Bakeri → Sentrum', tid: '15:55', km: '2,6 km', sum: '148 kr', tips: '+25 kr tips', tipsC: '#2E7E4F' },
+        { navn: 'Nordnes Fisk → Årstad', tid: '14:30', km: '4,1 km', sum: '164 kr', tips: 'Uten tips', tipsC: T.tekst2 }
+      ],
+      onbSteg: onbData.map((d, n) => {
+        const ferdig = n < st.onb, aktiv = n === st.onb;
+        return { nr: n + 1, navn: d[0], hvorfor: d[1],
+          status: ferdig ? 'Ferdig' : (aktiv ? 'Nå' : 'Venter'),
+          stC: ferdig ? '#2E7E4F' : (aktiv ? '#1E4F5C' : T.tekst2),
+          nrBg: ferdig ? '#2E7E4F' : (aktiv ? '#1E4F5C' : T.flate),
+          nrC: ferdig || aktiv ? '#FFFFFF' : T.tekst2,
+          fn: () => this.si(d[0] + ' — ' + d[1]) };
+      }),
+      onbCta: st.onb >= 8 ? 'Send til godkjenning' : 'Fortsett med ' + onbData[Math.min(st.onb, 7)][0],
+      onbNeste: () => { if (st.onb >= 8) { this.si('Sendt til godkjenning — svar innen én arbeidsdag'); return; } this.setState({ onb: st.onb + 1 }); this.si(onbData[st.onb][0] + ' er fullført'); },
+      visPnr: st.onb === 2,
+      onbVerifiser: () => { this.si('Verifiserer med BankID …'); setTimeout(() => { this.setState({ onb: 3 }); this.si('Identitet bekreftet med BankID'); }, 1400); },
+      visKo: () => this.setState({ ko: true }), lukkKo: () => this.setState({ ko: false }), visKoAark: st.ko,
+      visToast: st.toast !== '', toast: st.toast, toastBunn: m === 'oppdrag' ? 150 : 24
+    };
+  }
+}
+</script>
+</body>
+</html>

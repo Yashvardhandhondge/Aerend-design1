@@ -1,0 +1,91 @@
+254 PSEUDO style-hover="border-color:var(--ae-p0,rgba(127,240,203,.45));"
+272 ANNET fjord x radial-gradient(90% 120% at 15% 0%,rgba(255,255,255,.18),rgba(255,255,
+282 ANNET fjord x46 linear-gradient(180deg,#9AF5D8,#5CE0B8 60%,#3FCB9F)
+308 SVG-STOR nullxnull
+318 SVG-STOR nullxnull
+412 FJORDFADE fjord
+417 SVG-STOR 58x58
+445 ANNET page x radial-gradient(90% 120% at 15% 0%,rgba(255,255,255,.18),rgba(255,255,
+458 ANNET fjord x22 #23201D
+500 HULLTX2 ventBg #9FB6C2
+503 HULLTX2 radBg #FFFFFF
+503 HULLTX2 radBg #B9CDD4
+508 SVG-STOR 96x96
+522 PSEUDO style-active="transform:translateY(2px);background:rgba(92,224,184,.2);"
+536 HULLTX2 bg #FFFFFF
+546 PSEUDO style-active="transform:translateY(2px);background:rgba(92,224,184,.2);"
+547 PSEUDO style-hover="background:var(--ae-p1,rgba(255,255,255,.1));"
+572 ANNET page x radial-gradient(90% 120% at 15% 0%,rgba(255,255,255,.18),rgba(255,255,
+617 HULL-PAGE feiringBg
+617 HULLTX feiringBg #F5F3EF
+620 SVG-STOR nullxnull
+625 HULLTX2 feiringBg #DCE9EC
+625 HULLTX2 feiringBg #FFD98A
+630 ANNET fjord x22 #23201D
+686 ANNET fjord x22 #23201D
+739 PSEUDO style-active="background:var(--ae-p2,rgba(255,255,255,.05));"
+745 PSEUDO style-active="background:var(--ae-p2,rgba(255,255,255,.05));"
+745 HULLTX2 hakeBg #DCE9EC
+746 PSEUDO style-active="background:var(--ae-p2,rgba(255,255,255,.05));"
+756 HULLTX2 bg #7FF0CB
+776 SVG-STOR 390x74
+800 HULLTX2 bg #FFD98A
+800 HULLTX2 bg #B9CDD4
+810 HULLTX2 rBg #B9CDD4
+811 HULLTX2 rBg #B9CDD4
+942 SVG-STOR 390x74
+974 HULL-PAGE bg
+974 HULLTX2 bg #FFFFFF
+974 HULLTX2 bg #B9CDD4
+979 HULL-PAGE bg
+979 HULLTX2 bg #FFFFFF
+979 HULLTX2 bg #B9CDD4
+1023 HULL-PAGE bg
+1023 HULLTX bg #FFFFFF
+1023 HULLTX2 bg #B9CDD4
+1023 HULLTX2 bg #FFD98A
+1024 HULL-PAGE bg
+1024 HULLTX bg #FFFFFF
+1024 HULLTX2 bg #B9CDD4
+1024 HULLTX2 bg #FFD98A
+1045 HULL-PAGE arkBg
+1069 HULLTX2 arkBg #FFFFFF
+1079 HULLTX2 arkBg #B9CDD4
+1096 HULLTX2 arkBg #DCE9EC
+1122 HULLTX2 fyll #7FF0CB
+1129 HULLTX2 arkBg #9FB6C2
+1142 HULLTX2 arkBg #9FB6C2
+1143 HULLTX2 arkBg #9FB6C2
+1149 HULLTX2 arkBg #7FF0CB
+1175 HULLTX2 arkBg #9FB6C2
+1198 HULLTX2 bg #FFFFFF
+1199 HULLTX2 bg #B9CDD4
+1200 HULLTX2 bg #FFD98A
+1204 HULLTX2 arkBg #9FB6C2
+1215 HULLTX2 arkBg #9FB6C2
+1225 PSEUDO style-active="background:var(--ae-p2,rgba(255,255,255,.05));"
+1236 HULLTX2 arkBg #DCE9EC
+1241 HULLTX2 arkBg #B9CDD4
+1265 HULLTX2 arkBg #9FB6C2
+1271 ANNET fjord x linear-gradient(160deg,#F4F1EA,#DCD6CA)
+1280 HULLTX2 arkBg #FFFFFF
+1280 HULLTX2 arkBg #7FF0CB
+1283 HULLTX2 arkBg #9FB6C2
+1291 HULLTX2 arkBg #B9CDD4
+1295 ANNET fjord 72x72 radial-gradient(70% 60% at 30% 20%,rgba(255,255,255,.35),rgba(255,255,
+1312 HULLTX2 radBg #FFFFFF
+1312 HULLTX2 radBg #B9CDD4
+1326 HULLTX2 arkBg #9FB6C2
+1331 ANNET fjord 64x64 radial-gradient(70% 60% at 30% 20%,rgba(255,255,255,.3),rgba(255,255,2
+1343 PSEUDO style-hover="background:var(--ae-p3,rgba(255,255,255,.06));"
+1343 PSEUDO style-active="background:var(--ae-p1,rgba(255,255,255,.1));"
+1345 HULLTX2 arkBg #FFB089
+1379 HULLTX2 arkBg #DCE9EC
+1380 HULLTX2 arkBg #FFD98A
+1386 HULLTX2 tileBg #FFFFFF
+1386 HULLTX2 mBg #F5F3EF
+1444 PSEUDO style-active="transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 0 0 #C4491A,0 8px 1
+1445 PSEUDO style-hover="background:var(--ae-p4,rgba(255,255,255,.12));"
+1468 SVG-STOR 390x74
+1529 SVG-STOR 44x35
+1535 PSEUDO style-hover="border-color:var(--ae-p0,rgba(127,240,203,.45));"

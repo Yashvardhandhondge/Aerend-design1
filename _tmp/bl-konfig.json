@@ -1,0 +1,91 @@
+{
+ "ut": "bud-lys-work.dc.html",
+ "behold": [],
+ "tving": [
+  {
+   "linje": "viewBox=\"{{ avOmrVB }}\"",
+   "som": "keep"
+  },
+  {
+   "linje": "data-livekart=\"1\"",
+   "som": "keep"
+  },
+  {
+   "linje": "onClick=\"{{ onbOmrVelg }}\" role=\"button\" style=\"cursor:pointer;position:relative;aspect-ratio:358/190",
+   "som": "keep"
+  },
+  {
+   "linje": "<div style=\"position:relative;aspect-ratio:358/190;background:#1F4B55;overflow:hidden;animation:budInn",
+   "som": "keep"
+  },
+  {
+   "linje": "aspect-ratio:620/520;border-radius:20px;overflow:hidden;background:#1F4B55",
+   "som": "keep"
+  },
+  {
+   "linje": "aspect-ratio:358/170;border-radius:18px;overflow:hidden;background:#1F4B55",
+   "som": "keep"
+  },
+  {
+   "linje": "onPointerDown=\"{{ omrNed }}\"",
+   "som": "keep"
+  },
+  {
+   "linje": "data-screen-label=\"Tilbud · rutekart\"",
+   "pluss": 1,
+   "som": "keep"
+  },
+  {
+   "linje": "position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:70%;",
+   "som": "keep"
+  }
+ ],
+ "illBehold": [],
+ "hullFlate": {
+  "=bg": "page",
+  "=bgBunn": "page",
+  "turKortBg": "hvit",
+  "kortHvit": "hvit",
+  "glassArk": "hvit",
+  "knappBg": "hvit",
+  "geoKortBg": "hvit",
+  "kortGlass": "hvit",
+  "flate": "hvit",
+  "arkCtaBg": "sterk",
+  "micBg": "sterk",
+  "dBg": "sterk",
+  "aiSendBg": "sterk"
+ },
+ "knapp": [
+  "arkCtaBg",
+  "micBg",
+  "dBg",
+  "aiSendBg"
+ ],
+ "aldri": [],
+ "ekstraNokler": {
+  "arkBg": "b",
+  "feiringBg": "b"
+ },
+ "hoppOverTopp": [],
+ "fellesLapper": [
+  {
+   "finn": "<div style=\"position:absolute;left:8px;right:8px;top:10px;height:60px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));backdrop-filter:blur(18px) saturate(1.3);",
+   "erstatt": "<div data-fjordsone=\"1\" style=\"position:absolute;left:8px;right:8px;top:10px;height:60px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));backdrop-filter:blur(18px) saturate(1.3);"
+  },
+  {
+   "finn": "background:linear-gradient(180deg,#FFD98A,#F2C14E);font-size:10px;font-weight:800;letter-spacing:.05em;color:#FFFFFF;white-space:nowrap;\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"#FFFFFF\">",
+   "erstatt": "background:linear-gradient(180deg,#FFD98A,#F2C14E);font-size:10px;font-weight:800;letter-spacing:.05em;color:#3A2A08;white-space:nowrap;\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"#3A2A08\">"
+  }
+ ],
+ "lysLapper": [
+  {
+   "finn": "background:linear-gradient(180deg,rgba(41,95,110,0),#295F6E)",
+   "erstatt": "background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0))"
+  }
+ ],
+ "logikkLapper": [],
+ "css": [],
+ "flate": [],
+ "ikkeFlate": []
+}

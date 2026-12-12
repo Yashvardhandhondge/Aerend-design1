@@ -1,0 +1,68 @@
+L1638 B1634 struktur (9→115 segmenter)
+L1995 B1991 tekst | B:Ærend Kunde Bergen | L:Ærend Kunde Lys
+L4734 B4730 hull-diff box-shadow | B:inset 0 1.5px 0 rgba(255,255,255,.28),{{ hbM1Ring }},0 3px 0 rgba(6,22 | L:inset 0 1.5px 0 rgba(255,255,255,.28),{{ hbM1Ring }},0 1px 2px rgba(23
+L4735 B4731 hull-diff box-shadow | B:inset 0 1.5px 0 rgba(255,255,255,.28),{{ hbM2Ring }},0 3px 0 rgba(6,22 | L:inset 0 1.5px 0 rgba(255,255,255,.28),{{ hbM2Ring }},0 1px 2px rgba(23
+L4736 B4732 hull-diff box-shadow | B:inset 0 1.5px 0 rgba(255,255,255,.28),{{ hbM3Ring }},0 3px 0 rgba(6,22 | L:inset 0 1.5px 0 rgba(255,255,255,.28),{{ hbM3Ring }},0 1px 2px rgba(23
+L4738 B4734 hull-diff box-shadow | B:inset 0 1.5px 0 rgba(255,255,255,.3),0 0 0 {{ hbFeltRing }} rgba(92,22 | L:inset 0 1.5px 0 rgba(255,255,255,.3),0 0 0 {{ hbFeltRing }} rgba(92,22
+L5755 B5751 attr-diff href | B:#g-alle | L:#g-alle{{ s.suf }}
+L5756 B5752 attr-diff href | B:#g-pizza | L:#g-pizza{{ s.suf }}
+L5757 B5753 attr-diff href | B:#g-fiskikon | L:#g-fiskikon{{ s.suf }}
+L5758 B5754 attr-diff href | B:#g-bok | L:#g-bok{{ s.suf }}
+L5759 B5755 attr-diff href | B:#g-blad | L:#g-blad{{ s.suf }}
+L5760 B5756 attr-diff href | B:#g-plagg | L:#g-plagg{{ s.suf }}
+L6205 B6200 ensidig-hull B:background
+L6205 B6200 ensidig-hull B:box-shadow
+L6205 B6200 pres-hull stroke B:{{ kfBfarge }} L:currentColor
+L6206 B6201 ensidig-hull B:background
+L6206 B6201 ensidig-hull B:box-shadow
+L6206 B6201 pres-hull stroke B:{{ kfPfarge }} L:currentColor
+L6491 B6486 attr-diff href | B:#g-alle | L:#g-alle{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-pizza | L:#g-pizza{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-fiskikon | L:#g-fiskikon{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-blad | L:#g-blad{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-bok | L:#g-bok{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-vintage | L:#g-vintage{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-veske | L:#g-veske{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-plagg | L:#g-plagg{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-sko | L:#g-sko{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-sport | L:#g-sport{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-mobel | L:#g-mobel{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-lys | L:#g-lys{{ u.suf }}
+L6491 B6486 attr-diff href | B:#g-blomst | L:#g-blomst{{ u.suf }}
+L9389 B9384 hull-diff color | B:#FFFFFF | L:{{ m.fg }}
+L9389 B9384 hull-diff color | B:rgba(255,255,255,.55) | L:{{ m.fgKl }}
+L9469 B9464 hull-diff color | B:#FFFFFF | L:{{ m.fg }}
+L10145 B10140 attr bare L: data-arktone={{ kArkTone }}
+L10384 B10379 hull-diff color | B:#FFFFFF | L:{{ l.c }}
+L10384 B10379 hull-diff color | B:#FFFFFF | L:{{ d.c }}
+L10387 B10382 hull-diff color | B:#FFFFFF | L:{{ x.c }}
+L11123 B11118 pres-hull stroke B:#FFFFFF L:{{ v.hjStroke }}
+L18188 B18183 js-hard | B: | L:, true
+L18194 B18189 js-hard | B: | L:'none', tr: 
+L18406 B18401 js-hard | B:likBg | L:hjStroke
+L18486 B18481 js-hard | B:'linear-gradient(165deg,#2A6272,#1E4F5C)' | L:'linear-gradient(180deg,#FFFFFF,#FFFFFF)', suf: on ? '' : '-l'
+L18505 B18500 js-hard | B:'#FFFFFF', likBg:  | L:
+L19200 B19195 js-hard | B:'linear-gradient(165deg,#2A6272,#1E4F5C)' | L:'linear-gradient(180deg,#FFFFFF,#FFFFFF)', suf: n === valgt ? '' : '-l'
+L19253 B19248 js-hard | B:'linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.09))', rad | L:'var(--lys-hvit)', fg
+L19261 B19256 js-hard | B:glass(on), ring:  | L:
+L19328 B19323 js-hard | B:'#FFFFFF', sh:  | L:
+L20943 B20938 js-hard | B:kant | L:fg
+L21052 B21045 js-hard | B:'linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07))' | L:(lysArk ? 'var(--lys-dis)'
+L22221 B22214 js-hard | B: | L:, lys
+L22235 B22228 js-hard | B:return | L:const o =
+L22717 B22697 js-hard | B:'rgba(255,255,255,.1)' | L:'var(--lys-hvit)', c: lev === l[0] ? '#FFFFFF' : 'var(--lys-brod)'
+L22720 B22700 js-hard | B:'rgba(255,255,255,.1)' | L:'var(--lys-hvit)', c: til === x ? '#FFFFFF' : 'var(--lys-brod)'
+L23395 B23373 js-hard | B:; | L:, lys = true; // lys: skjerm C er lys (Ærend Kunde Lys)
+L23403 B23381 js-hard | B:'#FFC8A8' | L:(lys ? 'var(--lys-glod-tekst)'
+L23404 B23382 js-hard | B:'1px solid rgba(255,255,255,.1)' | L:(lys ? '1px solid var(--lys-skille)'
+L23410 B23388 js-hard | B:'#FFE08A' : '#7FF0CB', aiTbGrenseBg:  | L:(
+L23415 B23393 js-hard | B: | L:true; const P = (lys ? 
+L23437 B23415 js-hard | B: | L:, true
+L23544 B23522 js-hard | B:'rgba(245,196,81,.24)', '#FFE08A' | L:'var(--lys-gull-dis)', this.lys('gull-tekst')
+BLOKK B6–5 ↔ L6–6
+BLOKK B11–10 ↔ L12–14
+BLOKK B6200–6199 ↔ L6204–6204
+BLOKK B21045–21044 ↔ L21050–21051
+BLOKK B22245–22246 ↔ L22252–22266
+BLOKK B23372–23371 ↔ L23392–23393
+BLOKK B24115–24114 ↔ L24137–24137

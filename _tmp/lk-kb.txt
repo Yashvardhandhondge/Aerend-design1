@@ -1,0 +1,200 @@
+@@@ LK_BRIKKER
+<sc-if value="{{ lkStoppVis }}" hint-placeholder-val="{{ false }}"><span data-screen-label="Sporing · ett stopp før deg" style="display:flex;align-items:center;gap:6px;height:24px;padding:0 11px 0 8px;border-radius:999px;background:rgba(10,32,42,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.14);font-size:10.5px;font-weight:800;color:#F5F3EF;white-space:nowrap;animation:etaPopp .5s cubic-bezier(.3,1.4,.5,1) both;"><span style="width:6px;height:6px;border-radius:50%;background:#F2C14E;"></span>Ett stopp før deg</span></sc-if>
+<sc-if value="{{ lkGammelVis }}" hint-placeholder-val="{{ false }}"><span data-screen-label="Sporing · sist oppdatert" style="display:flex;align-items:center;gap:6px;height:24px;padding:0 11px 0 8px;border-radius:999px;background:rgba(10,32,42,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.14);font-size:10.5px;font-weight:800;color:#DCE9EC;white-space:nowrap;font-variant-numeric:tabular-nums;animation:etaPopp .5s cubic-bezier(.3,1.4,.5,1) both;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#DCE9EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path></svg>{{ lkGammelTx }}</span></sc-if>
+@@@ LK_KART
+<span data-lk="68,344" style="position:absolute;left:0;top:0;pointer-events:none;"><span style="position:absolute;left:54px;top:330px;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid #F26D3D;animation:ringUt 2.4s ease-out infinite;"></span><span style="position:absolute;left:54px;top:330px;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid #F26D3D;animation:ringUt 2.4s 1.2s ease-out infinite;"></span></span>
+<span data-lk="303,33" style="position:absolute;left:0;top:0;pointer-events:none;"><div style="position:absolute;left:292px;top:22px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 7px 10px -4px rgba(10,30,40,.7);display:flex;align-items:center;justify-content:center;animation:bob2 2.8s ease-in-out infinite;"><img src="assets/butikk/bk-logo.png" alt="" style="width:18px;height:18px;border-radius:50%;object-fit:cover;"></div></span>
+<span data-lk="303,33" style="position:absolute;left:236px;top:6px;display:flex;align-items:center;gap:5px;border-radius:8px;padding:2px 7px 2px 3px;background:rgba(20,26,28,.78);backdrop-filter:blur(6px);font-size:9px;font-weight:800;color:#F5F3EF;white-space:nowrap;pointer-events:none;"><img src="assets/butikk/bk-logo.png" alt="" style="width:12px;height:12px;border-radius:50%;object-fit:cover;background:#FFFFFF;">Burger King · Bryggen</span>
+<span data-lk="200,64" style="position:absolute;left:176px;top:84px;border-radius:8px;padding:2px 7px;background:rgba(255,255,255,.88);box-shadow:0 3px 6px -3px rgba(10,30,40,.5);font-size:9px;font-weight:800;color:#23201D;white-space:nowrap;pointer-events:none;">Fisketorget</span>
+<span data-lk="150,157" style="position:absolute;left:112px;top:150px;border-radius:8px;padding:2px 7px;background:rgba(255,255,255,.88);box-shadow:0 3px 6px -3px rgba(10,30,40,.5);font-size:9px;font-weight:800;color:#23201D;white-space:nowrap;pointer-events:none;">Torgallmenningen</span>
+<span data-lk="192,262" style="position:absolute;left:116px;top:288px;border-radius:8px;padding:2px 7px;background:rgba(255,255,255,.88);box-shadow:0 3px 6px -3px rgba(10,30,40,.5);font-size:9px;font-weight:800;color:#23201D;white-space:nowrap;pointer-events:none;">Lille Lungegårdsvann</span>
+<span data-lk="68,340" style="position:absolute;left:88px;top:368px;border-radius:8px;padding:2px 7px;background:#1E4F5C;box-shadow:0 3px 6px -3px rgba(10,30,40,.6);font-size:9px;font-weight:800;color:#F5F3EF;white-space:nowrap;pointer-events:none;">Nygårdsgaten 5 · Hjem</span>
+<div style="position:absolute;left:14px;top:400px;display:flex;flex-direction:column;gap:2px;pointer-events:none;"><span data-lk-maaltx="1" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:6.5px;font-weight:800;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.5);">200 m</span><span data-lk-maalbar="1" style="display:flex;width:40px;height:3px;box-shadow:0 1px 2px rgba(0,0,0,.4);transition:width .3s ease;"><span style="flex:1;background:#23201D;"></span><span style="flex:1;background:#FFFFFF;"></span></span></div>
+<div data-spkur="1" data-lk-kur="1" style="position:absolute;left:0;top:0;width:76px;height:76px;opacity:0;transition:opacity .4s ease;pointer-events:none;will-change:transform;">
+<svg data-lk-kile="1" width="18" height="18" viewBox="0 0 18 18" style="position:absolute;left:29px;top:58px;transition:opacity .3s ease;"><path d="M3 3.5 L16 9 L3 14.5 L6.5 9 Z" fill="#F5F3EF" stroke="rgba(10,26,34,.8)" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+<div data-lk-snu="1" style="position:absolute;inset:0;transition:transform .28s ease;">
+<div style="position:absolute;left:14px;bottom:2px;width:48px;height:10px;border-radius:50%;background:rgba(10,20,26,.38);filter:blur(3px);"></div>
+<div data-lk-len="1" style="position:absolute;inset:0;transform-origin:50% 88%;transition:transform .6s ease;">
+<sc-if value="{{ spSykkel }}" hint-placeholder-val="{{ true }}"><div data-lk-rist="sykkel" style="position:absolute;inset:0;animation:hopp .55s ease-in-out infinite;"><img src="assets/aegil-s/bike.png" alt="Ægil sykler" style="position:absolute;left:0;top:0;width:76px;clip-path:polygon(0 0,69.5% 0,69.5% 52%,76% 52%,76% 100%,0 100%);"><img data-lk-strek="1" src="assets/aegil-s/bike.png" alt="" style="position:absolute;left:0;top:0;width:76px;clip-path:polygon(69.5% 0,100% 0,100% 100%,76% 100%,76% 52%,69.5% 52%);transition:opacity .25s ease;"></div></sc-if>
+<sc-if value="{{ spBil }}" hint-placeholder-val="{{ false }}"><div data-lk-rist="bil" style="position:absolute;inset:0;animation:hopp 1.1s ease-in-out infinite;"><img src="assets/aegil-s/van.png" alt="Ægil kjører" style="position:absolute;left:-5px;top:15px;width:86px;height:56px;object-fit:contain;"></div></sc-if>
+<sc-if value="{{ spFots }}" hint-placeholder-val="{{ false }}"><div data-lk-rist="fots" style="position:absolute;inset:0;transform-origin:50% 88%;animation:aegGang .5s linear infinite;"><img src="assets/aegil-s/side.png" alt="Ægil går" style="position:absolute;left:7px;top:6px;width:62px;height:62px;object-fit:contain;"></div></sc-if>
+</div>
+</div>
+</div>
+<div data-lk-boks="1" style="position:absolute;left:0;top:0;min-width:104px;box-sizing:border-box;border-radius:16px;padding:8px 11px 9px;background:linear-gradient(180deg,rgba(10,32,42,.86),rgba(6,22,30,.93));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 14px 22px -12px rgba(4,20,28,.9);color:#FFFFFF;opacity:0;transition:opacity .35s ease;pointer-events:none;will-change:transform;" data-screen-label="Sporing · avstand ved Ægil">
+<div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums;">{{ lkKmTx }}</div>
+<div style="font-size:10.5px;font-weight:700;color:#BFD8DF;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums;">{{ lkMinTx }}</div>
+</div>
+<sc-if value="{{ lkSentrerVis }}" hint-placeholder-val="{{ false }}"><span onClick="{{ lkSentrer }}" role="button" aria-label="Sentrer kartet" style-active="transform:translateY(2.5px);" style="cursor:pointer;position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:15px;background:linear-gradient(180deg,rgba(10,32,42,.78),rgba(6,22,30,.9));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 0 0 1px rgba(255,255,255,.16),0 3px 0 rgba(4,18,26,.45),0 12px 18px -10px rgba(3,14,20,.9);display:flex;align-items:center;justify-content:center;animation:bobleInn .4s cubic-bezier(.3,1.3,.5,1) both;transition:transform .14s ease;" data-screen-label="Sporing · sentrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"></circle><circle cx="12" cy="12" r="1.6" fill="#FFFFFF"></circle><path d="M12 2.5v3 M12 18.5v3 M2.5 12h3 M18.5 12h3"></path></svg></span></sc-if>
+@@@ LK_LOGIKK
+  // ---- Levende kart på «Sporing · På vei» (spec «Live Tracking: State Sync and the Moving Map v1.0», lk*) ----
+  // Prototypen har ikke et ekte bud: lkSim spiller av en kjøretur (ca. 90 s) der posisjonen kommer hvert femte sekund.
+  // Mellom posisjonene flyttes Ægil langs ruten i den farten budet hadde. Tilstanden ligger i this._lk, utenfor React.
+  lkRute() {
+    if (this._lkR) return this._lkR;
+    const RP = [[300, 70], [300, 110], [280, 136], [250, 150], [215, 166], [195, 186], [180, 204], [165, 230], [150, 244], [118, 256], [88, 268], [74, 300], [68, 340]], pts = [];
+    for (let sg = 0; sg < 4; sg++) { const a = RP[sg * 3], b = RP[sg * 3 + 1], c = RP[sg * 3 + 2], d = RP[sg * 3 + 3]; for (let k = 0; k < 100; k++) { const t = k / 100, u = 1 - t; pts.push([u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]]); } }
+    pts.push(RP[12]);
+    const lens = [0]; for (let i = 1; i < pts.length; i++) lens.push(lens[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    // Fartsfaktor: jevn fart på rette strekk, litt lavere i svingene
+    const k = pts.map((p, i) => { const a = pts[Math.max(0, i - 8)], b = pts[Math.min(pts.length - 1, i + 8)], x1 = p[0] - a[0], y1 = p[1] - a[1], x2 = b[0] - p[0], y2 = b[1] - p[1]; return 1 - .42 * Math.min(1, Math.abs(x1 * y2 - y1 * x2) / ((Math.hypot(x1, y1) || 1) * (Math.hypot(x2, y2) || 1)) / .3); });
+    const tid = [0]; for (let i = 1; i < pts.length; i++) tid.push(tid[i - 1] + (lens[i] - lens[i - 1]) / ((k[i] + k[i - 1]) / 2));
+    const tot = lens[lens.length - 1];
+    return (this._lkR = { pts, lens, k, tid, tot, v0: tid[tid.length - 1] / 84, mPx: 5 });
+  }
+  lkPkt(s) {
+    const R = this.lkRute(), L = R.lens; s = Math.max(0, Math.min(R.tot, s)); let lo = 0, hi = L.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (L[m] <= s) lo = m; else hi = m; }
+    const a = R.pts[lo], b = R.pts[hi], f = (s - L[lo]) / Math.max(1e-6, L[hi] - L[lo]), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    return { x: a[0] + dx * f, y: a[1] + dy * f, tx: dx / l, ty: dy / l, k: R.k[lo], tid: R.tid[lo] + (R.tid[hi] - R.tid[lo]) * f };
+  }
+  lkKjoretoy() { const v = String((this.props && this.props.kjoretoy) || 'sykkel').toLowerCase(); return /bil/.test(v) ? 'bil' : /fots/.test(v) ? 'fots' : /^el/.test(v) ? 'elsykkel' : 'sykkel'; }
+  lkNy() {
+    return (this._lk = { t: 0, sist: performance.now(), dtR: 0, sT: 0, vT: 0, venter: 1.4, stopp: 0, stoppBrukt: false, tikk: { s: 0, v: 0, t: 0 }, tikkIFart: false, nesteTikk: 0, sD: 0, vD: 0, vedPin: null, autoFramme: false, frammeN: null, etaMin: 0,
+      cam: { x: 181, y: 210, z: 1 }, camM: { x: 181, y: 210, z: 1 }, camFra: null, camT0: null, camSist: -9, camFase: null, folg: true, ror: 0, snu: 1, bx: null, by: null, iFart: null, camBrukt: '' });
+  }
+  // Spiller turen frem til nå (veggklokke), også når sporingen ikke er på skjermen.
+  lkSim(n) {
+    const P = this.props || {}, K = this._lk || this.lkNy(), R = this.lkRute();
+    let dtR = Math.max(0, Math.min(900, (n - K.sist) / 1000)); K.sist = n; K.dtR = dtR;
+    const F = { stille: !!P.lkStille, gammel: !!P.lkGammel, langt: !!P.lkLangtUnna, framme: !!P.lkFramme || K.autoFramme };
+    let igjen = P.lkTur === 'Pause' ? 0 : dtR * (P.lkFart === '×4' ? 4 : 1);
+    while (igjen > 1e-6) { const dt = Math.min(.05, igjen); igjen -= dt; K.t += dt; this.lkSteg(K, R, dt, F); }
+    if (K.vedPin != null && (P.sporingAuto ?? true) && K.t - K.vedPin > 5) K.autoFramme = true;
+    const fr = !!P.lkFramme || K.autoFramme; if (fr && K.frammeN == null) K.frammeN = n; if (!fr) K.frammeN = null;
+    return K;
+  }
+  lkSteg(K, R, dt, F) {
+    // Budet: venter litt ved butikken, kjører, stopper fire sekunder midtveis, og blir stående ved nålen
+    if (K.venter > 0) K.venter -= dt;
+    else {
+      if (F.framme && !F.langt) { K.sT = R.tot; K.vT = 0; }
+      if (!K.stoppBrukt && K.sT >= R.tot * .5) { K.stoppBrukt = true; K.stopp = 4; }
+      if (K.stopp > 0) K.stopp -= dt;
+      const staar = F.stille || K.stopp > 0 || F.framme || K.sT >= R.tot, maal = staar ? 0 : R.v0 * this.lkPkt(K.sT).k * (R.tot - K.sT < 100 ? .88 : 1);
+      K.vT += (maal - K.vT) * Math.min(1, dt * (maal < K.vT ? 3.4 : 1.8)); if (staar && K.vT < R.v0 * .05) K.vT = 0;
+      K.sT = Math.min(R.tot, K.sT + K.vT * dt);
+      if (K.sT >= R.tot - .5 && K.vedPin == null) K.vedPin = K.t;
+    }
+    // Posisjonene: hvert femte sekund, og med en gang budet stopper eller kjører igjen. «Posisjonen er gammel» slipper ingen gjennom.
+    const iFart = K.vT > R.v0 * .1, endret = Math.abs(K.vT - K.tikk.v) > R.v0 * .22 && K.t - K.tikk.t >= .8;
+    if (!F.gammel && (K.t >= K.nesteTikk || iFart !== K.tikkIFart || endret)) { K.tikk = { s: K.sT, v: iFart ? K.vT : 0, t: K.t }; K.tikkIFart = iFart; K.nesteTikk = K.t + (endret || iFart !== K.tikkIFart ? 1 : 5); }
+    // Ægil: kjører videre i den farten budet hadde (høyst 6,5 s uten ny posisjon), henter jevnt inn avvik, og går aldri bakover
+    const alder = K.t - K.tikk.t, pred = Math.min(R.tot, K.tikk.s + K.tikk.v * Math.min(alder, 6.5)), vF = alder < 6.5 ? K.tikk.v : 0;
+    const vM = Math.min(R.v0 * (F.framme ? 14 : 5), Math.max(0, vF + (pred - K.sD) * 1.5));
+    K.vD += (vM - K.vD) * Math.min(1, dt * (vM < K.vD ? 3.4 : 5)); if (vM === 0 && K.vD < R.v0 * .04) K.vD = 0;
+    K.sD = Math.min(R.tot, K.sD + K.vD * dt);
+  }
+  lkFase(K) {
+    const R = this.lkRute(), P = this.props || {}, m = (R.tot - K.sD) * R.mPx;
+    if (P.lkFramme || K.autoFramme) return P.lkLangtUnna && m > 150 ? 'langtunna' : 'veddora';
+    return m <= 500 || this.lkRest(K).sek <= 120 ? 'likeved' : 'paavei';
+  }
+  // Én tid, på én måte: klokkeslett i hele minutter (aldri tidligere enn sist vist), minutter igjen og avstand.
+  lkRest(K) {
+    const R = this.lkRute(), f = ({ fots: 22, sykkel: 6, elsykkel: 5, bil: 4 }[this.lkKjoretoy()]) * 60 / 84;
+    const m = Math.max(0, R.tot - K.sD) * R.mPx, sek = (R.tid[R.tid.length - 1] - this.lkPkt(K.sD).tid) / R.v0 * f, min = Math.ceil(sek / 60 - 1e-6);
+    K.etaMin = Math.max(K.etaMin || 0, Math.ceil((K.t * f + sek) / 60 - 1e-6));
+    const kl = 18 * 60 + 8 + K.etaMin, alder = K.t - K.tikk.t;
+    return { m, sek, min, kl: String(Math.floor(kl / 60) % 24).padStart(2, '0') + ':' + String(kl % 60).padStart(2, '0'),
+      kmTx: m >= 975 ? (m / 1000).toFixed(1).replace('.', ',') + ' km igjen' : m >= 150 ? Math.round(m / 50) * 50 + ' m igjen' : m >= 40 ? 'Rett rundt hjørnet' : 'Like utenfor',
+      minTx: sek < 60 ? 'under 1 min' : 'ca. ' + min + ' min', alder, alderTx: alder >= 120 ? Math.floor(alder / 60) + ' min' : Math.floor(alder / 5) * 5 + ' s' };
+  }
+  lkKlem(C) { C.x = Math.max(181 / C.z, Math.min(362 - 181 / C.z, C.x)); C.y = Math.max(210 / C.z, Math.min(420 - 210 / C.z, C.y)); return C; }
+  // Kameraet: Ægil og hjemmenålen i bildet med luft rundt (klar av tidsblokken, budbrikken og arket), zoom i faste steg, nord opp.
+  lkKamMaal(pk, fase, partner) {
+    const HX = 68, HY = 340;
+    if (partner) return { x: 181, y: 210, z: 1 };
+    if (fase === 'veddora') return this.lkKlem({ x: HX, y: HY - 8, z: 3.1 });
+    const bw = Math.max(18, Math.abs(pk.x - HX)), bh = Math.max(18, Math.abs(pk.y - HY)), fit = Math.min(226 / bw, 232 / bh);
+    let z = 1; [1, 1.35, 1.8, 2.4, 3.1].forEach(q => { if (q <= fit) z = q; });
+    return this.lkKlem({ x: (pk.x + HX) / 2, y: (pk.y + HY) / 2 - 16 / z, z });
+  }
+  // Kunden flytter eller zoomer kartet selv: kameraet slutter å følge, og «Sentrer» vises.
+  lkLytt(kort) {
+    if (kort._lkL) return; kort._lkL = true; kort.style.touchAction = 'none'; const pek = new Map();
+    const ror = () => { const K = this._lk; if (!K) return; K.folg = false; K.camT0 = null; K.ror = performance.now() / 1000; if (!this.state.lkSentrerVis) this.setState({ lkSentrerVis: true }); };
+    const zoom = (K, f, px, py) => { const C = K.cam, z0 = C.z, z1 = Math.max(1, Math.min(3.6, z0 * f)), mx = C.x + (px - 181) / z0, my = C.y + (py - 210) / z0; C.z = z1; C.x = mx - (px - 181) / z1; C.y = my - (py - 210) / z1; this.lkKlem(C); };
+    const mal = (e) => { const r = kort.getBoundingClientRect(), sk = (r.width / 362) || 1; return { sk, x: (e.clientX - r.left) / sk, y: (e.clientY - r.top) / sk }; };
+    kort.addEventListener('pointerdown', (e) => { if (e.target && e.target.closest && e.target.closest('[role="button"]')) return; pek.set(e.pointerId, [e.clientX, e.clientY]); try { kort.setPointerCapture(e.pointerId); } catch (x) {} });
+    kort.addEventListener('pointermove', (e) => { const p = pek.get(e.pointerId), K = this._lk; if (!p || !K) return; const q = mal(e);
+      if (pek.size >= 2) { const o = Array.from(pek.entries()).find(x => x[0] !== e.pointerId)[1], d0 = Math.hypot(p[0] - o[0], p[1] - o[1]), d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (d0 > 4) { ror(); zoom(K, d1 / d0, q.x, q.y); } }
+      else { const dx = (e.clientX - p[0]) / q.sk, dy = (e.clientY - p[1]) / q.sk; if (K.folg && Math.hypot(dx, dy) < 4) return; ror(); K.cam.x -= dx / K.cam.z; K.cam.y -= dy / K.cam.z; this.lkKlem(K.cam); }
+      pek.set(e.pointerId, [e.clientX, e.clientY]); });
+    const slipp = (e) => pek.delete(e.pointerId); kort.addEventListener('pointerup', slipp); kort.addEventListener('pointercancel', slipp);
+    kort.addEventListener('wheel', (e) => { const K = this._lk; if (!K) return; e.preventDefault(); const q = mal(e); ror(); zoom(K, Math.exp(-e.deltaY * .0016), q.x, q.y); }, { passive: false });
+  }
+  // Én gang per tegnet ramme (fra spKartTegn): flytter kamera, Ægil, boksen og kartetikettene. Gir shaderen ruteandel og kamera.
+  lkRamme(c) {
+    const n = performance.now(), t = n / 1000, st = this.state, K = this.lkSim(n), R = this.lkRute(), kort = c.parentNode, partner = this.erPartnerLev();
+    if (!kort) return { prog: K.sD / R.tot, x: 181, y: 210, z: 1 };
+    let E = c._lkE;
+    if (!E || !E.kur || !E.kur.isConnected) { const q = (s) => kort.querySelector(s); E = c._lkE = { kur: q('[data-lk-kur]'), snu: q('[data-lk-snu]'), len: q('[data-lk-len]'), kile: q('[data-lk-kile]'), boks: q('[data-lk-boks]'), maalTx: q('[data-lk-maaltx]'), maalBar: q('[data-lk-maalbar]'), rist: null, strek: null,
+      fast: Array.from(kort.querySelectorAll('[data-lk]')).map(el => { const a = String(el.getAttribute('data-lk')).split(','); return { el, x: +a[0], y: +a[1] }; }) }; K.camBrukt = ''; K.iFart = null; K.bx = null; K.boksI = null; this.lkLytt(kort); }
+    if (!E.kur) return { prog: K.sD / R.tot, x: 181, y: 210, z: 1 };
+    if (!E.rist || !E.rist.isConnected) { E.rist = kort.querySelector('[data-lk-rist]'); E.strek = kort.querySelector('[data-lk-strek]'); K.iFart = null; }
+    const fase = this.lkFase(K), pk = this.lkPkt(K.sD), C = K.cam, alder = K.t - K.tikk.t, framme = fase === 'veddora' || fase === 'langtunna', gammel = alder > 20 && !framme;
+    // Kamera: rolig flytt over 0,6 s, høyst hvert tredje sekund. Faseskifte og «Sentrer» flytter med en gang.
+    if (!K.folg && t - K.ror > 20) { K.folg = true; K.camFase = null; if (st.lkSentrerVis) this.setState({ lkSentrerVis: false }); }
+    if (K.folg) { const M = this.lkKamMaal(pk, fase, partner), byttet = fase !== K.camFase;
+      if (byttet || (t - K.camSist >= 3 && (M.z !== K.camM.z || Math.hypot(M.x - K.camM.x, M.y - K.camM.y) * M.z > 12))) { K.camFra = { x: C.x, y: C.y, z: C.z }; K.camM = M; K.camT0 = t; K.camSist = t; K.camFase = fase; }
+      if (K.camT0 != null) { const u = Math.min(1, (t - K.camT0) / .6), e = u * u * (3 - 2 * u); C.z = Math.exp(Math.log(K.camFra.z) + (Math.log(K.camM.z) - Math.log(K.camFra.z)) * e); C.x = K.camFra.x + (K.camM.x - K.camFra.x) * e; C.y = K.camFra.y + (K.camM.y - K.camFra.y) * e; this.lkKlem(C); if (u >= 1) K.camT0 = null; } }
+    const SX = (x) => (x - C.x) * C.z + 181, SY = (y) => (y - C.y) * C.z + 210, ck = C.x.toFixed(2) + '|' + C.y.toFixed(2) + '|' + C.z.toFixed(3);
+    if (ck !== K.camBrukt) { K.camBrukt = ck;
+      E.fast.forEach(f => { f.el.style.transform = 'translate3d(' + (SX(f.x) - f.x).toFixed(1) + 'px,' + (SY(f.y) - f.y).toFixed(1) + 'px,0)'; });
+      const mm = C.z < 1.25 ? 200 : C.z < 2.2 ? 100 : 50; if (E.maalTx && E.maalBar) { const tx = mm + ' m'; if (E.maalTx.textContent !== tx) E.maalTx.textContent = tx; E.maalBar.style.width = (mm / R.mPx * C.z).toFixed(1) + 'px'; } }
+    // Ægil: følger ruten, ser mot venstre eller høyre, og står i ro når budet står stille
+    const ax = SX(pk.x), ay = SY(pk.y), iFart = K.vD > R.v0 * .12 && !gammel, vis = !partner && K.venter < .9;
+    if (pk.tx < -.2) K.snu = 1; else if (pk.tx > .2) K.snu = -1;
+    E.kur.style.transform = 'translate3d(' + (ax - 38).toFixed(1) + 'px,' + (ay - 67).toFixed(1) + 'px,0)'; E.kur.style.opacity = vis ? (gammel ? .5 : 1) : 0;
+    if (E.snu) E.snu.style.transform = 'scaleX(' + K.snu + ')';
+    if (E.kile) { E.kile.style.transform = 'rotate(' + (Math.atan2(pk.ty, pk.tx) * 57.2958).toFixed(1) + 'deg) translateX(13px)'; E.kile.style.opacity = framme ? 0 : .95; }
+    if (E.strek) E.strek.style.opacity = iFart ? Math.max(0, Math.min(1, (K.vD / R.v0 - .25) * 1.8)).toFixed(2) : 0;
+    if (iFart !== K.iFart) { K.iFart = iFart; if (E.len) E.len.style.transform = iFart ? 'rotate(0deg)' : 'rotate(-3.5deg)';
+      if (E.rist) { const kj = E.rist.getAttribute('data-lk-rist'); E.rist.style.animation = iFart ? (kj === 'bil' ? 'hopp 1.1s ease-in-out infinite' : kj === 'fots' ? 'aegGang .5s linear infinite' : 'hopp .55s ease-in-out infinite') : 'aegStaa 3.2s ease-in-out infinite'; } }
+    // Boksen: på den siden som vender bort fra ruten videre, alltid inne i kartet og klar av budbrikken
+    if (E.boks) { const visB = vis && !framme, W = E.boks.offsetWidth || 110, H = 50, HX = SX(68), HY = SY(340);
+      const foran = []; for (let d = 6; d <= 250; d += 11) { const q = this.lkPkt(K.sD + d / C.z); foran.push([SX(q.x), SY(q.y)]); }
+      const kand = [[ax + 30, ay - 80], [ax - 30 - W, ay - 80], [ax + 30, ay + 4], [ax - 30 - W, ay + 4], [ax - W / 2, ay - 74 - H], [ax - W / 2, ay + 16]].map(p => [Math.max(8, Math.min(354 - W, p[0])), Math.max(26, Math.min(392 - H, p[1]))]);
+      const over = (x0, y0, x1, y1, x, y) => Math.max(0, Math.min(x1, x + W) - Math.max(x0, x)) * Math.max(0, Math.min(y1, y + H) - Math.max(y0, y));
+      const poeng = (p) => { const x = p[0], y = p[1]; let s = over(ax - 32, ay - 64, ax + 32, ay + 6, x, y) * .6 + over(8, 34, 186, 88, x, y) * .8 + over(HX - 14, HY - 34, HX + 70, HY + 8, x, y) * .5;
+        foran.forEach(q => { if (q[0] > x - 7 && q[0] < x + W + 7 && q[1] > y - 7 && q[1] < y + H + 7) s += 70; }); return s; };
+      const P = kand.map(poeng); let best = 0; P.forEach((s, i) => { if (s < P[best]) best = i; });
+      if (K.boksI == null || P[K.boksI] > P[best] + 60) K.boksI = best;
+      const bx = kand[K.boksI][0], by = kand[K.boksI][1];
+      if (K.bx == null) { K.bx = bx; K.by = by; } else { const a = 1 - Math.exp(-Math.min(.1, K.dtR) * 4); K.bx += (bx - K.bx) * a; K.by += (by - K.by) * a; }
+      E.boks.style.transform = 'translate3d(' + K.bx.toFixed(1) + 'px,' + K.by.toFixed(1) + 'px,0)'; E.boks.style.opacity = visB ? 1 : 0; }
+    // Det som skifter hele skjermen (fase, gammel posisjon, mistet kontakt) går gjennom React med én gang
+    const nk = fase + '|' + (gammel ? 1 : 0) + '|' + (alder > 120 ? 1 : 0); if (nk !== st.lkNokkel) this.setState({ lkNokkel: nk });
+    return { prog: partner ? -1 : K.sD / R.tot, x: C.x, y: C.y, z: C.z };
+  }
+  // Levert kan først komme når budet har stått ved døra litt. Henting og egen levering går som før.
+  lkKanLevere() {
+    const st = this.state; if (st.levModus === 'henting' || this.erPartnerLev()) return true;
+    const n = performance.now(), K = this.lkSim(n); return K.frammeN != null && n - K.frammeN > 6000;
+  }
+  lkVals(st, v) {
+    const s = st.spStadie ?? 0, hent = st.levModus === 'henting', partner = this.erPartnerLev(), gave = !!v.spErGave, kj = this.lkKjoretoy(), P = this.props || {};
+    const ut = { ...v, spMinTx: 'om ' + Math.max(1, Math.round((1 - (st.ruteP ?? 0.18)) * 14)) + ' min', lkSentrerVis: false, lkStoppVis: false, lkGammelVis: false, lkGammelTx: '', lkKmTx: '', lkMinTx: '', spFots: kj === 'fots', spSykkel: kj === 'sykkel' || kj === 'elsykkel', spBil: kj === 'bil',
+      lkSentrer: () => { const K = this._lk; if (K) { K.folg = true; K.camFase = null; } this.setState({ lkSentrerVis: false }); } };
+    if (hent) return ut;
+    if (s < 2 && !partner && !gave) { ut.spMinTx = s === 0 ? 'om ca. 13 min' : 'om ca. 10 min'; ut.spLinje = s === 0 ? 'Budet er på vei til Burger King.' : 'Budet er hos Burger King og venter på maten.'; }
+    if (s !== 2) return ut;
+    if (partner) { ut.spLinje = 'Butikken leverer selv. Du ser status her.'; ut.spMinTx = 'om ca. 15 min'; ut.spFots = ut.spSykkel = ut.spBil = false; return ut; }
+    const K = this.lkSim(performance.now()), R = this.lkRute(), fase = this.lkFase(K), r = this.lkRest(K), gammel = r.alder > 20, stopp = !!P.lkEttStopp;
+    ut.lkSentrerVis = !!st.lkSentrerVis; ut.lkKmTx = r.kmTx; ut.lkMinTx = r.minTx; ut.spNedPst = (K.sD / R.tot * 100).toFixed(1) + '%';
+    if (fase === 'veddora' || fase === 'langtunna') { const her = fase === 'veddora';
+      return { ...ut, spStadieNavn: 'Ved døra', spNavn2: 'Ved døra', spVisMin: false, spEtaLabel: 'Nygårdsgaten 5', spEta: her ? 'BUDET ER HER' : 'Budet melder at det er framme', spEtaStor: her ? '27px' : '17px', spLinje: her ? 'Jeg står utenfor Nygårdsgaten 5.' : 'Budet melder at det er framme. Jeg ser etter det.' }; }
+    const verb = { fots: 'går', sykkel: 'sykler', elsykkel: 'sykler', bil: 'kjører' }[kj], minOrd = r.min < 1 ? 'Under ett minutt' : r.min + (r.min === 1 ? ' minutt' : ' minutter');
+    return { ...ut, spStadieNavn: fase === 'likeved' ? 'Like ved' : 'På vei', spEta: (gammel ? 'ca. ' : '') + r.kl, spEtaStor: gammel ? '34px' : '40px', spMinTx: r.sek < 60 ? 'under 1 min' : 'om ' + (gammel ? 'ca. ' : '') + r.min + ' min',
+      lkGammelVis: gammel, lkGammelTx: 'Sist oppdatert for ' + r.alderTx + ' siden', lkStoppVis: stopp && fase === 'paavei' && !gammel,
+      spLinje: r.alder > 120 ? 'Vi har mistet kontakten med budet et øyeblikk. Ærendet er fortsatt på vei.' : fase === 'likeved' ? 'Jeg er like ved.' : stopp ? 'Jeg leverer ett ærende på veien. ' + minOrd.charAt(0).toLowerCase() + minOrd.slice(1) + ' til deg.' : gave ? v.spLinje : 'Jeg ' + verb + ' fra Bryggen nå. ' + minOrd + ' til Nygårdsgaten.' };
+  }
+  // Tweaken «Kjøreturen»: «På nytt» starter turen fra butikken og går til Sporing · På vei.
+  lkTweak() {
+    const v = (this.props && this.props.lkTur) || 'Start'; if (this._lkTw === undefined) { this._lkTw = v; return; } if (v === this._lkTw) return; this._lkTw = v;
+    if (v !== 'På nytt') return;
+    if (!this.state.spT0 || this.state.liveAvsluttet || (this.state.spStadie ?? 0) >= 3) this.startSporing();
+    this.setState({ splash: false, onbFerdig: true, rt: null, kArk: null, skjerm: 'sporing', lkSentrerVis: false }); this.settStadie(2);
+  }
+@@@ SLUTT

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Abonnement Prototype" subtitle="Abonnementsflyt som medlemskap — du heier på klubben, ingen øremerking" viewport="440x880" -->
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Abonnement (prototype)</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="ui_kits/kit-shared.css" />
+<link rel="stylesheet" href="ui_kits/customer/app.css" />
+<link rel="stylesheet" href="ui_kits/customer/catalog.css" />
+<link rel="stylesheet" href="ui_kits/customer/track.css" />
+<link rel="stylesheet" href="dugnad/dugnad.css" />
+<link rel="stylesheet" href="dugnad/gamify.css" />
+<style>
+  html, body { margin: 0; height: 100%; }
+  .dr-map-bg { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(127,95,196,0.05), transparent 60%), #eef0ee; overflow: hidden; }
+  .dr-map-bg::before { content: ""; position: absolute; inset: -20%;
+    background-image: linear-gradient(rgba(120,130,140,0.10) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(120,130,140,0.10) 1.5px, transparent 1.5px), linear-gradient(38deg, rgba(120,130,140,0.14) 2px, transparent 2px);
+    background-size: 46px 46px, 46px 46px, 120px 120px; }
+  .dr-map-bg .water { position: absolute; border-radius: 40% 50% 45% 55%; background: rgba(150,196,214,0.35); }
+  .dr-map-bg .park { position: absolute; border-radius: 38px; background: rgba(150,196,150,0.30); }
+  .dr-map-bg .road { position: absolute; height: 7px; border-radius: 7px; background: rgba(255,255,255,0.85); box-shadow: 0 0 0 1px rgba(120,130,140,0.12); }
+  .dg-fade { animation: dgfade .26s ease both; }
+  @keyframes dgfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  /* Order-placed celebration */
+  .dg-placed { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 32px; background: var(--ae-lavender); }
+  .dg-placed .burst { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--ae-shiny-purple); box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 14px 30px -8px rgba(127,95,196,.6); animation: dgpop .4s cubic-bezier(.2,1.3,.4,1) both; }
+  @keyframes dgpop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .dg-placed h2 { font-size: 23px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.02em; margin: 22px 0 8px; }
+  .dg-placed p { font-size: 14px; color: var(--ae-gray-500); margin: 0 0 6px; line-height: 1.4; }
+  @media (prefers-reduced-motion: reduce) { .dg-fade, .dg-placed .burst { animation: none; } }
+  /* First-open referral slide-up notification — gull / shiny */
+  .dg-refnudge { position: absolute; left: 12px; right: 12px; bottom: 98px; z-index: 46;
+    color: #5b4410; border-radius: 24px; padding: 15px 16px 16px;
+    background: linear-gradient(158deg, #fff0c2 0%, #f8d779 46%, #ecbd4e 100%);
+    border: 1.5px solid rgba(214,158,40,.6);
+    box-shadow: 0 2px 0 rgba(255,255,255,.55) inset, 0 -16px 28px rgba(190,135,30,.14) inset,
+      0 4px 14px -4px rgba(120,80,12,.3), 0 28px 56px -14px rgba(120,80,12,.62);
+    overflow: hidden; animation: dg-refnudge-in .5s cubic-bezier(.2,1,.32,1) both; }
+  .dg-refnudge::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(220px 150px at 86% -30%, rgba(255,255,255,.5), transparent 68%); }
+  .dg-refnudge-sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 42%; z-index: 1; pointer-events: none;
+    background: linear-gradient(100deg, transparent 22%, rgba(255,255,255,.7) 50%, transparent 78%);
+    transform: translateX(-160%) skewX(-16deg); animation: lb-sheen 5.2s ease-in-out infinite; animation-delay: .5s; }
+  .dg-refnudge.is-closing { animation: dg-refnudge-out .3s ease both; }
+  @keyframes dg-refnudge-in { from { opacity: 0; transform: translateY(130%); } to { opacity: 1; transform: none; } }
+  @keyframes dg-refnudge-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(130%); } }
+  .dg-refnudge-top { position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 12px; }
+  .dg-refnudge-ic { position: relative; overflow: hidden; flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+    color: #fff; background: linear-gradient(150deg, #ffe49a, #e7b542 60%, #cf971f);
+    box-shadow: 0 1px 1px rgba(255,255,255,.7) inset, 0 8px 16px -6px rgba(190,135,30,.8); }
+  .dg-refnudge-ic::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%;
+    background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.85) 50%, transparent 75%);
+    transform: translateX(-180%) skewX(-16deg); animation: lb-sheen 5.2s ease-in-out infinite; }
+  .dg-refnudge-tx { flex: 1; min-width: 0; }
+  .dg-refnudge-eyebrow { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 11px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #936410; }
+  .dg-refnudge-tx h3 { margin: 4px 0 0; font-size: 17px; font-weight: 900; letter-spacing: -.015em; line-height: 1.15; color: #3f2c07; }
+  .dg-refnudge-x { flex: none; appearance: none; border: 0; cursor: pointer; width: 28px; height: 28px; margin: -1px -2px 0 0;
+    border-radius: 9px; display: grid; place-items: center; color: #6a4a10; background: rgba(120,80,12,.13); }
+  .dg-refnudge-x:active { transform: scale(.94); }
+  .dg-refnudge-earn { position: relative; z-index: 2; display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 9px 12px;
+    border-radius: 14px; background: rgba(255,255,255,.52); border: 1px solid rgba(214,158,40,.45); }
+  .dg-refnudge-earn .coin { position: relative; overflow: hidden; flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+    color: #fff; background: linear-gradient(150deg, #f7d979, #e0a93a); box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 5px 11px -5px rgba(216,160,40,.8); }
+  .dg-refnudge-earn .coin::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%;
+    background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.8) 50%, transparent 75%);
+    transform: translateX(-180%) skewX(-16deg); animation: lb-sheen 5.2s ease-in-out infinite; animation-delay: .25s; }
+  .dg-refnudge-earn .et { font-size: 13px; font-weight: 700; color: #7a5410; line-height: 1.3; text-wrap: pretty; }
+  .dg-refnudge-earn .et b { font-size: 15.5px; font-weight: 900; color: #3f2c07; letter-spacing: -.01em; }
+  .dg-refnudge-link { position: relative; z-index: 2; display: flex; align-items: center; gap: 7px; margin-top: 10px; padding: 9px 12px;
+    border-radius: 13px; background: rgba(255,255,255,.45); border: 1px solid rgba(214,158,40,.35); color: #6a4a10; font-size: 12.5px; font-weight: 700; }
+  .dg-refnudge-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dg-refnudge-copy { position: relative; z-index: 2; overflow: hidden; width: 100%; margin-top: 9px; appearance: none; border: 0; cursor: pointer; font: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #4a3408, #6a4a0e); color: #ffe9a8; font-size: 15px; font-weight: 900; letter-spacing: -.01em;
+    box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 18px -8px rgba(74,52,8,.75); }
+  .dg-refnudge-copy::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+    background: linear-gradient(100deg, transparent 28%, rgba(255,233,168,.45) 50%, transparent 72%);
+    transform: translateX(-170%) skewX(-16deg); animation: lb-sheen 5.2s ease-in-out infinite; animation-delay: .9s; }
+  .dg-refnudge-copy:active { transform: scale(.985); }
+  .dg-refnudge-copy.done { background: linear-gradient(135deg, #1f8a5b, #15724a); color: #eafff4; }
+  .dg-refnudge-copy.done::after { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .dg-refnudge, .dg-refnudge.is-closing { animation: none; }
+    .dg-refnudge-sheen, .dg-refnudge-ic::after, .dg-refnudge-earn .coin::after, .dg-refnudge-copy::after { animation: none; opacity: 0; } }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg"><rect width="176" height="176" rx="40" fill="#7F5FC4"/><path d="M52 132L88 44l36 88M66 96h60M104 44h22M104 132h22" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+<div class="ae-stage">
+  <div id="root"></div>
+</div>
+<script type="text/babel" src="dugnad/i18n.jsx"></script>
+<script type="text/babel" src="ui_kits/icons.jsx"></script>
+<script src="dugnad/image-slot.js"></script>
+<script src="dugnad/club-theme.js"></script>
+<script type="text/babel" src="dugnad/swipe.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/Splash.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/Login.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/ProductModal.jsx"></script>
+<script type="text/babel" src="dugnad/auth.jsx"></script>
+<script type="text/babel" src="dugnad/customer-screens.jsx"></script>
+<script type="text/babel" src="dugnad/matkasse.jsx"></script>
+<script type="text/babel" src="dugnad/club-select.jsx"></script>
+<script type="text/babel" src="dugnad/offers.jsx"></script>
+<script type="text/babel" src="dugnad/leaderboard.jsx"></script>
+<script type="text/babel" src="dugnad/donate-abonnement.jsx"></script>
+<script type="text/babel" src="dugnad/gamify.jsx"></script>
+<script type="text/babel" src="dugnad/player-card.jsx"></script>
+<script type="text/babel" src="dugnad/visibility.jsx"></script>
+<script type="text/babel">
+  function Placed({ onTrack, team }) {
+    const club = team || TEAMS[0];
+    return (
+      <div className="dg-placed">
+        <div className="burst"><Icon name="check" size={44} strokeWidth={2.6} /></div>
+        <h2>Bestilling bekreftet!</h2>
+        <p>Butikken har mottatt bestillingen din.</p>
+        <div className="dg-ctx-pill" style={{ marginTop: 14 }}><Icon name="heart" size={12} fill />28 kr går til {club.name}</div>
+        <button className="ae-btn ae-btn--primary" style={{ marginTop: 32, whiteSpace: "nowrap" }} onClick={onTrack}>
+          <Icon name="navigation" size={18} />Spor bestillingen
+        </button>
+      </div>
+    );
+  }
+
+  function ReferNudge({ club, onClose, onCopy }) {
+    const c = club || TEAMS[0];
+    const slug = (c.short || c.name).toLowerCase().replace(/\s/g, "");
+    const link = "aerend.no/k/" + slug + "?v=didrik";
+    const [closing, setClosing] = React.useState(false);
+    const [copied, setCopied] = React.useState(false);
+    const close = () => { setClosing(true); setTimeout(onClose, 280); };
+    const copy = () => {
+      try { navigator.clipboard && navigator.clipboard.writeText("https://" + link); } catch (e) {}
+      setCopied(true);
+      onCopy && onCopy();
+    };
+    return (
+      <div className={"dg-refnudge" + (closing ? " is-closing" : "")} role="dialog" aria-label="Verv venner og tjen poeng">
+        <span className="dg-refnudge-sheen" aria-hidden="true"></span>
+        <div className="dg-refnudge-top">
+          <div className="dg-refnudge-ic"><Icon name="coins" size={23} /></div>
+          <div className="dg-refnudge-tx">
+            <span className="dg-refnudge-eyebrow"><Icon name="sparkle" size={11} fill />Tjen poeng nå</span>
+            <h3>Verv venner til Ærend</h3>
+          </div>
+          <button className="dg-refnudge-x" onClick={close} aria-label="Lukk"><Icon name="x" size={16} /></button>
+        </div>
+        <div className="dg-refnudge-earn">
+          <span className="coin"><Icon name="coins" size={17} /></span>
+          <span className="et"><b>+100 poeng</b> for hver venn som blir med — med en gang.</span>
+        </div>
+        <div className="dg-refnudge-link"><Icon name="link" size={13} /><span>{link}</span></div>
+        <button className={"dg-refnudge-copy" + (copied ? " done" : "")} onClick={copy}>
+          <Icon name={copied ? "check" : "copy"} size={17} strokeWidth={copied ? 2.6 : 2} />
+          {copied ? "Lenke kopiert!" : "Kopier vervelenke"}
+        </button>
+      </div>
+    );
+  }
+
+  function TrackChat({ onClose }) {
+    const [text, setText] = React.useState("");
+    const [msgs, setMsgs] = React.useState([
+      { me: false, t: "Hei! Jeg er på vei med bestillingen din 🚲" },
+      { me: false, t: "Er ca. 10 minutter unna." },
+    ]);
+    const send = () => { if (!text.trim()) return; setMsgs((m) => [...m, { me: true, t: text }]); setText(""); };
+    return (
+      <div className="dg-chat">
+        <div className="dg-chat-head">
+          <button className="ae-back" onClick={onClose}><Icon name="chevLeft" size={18} /></button>
+          <div className="who"><div className="av"><Icon name="user" size={18} /></div><div><div className="n">Mayank C.</div><div className="s">Ditt bud · ordre #AE-2207</div></div></div>
+          <button className="call" onClick={onClose} aria-label="Ring"><Icon name="phone" size={17} /></button>
+        </div>
+        <div className="dg-chat-body">
+          {msgs.map((m, i) => <div key={i} className={"dg-bub" + (m.me ? " me" : "")}>{m.t}</div>)}
+        </div>
+        <div className="dg-chat-input">
+          <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder="Skriv melding…" />
+          <button onClick={send} aria-label="Send"><Icon name="navigation" size={18} /></button>
+        </div>
+      </div>
+    );
+  }
+
+  function App() {
+    const __p = new URLSearchParams(location.search);
+    const __embed = __p.get("embed"); // 'home' | 'campaign' | 'saedalen' (campaign list) for website mockups
+    const __embedClub = (__embed === "saedalen" && window.ALL_CLUBS) ? (window.ALL_CLUBS.find((c) => c.id === "saedalen") || null) : null;
+    const [entered, setEntered] = React.useState(true);
+    const [authStep, setAuthStep] = React.useState("login"); // splash | login | mode
+    const [screen, setScreen] = React.useState("donate");
+    const [modeSheet, setModeSheet] = React.useState(false);
+    const [club, setClub] = React.useState((window.ALL_CLUBS && window.ALL_CLUBS.find((c) => c.id === "saedalen")) || __embedClub); // selected club obj or null (= browse)
+    const [memberNo, setMemberNo] = React.useState("");
+    const [clubSheet, setClubSheet] = React.useState(false);
+    const [memberSheet, setMemberSheet] = React.useState(false);
+    const [profile, setProfile] = React.useState({ name: "Didrik Eide", email: "didrik@gmail.com" });
+    const [profileSheet, setProfileSheet] = React.useState(false);
+    const [myTeam, setMyTeam] = React.useState(null); // user's lag in the org (lagkonkurranse)
+    const [subs, setSubs] = React.useState([]); // up to 3 donation subscriptions: { id, kind, team, amount, status, next }
+    const [confirmSub, setConfirmSub] = React.useState(null); // the sub shown on the confirmation screen
+    const [subDraft, setSubDraft] = React.useState(null);
+    const [whyFee, setWhyFee] = React.useState(false);
+    const [celebration, setCelebration] = React.useState(null);
+    const [referNudge, setReferNudge] = React.useState(false);
+    const [cardScorer, setCardScorer] = React.useState(null); // contributor whose player-card is open (from toppscorer/assistkonge)
+    const [cardBack, setCardBack] = React.useState("mypoints"); // where the player-card returns to
+    const [teamDetailId, setTeamDetailId] = React.useState(null); // team shown on the lag-detalj page
+    const [vis, setVis] = React.useState(DG_VIS_DEFAULT); // synlighet/personvern for offentlige flater
+    const activeClub = club || TEAMS[0];
+    const stageRef = React.useRef(null);
+    React.useEffect(() => { if (window.dgApplyClubTheme) window.dgApplyClubTheme(stageRef.current, null); }, []);
+    const hasSub = subs.length > 0;
+    const takenKeys = subs.map((s) => s.kind === "org" ? "org" : s.team);
+    const [mkCampaign, setMkCampaign] = React.useState(__embed === "campaign" ? MK_CAMPAIGNS[0] : null);
+    const [mkProduct, setMkProduct] = React.useState(null);
+    const [cart, setCart] = React.useState([]); // [{ key, campaign, box, qty }]
+    const [toast, setToast] = React.useState(null);
+    const cartQty = (k) => { const it = cart.find((x) => x.key === k); return it ? it.qty : 0; };
+    const cartTotal = cart.reduce((s, it) => s + it.box.price * it.qty, 0);
+    const addToCart = (c, b, q = 1) => { const k = c.id + "-" + b.id; setCart((cur) => { const ex = cur.find((x) => x.key === k); return ex ? cur.map((x) => x.key === k ? { ...x, qty: x.qty + q } : x) : [...cur, { key: k, campaign: c, box: b, qty: q }]; }); };
+    const setCartQty = (k, q) => setCart((cur) => q <= 0 ? cur.filter((x) => x.key !== k) : cur.map((x) => x.key === k ? { ...x, qty: q } : x));
+    const clearCart = () => setCart([]);
+    const [foodCart, setFoodCart] = React.useState([]);
+    const [pmProduct, setPmProduct] = React.useState(null);
+    const [chat, setChat] = React.useState(false);
+    const addFood = (p) => setFoodCart((c) => { const ex = c.find((x) => x.nm === p.nm); return ex ? c.map((x) => x.nm === p.nm ? { ...x, qty: x.qty + 1 } : x) : [...c, { nm: p.nm, price: p.price, qty: 1, ph: p.ph || "img-pizza" }]; });
+    const setFoodQty = (nm, q) => setFoodCart((c) => q <= 0 ? c.filter((x) => x.nm !== nm) : c.map((x) => x.nm === nm ? { ...x, qty: q } : x));
+    const mkCart = { cart, cartTotal, cartQty, addToCart, setCartQty, clearCart, onCheckout: () => go("mkcheckout") };
+    const showToast = (m) => { setToast(m); clearTimeout(window.__ct); window.__ct = setTimeout(() => setToast(null), 1600); };
+    const go = (s) => setScreen(s);
+    const goHome = () => go(club ? "clubhome" : "home");
+    const pickClub = (c) => { setClub(c); setClubSheet(false); go("clubhome"); };
+    const cartCount = foodCart.reduce((s, i) => s + i.qty, 0);
+    const nav = { onHome: goHome, onTilbud: () => showToast("Tilbud kommer snart 🔜"), onKampanje: () => go("matkasser"), onCart: () => go("cart"), onLeaderboard: () => go("leaderboard"), onProfile: () => go("profile"), cartCount };
+    const logout = () => { setFoodCart([]); setClub(null); setMemberNo(""); setMyTeam(null); setSubs([]); setConfirmSub(null); setSubDraft(null); setScreen("home"); setAuthStep("login"); setEntered(false); window.__dgWelcomed = false; window.__dgLevelUp = false; window.__dgReferNudged = false; setReferNudge(false); setCelebration(null); };
+
+    // Velkomst-feiring — én gang når brukeren først kommer til hovedsiden etter onboarding.
+    React.useEffect(() => {
+      if (!entered || __embed || window.__dgWelcomed) return;
+      if (screen === "clubhome" || screen === "home") {
+        window.__dgWelcomed = true;
+        setCelebration({ title: "Gratulerer som ny bruker av \u00c6rend-appen!", message: "Ditt idrettslag er heldig som har slike som deg \uD83D\uDC9C", icon: "heart", doneLabel: "Kom i gang" });
+      }
+    }, [entered, screen]);
+    // Verv-varsel — sklir opp første gang brukeren lander på hovedsiden (etter velkomst-feiringen).
+    React.useEffect(() => {
+      if (!entered || __embed || window.__dgReferNudged || celebration) return;
+      if (screen !== "clubhome" && screen !== "home") return;
+      const t = setTimeout(() => { window.__dgReferNudged = true; setReferNudge(true); }, 650);
+      return () => clearTimeout(t);
+    }, [entered, screen, celebration]);
+    // Level-opp — markeres første gang Dine poeng åpnes i økten.
+    React.useEffect(() => {
+      if (screen === "mypoints" && !window.__dgLevelUp) {
+        window.__dgLevelUp = true;
+        var _pfx = (window.clubPrefix ? window.clubPrefix(activeClub) : ((activeClub && activeClub.short) || "Fana"));
+        setCelebration({ title: "Level opp \u2014 du er n\u00e5 " + _pfx + "-helt! \uD83D\uDC9C", message: "Takk for alt du bidrar med. Neste niv\u00e5: " + _pfx + "-legende.", icon: "star", metal: "solv", doneLabel: "Heia!", team: activeClub, shareMsg: "Jeg er n\u00e5 " + _pfx + "-helt p\u00e5 \u00c6rend \uD83D\uDC9C" });
+      }
+    }, [screen]);
+
+    const onTeam = (t) => { if (t && t.id !== "fana") showToast("Demo: " + t.name + " kommer snart — viser Fana Fotball"); go("team"); };
+    const onStore = (s) => {
+      if (s && s.screen === "sportstore") return go("sportstore");
+      if (s && s.screen === "store") return go("store");
+      showToast((s ? s.nm : "Butikken") + " åpner snart");
+    };
+
+    let body, key = screen;
+    if (screen === "home") body = <DGHome onTeam={onTeam} onMode={() => setModeSheet(true)} onMatkasse={() => go("matkasser")} onPickClub={() => setClubSheet(true)} onSveip={() => go("sveip")} nav={nav} />;
+    else if (screen === "onboard") body = <ClubOnboarding onComplete={(c, m) => { setClub(c); setMemberNo(m); go("clubhome"); }} onBrowse={() => { window.__dgWheelSpun = false; go("home"); }} onBack={() => { setEntered(false); setAuthStep("mode"); }} />;
+    else if (screen === "clubhome") body = <DGClubHome club={activeClub} memberNo={memberNo} onSwitch={() => setClubSheet(true)} onStore={onStore} onMatkasse={() => go("matkasser")} onCampaign={(c) => { setMkCampaign(c); go("campaign"); }} onUnlock={() => setMemberSheet(true)} onMode={() => setModeSheet(true)} onSveip={() => go("sveip")} onLeaderboard={() => go("leaderboard")} onDonate={() => go(hasSub ? "donatestatus" : "donate")} onRefer={() => go("referral")} onClubGoal={() => { var p = (activeClub && activeClub.short) || "Fana"; setCelebration({ title: "Nytt klubbm\u00e5l n\u00e5dd! \uD83C\uDF89", message: p + " har passert 250 000 kr i \u00e5r \u2014 neste m\u00e5l er 300 000 kr. Heia laget!", icon: "flag", gold: true, doneLabel: "Heia " + p + "!", team: activeClub, shareMsg: p + " har samlet 250 000 kr i \u00e5r \uD83D\uDC9C" }); }} subs={subs} myTeam={myTeam} nav={nav} />;
+    else if (screen === "leaderboard") body = <LeaderboardScreen myTeamId={myTeam} club={activeClub} onBack={goHome} onPickTeam={() => go("teampicker")} onYourTeam={() => go("myteam")} onYourPoints={() => go("mypoints")} onOpenScorer={(s, rank) => { setCardScorer({ ...s, rank }); setCardBack("leaderboard"); go("playercard"); }} onOpenTeam={(id) => { setTeamDetailId(id); go("teamdetail"); }} vis={vis} nav={nav} />;
+    else if (screen === "teamdetail") body = <TeamDetailScreen teamId={teamDetailId} club={activeClub} myTeamId={myTeam} subs={subs} vis={vis} onBack={() => go("leaderboard")} onDonateTeam={(id) => { setSubDraft({ kind: "team", team: id }); go("donate"); }} onManage={() => go("donatestatus")} onOpenCampaign={(c) => { setMkCampaign(c); go("campaign"); }} onOpenMatkasser={() => go("matkasser")} onOpenScorer={(s, rank) => { setCardScorer({ ...s, rank }); setCardBack("teamdetail"); go("playercard"); }} nav={nav} />;
+    else if (screen === "visibility") body = <VisibilityScreen vis={vis} onChange={setVis} club={activeClub} name={profile.name} onBack={() => go("profile")} nav={nav} />;
+    else if (screen === "teampicker") body = <TeamPickerScreen myTeamId={myTeam} club={activeClub} onPick={(id) => { setMyTeam(id); go("leaderboard"); }} onBack={() => go("leaderboard")} />;
+    else if (screen === "myteam") body = <YourTeamScreen myTeamId={myTeam} club={activeClub} subs={subs} onBack={() => go("leaderboard")} onBytt={() => go("teampicker")} onYourPoints={() => go("mypoints")} onDonate={() => go(hasSub ? "donatestatus" : "donate")} nav={nav} />;
+    else if (screen === "mypoints") body = <YourPointsScreen myTeamId={myTeam} club={activeClub} hasSub={hasSub} onBack={() => go("leaderboard")} onRefer={() => showToast("Verv venner — deling kommer snart")} onPickTeam={() => go("teampicker")} onPlayerCard={() => go("playercard")} nav={nav} />;
+    else if (screen === "playercard") body = <PlayerCardScreen club={activeClub} myTeamId={myTeam} scorer={cardScorer} onBack={() => { const back = cardScorer ? cardBack : "mypoints"; setCardScorer(null); go(back); }} toast={showToast} nav={nav} />;
+    else if (screen === "recap") body = <SeasonRecapScreen club={activeClub} myTeamId={myTeam} onBack={goHome} onPlayerCard={() => go("playercard")} onShare={() => showToast("Deler sesongen din …")} toast={showToast} nav={nav} />;
+    else if (screen === "orders") body = <OrderHistoryScreen onBack={() => go("profile")} toast={showToast} nav={nav} />;
+    else if (screen === "address") body = <AddressScreen onBack={() => go("profile")} toast={showToast} nav={nav} />;
+    else if (screen === "donate") body = <DonateSetup club={activeClub} myTeam={myTeam} initial={subDraft} taken={takenKeys} onBack={() => go(hasSub ? "donatestatus" : (myTeam ? "myteam" : "clubhome"))} onWhyFee={() => setWhyFee(true)} onMatkasse={() => go("matkasser")} onConfirm={(p) => { const norm = (s) => ({ id: s.id, kind: p.kind, team: p.kind === "team" ? p.team : "org", amount: p.amount, status: s.status, next: s.next }); if (p.id) { setSubs((prev) => prev.map((s) => s.id === p.id ? norm(s) : s)); setConfirmSub({ kind: p.kind, team: p.kind === "team" ? p.team : "org", amount: p.amount }); } else { const rec = { id: "s" + Date.now(), kind: p.kind, team: p.kind === "team" ? p.team : "org", amount: p.amount, status: "active", next: "14. juli" }; setSubs((prev) => prev.length >= 3 ? prev : [...prev, rec]); setConfirmSub(rec); } setSubDraft(null); go("donateconfirm"); }} toast={showToast} />;
+    else if (screen === "donatestatus") body = <DonateStatusScreen subs={subs} club={activeClub} onBack={goHome} onAdd={() => { setSubDraft(null); go("donate"); }} onEditSub={(s) => { setSubDraft({ id: s.id, kind: s.kind, amount: s.amount, team: s.team }); go("donate"); }} onPause={(id) => { setSubs((prev) => prev.map((s) => s.id === id ? { ...s, status: "paused" } : s)); showToast("Fast støtte satt på pause"); }} onResume={(id) => { setSubs((prev) => prev.map((s) => s.id === id ? { ...s, status: "active" } : s)); showToast("Fast støtte gjenopptatt"); }} onCancel={(id) => { const nx = subs.filter((s) => s.id !== id); setSubs(nx); showToast("Fast støtte avsluttet"); if (nx.length === 0) goHome(); }} nav={nav} />;
+    else if (screen === "donateconfirm") body = <DonateConfirm sub={confirmSub} club={activeClub} onDone={goHome} onStatus={() => go("donatestatus")} onEgon={() => go("matkasser")} />;
+    else if (screen === "sveip") body = <SveipDeals team={activeClub} onAdd={addFood} onStore={onStore} onClose={goHome} onCart={() => go("cart")} />;
+    else if (screen === "tilbud") body = <TilbudScreen club={activeClub} memberNo={memberNo} onStore={onStore} onEditMember={() => setMemberSheet(true)} onSetMember={(v) => { setMemberNo(v); showToast("Medlemsnummer lagt til — tilbud låst opp!"); }} nav={nav} />;
+    else if (screen === "cart") body = <CartScreen foodCart={foodCart} setFoodQty={setFoodQty} team={activeClub} onCheckout={() => go("checkout")} onTilbud={() => go("matkasser")} nav={nav} />;
+    else if (screen === "profile") body = <ProfileScreen club={club} memberNo={memberNo} onEditMember={() => setMemberSheet(true)} onSwitch={() => setClubSheet(true)} onLeaderboard={() => go("leaderboard")} onDonate={() => go(hasSub ? "donatestatus" : "donate")} onYourPoints={() => go("mypoints")} onRefer={() => go("referral")} onPickTeam={() => go("teampicker")} onEditProfile={() => setProfileSheet(true)} name={profile.name} email={profile.email} onMatkasse={() => go("matkasser")} onRecap={() => go("recap")} onPlayerCard={() => go("playercard")} onOrders={() => go("orders")} onAddress={() => go("address")} onVisibility={() => go("visibility")} points={320} subs={subs} myTeamName={myTeam ? lbTeam(myTeam).name : null} myTeamRank={myTeam ? lbRank(myTeam) : null} onLogout={logout} toast={showToast} nav={nav} />;
+    else if (screen === "referral") body = <ClubReferral club={activeClub} count={3} goal={5} raised={"1 240"} onBack={goHome} onShare={() => showToast("Deler vervelenken …")} onCopy={() => showToast("Lenke kopiert!")} nav={nav} />;
+    else if (screen === "team") body = <DGTeam onStore={onStore} onBack={goHome} />;
+    else if (screen === "store") body = <DGStore onCart={() => go("cart")} onBack={() => go(club ? "clubhome" : "team")} onProduct={setPmProduct} foodCart={foodCart} addFood={addFood} setFoodQty={setFoodQty} team={activeClub} />;
+    else if (screen === "sportstore") body = <DGSportStore onCart={() => go("cart")} onBack={() => go(club ? "clubhome" : "team")} foodCart={foodCart} addFood={addFood} toast={showToast} team={activeClub} />;
+    else if (screen === "checkout") body = <DGCheckout onPlace={() => go("placed")} onBack={() => go("cart")} foodCart={foodCart} setFoodQty={setFoodQty} team={activeClub} />;
+    else if (screen === "placed") body = <DGTrack onBack={() => { setFoodCart([]); goHome(); }} onChat={() => setChat(true)} onCall={() => showToast("Ringer Mayank C\u2026")} team={activeClub} />; // track underneath the overlay
+    else if (screen === "track") body = <DGTrack onBack={() => { setFoodCart([]); goHome(); }} onChat={() => setChat(true)} onCall={() => showToast("Ringer Mayank C\u2026")} team={activeClub} />;
+    else if (screen === "matkasser") body = <MatkasseList onBack={goHome} onCampaign={(c) => { setMkCampaign(c); go("campaign"); }} club={club} nav={nav} />;
+    else if (screen === "campaign") body = <MatkasseCampaign campaign={mkCampaign} onBack={() => go("matkasser")} onProduct={(b) => { setMkProduct(b); go("mkproduct"); }} {...mkCart} />;
+    else if (screen === "mkproduct") body = <MatkasseProduct campaign={mkCampaign} box={mkProduct} onBack={() => go("campaign")} {...mkCart} />;
+    else if (screen === "mkcheckout") body = <MatkasseCheckout cart={cart} cartTotal={cartTotal} onBack={() => go("campaign")} onPlace={() => go("mkplaced")} setCartQty={setCartQty} />;
+    else if (screen === "mkplaced") body = <MatkassePlaced cart={cart} onHome={() => { clearCart(); goHome(); }} />;
+
+    return (
+      <div className="ae-screen" ref={stageRef}>
+        {!entered
+          ? (authStep === "splash"
+              ? <CustomerSplash onDone={() => setAuthStep("login")} />
+              : <div className="dg-screen" key={"auth-" + authStep}>
+                  {authStep === "login"
+                    ? <ConsumerLogin onLogin={() => setAuthStep("mode")} />
+                    : <ModeSelect role="customer" onEnter={() => { window.__dgWheelSpun = false; setScreen("onboard"); setEntered(true); }} onBack={() => setAuthStep("login")} />}
+                </div>)
+          : <React.Fragment>
+              <div className="dg-screen" key={key}>{body}</div>
+              {screen === "placed" && <Placed onTrack={() => go("track")} team={activeClub} />}
+              {pmProduct && <ProductModal product={pmProduct} store={{ nm: "McDonalds Laguneveien", kind: "food" }} onClose={() => setPmProduct(null)} onOrder={(p) => { const orig = PB_MENU.find((x) => x.nm === p.nm) || p; for (let i = 0; i < p.q; i++) addFood(orig); setPmProduct(null); showToast(p.q + "\u00d7 " + p.nm + " lagt i kurven"); }} toast={showToast} />}
+            </React.Fragment>}
+        {referNudge && (screen === "clubhome" || screen === "home") && !celebration &&
+          <ReferNudge club={activeClub} onClose={() => setReferNudge(false)} onCopy={() => showToast("Lenke kopiert!")} />}
+        <CelebrationOverlay open={!!celebration} {...(celebration || {})} onClose={() => setCelebration(null)} toast={showToast} />
+        <ModeSheet open={modeSheet} onClose={() => setModeSheet(false)} toast={showToast} />
+        <ClubSheet open={clubSheet} current={club} memberNo={memberNo} onClose={() => setClubSheet(false)} onPick={pickClub} onEditMember={() => { setClubSheet(false); setMemberSheet(true); }} />
+        <MemberSheet open={memberSheet} club={activeClub} value={memberNo} onSave={(v) => { setMemberNo(v); setMemberSheet(false); }} onClose={() => setMemberSheet(false)} />
+        <EditProfileSheet open={profileSheet} name={profile.name} email={profile.email} onSave={(n, e) => { setProfile({ name: n, email: e }); setProfileSheet(false); showToast("Profil oppdatert"); }} onClose={() => setProfileSheet(false)} />
+        <WhyFeeSheet open={whyFee} onClose={() => setWhyFee(false)} />
+        {chat && <TrackChat onClose={() => setChat(false)} />}
+        {toast && <div className="ae-toast">{toast}</div>}
+      </div>
+    );
+  }
+  function ClubThemeSwitcher({ club, onPick }) {
+    const clubs = ["saedalen", "fana"].map((id) => (window.ALL_CLUBS || []).find((c) => c.id === id)).filter(Boolean);
+    const panel = (
+      <div style={{ position: "fixed", top: 12, left: "50%", transform: "translateX(-50%)", zIndex: 9999, display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,.97)", borderRadius: 999, padding: "7px 9px 7px 15px", boxShadow: "0 10px 34px -10px rgba(20,20,45,.4)", fontFamily: "var(--ae-font)" }}>
+        <span style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase", color: "#8a8a95", whiteSpace: "nowrap" }}>Klubb-tema</span>
+        {clubs.map((c) => {
+          const on = club && club.id === c.id;
+          return (
+            <button key={c.id} onClick={() => onPick(c)} aria-pressed={on} style={{ display: "inline-flex", alignItems: "center", gap: 7, border: on ? "2px solid #23232b" : "2px solid #e6e6ec", background: on ? "#f2f2f6" : "#fff", borderRadius: 999, padding: "5px 13px 5px 6px", cursor: "pointer", font: "inherit", fontWeight: 800, fontSize: 13, color: "#23232b", whiteSpace: "nowrap" }}>
+              <span style={{ width: 26, height: 26, borderRadius: "50%", background: "#fff", backgroundImage: c.logo ? `url(${c.logo})` : "none", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", display: "inline-grid", placeItems: "center", boxShadow: "0 1px 3px rgba(0,0,0,.2)", fontSize: 11 }}>{!c.logo && (c.init || c.name[0])}</span>
+              {c.short || c.name}
+            </button>
+          );
+        })}
+      </div>
+    );
+    return ReactDOM.createPortal(panel, document.body);
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

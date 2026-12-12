@@ -1,0 +1,130 @@
+ÆREND
+Fjordløpet — masterprompt 3: grafikk og ytelse
+Versjon 1.1 · 20. november 2026 · v1.1 retter punkt 4, så sveip og trykk ikke kolliderer · brukes etter masterprompt 2 (forbedringer) · hører til spec-dokumentet «Fjordløpet – The Waiting Game v1.3»
+Slik bruker du den
+Kjør den etter at masterprompt 2 er ferdig, begge runder. Da finnes redningsvesten, spøkelsesbåten, landemerkene og rivalen, og alt får det samme løftet.
+Åpne Claude Design-prosjektet der «Ærend Kunde Bergen» og komponenten «Fjordlopet» ligger. Kopier alt mellom de to linjene under, og lim det inn som én melding.
+Claude Design stopper etter hver av de tre rundene. Slå på tweaken «Ytelse», spill noen seilaser på telefonen din, og svar «fortsett» eller si hva som må justeres.
+Når runde 3 er ferdig, går du gjennom punktene under «Kontroll før du leverer» nederst i prompten.
+Test på en telefon, ikke bare på Mac. En datamaskin skjuler de fleste hakk. Prototypen viser hvordan spillet skal se ut og kjennes. Ytelsen i den ferdige appen bygges i Flutter og måles der.
+KOPIER FRA HER
+OPPDRAG
+Løft grafikken i spillet «Fjordløpet» til samme nivå som Hjem-skjermen (Bryggen sett fra Nordnes med Vågen foran) og Fjordfiske, og gjør spillet så jevnt som nettleseren tillater: 60 bilder i sekundet uten hakk, og en båt som svarer i samme øyeblikk som fingeren.
+Reglene i spillet skal ikke endres. Dette handler bare om hvordan spillet tegnes, og hvor fort.
+Gjør endringene i komponentfilen «Fjordlopet».
+UTGANGSPUNKTET
+Hjem og Fjordfiske tegnes i WebGL. «Vågen i WebGL» (canvas data-sjogl) har perspektiv, Fresnel, speiling av Bryggen, bølger uten flimmer, ringer og regn. «Bryggen sett fra Nordnes i WebGL» (canvas data-brgl) har fasaderekka, Fjellsiden og skydekket. Fargene kommer fra sjoPal, og dag, kveld og regn fra sjoM.
+Fjordløpet ser i dag ut som et annet spill. Kaien har flate hus. Vannet har et kaustikkmønster over hele flaten. Breddene er mørke kanter. Tingene på vannet ligger oppå vannet i stedet for i det.
+Bygg på det som finnes: den samme sjøen, den samme Bryggen, den samme paletten og de samme sjømodusene. Ikke lag et nytt uttrykk.
+ARBEIDSMÅTE
+Tre runder. Stopp etter hver runde, og vis meg spillet og tallene fra ytelsesmåleren.
+Runde 1, motor og måling: punkt 1 til 4.
+Runde 2, vann og verden: punkt 5 til 8.
+Runde 3, liv og finpuss: punkt 9 til 12.
+Start runde 1 med å lese komponenten. Skriv tre linjer om hvordan spillet tegnes i dag, og hva måleren viser før du endrer noe.
+HARDE GRENSER
+Ingen endring i regler, fart, baner, treffsoner, løp, poeng eller tekster. Den samme seilasen med de samme banebyttene skal gi samme distanse før og etter. Eneste unntak står i punkt 4: et banebytte som kommer midt i et annet, huskes.
+Ingen andre skjermer endres. Sjøscenene på Hjem, Fjordfiske og Sporing gjenbrukes, men endres ikke. Eneste unntak: fellesløkken deres kan få en bryter som stanser den mens en seilas pågår.
+Ingen eksterne biblioteker. Rå WebGL, som resten av prototypen.
+Ingen bilder hentes utenfra. Alt tegnes i kode eller SVG, som i dag.
+Lesbarhet går foran pynt. Båten, hindringene og kassene skal alltid kunne skilles fra vannet og fra hverandre, også i regn, om kvelden og i gråtoner.
+Ærend designsystem gjelder for alt grensesnitt: fjord #1E4F5C, ull #F5F3EF, bark #23201D, mint #5CE0B8, glød #F26D3D (maks ett glød-element per flate), gull #F2C14E, Plus Jakarta Sans.
+1. YTELSESMÅLER
+Legg til tweaken «Ytelse». Den viser en liten måler i hjørnet: bilder per sekund, snitt og verste ramme i millisekunder de siste fem sekundene, antall rammer over 20 ms i seilasen, tegnekall per ramme, kvalitetsnivå og vannets oppløsning.
+Måleren er av som standard.
+2. ÉN LØKKE, ÉN FLATE
+Hele spillscenen tegnes i ett WebGL-lerret: vann, bredder, landemerker, hindringer, kasser, båter, flagg, vimpler, skum og sprut.
+Én requestAnimationFrame-løkke. Mens en seilas pågår går ingen andre løkker, og ingen andre lerreter tegnes. Ingen setInterval eller setTimeout i spillogikken.
+Simuleringen går i faste steg, 60 per sekund. Tegningen interpolerer mellom to steg, så bevegelsen er jevn også på skjermer med 90 og 120 Hz. Etter et opphold tas maks fem steg igjen i én ramme.
+Ingenting opprettes i løkken: ingen nye objekter, lister eller funksjoner per ramme. Hindringer, kasser og partikler ligger i faste lagre som gjenbrukes. Tall til shaderne ligger i ferdige Float32Array.
+Spilltilstanden ligger utenfor React. React tegner bare på nytt ved skjermbytte.
+Ingen lesing av layout i løkken (getBoundingClientRect, offsetWidth, querySelectorAll). Mål lerretet én gang, og på nytt bare når størrelsen endres.
+Alt som beveger seg ligger i ett teksturatlas, maks 2048 × 2048, med to piksler luft rundt hver figur og mipmaps. Atlaset bakes fra SVG mens kaien vises.
+Alt fra atlaset tegnes i én samlet bunke. Mål: maks 12 tegnekall per ramme.
+Kompiler shaderne, last teksturene og tegn én ramme utenfor skjermen mens kaien vises, så «Sett seil» aldri venter.
+Når seilasen er pauset eller over, stanser løkken, og det siste bildet blir stående.
+Bruk samme kontekstinnstillinger som sjøscenene. Slå bare av preserveDrawingBuffer hvis forhåndsvisning og skjermbilder fortsatt virker.
+Mistes WebGL-konteksten, pauser spillet og bygger alt opp igjen. Finnes ikke WebGL, tegnes spillet enkelt i 2D og kan fortsatt spilles.
+3. GRENSESNITTET OPPÅ SPILLET
+Distanse, neste mål, måler, pauseknapp og leveringsstripe er vanlige elementer oppå lerretet.
+Under spilling: ingen backdrop-filter, ingen uskarphet, ingen SVG-filtre og ingen CSS-animasjoner som går i løkke. Bruk hel eller halvgjennomsiktig farge.
+Tekst oppdateres bare når verdien endres, direkte i elementet. Tall har fast bredde (tabular-nums), så ingenting flytter seg.
+Tekster i vannet («Nære på», milepæler) er noen få ferdige elementer som gjenbrukes, og som bare flyttes med transform og opacity.
+Sluttskjermen legger seg over et stillbilde av spillet som dempes én gang. Ingen levende uskarphet bak den.
+4. STYRING UTEN FORSINKELSE
+Les fingeren direkte med pointerdown, pointermove og pointerup. Ikke bruk click.
+Sveip gjenkjennes i det øyeblikket fingeren har flyttet seg 12 piksler sideveis, mens den fortsatt ligger på skjermen.
+Trykk gjenkjennes når fingeren løftes uten å ha flyttet seg så langt, og gjelder den halvdelen av skjermen der fingeren traff. Trykk skal ikke utløses allerede når fingeren treffer skjermen, for da blir hvert sveip også et trykk.
+Ett banebytte per berøring. Bare den første fingeren teller til den løftes.
+Båten begynner å flytte seg i rammen etter at sveipet eller trykket er gjenkjent.
+Et banebytte som kommer mens båten bytter bane, huskes og utføres rett etterpå. Bare ett huskes, og et nytt erstatter det som huskes.
+touch-action er none på lerretet, så siden aldri ruller eller zoomer under spilling.
+5. VANNET
+Vannet skal være det samme vannet som i Vågen på Hjem, sett ovenfra: samme farger fra sjoPal (dypt i midten, grunt mot breddene), samme bølger uten flimmer, samme himmelgjenskinn og solglitter, samme ringer og regn.
+Fjern kaustikkmønsteret fra åpent vann. Det hører bare hjemme på grunna inntil breddene.
+Farten vises i vannet: skumstriper og småbølger strømmer forbi i takt med farten, og banene anes som roligere striper.
+Vannet tegnes i et eget pass i lavere oppløsning og skaleres opp. Vann er mykt og tåler det. Båt, hindringer, bredder og tekst tegnes i full oppløsning oppå, maks 2 piksler per punkt.
+Send rulleposisjonen til shaderen modulo mønsterets lengde. Ellers flimrer vannet etter noen hundre meter på telefoner med lav presisjon.
+Skumkart: et lite teksturkart som ruller med vannet og falmer over tid. Kjølvann, baugbølger, ringer og sprut stemples inn i kartet, og vannshaderen leser skum og krusninger fra det. Slik setter alt som rører vannet spor, til en fast kostnad.
+6. TINGENE I VANNET
+Vannflaten ruller rett ned som i dag, og banene er parallelle. Men alt som stikker opp av vannet tegnes med høyde, sett litt forfra, slik husene tegnes i 2,5D-kartet i Sporing. Rett ovenfra er et fyr bare en sirkel.
+Fotavtrykket i vannet er treffsonen, og vises med skum og skygge. Høyden skal aldri skjule neste rad, og aldri gjøre det uklart hvilken bane noe ligger i.
+Alt i vannet har fire ting: skygge på vannet, et kort speilbilde som bølgene bryter opp, skum der vannet treffer, og dupping i det samme bølgefeltet som kassene i Vågen (Oppdrift).
+Båten: baugbølge, V-formet kjølvann som blir lengre med farten og bøyer seg ved banebytte, krengning i svingen, og lanterne om kvelden. Egne båter per nivå, som i dag.
+Bøye: dupper og vipper, ringer rundt, lys om kvelden.
+Tømmerstokk: ruller sakte, med skum på siden strømmen treffer.
+Fiskegarn: flottører som dupper hver for seg, og garnet anes under vannet.
+Kajakk: padletak med små sprut, og eget kjølvann.
+Beffen: tydelig kjølvann som blir liggende etter at den har krysset.
+Måke: skyggen vokser, og stupet ender i et plask med ringer.
+Regnbyge: et regnteppe som driver over, ringer i vannet og kortere sikt.
+Kasser: flyter og dupper, med et glimt som gjør dem lette å se.
+Milepælene: bøyer med lys, og en vimpelrekke som beveger seg i vinden.
+Spøkelsesbåten, flaggene og redningsvesten tegnes i samme stil, hvis de er bygget.
+7. BREDDENE
+Bytt de mørke kantene med ekte Bergen-bredder: kaimur i stein, trebrygger på påler, fendere, fortøyde småbåter og naust. Tegn dem i samme stil og samme lys som Bryggen på Hjem.
+Vannet blir lysere og grønnere inn mot land, med en skumlinje langs kaien og kaustikk på grunna.
+Breddene kaster skygge på vannet og speiler seg i det.
+Landemerkene, hvis de er bygget, tegnes med høyde og skal kjennes igjen på et halvt sekund.
+8. KAIEN
+Bytt de flate husene på startskjermen med den ekte Bryggen fra Hjem (data-brgl) og Vågen (data-sjogl). Båten ligger fortøyd i det samme vannet, med speilbilde.
+Når kunden trykker «Sett seil», går bildet fra kaien til spillet i én bevegelse på maks 0,6 sekunder, med en av de eksisterende vannovergangene (Bølge, Menisk eller Dykk). Kunden har fortsatt styringen innen 1,5 sekunder.
+9. LYS OG VÆR
+Spillet følger sjoM som resten av appen: Dag, Kveld og Regn, med fargene fra sjoPal.
+Dag: solglitter i vannet, og skyskygger som driver over fjorden.
+Kveld: lys i vinduer og lanterner, og lysene speiler seg som striper i vannet.
+Regn: ringer i vannet, regnstriper og dis. Hindringene får en lys kant, så de fortsatt synes.
+Glød og lys lages med lyse figurer som legges oppå, ikke med et eget etterbehandlingspass.
+10. LIV
+Sprut ved banebytte, kasse, treff og når redningsvesten brukes. Partiklene tegnes i samme bunke som resten og hentes fra et fast lager, maks 256.
+Banebyttet har en myk kurve: rask start og rolig landing, og båten retter seg opp etterpå.
+Rulleposisjon og båtens plass regnes med desimaler, og rundes aldri til hele piksler.
+Med redusert bevegelse: ingen risting, ingen zoom og rolige bølger. Resten beholdes.
+11. KVALITETSNIVÅER
+Tre nivåer. Nivået velges automatisk ut fra målt rammetid, og kan tvinges med tweaken «Kvalitet».
+Høy: vann i 0,75 oppløsning, skumkart, speilbilder, skyskygger, 256 partikler.
+Middels: vann i 0,5 oppløsning, skumkart, speilbilde bare for båten, 128 partikler.
+Lav: vann som ferdig tegnet tekstur i to lag som ruller, uten skumkart, 48 partikler.
+Nivået senkes når snittet er over 18 ms i to sekunder, og heves igjen etter ti jevne sekunder. Bytt helst mellom to seilaser.
+Simuleringen, farten og treffsonene er like på alle nivåer.
+12. MÅL OG RAPPORT
+Mål en seilas på 60 sekunder på hvert nivå, og skriv tallene i sluttrapporten: snitt, verste ramme, rammer over 20 ms og tegnekall.
+Kravet er 60 bilder i sekundet, ingen ramme over 20 ms etter de to første sekundene, og under 4 ms skript per ramme i snitt.
+Grafikken til spillet veier under 1,5 MB.
+Klarer du ikke et krav, skriv hvilket, hva som koster mest, og hva du foreslår.
+TWEAKS
+Behold de som finnes, og legg til: ytelse (av/på) og kvalitet (auto, høy, middels, lav).
+KONTROLL FØR DU LEVERER
+Den samme seilasen med de samme banebyttene gir samme distanse som før.
+Ytelsesmåleren viser 60 bilder i sekundet og ingen ramme over 20 ms i en hel seilas på nivå Høy.
+Mens en seilas pågår tegnes ingen andre lerreter, og ingen andre løkker går.
+Ingen backdrop-filter eller uskarphet er aktiv under spilling.
+Kaien viser den samme Bryggen og det samme vannet som Hjem.
+Vannet i spillet har samme farger som Vågen i Dag, Kveld og Regn.
+Båten, hindringene og kassene kan skilles fra hverandre i gråtoner i alle tre sjømodusene.
+Et sveip som starter på venstre halvdel og går mot høyre, flytter båten én bane til høyre og ingenting annet.
+Båten flytter seg i rammen etter at et sveip eller trykk er gjenkjent.
+«Sett seil» starter uten ventetid, og kunden har styringen innen 1,5 sekunder.
+Spillet kan spilles på nivå Lav, og uten WebGL.
+Avslutt hver runde med en kort liste over hva som ble endret, og tallene fra måleren.
+TIL HER

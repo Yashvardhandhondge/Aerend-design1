@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Onboarding flow — Flutter handoff</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--plum:#6B4FA8;--p700:#6B4FA8;--p600:#7F5FC4;--p500:#9B7FD4;--p400:#B8A2E2;--p100:#E8DEF5;--ink:#2D1B5B;--g500:#8F8F8F;--g100:#EFF1F4;--lav:#F4F0FB;--rule:rgba(45,27,91,.12)}
+*{box-sizing:border-box}html{-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--lav);color:var(--ink);font-weight:500;line-height:1.6}
+a{color:var(--plum)}a:hover{color:var(--ink)}
+.wrap{max-width:940px;margin:0 auto;padding:0 40px}
+header{background:linear-gradient(to bottom,#7F5FC4,#6B4FA8 62%,#5A4290);color:#fff;padding:56px 0 58px}
+header h1{font-size:38px;font-weight:800;letter-spacing:-.03em;margin:0}
+header p{font-size:15px;font-weight:600;color:rgba(255,255,255,.76);margin:12px 0 0;max-width:60ch}
+section{padding:46px 0;border-top:1px solid var(--rule)}
+h2{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--g500);margin:0 0 18px}
+h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:30px 0 10px}
+h3:first-of-type{margin-top:0}
+h4{font-size:14.5px;font-weight:800;margin:22px 0 7px;color:var(--p700)}
+p{margin:0 0 13px;max-width:74ch;text-wrap:pretty}
+ul,ol{margin:0 0 13px;padding-left:20px;max-width:74ch}li{margin:4px 0}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--p100);color:var(--p700);padding:2px 6px;border-radius:5px;font-weight:600}
+pre{background:#221542;color:#e6dff5;border-radius:14px;padding:17px 19px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.65;margin:0 0 16px}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:800;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--g500)}
+td code{font-size:12px}
+.files{display:grid;gap:10px}
+.file{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:15px 18px}
+.file b{display:block;font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;color:var(--p700)}
+.file span{display:block;font-size:13px;color:var(--g500);font-weight:600;margin-top:5px}
+.note{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--p600);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 16px}
+.note p{margin:0;font-size:13.5px}
+footer{padding:34px 0 52px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--g500);font-weight:600}
+@media(max-width:640px){.wrap{padding:0 20px}header{padding:38px 0 40px}header h1{font-size:28px}}
+</style></head>
+<body>
+
+<header><div class="wrap">
+  <h1>Onboarding flow</h1>
+  <p>Everything needed to rebuild the Ærend/Reen onboarding in Flutter: source files, exact style values, layout logic, and the measurement algorithm behind the spotlight.</p>
+</div></header>
+
+<section><div class="wrap">
+<h2>Source files</h2>
+<div class="files">
+  <div class="file"><b>dugnad/club-select.jsx</b><span>Lines 176–248: <code>ClubOnboarding</code> — the two-step club picker. Also contains <code>ClubSheet</code> (the search bottom sheet) and <code>Crest</code> (club badge).</span></div>
+  <div class="file"><b>dugnad/tour.jsx</b><span>Whole file (241 lines). <code>DG_TOUR_STEPS</code> = step data, <code>TourPrompt</code> = the invite card, <code>TourSpotlight</code> = the highlight overlay + card.</span></div>
+  <div class="file"><b>dugnad/dugnad.css</b><span>Lines 480–510 (<code>.dg-onb-*</code> shell), 1728–1752 (<code>.dg-onb-choose/picked/skip/hint</code>), 2101–2152 (<code>.dg-tourprompt-*</code> and <code>.dg-tour-*</code>).</span></div>
+  <div class="file"><b>dugnad/i18n.jsx</b><span>Translation keys used by the club step (<code>club.title</code>, <code>club.sub</code>, <code>club.search</code>, <code>club.note</code>, <code>club.skip</code>).</span></div>
+  <div class="file"><b>colors_and_type.css</b><span>Token definitions — every <code>--ae-*</code> variable referenced below.</span></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Design tokens</h2>
+<p>Everything resolves to these. Club theming overrides the purple ramp per club, so put them behind a Flutter <code>ThemeExtension</code> rather than hardcoding.</p>
+<table>
+<tr><th>CSS token</th><th>Value</th><th>Used for</th></tr>
+<tr><td><code>--ae-midnight</code></td><td>#2D1B5B</td><td>Headings, primary text</td></tr>
+<tr><td><code>--ae-purple-700</code></td><td>#6B4FA8</td><td>Step counter, "Change" chip text, strong skip link</td></tr>
+<tr><td><code>--ae-purple-600</code></td><td>#7F5FC4</td><td>Next button fill, active dot, selected border</td></tr>
+<tr><td><code>--ae-purple-500</code></td><td>#9B7FD4</td><td>Hint icons</td></tr>
+<tr><td><code>--ae-purple-400</code></td><td>#B8A2E2</td><td>Completed dots</td></tr>
+<tr><td><code>--ae-purple-100</code></td><td>#E8DEF5</td><td>Icon tiles, chip fills, info boxes</td></tr>
+<tr><td><code>--ae-gray-600</code></td><td>#645B7D</td><td>Tour card body copy</td></tr>
+<tr><td><code>--ae-gray-500</code></td><td>#8F8F8F</td><td>Body copy, skip links</td></tr>
+<tr><td><code>--ae-gray-300</code></td><td>#CFD1D7</td><td>Trailing chevron on the empty selector</td></tr>
+<tr><td><code>--ae-gray-100</code></td><td>#EFF1F4</td><td>Inactive dots, close-button fill</td></tr>
+<tr><td><code>--ae-lavender</code></td><td>#F4F0FB</td><td>Screen background</td></tr>
+<tr><td><code>--ae-success</code></td><td>#22A769</td><td>Completed step dot</td></tr>
+</table>
+<p>Font is <b>Plus Jakarta Sans</b> throughout (<code>--ae-font</code>); the mono face is <b>JetBrains Mono</b>. Weight usage is deliberate: <code>800</code> for headings and buttons, <code>600</code> for body, <code>500</code> for secondary. Never <code>700</code> on headings — it flattens the hierarchy.</p>
+<p>Headings carry <code>letter-spacing: -0.02em</code>. In Flutter that is <code>letterSpacing: fontSize * -0.02</code>, so a 23px heading gets <code>-0.46</code>.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Part 1 — Club onboarding</h2>
+<p>Two steps inside one screen, driven by a single <code>step</code> integer (1 or 2). Step 2 is currently unreachable in the prototype — <code>onComplete</code> fires from step 1 — but the code is complete and works if you wire the transition.</p>
+
+<h3>Screen shell</h3>
+<pre><code>Column
+├─ StatusBar (fixed)
+├─ Expanded → Padding(8, 20, 8, 20)      // .dg-onb
+│   ├─ Stack: back button, top-left, 38×38 circle, white, elevated
+│   ├─ Progress dots row                  // .dg-onb-steps
+│   └─ Body (animates on step change)     // .dg-onb-body
+└─ HomeIndicator</code></pre>
+
+<h4>Progress dots — <code>.dg-onb-steps</code></h4>
+<ul>
+<li>Row, <code>gap: 7px</code>, centered, margin <code>10px 0 24px</code></li>
+<li>Each dot: <code>28×5px</code>, fully rounded (<code>999px</code>)</li>
+<li>Inactive <code>#EFF1F4</code> · active <code>#7F5FC4</code> · done <code>--ae-success</code></li>
+<li>Colour transitions over <code>200ms ease</code> → <code>AnimatedContainer</code></li>
+</ul>
+
+<h4>Body entrance animation — the part worth copying</h4>
+<p>Two layers run together on every step change:</p>
+<ol>
+<li><b>Container fade:</b> opacity <code>0.55 → 1</code> over <code>340ms ease</code>. It starts at 0.55, not 0 — the screen never goes blank, so the step change reads as a shift rather than a reload.</li>
+<li><b>Staggered child rise:</b> each direct child animates <code>opacity 0.4 → 1</code> and <code>translateY(12px) → 0</code> over <code>500ms</code> with <code>cubic-bezier(.22, 1, .36, 1)</code>, delayed <code>40ms / 100ms / 160ms / 220ms</code> by index.</li>
+</ol>
+<pre><code>// Flutter equivalent
+const stagger = Curves.easeOutCubic;  // ≈ cubic-bezier(.22,1,.36,1)
+
+AnimatedBuilder(
+  animation: _ctl,                    // 500ms controller, restarted per step
+  builder: (_, __) {
+    final t = Interval(index * 0.12, 1.0, curve: stagger)
+        .transform(_ctl.value);
+    return Opacity(
+      opacity: 0.4 + 0.6 * t,
+      child: Transform.translate(offset: Offset(0, 12 * (1 - t)), child: child),
+    );
+  },
+)</code></pre>
+<div class="note"><p>No horizontal slide anywhere. The direction state (<code>dir: "fwd" | "back"</code>) exists but both directions use the same rise — going back should feel like the same screen re-settling, not a reversal.</p></div>
+
+<h4>Header block — <code>.dg-onb-head</code></h4>
+<ul>
+<li>Icon tile: <code>58×58</code>, <code>borderRadius 17</code>, centered, white glyph on the purple gradient, with the shiny shadow</li>
+<li>Title: <code>23px / 800 / -0.02em</code>, margin <code>14px 0 8px</code></li>
+<li>Subtitle: <code>14px / 500</code>, <code>line-height 1.5</code>, <code>#8F8F8F</code>, capped at <code>32ch</code> and centered — in Flutter set a <code>maxWidth</code> around 280px rather than a character count</li>
+<li>Block margin-bottom <code>22px</code></li>
+</ul>
+
+<h4>Club selector — empty state (<code>.dg-onb-choose</code>)</h4>
+<ul>
+<li>Grid <code>44px / 1fr / auto</code>, <code>gap 12</code>, full width, left-aligned</li>
+<li>White fill, <code>2px</code> border <code>#EFF1F4</code>, radius <code>18</code>, <code>box-shadow: 0 2px 4px rgba(45,27,91,.05)</code></li>
+<li>Leading tile <code>44×44</code>, radius <code>12</code>, fill <code>#E8DEF5</code>, icon <code>#6B4FA8</code></li>
+<li>Label <code>15px / 600 / #8F8F8F</code>; trailing chevron <code>--ae-gray-300</code></li>
+<li>Pressed: border → <code>#7F5FC4</code>, shadow <code>0 12px 26px -16px rgba(127,95,196,.45)</code></li>
+</ul>
+
+<h4>Club selector — filled state (<code>.dg-onb-picked</code>)</h4>
+<ul>
+<li>Grid <code>46px / 1fr / auto</code>, <code>gap 13</code>, same radius and shadow</li>
+<li>Crest 46px leading</li>
+<li>Name <code>15.5px / 800 / -0.01em</code>, ellipsised on overflow</li>
+<li>Sub <code>11.5px / 600 / #8F8F8F</code>, format <code>"{area} · {n} butikker"</code></li>
+<li>"Endre" pill: <code>12px / 800</code>, <code>#6B4FA8</code> on <code>#E8DEF5</code>, padding <code>7px 13px</code>, radius <code>999</code></li>
+</ul>
+
+<h4>Footer</h4>
+<p>Pushed down with <code>margin-top: auto</code> — in Flutter, <code>Spacer()</code> inside the Column. Padding-top <code>18</code>, then a Column with <code>gap 12</code>:</p>
+<ul>
+<li>Primary button, full width. Disabled until a club is picked, and disabled state is <code>opacity: 0.55</code> — not a grey fill. Keep that; it reads as "not yet" rather than "unavailable".</li>
+<li>Text skip below: <code>13.5px / 700 / #8F8F8F</code>, padding <code>6</code></li>
+</ul>
+
+<h4>Step 2 — member number</h4>
+<p>Same shell. Icon tile switches to a white background holding the club crest at 58px, <code>overflow: hidden</code>. Then a labelled text field (<code>inputMode: numeric</code>, placeholder <code>"f.eks. 10 4827"</code>), a hint row with a clock icon at <code>11.5px</code>, and two actions: the primary unlock button (disabled until input is non-empty) and a stronger skip — <code>14.5px / 800 / #6B4FA8</code>, padding <code>12</code>.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Part 2 — Guided tour</h2>
+<p>Thirteen steps defined in <code>DG_TOUR_STEPS</code>. Each entry:</p>
+<pre><code>{
+  id:    "team",                     // stable key
+  sel:   '[data-tour="points"]',     // element to highlight; omit → centered card
+  go:    "clubhome",                 // screen to open before showing this step
+  place: "center" | "above",         // optional placement override
+  no: { title, body },               // Norwegian copy
+  en: { title, body },               // English copy
+  againNo / againEn: { … }           // alternate copy on repeat runs
+}</code></pre>
+<p>In Flutter, replace <code>sel</code> with a <code>GlobalKey</code> per target and pass the key list into the tour controller. Everything else maps to a plain Dart model.</p>
+
+<h3>The prompt card — <code>TourPrompt</code></h3>
+<ul>
+<li>Full-screen scrim <code>rgba(20,12,40,.42)</code>, card pinned to the bottom, padding <code>0 16px 26px</code></li>
+<li>Scrim fades in over <code>280ms</code>; card rises <code>26px</code> with fade — use a <code>SlideTransition</code> + <code>FadeTransition</code> pair</li>
+<li>Card: white, radius <code>22</code>, padding <code>22px 20px 16px</code>, centered text</li>
+<li>Icon tile <code>48×48</code>, radius <code>15</code>, purple gradient</li>
+<li>Title <code>19px / 800 / -0.02em</code>; body <code>13.5px / 600</code>, line-height <code>1.45</code></li>
+<li>Reward strip (first run only): gold gradient, radius <code>15</code>, padding <code>10px 13px</code>, with a 34px coin tile carrying a diagonal sheen sweep. Text <code>#7A5410</code>, the number <code>16px / 900 / #3F2C07</code>.</li>
+<li>Primary button full width, then a plain "Ikke nå" at <code>13.5px / 700 / #8F8F8F</code></li>
+</ul>
+<p>The reward strip is hidden when <code>again == true</code> — the 50 points only pay out once, and showing the offer again would be a lie.</p>
+
+<h3>The spotlight — <code>TourSpotlight</code></h3>
+<h4>How the hole is drawn</h4>
+<p>There is no mask and no clip path. The highlight is a single positioned box with an enormous outer shadow:</p>
+<pre><code>box-shadow: 0 0 0 9999px rgba(20,12,40,.6),      /* dims everything outside */
+            0 0 0 2px rgba(255,255,255,.75) inset; /* the ring */
+border-radius: 18px;</code></pre>
+<p>Flutter has no 9999px spread, so use a <code>CustomPainter</code> with an even-odd path instead:</p>
+<pre><code>final path = Path()
+  ..addRect(Offset.zero & size)
+  ..addRRect(RRect.fromRectAndRadius(targetRect, const Radius.circular(18)))
+  ..fillType = PathFillType.evenOdd;
+canvas.drawPath(path, Paint()..color = const Color(0x99140C28));
+canvas.drawRRect(rrect, Paint()
+  ..style = PaintingStyle.stroke..strokeWidth = 2
+  ..color = Colors.white.withOpacity(.75));</code></pre>
+<p>Target rect is the element's bounds inflated by <code>6px</code> on every side. When a step has no target, the whole overlay is a flat <code>rgba(20,12,40,.6)</code> dim and the card centers.</p>
+
+<h4>Measurement — the part that took the most iterations</h4>
+<p>Three problems had to be solved. Flutter avoids the first two, but the third still applies:</p>
+<ol>
+<li><b>Host scaling.</b> The web version divides by <code>rect.width / offsetWidth</code> because the phone frame is scaled by the preview host. Not needed in Flutter — <code>RenderBox.localToGlobal</code> gives real coordinates.</li>
+<li><b>Offset-parent chain.</b> The web version walks <code>offsetParent</code> up to the scroll container to compute scroll position. In Flutter, use <code>Scrollable.ensureVisible(context, alignment: 0.4, duration: …)</code>.</li>
+<li><b>The hole must follow the target, not be measured once.</b> This is the real lesson. Measuring after a fixed timeout lands mid-scroll and the ring sits off-target. The web version subscribes to the scroll stream for the whole step's life. In Flutter, attach a listener to the <code>ScrollController</code> and recompute <code>targetRect</code> on every notification, plus once after the scroll animation's future completes.</li>
+</ol>
+<p>The <code>ready</code> flag gates the fade-in: hole and card both start at <code>opacity 0</code> and only turn on once measurement has settled, so nothing is visible in the wrong place. Keep that — it's what makes the transition feel deliberate.</p>
+
+<h4>Card placement</h4>
+<p>Below the target by default. Flips above when the step asks for it, or when there is less than <code>190px</code> of room below (screen height 812):</p>
+<pre><code>below     = target.top + target.height + 6 + 12
+roomBelow = 812 - below - 24
+placeAbove = step.place == "above" || roomBelow &lt; 190</code></pre>
+<p>Below → <code>top: below</code>, insets <code>18px</code> left and right. Above → <code>bottom: 812 - (target.top - 6) + 12</code>, same insets. Centered → vertically centered, insets <code>24px</code>.</p>
+
+<h4>Card contents</h4>
+<ul>
+<li>White, radius <code>20</code>, padding <code>16px 17px 13px</code>, shadow <code>0 16px 38px -14px rgba(20,12,40,.5)</code> plus a <code>1px</code> hairline</li>
+<li>Top row: step counter <code>"3 / 13"</code> at <code>10.5px / 800</code>, uppercase, tracking <code>0.06em</code>, colour <code>#6B4FA8</code> — and a <code>26px</code> close circle on <code>#EFF1F4</code></li>
+<li>Title <code>17px / 800 / -0.02em</code>, line-height <code>1.25</code></li>
+<li>Body <code>13.5px / 600</code>, line-height <code>1.5</code>, <code>#645B7D</code></li>
+<li>Progress bars: one flex-1 bar per step, <code>4px</code> tall, gap <code>4</code>, margin <code>14px 0 12px</code>. Past <code>#B8A2E2</code>, current <code>#7F5FC4</code>, upcoming <code>#EFF1F4</code>. With 13 steps these are stretched bars, not dots — that's intentional, dots at this count become noise.</li>
+<li>Actions row: back/skip on the left (<code>13.5px / 800 / #8F8F8F</code>, no fill), next pushed right (<code>14px / 800</code>, white on <code>#7F5FC4</code>, padding <code>11px 18px</code>, radius <code>12</code>)</li>
+<li>On the last step the label becomes "Ferdig" and the chevron becomes a check</li>
+<li>Every button scales to <code>0.97</code> on press over <code>120ms</code></li>
+</ul>
+</div></section>
+
+<section><div class="wrap">
+<h2>State and persistence</h2>
+<table>
+<tr><th>Key</th><th>Type</th><th>Meaning</th></tr>
+<tr><td><code>ae-tour-seen</code></td><td>localStorage string</td><td>Set once the tour is completed or dismissed. Presence suppresses the prompt and switches the final step to its "again" copy.</td></tr>
+</table>
+<p>In Flutter use <code>SharedPreferences</code> with the same key. Two flags are cleaner than one, though: <code>tourCompleted</code> (controls the prompt) and <code>tourRewardPaid</code> (controls whether the 50-point strip shows). The web version overloads one key for both.</p>
+<p>Reduced motion is respected throughout — every animation is disabled under <code>prefers-reduced-motion</code>. In Flutter, check <code>MediaQuery.of(context).disableAnimations</code> and skip the controllers.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Order of work</h2>
+<ol>
+<li>Tokens as a <code>ThemeExtension</code> — the club theming depends on this being swappable at runtime.</li>
+<li><code>ClubOnboarding</code> shell with the dots and the staggered entrance. Get the stagger right here; it's reused across the app.</li>
+<li>Club picker sheet + the two selector states.</li>
+<li>Tour model and controller, with <code>GlobalKey</code> targets.</li>
+<li>Spotlight painter — static targets first, no scrolling.</li>
+<li>Scroll-following and the <code>ready</code> gate. Leave this last; it's the fiddly part and everything else must be stable before you can tell whether the ring is landing correctly.</li>
+</ol>
+</div></section>
+
+<footer><div class="wrap">Ærend Design System · Onboarding handoff · 8 August 2026</div></footer>
+
+</body></html>

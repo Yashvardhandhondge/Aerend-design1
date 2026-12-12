@@ -1,0 +1,226 @@
+ÆREND
+Geo & Coverage System
+Zones, automated onboarding, dispatch eligibility and agent-driven expansion — Developer Specification
+Hare-AdminPanel · aerend-app · Hare-Store · Hare-Driver · AI agents
+Ai Logistics AS · Org.nr. 936 971 857
+v1.0 — replaces the current geofence setup
+Contents
+TOC \h \o &quot;1-2&quot;
+1. Purpose & Principles
+Today&apos;s geofence setup depends on manual zone drawing, manual store placement, and manual store-to-courier linking. It does not scale past one city. This spec replaces it with a system where coverage is computed, onboarding is automatic, dispatch eligibility is derived live, and AI agents do the thinking that needs judgment — proposing zones, resolving ambiguity, and writing the communication — while a deterministic geo-engine does everything real-time.
+The goal is that a store, a courier or a customer anywhere in the Nordics can be placed correctly without anyone touching the panel, and that Ærend&apos;s team only ever decides on proposals.
+Two architectural decisions that everything else depends on
+1. Deterministic engine for geometry and real-time; agents for judgment. Point-in-zone, distance, travel time, dispatch candidate lists and fees are computed by the geo-engine (PostGIS + H3), identically every time, in milliseconds. LLM agents never compute coordinates and never sit in the dispatch hot path. They resolve ambiguity, propose changes, detect gaps and draft messages — propose, never execute.
+2. No store-to-courier links. Couriers are eligible for ZONES; dispatch matches each order live against couriers who are online near the store. Linking couriers to stores is the abstraction that created the manual work, and it is removed entirely.
+2. The Geo Model
+2.1 Hierarchy
+Level
+What it is
+Examples
+Country
+Legal, currency, language, payment and time-zone pack
+NO, SE, DK, FI
+Region
+A city or metro launch area with its own operations
+Bergen, Stavanger, Oslo
+Zone
+The operational unit: a set of H3 cells with status, hours, fee rules, courier target
+Bergenhus, Årstad, Fana
+Cell
+H3 hexagon (resolution 9, ~0.1 km²) — the atomic spatial index
+89283082807ffff
+Zones are sets of cells, never free-hand polygons in the database. Edits are cell operations (add/remove), adjacency is computed, and agents can reason about cells with exact evidence.
+Every located thing (store pickup point, courier live position, customer address) resolves to one cell. Everything else — zone membership, distance, coverage — is derived from cells.
+2.2 Coverage & dispatch, derived not configured
+Store footprint: the cells a store delivers to = cells within the zone&apos;s max travel time from the store cell (courier delivery), or within the store&apos;s own radius (self-delivery). Computed, cached, recomputed on zone or store change.
+Customer availability: address → cell → the stores whose footprint contains that cell, with fee and ETA from the zone&apos;s rules.
+Courier eligibility: home zone + adjacent zones by default; extended automatically (see §5). Eligibility gates which offers a courier CAN receive.
+Dispatch candidates per order: online couriers whose live cell is within T minutes of the store cell, eligible for the store&apos;s zone, not on hold, not mid-delivery (or stackable). Ranked by proximity and acceptance history. Deterministic. The courier-comms agent only steps in when nobody accepts (existing Agent B).
+3. Automated Store Placement
+Triggered by partner onboarding (org.nr step). No manual placement anywhere.
+Org.nr → Brønnøysund → registered address. The partner confirms or corrects the PICKUP address (registered address is often an office, not the outlet).
+Geocode via the country&apos;s geocoder (Kartverket for NO; see §9). Result: lat/lng, cell, confidence.
+Partner sees the pin on a map and confirms with one tap («Er dette riktig hentested?»). A dragged pin re-resolves the cell.
+Zone resolution (deterministic): cell inside an ACTIVE zone → assigned, footprint computed, store becomes deliverable the moment its other gates pass. No approval needed.
+Cell inside a region but outside any active zone → store is placed in state «Venter på område»; the Geo agent (§6) receives the signal and proposes a zone extension. Partner is told honestly: «Vi jobber med å åpne [område] — du får beskjed.»
+Cell outside all regions → waitlist for expansion; counted as demand for that cell.
+Low geocode confidence or multiple candidates → the Geo agent resolves using Brreg data, the partner&apos;s text and map context, and proposes the best pin; the partner confirms. Never a silent guess.
+Manual override exists in the panel but is logged as an override and surfaced in health views — it should be rare, and its frequency is a quality metric of the automation.
+4. Customer Side (aerend-app)
+Address entry resolves to a cell at once; the app shows only stores whose footprint covers it, with zone-derived fee and ETA. No «velg by» step.
+Not covered: «Vi leverer ikke hit ennå — si fra, så gir vi beskjed» with one-tap waitlist. The cell (not the address) is logged as unmet demand — the strongest expansion signal the system has.
+Coverage answered from cache: sub-100 ms. Self-delivery radius (partner spec) is honoured in the footprint.
+5. Courier Side (Hare-Driver)
+Onboarding: home area (address or map tap) → home zone. Eligibility = home zone + adjacent zones. Nothing else to configure; no «velg butikker».
+Live serving: going online anywhere inside an eligible zone makes the courier a dispatch candidate for orders near them. Location is used only while online, at the resolution dispatch needs (cell + precise for active delivery), and retained per the privacy rule in §10.
+Automatic eligibility growth: when a courier goes online in a non-eligible zone that has a coverage gap, eligibility is extended automatically within guardrails (adjacent to an eligible zone, courier in good standing). Non-adjacent or restricted zones become a Geo-agent proposal. The courier sees «Nytt område: Årstad» in-app.
+«Områdene dine» in the profile is a read-only, auto-maintained list with one optional preference: zones the courier does NOT want offers from.
+New-coverage notifications («Nytt område åpent nær deg: Fana · 6 butikker») go through the notification system, drafted by the Geo agent from templates.
+6. AI Agents in the Geo System
+Extends the AI Agents System Spec: same proposal model, same Agent API, same kill switches. One new agent; two existing ones consume geo data.
+6.1 Agent E — Geo & Expansion (agent_geo)
+Capability
+Trigger
+Proposes
+Approval
+Placement resolution
+Low-confidence geocode, conflicting address data
+Best pickup pin with evidence; a partner confirmation prompt
+Partner confirms (in-app); Ærend for edge cases
+Zone extension / new zone
+Stores in «Venter på område»; unmet-demand cells; waitlist density
+A cell set to add or a new zone, with evidence: demand, nearby stores, courier supply, estimated ETAs
+Ærend team in panel
+Zone split / merge / hours
+ETA p90 drift, courier-to-demand imbalance, dead hours
+Boundary or service-hours change with the metrics that motivated it
+Ærend team in panel
+Coverage gap alerts
+Zone with active stores but too few eligible/online couriers
+Eligibility extension for specific couriers, or targeted recruitment area
+Auto within guardrails (adjacent, good standing); else Ærend
+Communication
+Any approved geo change
+Norwegian messages to affected partners, couriers, waitlisted customers (templates, slots filled)
+Auto for templates; Ærend for new wording
+Expansion readiness
+Waitlist + stores + couriers in a non-active region
+A launch brief: candidate zones, first stores, courier need, country pack status
+Ærend team
+The agent works through TOOLS (geocode, cell lookup, coverage stats, demand heat, ETA stats). It never emits raw coordinates from language; every geometric claim in a proposal is produced by a tool call and stored as evidence.
+Every proposal is a cell diff (added/removed cells) or a config diff — reviewable on a map in the panel, applied by the engine on approval, reversible.
+6.2 Existing agents
+Agent B (courier comms): shortlist now comes from the dispatch candidate function (§2.2) — same zone logic, no separate list.
+Snurre: store results filtered by the customer&apos;s footprint; never suggests a store that cannot deliver.
+Agent C (payment sorting): unaffected.
+7. Admin Panel — «Områder»
+Map-first module. Regions → zones drawn as cell sets; status (draft / active / paused); service hours; fee and ETA rules; courier target.
+Overlays: stores (with placement state), online couriers (aggregated, not individual tracks), unmet-demand heat, ETA p50/p90 per zone, orders per hour.
+Proposal queue from Agent E: each item shows the cell diff on the map, the evidence, and Approve / Edit / Reject. Approval applies the change; affected parties are notified.
+Health per zone: courier supply vs demand, coverage gaps, override count, stores waiting. This is what the team looks at instead of drawing polygons.
+Manual cell painting exists as a fallback and for launches; every manual edit is logged as an override.
+Country packs (§9) managed here: geocoder, currency, VAT, language, payment provider, time zone.
+8. Communication Between the Apps
+Event
+Partner
+Courier
+Customer
+Panel
+Store placed in active zone
+«Butikken din er klar i Bergenhus»
+—
+Store appears for covered cells
+Health counter
+Store waiting for zone
+«Vi jobber med å åpne [område]»
+—
+—
+Agent E proposal
+Zone extended (approved)
+Waiting stores go live
+«Nytt område nær deg»
+Waitlisted cells: «Vi leverer nå til deg»
+Applied + log
+Coverage gap
+—
+Eligibility extended / recruitment
+—
+Alert + proposal
+Courier online in new zone
+—
+«Du kan nå ta oppdrag i Årstad»
+—
+Eligibility log
+Zone paused (weather, capacity)
+«Levering pauset i [område] til 18:00»
+Offers stop
+«Midlertidig pauset»
+Reason + time
+All messages are ARB-keyed templates (EN default, NO). Agent E fills slots; it does not write free-form copy to users.
+9. Scaling Beyond Bergen — Country Packs
+Nothing in the geo model is Norway-specific. What differs per country is packaged as configuration, not code branches.
+Concern
+Norway
+Other Nordic (config)
+Geocoder
+Kartverket (open, free) with Mapbox/Google fallback
+DAWA (DK), Lantmäteriet/Google (SE), MML/Google (FI)
+Business register
+Brønnøysund
+CVR (DK), Bolagsverket (SE), PRH (FI)
+Identity
+BankID via Idura
+MitID (DK), BankID SE, FTN (FI) — provider abstraction
+Payments
+Stripe + Vipps ePayment
+Vipps MobilePay covers DK/FI; Sweden needs Swish or card-only — decide at launch
+Time zone / currency / VAT
+Europe/Oslo · NOK · 15/25 %
+Per country pack
+Language
+NB
+DA / SV / FI ARB locales
+Launching a new region = create region + country pack, paint or accept the first zone proposal, onboard first stores. Everything downstream is automatic.
+10. Privacy, Guardrails & Honest Limits
+Courier location: collected only while online; cell-level for eligibility and health; precise only during an active delivery; retention per policy (recommend 30 days for precise, aggregated thereafter). Consent captured in onboarding. Panel shows aggregates, not individual tracks.
+Customer addresses: stored per order as today; unmet demand logged at cell level only, never as free-text addresses.
+Geocoder terms: Kartverket is open data; Google/Mapbox results have storage restrictions — cache cells, not raw provider responses, or choose a provider whose terms allow storage.
+Agent guardrails: zone geometry never changes without approval; eligibility auto-extension only to adjacent zones for couriers in good standing; all automation reversible; per-agent kill switch.
+On «better than Wolt and Foodora»
+Their dispatch is mature; matching a real-time engine on quality is table stakes, not a differentiator. Ærend&apos;s genuine edge with this spec is zero-manual onboarding and coverage that grows from evidence (waitlist, unmet demand, courier supply) via proposals a small team can approve in minutes. That is what lets one operations person run several cities. Build for that, and be careful with claims about dispatch superiority until the metrics in §7 prove it.
+11. Data Model (additive)
+Entity
+Purpose
+country_pack
+geocoder, register, identity provider, payment, tz, currency, vat, locale
+region
+country_id, name, status, centre
+zone
+region_id, name, status, service_hours, fee_rules, max_travel_min, courier_target
+zone_cell
+zone_id, h3 (res 9) — the geometry
+store_location
+store_id, lat, lng, h3, zone_id (derived), placement_state (placed | waiting_zone | outside_region), geocode_confidence, override flag
+store_footprint_cell (cache)
+store_id, h3, fee, eta_min — recomputed on change
+courier_home
+courier_id, h3, zone_id
+courier_zone_eligibility
+courier_id, zone_id, source (home | adjacent | auto_extended | approved), opted_out
+courier_presence (ephemeral)
+courier_id, h3, precise lat/lng while delivering, updated_at
+unmet_demand
+h3, count, last_seen — from uncovered searches and waitlist
+agent_proposal (existing) + geo payloads
+cell diffs, config diffs, evidence refs
+geo_override_log
+who, what, when, why
+Engine: PostGIS + H3 extension on the existing database, or a dedicated geo service behind the same API — decide in the audit. Conventions: additive migrations, English code, Norwegian UI via ARB, Europe/Oslo (per country pack), 422 codes with dedicated states.
+12. Migration & Build Order
+Chunk 0 — read-only audit of the current geofence tables, polygons, store assignments and courier links. Output: mapping to cells and a list of manual data that becomes derived.
+Geo-engine: H3 cells, zone_cell, point-in-zone, footprint computation, coverage cache. Import current polygons as cell sets. Feature flag: new engine answers coverage in shadow mode next to the old one.
+Store placement pipeline (org.nr → geocode → pin confirm → zone). Partner onboarding step updated. Old manual assignment becomes an override.
+Courier eligibility (home + adjacent) and live presence. Dispatch candidate function replaces store-courier links. Agent B switches to it.
+Customer coverage from cache; waitlist and unmet-demand logging.
+Panel «Områder»: map, overlays, health, override log, country packs.
+Agent E: placement resolution first, then proposals (extension/new zone), then gap alerts and communication templates.
+Cut-over: switch the flag, keep old tables read-only, remove store-courier links from all UIs.
+13. Open Questions
+#
+Question
+1
+H3 resolution 9 (~0.1 km²) as the cell standard, or 8 for cheaper caches in low-density areas? (Recommended: 9 in cities, 8 outside, per region.)
+2
+Geocoder for Norway: Kartverket primary with a commercial fallback — which fallback, given storage terms?
+3
+Fees and ETA: flat per zone (as today, 29 kr) or distance-banded within the zone?
+4
+Auto-extension guardrails for courier eligibility: only adjacent zones? Only during gaps? Good-standing definition?
+5
+Which Agent E proposals may auto-apply (none in v1 recommended, except template communications).
+6
+Sweden payments (Swish vs card-only) before any SE region is created.
+7
+Courier precise-location retention period (recommended 30 days).
+The essence
+Cells, not polygons; derived, not configured. A store is placed by its org.nr and a confirmed pin; a courier is eligible by where they live and where they go online; a customer sees exactly the stores that can reach their cell. Dispatch is computed live, so nothing is linked by hand. The Geo agent watches waitlists, demand and supply, and proposes where to grow — on a map, with evidence — and the team approves. That is how one operations person runs Bergen today and the Nordics later.

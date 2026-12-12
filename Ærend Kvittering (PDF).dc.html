@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Kvittering Æ-42K · Ærend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="./doc-page.js"></script>
+<style>
+  body { margin:0; }
+  a { color:#F26D3D; }
+  a:hover { color:#E95C2C; }
+  doc-page:not(:defined) { visibility:hidden; }
+  @media print { [data-skjerm] { display:none !important; } }
+</style>
+</helmet>
+
+<div data-skjerm="1" style="display:flex;justify-content:center;gap:10px;padding:18px 16px 0;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;">
+  <button onClick="{{ lastNed }}" style="display:flex;align-items:center;gap:10px;height:48px;padding:0 22px;border:0;border-bottom:4px solid #B8441C;border-radius:999px;background:linear-gradient(180deg,#F58A5E,#F26D3D 45%,#E2561F);color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 10px 20px -10px rgba(184,68,28,.7);" style-active="transform:translateY(2px);border-bottom-width:2px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>
+    <span>Last ned PDF</span>
+  </button>
+</div>
+
+<doc-page size="a4">
+<section class="page" data-screen-label="Kvittering">
+<div style="height:100cqh;box-sizing:border-box;display:flex;flex-direction:column;background:#1E4F5C;color:#FFFFFF;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:tabular-nums;">
+
+  <div style="position:relative;flex:none;height:300px;overflow:hidden;">
+    <img src="assets/epost/hero-aegil.jpg" alt="Ægil sykler langs Bryggen i kveldsregnet" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;">
+    <div style="position:absolute;left:0;right:0;top:0;height:80px;background:linear-gradient(180deg,#1E4F5C 0%,rgba(30,79,92,.6) 50%,rgba(30,79,92,0) 100%);"></div>
+    <div style="position:absolute;left:44px;top:26px;">
+      <img src="assets/epost/aerend-logo-lys.png" alt="Ærend" style="display:block;width:140px;height:auto;">
+    </div>
+    <span style="position:absolute;left:192px;top:38px;display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#255A68;border:1px solid #3A6E7B;font-size:13px;font-weight:700;color:#D6E6EA;">Ordre <b style="color:#FFFFFF;font-weight:800;">Æ-42K</b></span>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding:26px 44px 32px;">
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:7px;padding:5px 12px 4px;border-radius:999px;background:#E95C2C;border-bottom:2px solid #B8441C;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;">✓ Betalt</div>
+        <h1 style="margin:12px 0 0;font-size:42px;line-height:1;font-weight:800;letter-spacing:-0.03em;">Kvittering</h1>
+      </div>
+      <div style="text-align:right;font-size:13px;line-height:1.55;color:#BBD3D9;">
+        <div>Dato <b style="color:#FFFFFF;font-weight:700;">17.09.2026 kl. 17:42</b></div>
+        <div>Betalt med <b style="color:#FFFFFF;font-weight:700;">Vipps</b></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:22px;">
+      <div style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:#255A68;border:1px solid #3A6E7B;">
+        <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 2px #F26D3D;display:flex;align-items:center;justify-content:center;"><img src="assets/epost/bk-logo.png" alt="" style="width:30px;height:30px;display:block;"></span>
+        <div style="min-width:0;">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F26D3D;">Selger</div>
+          <div style="font-size:15px;font-weight:800;margin-top:2px;">Burger King</div>
+          <div style="font-size:12.5px;color:#BBD3D9;">Bryggen 7, 5003 Bergen</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:#255A68;border:1px solid #3A6E7B;">
+        <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#1E4F5C;display:flex;align-items:center;justify-content:center;"><span style="width:10px;height:10px;border-radius:50%;background:#F26D3D;"></span></span>
+        <div style="min-width:0;">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F26D3D;">Levert til</div>
+          <div style="font-size:15px;font-weight:800;margin-top:2px;">Didrik</div>
+          <div style="font-size:12.5px;color:#BBD3D9;">Nygårdsgaten 5, 3. etasje, 5015 Bergen</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;">
+      <div style="display:grid;grid-template-columns:52px minmax(0,1fr) 96px;gap:0 10px;padding:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#BBD3D9;border-bottom:1px solid #3A6E7B;">
+        <span>Antall</span><span>Vare</span><span style="text-align:right;">Beløp</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px minmax(0,1fr) 96px;gap:0 10px;align-items:start;padding:13px 0;border-bottom:1px solid #3A6E7B;">
+        <span style="width:32px;height:24px;border-radius:8px;background:#255A68;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">1×</span>
+        <div><div style="font-size:15px;font-weight:700;">Dobbel cheeseburger</div><div style="font-size:12.5px;color:#BBD3D9;margin-top:2px;">149,00 · Stor +29 · Sprøstekt bacon +25 · Litt chili</div></div>
+        <span style="text-align:right;font-size:15px;font-weight:700;">203,00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px minmax(0,1fr) 96px;gap:0 10px;align-items:start;padding:13px 0;border-bottom:1px solid #3A6E7B;">
+        <span style="width:32px;height:24px;border-radius:8px;background:#255A68;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">1×</span>
+        <div><div style="font-size:15px;font-weight:700;">Crispy chicken</div><div style="font-size:12.5px;color:#BBD3D9;margin-top:2px;">129,00 · Standard · Uten løk</div></div>
+        <span style="text-align:right;font-size:15px;font-weight:700;">129,00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:52px minmax(0,1fr) 96px;gap:0 10px;align-items:start;padding:13px 0;border-bottom:1px solid #3A6E7B;">
+        <span style="width:32px;height:24px;border-radius:8px;background:#255A68;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">1×</span>
+        <div><div style="font-size:15px;font-weight:700;">Pommes frites, stor</div><div style="font-size:12.5px;color:#BBD3D9;margin-top:2px;">59,00</div></div>
+        <span style="text-align:right;font-size:15px;font-weight:700;">59,00</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;margin-top:18px;align-items:end;">
+      <div style="display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:#D6E6EA;">
+        <div style="display:flex;justify-content:space-between;"><span>Varer</span><span style="color:#FFFFFF;">391,00</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="display:flex;align-items:center;gap:8px;">Levering <span style="padding:2px 9px;border-radius:999px;background:#E95C2C;font-size:10.5px;font-weight:800;color:#FFFFFF;">Gratis over 300 kr</span></span><span style="color:#FFFFFF;"><s style="color:#8FB3BC;">39,00</s>&nbsp; 0,00</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Grunnlag mva.</span><span style="color:#FFFFFF;">340,00</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Mva. 15 %</span><span style="color:#FFFFFF;">51,00</span></div>
+      </div>
+      <div style="border-radius:20px;background:#FFFFFF;color:#1E4F5C;padding:16px 20px;border-bottom:4px solid #E95C2C;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E95C2C;">Totalt betalt</div>
+        <div style="font-size:36px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-top:4px;">391<span style="font-size:20px;letter-spacing:0;">,00 kr</span></div>
+        <div style="font-size:12px;color:#4F6E76;margin-top:2px;">Inkl. mva. · Vipps</div>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;padding-top:22px;">
+      <div style="display:flex;align-items:flex-end;gap:14px;padding:0 20px 0 14px;border-radius:20px;background:#173F4A;">
+        <img src="assets/epost/aegil-hilser.png" alt="Ægil" style="flex:none;width:76px;height:76px;display:block;margin-top:8px;">
+        <div style="flex:1;padding:16px 0;">
+          <div style="font-size:15px;font-weight:800;">Takk for at du handler lokalt i Bergen!</div>
+          <div style="font-size:12.5px;color:#D6E6EA;margin-top:2px;">Spørsmål om kjøpet? Ægil og kundeservice hjelper deg i appen, eller på aerend.no/hjelp.</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:11px;color:#BBD3D9;">
+        <span>Kvitteringen er utstedt av Ærend på vegne av Burger King Bryggen.</span>
+        <span style="white-space:nowrap;">Ærend AS · Postboks 1234 Sentrum, 5811 Bergen</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return { lastNed: () => window.print() };
+  }
+}
+</script>
+</body>
+</html>

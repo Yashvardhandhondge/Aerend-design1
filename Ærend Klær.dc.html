@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;}
+body{margin:0;background:#E2DFD8;-webkit-font-smoothing:antialiased;}
+a{color:#1E4F5C;text-decoration:none;} a:hover{color:#E95C2C;}
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
+<defs>
+<linearGradient id="lin-stoff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A6575"></stop><stop offset=".45" stop-color="#1F5260"></stop><stop offset="1" stop-color="#173F4A"></stop></linearGradient>
+<linearGradient id="lin-skall" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#2D6A7A"></stop><stop offset=".5" stop-color="#1F5260"></stop><stop offset="1" stop-color="#163C47"></stop></linearGradient>
+<linearGradient id="lin-rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#265F6E"></stop><stop offset="1" stop-color="#1B4854"></stop></linearGradient>
+<linearGradient id="lin-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D4B57"></stop><stop offset="1" stop-color="#123540"></stop></linearGradient>
+<linearGradient id="lin-topp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#32727F"></stop><stop offset="1" stop-color="#28626F"></stop></linearGradient>
+<radialGradient id="rad-lys" cx=".3" cy=".18" r=".75"><stop offset="0" stop-color="#9FD3DE" stop-opacity=".2"></stop><stop offset=".55" stop-color="#9FD3DE" stop-opacity=".04"></stop><stop offset="1" stop-color="#9FD3DE" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="rad-skygge" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1B2A2E" stop-opacity=".34"></stop><stop offset="1" stop-color="#1B2A2E" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="lin-refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E999E"></stop><stop offset=".35" stop-color="#E4E9EB"></stop><stop offset=".6" stop-color="#A3ADB1"></stop><stop offset="1" stop-color="#D5DCDF"></stop></linearGradient>
+<linearGradient id="lin-glod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A5B"></stop><stop offset="1" stop-color="#D9501F"></stop></linearGradient>
+<linearGradient id="lin-metall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F7E84"></stop><stop offset=".5" stop-color="#C3CDD1"></stop><stop offset="1" stop-color="#7C8A90"></stop></linearGradient>
+<pattern id="p-rib" width="3.2" height="10" patternUnits="userSpaceOnUse"><rect width="1.3" height="10" fill="#0B252D" opacity=".32"></rect></pattern>
+<pattern id="p-mesh" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#173F4A"></rect><circle cx="3.5" cy="3.5" r="2" fill="#0D2A33"></circle><circle cx="3.1" cy="3.1" r=".9" fill="#2A6575" opacity=".5"></circle></pattern>
+<pattern id="p-satin" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2.4" height="2.4" fill="#CFE0E5"></rect><rect width=".9" height="2.4" fill="#F5FAFB"></rect></pattern>
+<pattern id="p-satin-o" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2.4" height="2.4" fill="#E2582A"></rect><rect width=".9" height="2.4" fill="#FF9466"></rect></pattern>
+<filter id="f-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter>
+<filter id="f-blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"></feGaussianBlur></filter>
+<filter id="f-noise" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 .04  0 0 0 0 .13  0 0 0 0 .16  0 0 0 .9 -.36"></feColorMatrix></filter>
+<filter id="f-trykk" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="11" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.2" result="a"></feColorMatrix><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite></filter>
+
+<path id="o-tf" d="M163 40 Q200 27 237 40 L306 58 C330 70 352 108 374 160 L318 186 C312 172 308 164 304 156 L307 410 Q200 419 93 410 L96 156 C92 164 88 172 82 186 L26 160 C48 108 70 70 94 58 Z"></path>
+<path id="o-tb" d="M163 40 Q200 33 237 40 L306 58 C330 70 352 108 374 160 L318 186 C312 172 308 164 304 156 L307 410 Q200 419 93 410 L96 156 C92 164 88 172 82 186 L26 160 C48 108 70 70 94 58 Z"></path>
+<path id="o-hf" d="M162 86 C150 70 146 40 160 22 C172 8 228 8 240 22 C254 40 250 70 238 86 L302 104 C326 114 342 170 350 250 L358 352 L356 354 L357 398 Q338 403 318 400 L317 356 L310 350 L294 198 L292 398 L290 436 L110 436 L108 398 L106 198 L90 350 L83 356 L82 400 Q62 403 43 398 L44 354 L42 352 L50 250 C58 170 74 114 98 104 Z"></path>
+<path id="o-jf" d="M164 80 L168 38 Q200 30 232 38 L236 80 L302 100 C324 108 336 150 342 210 L352 372 L354 404 Q334 410 312 406 L310 372 L300 232 L292 198 L290 446 Q200 458 110 446 L108 198 L100 232 L90 372 L88 406 Q66 410 46 404 L48 372 L58 210 C64 150 76 108 98 100 Z"></path>
+<path id="o-jb" d="M164 80 L168 38 Q200 34 232 38 L236 80 L302 100 C324 108 336 150 342 210 L352 372 L354 404 Q334 410 312 406 L310 372 L300 232 L292 198 L290 452 Q200 472 110 452 L108 198 L100 232 L90 372 L88 406 Q66 410 46 404 L48 372 L58 210 C64 150 76 108 98 100 Z"></path>
+<path id="o-sekk" d="M64 140 Q160 146 256 162 Q262 283 258 404 Q162 400 66 386 Q58 263 64 140 Z"></path>
+<path id="o-sling" d="M66 156 C66 120 92 108 124 108 L276 108 C308 108 334 120 334 156 L330 228 C328 258 306 270 280 270 L120 270 C94 270 72 258 70 228 Z"></path>
+<clipPath id="c-tf"><use href="#o-tf"></use></clipPath>
+<clipPath id="c-tb"><use href="#o-tb"></use></clipPath>
+<clipPath id="c-hf"><use href="#o-hf"></use></clipPath>
+<clipPath id="c-jf"><use href="#o-jf"></use></clipPath>
+<clipPath id="c-jb"><use href="#o-jb"></use></clipPath>
+<clipPath id="c-sekk"><use href="#o-sekk"></use></clipPath>
+<clipPath id="c-sling"><use href="#o-sling"></use></clipPath>
+
+<symbol id="s-print-m" viewBox="-26 -8 152 120"><g transform="rotate(-5 60 53)" filter="url(#f-trykk)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="url(#ink)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="url(#ink-fart)" stroke-width="6.5" stroke-linecap="round"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="url(#ink-hl)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55" transform="translate(-1.6 -2.2)"></path></g></symbol>
+<symbol id="s-print" viewBox="-26 -8 152 152"><use href="#s-print-m" x="-26" y="-8" width="152" height="120"></use><text x="52" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" letter-spacing="4" fill="url(#ink)">ÆREND · BERGEN</text></symbol>
+<symbol id="s-bm-brodert" viewBox="-26 -8 152 120"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#06181E" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" opacity=".4" transform="translate(1 2.5)"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#06181E" stroke-width="8.5" stroke-linecap="round" opacity=".4" transform="translate(1 2.5)"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="url(#p-satin)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="url(#p-satin-o)" stroke-width="6.5" stroke-linecap="round"></path></g></symbol>
+<symbol id="s-bm-gummi" viewBox="-26 -8 152 120"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#06181E" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(1 3)"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#06181E" stroke-width="17" stroke-linecap="round" opacity=".3" transform="translate(1 3)"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#F4F2EE" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F4F2EE" stroke-width="16" stroke-linecap="round"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#8FC2CF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75" transform="translate(-1.6 -2.2)"></path></g></symbol>
+
+<symbol id="g-tf" viewBox="0 0 400 440">
+<ellipse cx="200" cy="420" rx="160" ry="12" fill="url(#rad-skygge)"></ellipse>
+<use href="#o-tf" fill="url(#lin-stoff)"></use>
+<g clip-path="url(#c-tf)">
+<rect width="400" height="440" fill="url(#rad-lys)"></rect>
+<g filter="url(#f-blur)" fill="#09212A" opacity=".5">
+<path d="M94 158 Q128 196 120 258 Q104 216 88 178 Z"></path><path d="M306 158 Q272 196 280 258 Q296 216 312 178 Z"></path>
+<path d="M146 250 Q136 330 150 414 L162 414 Q150 330 156 252 Z"></path><path d="M266 286 Q272 356 258 414 L248 414 Q260 356 256 288 Z"></path>
+<path d="M70 410 Q200 380 330 410 L330 430 L70 430 Z" opacity=".6"></path>
+<path d="M24 160 L84 186 L90 176 L34 150 Z" opacity=".5"></path><path d="M376 160 L316 186 L310 176 L366 150 Z" opacity=".5"></path>
+</g>
+<g filter="url(#f-blur)" fill="#8BCAD8" opacity=".22">
+<path d="M118 76 Q170 64 198 104 Q166 138 120 128 Z"></path><path d="M44 148 Q64 104 94 68 L100 74 Q76 112 56 154 Z"></path><path d="M214 150 Q232 220 222 300 L212 300 Q220 220 206 152 Z" opacity=".6"></path>
+</g>
+<rect width="400" height="440" filter="url(#f-noise)"></rect>
+</g>
+<path d="M163 40 Q200 27 237 40 L231 40.5 Q200 31.5 169 40.5 Z" fill="url(#lin-rib)"></path>
+<path d="M169 40.5 Q200 31.5 231 40.5 C217 53 183 53 169 40.5 Z" fill="#0E2A33"></path>
+<rect x="194" y="36" width="12" height="7" rx="1" fill="url(#lin-glod)"></rect>
+<path d="M163 40 C178 61 222 61 237 40 L231 40.5 C217 53 183 53 169 40.5 Z" fill="url(#lin-rib)"></path>
+<path d="M163 40 C178 61 222 61 237 40 L231 40.5 C217 53 183 53 169 40.5 Z" fill="url(#p-rib)"></path>
+<path d="M163 40 C178 61 222 61 237 40" fill="none" stroke="#0C2730" stroke-width="1.1"></path>
+<path d="M165 44 C180 64 220 64 235 44" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M98 60 C103 92 101 126 97 156" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M101.5 61 C106.5 93 104.5 126 100.5 155" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M302 60 C297 92 299 126 303 156" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M298.5 61 C293.5 93 295.5 126 299.5 155" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M29.5 151.5 L85.5 177.5" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M370.5 151.5 L314.5 177.5" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M94 400 Q200 409 306 400" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<use href="#bm" x="232" y="86" width="44" height="35"></use>
+<path d="M306.5 372 L315 373 Q317.5 380 315 387 L306.5 388 Z" fill="url(#lin-glod)"></path>
+<use href="#o-tf" fill="none" stroke="#0C2730" stroke-width="1.4" stroke-linejoin="round"></use>
+</symbol>
+
+<symbol id="g-tb" viewBox="0 0 400 440">
+<ellipse cx="200" cy="420" rx="160" ry="12" fill="url(#rad-skygge)"></ellipse>
+<use href="#o-tb" fill="url(#lin-stoff)"></use>
+<g clip-path="url(#c-tb)">
+<rect width="400" height="440" fill="url(#rad-lys)"></rect>
+<g filter="url(#f-blur)" fill="#09212A" opacity=".5">
+<path d="M94 158 Q128 196 120 258 Q104 216 88 178 Z"></path><path d="M306 158 Q272 196 280 258 Q296 216 312 178 Z"></path>
+<path d="M70 410 Q200 380 330 410 L330 430 L70 430 Z" opacity=".6"></path>
+<path d="M24 160 L84 186 L90 176 L34 150 Z" opacity=".5"></path><path d="M376 160 L316 186 L310 176 L366 150 Z" opacity=".5"></path>
+</g>
+<g filter="url(#f-blur)" fill="#8BCAD8" opacity=".2">
+<path d="M44 148 Q64 104 94 68 L100 74 Q76 112 56 154 Z"></path><path d="M110 70 Q160 60 196 80 Q170 100 120 100 Z"></path>
+</g>
+<rect width="400" height="440" filter="url(#f-noise)"></rect>
+</g>
+<path d="M163 40 Q200 31 237 40 L235 45 Q200 37 165 45 Z" fill="url(#lin-rib)"></path>
+<path d="M163 40 Q200 31 237 40 L235 45 Q200 37 165 45 Z" fill="url(#p-rib)"></path>
+<path d="M165 48 Q200 41 235 48" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<text x="201" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="7.5" letter-spacing="2" fill="url(#ink)">60°23′N  5°19′Ø</text>
+<path d="M98 60 C103 92 101 126 97 156" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M101.5 61 C106.5 93 104.5 126 100.5 155" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M302 60 C297 92 299 126 303 156" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M298.5 61 C293.5 93 295.5 126 299.5 155" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M29.5 151.5 L85.5 177.5" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M370.5 151.5 L314.5 177.5" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M94 400 Q200 409 306 400" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<use href="#s-print" x="102" y="100" width="196" height="196"></use>
+<g filter="url(#f-blur)" fill="#09212A" opacity=".16" clip-path="url(#c-tb)"><path d="M120 150 Q150 230 170 330 L182 328 Q160 230 132 148 Z"></path><path d="M262 286 Q272 356 258 414 L248 414 Q260 356 256 288 Z"></path></g>
+<path d="M93.5 372 L85 373 Q82.5 380 85 387 L93.5 388 Z" fill="url(#lin-glod)"></path>
+<use href="#o-tb" fill="none" stroke="#0C2730" stroke-width="1.4" stroke-linejoin="round"></use>
+</symbol>
+
+<symbol id="g-hf" viewBox="0 0 400 470">
+<ellipse cx="200" cy="448" rx="170" ry="12" fill="url(#rad-skygge)"></ellipse>
+<use href="#o-hf" fill="url(#lin-stoff)"></use>
+<g clip-path="url(#c-hf)">
+<rect width="400" height="470" fill="url(#rad-lys)"></rect>
+<g filter="url(#f-blur)" fill="#08202A" opacity=".5">
+<path d="M106 200 Q136 232 126 292 Q114 252 100 214 Z"></path><path d="M294 200 Q264 232 274 292 Q286 252 300 214 Z"></path>
+<path d="M92 230 L90 350 L72 350 Q76 290 82 236 Z"></path><path d="M308 230 L310 350 L328 350 Q324 290 318 236 Z"></path>
+<path d="M42 330 Q66 342 92 334 L92 346 Q66 354 42 344 Z"></path><path d="M358 330 Q334 342 308 334 L308 346 Q334 354 358 344 Z"></path>
+<path d="M104 374 Q200 392 296 374 L296 400 L104 400 Z" opacity=".7"></path>
+<path d="M150 206 Q142 246 148 292 L158 292 Q152 246 158 208 Z" opacity=".5"></path>
+</g>
+<g filter="url(#f-blur)" fill="#8BCAD8" opacity=".22">
+<path d="M118 120 Q170 108 196 150 Q166 186 120 176 Z"></path><path d="M60 160 Q74 120 100 106 L106 114 Q88 136 74 176 Z"></path><path d="M166 26 Q200 12 234 26 L228 36 Q200 26 172 36 Z"></path><path d="M60 250 L74 250 L72 320 L56 320 Z" opacity=".6"></path>
+</g>
+<rect width="400" height="470" filter="url(#f-noise)"></rect>
+</g>
+<path d="M170 86 C160 62 166 36 182 28 C192 23 208 23 218 28 C234 36 240 62 230 86 C222 100 210 110 200 114 C190 110 178 100 170 86 Z" fill="#0D2831"></path>
+<path d="M182 30 C192 26 208 26 218 30 C226 40 228 56 224 70 Q200 58 176 70 C172 56 174 40 182 30 Z" fill="#163A44"></path>
+<path d="M170 86 C160 62 166 36 182 28 C192 23 208 23 218 28 C234 36 240 62 230 86 C222 100 210 110 200 114 C190 110 178 100 170 86 Z" fill="none" stroke="#265F6E" stroke-width="8" stroke-linejoin="round"></path>
+<path d="M170 86 C160 62 166 36 182 28 C192 23 208 23 218 28 C234 36 240 62 230 86 C222 100 210 110 200 114 C190 110 178 100 170 86 Z" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M104 106 C110 140 110 170 106 198" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M296 106 C290 140 290 170 294 198" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path>
+<path d="M107.5 107 C113.5 140 113.5 170 109.5 197" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M292.5 107 C286.5 140 286.5 170 290.5 197" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M138 300 L262 300 L280 372 Q281 386 268 386 L132 386 Q119 386 120 372 Z" transform="translate(0 3)" fill="#07191F" opacity=".35" filter="url(#f-blur-s)"></path>
+<path d="M138 300 L262 300 L280 372 Q281 386 268 386 L132 386 Q119 386 120 372 Z" fill="url(#lin-stoff)"></path>
+<path d="M138 300 L120 372" fill="none" stroke="#081E25" stroke-width="3" opacity=".6"></path><path d="M262 300 L280 372" fill="none" stroke="#081E25" stroke-width="3" opacity=".6"></path>
+<path d="M138 300 L262 300 L280 372 Q281 386 268 386 L132 386 Q119 386 120 372 Z" fill="none" stroke="#0C2730" stroke-width="1.2"></path>
+<path d="M142 305 L258 305" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M126 381 L274 381" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M142 302 L124 372" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M258 302 L276 372" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M44 354 L83 356 L82 400 Q62 403 43 398 Z" fill="url(#lin-rib)"></path><path d="M44 354 L83 356 L82 400 Q62 403 43 398 Z" fill="url(#p-rib)"></path><path d="M44 354 L83 356" fill="none" stroke="#0C2730" stroke-width="1.2"></path>
+<path d="M356 354 L317 356 L318 400 Q338 403 357 398 Z" fill="url(#lin-rib)"></path><path d="M356 354 L317 356 L318 400 Q338 403 357 398 Z" fill="url(#p-rib)"></path><path d="M356 354 L317 356" fill="none" stroke="#0C2730" stroke-width="1.2"></path>
+<path d="M108 398 L292 398 L290 436 L110 436 Z" fill="url(#lin-rib)"></path><path d="M108 398 L292 398 L290 436 L110 436 Z" fill="url(#p-rib)"></path><path d="M108 398 L292 398" fill="none" stroke="#0C2730" stroke-width="1.2"></path>
+<circle cx="183" cy="110" r="3.2" fill="#0D2831" stroke="url(#lin-metall)" stroke-width="1.6"></circle><circle cx="217" cy="110" r="3.2" fill="#0D2831" stroke="url(#lin-metall)" stroke-width="1.6"></circle>
+<path d="M183 110 C181 140 179 170 178 198" fill="none" stroke="#0C2730" stroke-width="5.6" stroke-linecap="round"></path><path d="M183 110 C181 140 179 170 178 198" fill="none" stroke="#2F6A7A" stroke-width="4.2" stroke-linecap="round"></path>
+<path d="M217 110 C220 144 222 176 223 206" fill="none" stroke="#0C2730" stroke-width="5.6" stroke-linecap="round"></path><path d="M217 110 C220 144 222 176 223 206" fill="none" stroke="#2F6A7A" stroke-width="4.2" stroke-linecap="round"></path>
+<path d="M178 198 L177.6 211" fill="none" stroke="#EE6233" stroke-width="5" stroke-linecap="round"></path><path d="M223 206 L223.3 219" fill="none" stroke="#EE6233" stroke-width="5" stroke-linecap="round"></path>
+<path d="M176.8 200 L176.6 208" fill="none" stroke="#FFB08C" stroke-width="1.2" stroke-linecap="round" opacity=".8"></path><path d="M221.8 208 L222 216" fill="none" stroke="#FFB08C" stroke-width="1.2" stroke-linecap="round" opacity=".8"></path>
+<use href="#bm" x="234" y="146" width="44" height="35"></use>
+<path d="M291 408 L300 409 Q302.5 416 300 423 L290.5 424 Z" fill="url(#lin-glod)"></path>
+<use href="#o-hf" fill="none" stroke="#0C2730" stroke-width="1.4" stroke-linejoin="round"></use>
+</symbol>
+
+<symbol id="g-hb" viewBox="0 0 400 470">
+<ellipse cx="200" cy="448" rx="170" ry="12" fill="url(#rad-skygge)"></ellipse>
+<use href="#o-hf" fill="url(#lin-stoff)"></use>
+<g clip-path="url(#c-hf)">
+<rect width="400" height="470" fill="url(#rad-lys)"></rect>
+<g filter="url(#f-blur)" fill="#08202A" opacity=".5">
+<path d="M106 200 Q136 232 126 292 Q114 252 100 214 Z"></path><path d="M294 200 Q264 232 274 292 Q286 252 300 214 Z"></path>
+<path d="M92 230 L90 350 L72 350 Q76 290 82 236 Z"></path><path d="M308 230 L310 350 L328 350 Q324 290 318 236 Z"></path>
+<path d="M42 330 Q66 342 92 334 L92 346 Q66 354 42 344 Z"></path><path d="M358 330 Q334 342 308 334 L308 346 Q334 354 358 344 Z"></path>
+<path d="M104 374 Q200 392 296 374 L296 400 L104 400 Z" opacity=".7"></path>
+</g>
+<g filter="url(#f-blur)" fill="#8BCAD8" opacity=".2"><path d="M60 160 Q74 120 100 106 L106 114 Q88 136 74 176 Z"></path><path d="M60 250 L74 250 L72 320 L56 320 Z" opacity=".6"></path></g>
+<rect width="400" height="470" filter="url(#f-noise)"></rect>
+</g>
+<path d="M104 106 C110 140 110 170 106 198" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M296 106 C290 140 290 170 294 198" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path>
+<path d="M107.5 107 C113.5 140 113.5 170 109.5 197" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M292.5 107 C286.5 140 286.5 170 290.5 197" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M44 354 L83 356 L82 400 Q62 403 43 398 Z" fill="url(#lin-rib)"></path><path d="M44 354 L83 356 L82 400 Q62 403 43 398 Z" fill="url(#p-rib)"></path><path d="M44 354 L83 356" fill="none" stroke="#0C2730" stroke-width="1.2"></path>
+<path d="M356 354 L317 356 L318 400 Q338 403 357 398 Z" fill="url(#lin-rib)"></path><path d="M356 354 L317 356 L318 400 Q338 403 357 398 Z" fill="url(#p-rib)"></path><path d="M356 354 L317 356" fill="none" stroke="#0C2730" stroke-width="1.2"></path>
+<path d="M108 398 L292 398 L290 436 L110 436 Z" fill="url(#lin-rib)"></path><path d="M108 398 L292 398 L290 436 L110 436 Z" fill="url(#p-rib)"></path><path d="M108 398 L292 398" fill="none" stroke="#0C2730" stroke-width="1.2"></path>
+<use href="#s-print" x="110" y="176" width="180" height="180"></use>
+<g filter="url(#f-blur)" fill="#09212A" opacity=".14" clip-path="url(#c-hf)"><path d="M150 210 Q142 290 150 380 L162 380 Q154 290 160 212 Z"></path><path d="M250 240 Q262 310 252 390 L242 390 Q252 310 244 242 Z"></path></g>
+<path d="M109 408 L100 409 Q97.5 416 100 423 L109.5 424 Z" fill="url(#lin-glod)"></path>
+<use href="#o-hf" fill="none" stroke="#0C2730" stroke-width="1.4" stroke-linejoin="round"></use>
+<path d="M160 22 C172 8 228 8 240 22 C256 42 256 76 248 100 C240 128 222 148 200 158 C178 148 160 128 152 100 C144 76 144 42 160 22 Z" transform="translate(0 7)" fill="#07191F" opacity=".45" filter="url(#f-blur-s)"></path>
+<path d="M160 22 C172 8 228 8 240 22 C256 42 256 76 248 100 C240 128 222 148 200 158 C178 148 160 128 152 100 C144 76 144 42 160 22 Z" fill="url(#lin-stoff)"></path>
+<path d="M160 22 C172 8 228 8 240 22 C256 42 256 76 248 100 C240 128 222 148 200 158 C178 148 160 128 152 100 C144 76 144 42 160 22 Z" fill="url(#rad-lys)"></path>
+<path d="M200 10 L200 157" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".75"></path>
+<path d="M197 12 L197 152" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M203 12 L203 152" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M160 22 C172 8 228 8 240 22 C256 42 256 76 248 100 C240 128 222 148 200 158 C178 148 160 128 152 100 C144 76 144 42 160 22 Z" fill="none" stroke="#0C2730" stroke-width="1.3"></path>
+</symbol>
+
+<symbol id="g-jf" viewBox="0 0 400 490">
+<ellipse cx="200" cy="470" rx="170" ry="12" fill="url(#rad-skygge)"></ellipse>
+<use href="#o-jf" fill="url(#lin-skall)"></use>
+<g clip-path="url(#c-jf)">
+<rect width="400" height="490" fill="url(#rad-lys)"></rect>
+<g filter="url(#f-blur)" fill="#08202A" opacity=".5">
+<path d="M108 200 Q138 234 128 300 Q116 256 102 214 Z"></path><path d="M292 200 Q262 234 272 300 Q284 256 298 214 Z"></path>
+<path d="M98 236 L92 372 L74 372 Q80 300 88 242 Z"></path><path d="M302 236 L308 372 L326 372 Q320 300 312 242 Z"></path>
+<path d="M54 262 Q74 250 100 266 L98 276 Q74 262 54 274 Z"></path><path d="M346 262 Q326 250 300 266 L302 276 Q326 262 346 274 Z"></path>
+<path d="M204 56 L214 56 L214 446 L204 446 Z" opacity=".45"></path>
+<path d="M90 424 Q200 446 310 424 L310 480 L90 480 Z" opacity=".55"></path>
+<path d="M162 300 Q150 370 160 446 L172 446 Q162 370 170 302 Z" opacity=".45"></path><path d="M238 320 Q250 380 240 446 L230 446 Q240 380 230 322 Z" opacity=".35"></path>
+</g>
+<g filter="url(#f-blur)" fill="#A9DEE9" opacity=".26">
+<path d="M126 112 L168 118 L140 300 L110 290 Z"></path><path d="M62 168 Q78 120 100 106 L108 114 Q90 138 78 196 Z"></path><path d="M236 118 L262 122 L248 222 L228 216 Z" opacity=".5"></path><path d="M338 168 Q322 122 302 106 L296 114 Q312 138 322 196 Z" opacity=".45"></path><path d="M70 300 L86 300 L84 360 L66 360 Z" opacity=".6"></path>
+</g>
+<rect width="400" height="490" filter="url(#f-noise)" opacity=".6"></rect>
+</g>
+<path d="M168 38 Q200 30 232 38 Q200 48 168 38 Z" fill="#0D2831"></path>
+<path d="M164 80 L168 38 Q200 48 232 38 L236 80 Q200 88 164 80 Z" fill="url(#lin-skall)"></path>
+<path d="M170 38.8 Q200 46.8 230 38.8" fill="none" stroke="#E95C2C" stroke-width="1.6"></path>
+<path d="M168 38 Q200 48 232 38" fill="none" stroke="#0C2730" stroke-width="1.1"></path>
+<path d="M164 80 Q200 88 236 80" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".75"></path>
+<path d="M165 84 Q200 92 235 84" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M100 102 C112 132 116 170 108 198" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M300 102 C288 132 284 170 292 198" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path>
+<path d="M103.5 103 C115.5 133 119.5 170 111.5 197" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M296.5 103 C284.5 133 280.5 170 288.5 197" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M58 270 Q76 262 96 272" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M342 270 Q324 262 304 272" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path>
+<path d="M48 372 L90 372" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".75"></path><path d="M310 372 L352 372" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".75"></path>
+<path d="M50 380 L84 384 L83 396 L49 392 Z" fill="#173F4A" stroke="#0C2730" stroke-width=".9"></path><path d="M350 380 L316 384 L317 396 L351 392 Z" fill="#173F4A" stroke="#0C2730" stroke-width=".9"></path>
+<path d="M53 383 L81 386.5" fill="none" stroke="#63A6B4" stroke-width=".8" stroke-dasharray="2.2 2" opacity=".5"></path><path d="M347 383 L319 386.5" fill="none" stroke="#63A6B4" stroke-width=".8" stroke-dasharray="2.2 2" opacity=".5"></path>
+<path d="M200 43 L200 451" fill="none" stroke="#0B232B" stroke-width="3.4"></path>
+<path d="M200 43 L200 451" fill="none" stroke="#3B7483" stroke-width="2" stroke-dasharray="1 1.3"></path>
+<path d="M150 124 L146 200" fill="none" stroke="#0B232B" stroke-width="2.6"></path><path d="M150 124 L146 200" fill="none" stroke="#3B7483" stroke-width="1.4" stroke-dasharray="1 1.2"></path>
+<path d="M150 126 L148 140" fill="none" stroke="#0E2A33" stroke-width="2.8" stroke-linecap="round"></path>
+<path d="M154 292 L134 372" fill="none" stroke="#0B232B" stroke-width="2.6"></path><path d="M154 292 L134 372" fill="none" stroke="#3B7483" stroke-width="1.4" stroke-dasharray="1 1.2"></path>
+<path d="M246 292 L266 372" fill="none" stroke="#0B232B" stroke-width="2.6"></path><path d="M246 292 L266 372" fill="none" stroke="#3B7483" stroke-width="1.4" stroke-dasharray="1 1.2"></path>
+<path d="M158 292 L138 372" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path><path d="M242 292 L262 372" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M154 294 L150.5 308" fill="none" stroke="#0E2A33" stroke-width="2.8" stroke-linecap="round"></path><path d="M246 294 L249.5 308" fill="none" stroke="#0E2A33" stroke-width="2.8" stroke-linecap="round"></path>
+<path d="M112 436 Q200 448 288 436" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<rect x="195" y="42" width="10" height="9" rx="2" fill="#173F4A" stroke="#0C2730" stroke-width=".8"></rect>
+<rect x="197" y="50" width="6" height="7" rx="1.2" fill="url(#lin-metall)"></rect>
+<path d="M197.6 56 H202.4 V71 A2.4 2.4 0 0 1 197.6 71 Z" fill="url(#lin-glod)"></path>
+<rect x="199.2" y="62" width="1.6" height="6" rx=".8" fill="#7A2A0E"></rect>
+<rect x="117" y="442" width="7" height="12" rx="3" fill="url(#lin-glod)"></rect><rect x="276" y="442" width="7" height="12" rx="3" fill="url(#lin-glod)"></rect>
+<use href="#bm" x="230" y="120" width="44" height="35"></use>
+<use href="#o-jf" fill="none" stroke="#0C2730" stroke-width="1.4" stroke-linejoin="round"></use>
+</symbol>
+
+<symbol id="g-jb" viewBox="0 0 400 490">
+<ellipse cx="200" cy="476" rx="170" ry="12" fill="url(#rad-skygge)"></ellipse>
+<use href="#o-jb" fill="url(#lin-skall)"></use>
+<g clip-path="url(#c-jb)">
+<rect width="400" height="490" fill="url(#rad-lys)"></rect>
+<g filter="url(#f-blur)" fill="#08202A" opacity=".5">
+<path d="M108 200 Q138 234 128 300 Q116 256 102 214 Z"></path><path d="M292 200 Q262 234 272 300 Q284 256 298 214 Z"></path>
+<path d="M98 236 L92 372 L74 372 Q80 300 88 242 Z"></path><path d="M302 236 L308 372 L326 372 Q320 300 312 242 Z"></path>
+<path d="M54 262 Q74 250 100 266 L98 276 Q74 262 54 274 Z"></path><path d="M346 262 Q326 250 300 266 L302 276 Q326 262 346 274 Z"></path>
+<path d="M90 430 Q200 456 310 430 L310 490 L90 490 Z" opacity=".55"></path>
+</g>
+<g filter="url(#f-blur)" fill="#A9DEE9" opacity=".22">
+<path d="M62 168 Q78 120 100 106 L108 114 Q90 138 78 196 Z"></path><path d="M338 168 Q322 122 302 106 L296 114 Q312 138 322 196 Z" opacity=".45"></path><path d="M70 300 L86 300 L84 360 L66 360 Z" opacity=".6"></path>
+</g>
+<rect width="400" height="490" filter="url(#f-noise)" opacity=".6"></rect>
+</g>
+<path d="M164 80 Q200 88 236 80" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".75"></path>
+<path d="M170 42 Q200 39 230 42" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M100 102 C112 132 116 170 108 198" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M300 102 C288 132 284 170 292 198" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path>
+<path d="M58 270 Q76 262 96 272" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path><path d="M342 270 Q324 262 304 272" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".7"></path>
+<path d="M48 372 L90 372" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".75"></path><path d="M310 372 L352 372" fill="none" stroke="#0C2730" stroke-width="1.2" opacity=".75"></path>
+<path d="M112 442 Q200 460 288 442" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<use href="#s-print" x="108" y="180" width="184" height="184"></use>
+<g filter="url(#f-blur)" fill="#09212A" opacity=".14" clip-path="url(#c-jb)"><path d="M150 300 Q140 360 152 450 L162 450 Q152 360 160 302 Z"></path><path d="M252 230 Q262 300 250 380 L242 380 Q252 300 246 232 Z"></path></g>
+<use href="#o-jb" fill="none" stroke="#0C2730" stroke-width="1.4" stroke-linejoin="round"></use>
+<path d="M104 152 Q200 170 296 152 L296 166 Q200 184 104 166 Z" fill="#07191F" opacity=".5" filter="url(#f-blur-s)"></path>
+<path d="M106 148 Q200 164 294 148 L294 155 Q200 171 106 155 Z" fill="#0A232B"></path>
+<path d="M104 118 Q200 128 296 118 L294 150 Q200 166 106 150 Z" fill="url(#lin-skall)"></path>
+<path d="M104 118 Q200 128 296 118 L294 150 Q200 166 106 150 Z" fill="url(#rad-lys)"></path>
+<path d="M104 118 Q200 128 296 118 L294 150 Q200 166 106 150 Z" fill="none" stroke="#0C2730" stroke-width="1.2"></path>
+<path d="M108 145 Q200 160.5 292 145" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<path d="M106 122 Q200 132 294 122" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+</symbol>
+
+<symbol id="g-sekk" viewBox="0 0 400 440">
+<ellipse cx="206" cy="402" rx="168" ry="18" fill="url(#rad-skygge)"></ellipse>
+<path d="M256 162 Q296 142 336 132 Q342 249 338 366 Q298 390 258 404 Q262 283 256 162 Z" fill="url(#lin-side)"></path>
+<path d="M64 140 Q102 122 144 112 Q240 116 336 132 Q296 142 256 162 Q160 146 64 140 Z" fill="url(#lin-topp)"></path>
+<use href="#o-sekk" fill="url(#lin-stoff)"></use>
+<g clip-path="url(#c-sekk)">
+<rect x="50" y="100" width="220" height="320" fill="url(#rad-lys)"></rect>
+<g filter="url(#f-blur)" opacity=".5"><path d="M60 340 Q160 352 262 372 L262 410 L60 400 Z" fill="#08202A"></path><path d="M90 150 L130 154 L110 380 L80 376 Z" fill="#A9DEE9" opacity=".35"></path></g>
+<rect x="50" y="100" width="220" height="320" filter="url(#f-noise)" opacity=".7"></rect>
+</g>
+<g transform="translate(64 140) matrix(1 0.1146 0 1 0 0)"><use href="#s-print" x="18" y="40" width="156" height="156"></use></g>
+<g transform="translate(256 162) matrix(1 -0.375 0 1 0 0)"><use href="#bm" x="12" y="36" width="56" height="44"></use><rect x="3" y="170" width="74" height="12" fill="url(#lin-refl)"></rect></g>
+<path d="M256 162 Q296 142 336 132 Q342 249 338 366 Q298 390 258 404 Q262 283 256 162 Z" fill="none" stroke="#0E2C35" stroke-width="3.4" stroke-linejoin="round"></path>
+<path d="M64 140 Q102 122 144 112 Q240 116 336 132 Q296 142 256 162 Q160 146 64 140 Z" fill="none" stroke="#0E2C35" stroke-width="3.4" stroke-linejoin="round"></path>
+<use href="#o-sekk" fill="none" stroke="#0E2C35" stroke-width="3.4" stroke-linejoin="round"></use>
+<path d="M66 141.5 Q160 147.5 255 163.5" fill="none" stroke="#5A9CAC" stroke-width="1.2" opacity=".6"></path>
+<path d="M257 163.5 Q296 143.5 335 133.5" fill="none" stroke="#5A9CAC" stroke-width="1.2" opacity=".6"></path>
+<path d="M257.5 166 Q263.5 283 259.5 400" fill="none" stroke="#4E8FA0" stroke-width="1.2" opacity=".5"></path>
+<path d="M68 158 Q160 164 254 180" fill="none" stroke="#0B232B" stroke-width="3"></path><path d="M68 158 Q160 164 254 180" fill="none" stroke="#3B7483" stroke-width="1.6" stroke-dasharray="1 1.3"></path>
+<path d="M258 180 Q298 160 334 150" fill="none" stroke="#0B232B" stroke-width="3"></path><path d="M258 180 Q298 160 334 150" fill="none" stroke="#3B7483" stroke-width="1.6" stroke-dasharray="1 1.3"></path>
+<path d="M176 127 C180 102 222 106 226 135" fill="none" stroke="#0C2730" stroke-width="11" stroke-linecap="round"></path>
+<path d="M176 127 C180 102 222 106 226 135" fill="none" stroke="#2A6575" stroke-width="7" stroke-linecap="round"></path>
+<path d="M179 122 C184 106 216 108 222 128" fill="none" stroke="#63A6B4" stroke-width="1" opacity=".5"></path>
+<rect x="243" y="175" width="8" height="7" rx="1.4" fill="url(#lin-metall)"></rect><rect x="261" y="173" width="8" height="7" rx="1.4" fill="url(#lin-metall)"></rect>
+<path d="M244.6 181 H249.4 V194 A2.4 2.4 0 0 1 244.6 194 Z" fill="url(#lin-glod)"></path><path d="M262.6 179 H267.4 V192 A2.4 2.4 0 0 1 262.6 192 Z" fill="url(#lin-glod)"></path>
+</symbol>
+
+<symbol id="g-sekk-b" viewBox="0 0 400 440">
+<ellipse cx="200" cy="408" rx="150" ry="14" fill="url(#rad-skygge)"></ellipse>
+<path d="M178 92 C180 60 220 60 222 92" fill="none" stroke="#0C2730" stroke-width="11" stroke-linecap="round"></path>
+<path d="M178 92 C180 60 220 60 222 92" fill="none" stroke="#2A6575" stroke-width="7" stroke-linecap="round"></path>
+<rect x="92" y="88" width="216" height="316" rx="26" fill="url(#lin-stoff)"></rect>
+<rect x="92" y="88" width="216" height="316" rx="26" fill="url(#rad-lys)"></rect>
+<rect x="92" y="88" width="216" height="316" rx="26" fill="none" stroke="#0E2C35" stroke-width="3.4"></rect>
+<rect x="94.5" y="90.5" width="211" height="311" rx="24" fill="none" stroke="#5A9CAC" stroke-width="1" opacity=".35"></rect>
+<rect x="110" y="128" width="84" height="252" rx="24" fill="url(#p-mesh)"></rect><rect x="110" y="128" width="84" height="252" rx="24" fill="none" stroke="#0C2730" stroke-width="1.4"></rect><rect x="113" y="131" width="78" height="246" rx="21" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></rect>
+<rect x="206" y="128" width="84" height="252" rx="24" fill="url(#p-mesh)"></rect><rect x="206" y="128" width="84" height="252" rx="24" fill="none" stroke="#0C2730" stroke-width="1.4"></rect><rect x="209" y="131" width="78" height="246" rx="21" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></rect>
+<use href="#bm" x="182" y="96" width="36" height="28"></use>
+<path d="M128 344 L106 398" fill="none" stroke="#0B232B" stroke-width="10" stroke-linecap="round"></path><path d="M272 344 L294 398" fill="none" stroke="#0B232B" stroke-width="10" stroke-linecap="round"></path>
+<path d="M152 100 C146 170 124 250 128 344" fill="none" stroke="#06181E" stroke-width="38" stroke-linecap="round" opacity=".3" transform="translate(3 5)"></path>
+<path d="M152 100 C146 170 124 250 128 344" fill="none" stroke="#0C2730" stroke-width="38" stroke-linecap="round"></path>
+<path d="M152 100 C146 170 124 250 128 344" fill="none" stroke="#22586A" stroke-width="35" stroke-linecap="round"></path>
+<path d="M152 100 C146 170 124 250 128 344" fill="none" stroke="#2E6B7C" stroke-width="18" stroke-linecap="round" opacity=".6"></path>
+<path d="M152 100 C146 170 124 250 128 344" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".55"></path>
+<path d="M248 100 C254 170 276 250 272 344" fill="none" stroke="#06181E" stroke-width="38" stroke-linecap="round" opacity=".3" transform="translate(3 5)"></path>
+<path d="M248 100 C254 170 276 250 272 344" fill="none" stroke="#0C2730" stroke-width="38" stroke-linecap="round"></path>
+<path d="M248 100 C254 170 276 250 272 344" fill="none" stroke="#22586A" stroke-width="35" stroke-linecap="round"></path>
+<path d="M248 100 C254 170 276 250 272 344" fill="none" stroke="#2E6B7C" stroke-width="18" stroke-linecap="round" opacity=".6"></path>
+<path d="M248 100 C254 170 276 250 272 344" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".55"></path>
+<rect x="108" y="360" width="22" height="8" rx="2" fill="#0A1C22" transform="rotate(-22 119 364)"></rect><rect x="270" y="360" width="22" height="8" rx="2" fill="#0A1C22" transform="rotate(22 281 364)"></rect>
+<path d="M138 214 L262 214" fill="none" stroke="#0B232B" stroke-width="7" stroke-linecap="round"></path>
+<rect x="186" y="206" width="28" height="16" rx="4.5" fill="url(#lin-glod)"></rect><path d="M200 208 V220" fill="none" stroke="#A83A14" stroke-width="1.4"></path>
+</symbol>
+
+<symbol id="g-sling" viewBox="0 0 400 300">
+<ellipse cx="200" cy="278" rx="160" ry="12" fill="url(#rad-skygge)"></ellipse>
+<path d="M92 132 C62 44 138 12 200 12 C262 12 338 44 308 132" fill="none" stroke="#0C2730" stroke-width="15" stroke-linecap="round"></path>
+<path d="M92 132 C62 44 138 12 200 12 C262 12 338 44 308 132" fill="none" stroke="#23596A" stroke-width="11" stroke-linecap="round"></path>
+<path d="M92 132 C62 44 138 12 200 12 C262 12 338 44 308 132" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".55"></path>
+<rect x="76.5" y="71" width="22" height="10" rx="2.5" fill="#0A1C22" transform="rotate(14 87.5 76)"></rect>
+<use href="#o-sling" fill="url(#lin-stoff)"></use>
+<g clip-path="url(#c-sling)">
+<rect width="400" height="300" fill="url(#rad-lys)"></rect>
+<g filter="url(#f-blur)" fill="#08202A" opacity=".5"><path d="M60 236 Q200 250 340 236 L340 280 L60 280 Z"></path></g>
+<path d="M66 156 C66 128 80 114 100 110 C88 130 86 200 92 262 C78 254 72 244 70 228 Z" fill="#163C47" opacity=".7"></path>
+<path d="M334 156 C334 128 320 114 300 110 C312 130 314 200 308 262 C322 254 328 244 330 228 Z" fill="#12343E" opacity=".75"></path>
+<rect width="400" height="300" filter="url(#f-noise)" opacity=".7"></rect>
+</g>
+<path d="M96 142 Q200 132 304 142" fill="none" stroke="#0B232B" stroke-width="3"></path><path d="M96 142 Q200 132 304 142" fill="none" stroke="#3B7483" stroke-width="1.6" stroke-dasharray="1 1.3"></path>
+<path d="M98 149 Q200 139 302 149" fill="none" stroke="#63A6B4" stroke-width=".9" stroke-dasharray="2.6 2.2" opacity=".5"></path>
+<use href="#s-print-m" x="136" y="156" width="128" height="101"></use>
+<path d="M84 126 L100 120 L104 140 L88 146 Z" fill="#0E2A33"></path><path d="M316 126 L300 120 L296 140 L312 146 Z" fill="#0E2A33"></path>
+<rect x="290" y="137" width="9" height="7" rx="1.5" fill="url(#lin-metall)"></rect>
+<path d="M292.2 143 H296.8 V156 A2.3 2.3 0 0 1 292.2 156 Z" fill="url(#lin-glod)"></path>
+<use href="#o-sling" fill="none" stroke="#0C2730" stroke-width="1.4" stroke-linejoin="round"></use>
+</symbol>
+</defs>
+</svg>
+
+<sc-if value="{{ trykkIs }}" hint-placeholder-val="{{ true }}"><svg width="0" height="0" style="position:absolute;width:0;height:0;" aria-hidden="true"><defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-30" y1="-6" x2="120" y2="110"><stop offset="0" stop-color="#EDF4F6"></stop><stop offset="1" stop-color="#D3E3E7"></stop></linearGradient><linearGradient id="ink-fart" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F26D3D"></stop><stop offset="1" stop-color="#F26D3D"></stop></linearGradient><linearGradient id="ink-hl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient></defs></svg></sc-if>
+<sc-if value="{{ trykkRefleks }}" hint-placeholder-val="{{ false }}"><svg width="0" height="0" style="position:absolute;width:0;height:0;" aria-hidden="true"><defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-30" y1="-6" x2="120" y2="110"><stop offset="0" stop-color="#8A959A"></stop><stop offset=".22" stop-color="#E3E8EA"></stop><stop offset=".4" stop-color="#9DA7AC"></stop><stop offset=".58" stop-color="#F2F5F6"></stop><stop offset=".78" stop-color="#9AA4A9"></stop><stop offset="1" stop-color="#D9DFE2"></stop></linearGradient><linearGradient id="ink-fart" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F26D3D"></stop><stop offset="1" stop-color="#F26D3D"></stop></linearGradient><linearGradient id="ink-hl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient></defs></svg></sc-if>
+<sc-if value="{{ trykkTonal }}" hint-placeholder-val="{{ false }}"><svg width="0" height="0" style="position:absolute;width:0;height:0;" aria-hidden="true"><defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-30" y1="-6" x2="120" y2="110"><stop offset="0" stop-color="#32707F"></stop><stop offset="1" stop-color="#2A6372"></stop></linearGradient><linearGradient id="ink-fart" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D8642F"></stop><stop offset="1" stop-color="#D8642F"></stop></linearGradient><linearGradient id="ink-hl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5498A8"></stop><stop offset="1" stop-color="#5498A8"></stop></linearGradient></defs></svg></sc-if>
+<sc-if value="{{ bmBrodert }}" hint-placeholder-val="{{ true }}"><svg width="0" height="0" style="position:absolute;width:0;height:0;" aria-hidden="true"><defs><symbol id="bm" viewBox="-26 -8 152 120"><use href="#s-bm-brodert" x="-26" y="-8" width="152" height="120"></use></symbol></defs></svg></sc-if>
+<sc-if value="{{ bmGummi }}" hint-placeholder-val="{{ false }}"><svg width="0" height="0" style="position:absolute;width:0;height:0;" aria-hidden="true"><defs><symbol id="bm" viewBox="-26 -8 152 120"><use href="#s-bm-gummi" x="-26" y="-8" width="152" height="120"></use></symbol></defs></svg></sc-if>
+
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px);font-family:Inter,sans-serif;color:#12303A;">
+
+<header style="display:flex;align-items:center;gap:14px;padding:22px 0;flex-wrap:wrap;">
+  <svg width="40" height="32" viewBox="-26 -8 152 120" aria-hidden="true"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#1E4F5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path></g></svg>
+  <span style="font:800 24px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#12303A;">ærend</span>
+  <span style="font:600 14px/1 'Plus Jakarta Sans',sans-serif;color:#4A5B60;border-left:1px solid rgba(18,48,58,.2);padding-left:14px;">Klær</span>
+  <span style="margin-left:auto;font:700 12px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:#4A5B60;">DROP 01 · HØST 2026</span>
+</header>
+
+<section data-screen-label="Hero" style="padding:28px 0 56px;">
+  <div style="display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end;">
+    <div style="flex:1 1 480px;min-width:0;">
+      <div style="font:800 12px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.18em;color:#1E4F5C;margin-bottom:18px;">DROP 01 — VÅGEN</div>
+      <h1 style="margin:0;font:800 clamp(56px,9vw,128px)/.9 'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em;color:#12303A;">Tåler Bergen.</h1>
+    </div>
+    <div style="flex:1 1 320px;max-width:440px;min-width:0;display:flex;flex-direction:column;gap:20px;">
+      <p style="margin:0;font:500 17px/1.55 Inter,sans-serif;color:#33464B;text-wrap:pretty;">Klærne og bagene budene våre bruker på vakt, laget så bra at de også blir brukt etter vakta. Fjordblått overalt, stort Æ på ryggen, lite på brystet, og glød bare der du ser etter.</p>
+      <nav style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="#jakke" style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(18,48,58,.2);color:#12303A;" style-hover="background:#12303A;color:#F4F2EE;">Jakke</a>
+        <a href="#hettegenser" style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(18,48,58,.2);color:#12303A;" style-hover="background:#12303A;color:#F4F2EE;">Hettegenser</a>
+        <a href="#tskjorte" style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(18,48,58,.2);color:#12303A;" style-hover="background:#12303A;color:#F4F2EE;">T-skjorte</a>
+        <a href="#bager" style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(18,48,58,.2);color:#12303A;" style-hover="background:#12303A;color:#F4F2EE;">Bager</a>
+        <a href="#naerbilder" style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(18,48,58,.2);color:#12303A;" style-hover="background:#12303A;color:#F4F2EE;">Nærbilder</a>
+      </nav>
+    </div>
+  </div>
+  <div style="position:relative;margin-top:40px;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#EEECE7 0%,#E8E5DE 72%,#DEDAD2 100%);">
+    <svg viewBox="0 0 1200 660" style="display:block;width:100%;height:auto;" aria-label="Rygg på jakke, hettegenser og t-skjorte">
+      <text x="600" y="480" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="390" letter-spacing="-22" fill="#DDD9D1">ærend</text>
+      <use href="#g-hb" x="70" y="126" width="400" height="470"></use>
+      <use href="#g-tb" x="730" y="156" width="400" height="440"></use>
+      <use href="#g-jb" x="378" y="58" width="444" height="544"></use>
+    </svg>
+    <div style="position:absolute;left:24px;top:22px;font:700 12px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:#4A5B60;">STORT Æ PÅ RYGGEN</div>
+    <a href="#hettegenser" style="position:absolute;left:22.5%;bottom:16px;transform:translateX(-50%);font:700 13px/1 'Plus Jakarta Sans',sans-serif;color:#12303A;white-space:nowrap;">02 Hettegenser</a>
+    <a href="#jakke" style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:700 13px/1 'Plus Jakarta Sans',sans-serif;color:#12303A;white-space:nowrap;">01 Skalljakke</a>
+    <a href="#tskjorte" style="position:absolute;left:77.5%;bottom:16px;transform:translateX(-50%);font:700 13px/1 'Plus Jakarta Sans',sans-serif;color:#12303A;white-space:nowrap;">03 T-skjorte</a>
+  </div>
+</section>
+
+<section id="jakke" data-screen-label="01 Jakke" style="border-top:1px solid rgba(18,48,58,.14);padding:36px 0 56px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:22px;">
+    <span style="font:800 14px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#1E4F5C;">01</span>
+    <h2 style="margin:0;font:800 clamp(32px,4.4vw,52px)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.035em;color:#12303A;">Skalljakke Vågen</h2>
+    <span style="margin-left:auto;font:600 13px/1.4 Inter,sans-serif;color:#4A5B60;">Vanntett 3-lags skall · tapede sømmer</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;">
+    <div style="flex:1 1 600px;min-width:0;border-radius:28px;background:linear-gradient(180deg,#EEECE7,#E5E2DB);padding:24px 20px 16px;display:flex;flex-wrap:wrap;gap:12px;">
+      <div style="flex:1 1 240px;min-width:0;position:relative;">
+        <div style="position:absolute;left:4px;top:0;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">FRONT</div>
+        <svg viewBox="0 0 400 490" style="display:block;width:100%;height:auto;"><use href="#g-jf" width="400" height="490"></use></svg>
+        <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 490" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(290 122)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">1</text></g><g transform="translate(224 66)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">2</text></g></svg></sc-if>
+      </div>
+      <div style="flex:1 1 240px;min-width:0;position:relative;">
+        <div style="position:absolute;left:4px;top:0;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">RYGG</div>
+        <svg viewBox="0 0 400 490" style="display:block;width:100%;height:auto;"><use href="#g-jb" width="400" height="490"></use></svg>
+        <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 490" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(200 136)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">3</text></g><g transform="translate(298 192)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">4</text></g></svg></sc-if>
+      </div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:24px;padding:8px 4px;">
+      <p style="margin:0;font:500 18px/1.5 Inter,sans-serif;color:#33464B;text-wrap:pretty;">Skallet for lange regnkvelder på sykkelen. Stiv krage, lang rygg og ventil der varmen samler seg.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">1</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Brystmerke</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Lite Æ på venstre bryst, {{ bmNavn }}.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">2</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Glidelåstrekk i glød</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Lett å finne med votter på. Glød også i kanten inni kragen.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">3</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Ryggventil</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Lufter under bærestykket i motbakkene.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">4</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Ryggtrykk</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Stort Æ over hele ryggen, {{ trykkNavn }}.</div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">STØRRELSER</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;"><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XS</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">S</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">M</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">L</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XL</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XXL</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font:600 14px/1 Inter,sans-serif;color:#33464B;"><span style="position:relative;width:22px;height:22px;border-radius:50%;background:#1E4F5C;box-shadow:0 0 0 2px #E2DFD8,0 0 0 3px rgba(18,48,58,.25);"><span style="position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:#E95C2C;box-shadow:0 0 0 2px #E2DFD8;"></span></span>Fjord med glød-detaljer</div>
+    </div>
+  </div>
+</section>
+
+<section id="hettegenser" data-screen-label="02 Hettegenser" style="border-top:1px solid rgba(18,48,58,.14);padding:36px 0 56px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:22px;">
+    <span style="font:800 14px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#1E4F5C;">02</span>
+    <h2 style="margin:0;font:800 clamp(32px,4.4vw,52px)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.035em;color:#12303A;">Hettegenser Fløyen</h2>
+    <span style="margin-left:auto;font:600 13px/1.4 Inter,sans-serif;color:#4A5B60;">Tung bomull · børstet innside</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;">
+    <div style="flex:1 1 600px;min-width:0;border-radius:28px;background:linear-gradient(180deg,#EEECE7,#E5E2DB);padding:24px 20px 16px;display:flex;flex-wrap:wrap;gap:12px;">
+      <div style="flex:1 1 240px;min-width:0;position:relative;">
+        <div style="position:absolute;left:4px;top:0;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">FRONT</div>
+        <svg viewBox="0 0 400 470" style="display:block;width:100%;height:auto;"><use href="#g-hf" width="400" height="470"></use></svg>
+        <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 470" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(292 150)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">1</text></g><g transform="translate(244 210)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">2</text></g><g transform="translate(322 414)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">3</text></g></svg></sc-if>
+      </div>
+      <div style="flex:1 1 240px;min-width:0;position:relative;">
+        <div style="position:absolute;left:4px;top:0;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">RYGG</div>
+        <svg viewBox="0 0 400 470" style="display:block;width:100%;height:auto;"><use href="#g-hb" width="400" height="470"></use></svg>
+        <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 470" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(294 192)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">4</text></g></svg></sc-if>
+      </div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:24px;padding:8px 4px;">
+      <p style="margin:0;font:500 18px/1.5 Inter,sans-serif;color:#33464B;text-wrap:pretty;">Tung og myk, for pausene på kaien og turen hjem etterpå. Romslig hette, kengurulomme og tette vrangborder.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">1</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Brystmerke</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Lite Æ på venstre bryst, {{ bmNavn }}.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">2</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Snorer med glød-ender</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Tonale snorer, oransje tupper.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">3</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Vevd flagg</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Liten glødlapp sydd inn i sidesømmen.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">4</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Ryggtrykk</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Stort Æ rett under hetta, {{ trykkNavn }}.</div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">STØRRELSER</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;"><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XS</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">S</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">M</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">L</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XL</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XXL</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font:600 14px/1 Inter,sans-serif;color:#33464B;"><span style="position:relative;width:22px;height:22px;border-radius:50%;background:#1E4F5C;box-shadow:0 0 0 2px #E2DFD8,0 0 0 3px rgba(18,48,58,.25);"><span style="position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:#E95C2C;box-shadow:0 0 0 2px #E2DFD8;"></span></span>Fjord med glød-detaljer</div>
+    </div>
+  </div>
+</section>
+
+<section id="tskjorte" data-screen-label="03 T-skjorte" style="border-top:1px solid rgba(18,48,58,.14);padding:36px 0 56px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:22px;">
+    <span style="font:800 14px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#1E4F5C;">03</span>
+    <h2 style="margin:0;font:800 clamp(32px,4.4vw,52px)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.035em;color:#12303A;">T-skjorte Bryggen</h2>
+    <span style="margin-left:auto;font:600 13px/1.4 Inter,sans-serif;color:#4A5B60;">Tung bomull · boxy passform</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;">
+    <div style="flex:1 1 600px;min-width:0;border-radius:28px;background:linear-gradient(180deg,#EEECE7,#E5E2DB);padding:24px 20px 16px;display:flex;flex-wrap:wrap;gap:12px;">
+      <div style="flex:1 1 240px;min-width:0;position:relative;">
+        <div style="position:absolute;left:4px;top:0;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">FRONT</div>
+        <svg viewBox="0 0 400 440" style="display:block;width:100%;height:auto;"><use href="#g-tf" width="400" height="440"></use></svg>
+        <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 440" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(292 96)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">1</text></g><g transform="translate(226 22)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">2</text></g></svg></sc-if>
+      </div>
+      <div style="flex:1 1 240px;min-width:0;position:relative;">
+        <div style="position:absolute;left:4px;top:0;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">RYGG</div>
+        <svg viewBox="0 0 400 440" style="display:block;width:100%;height:auto;"><use href="#g-tb" width="400" height="440"></use></svg>
+        <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 440" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(256 64)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">3</text></g><g transform="translate(300 118)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">4</text></g></svg></sc-if>
+      </div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:24px;padding:8px 4px;">
+      <p style="margin:0;font:500 18px/1.5 Inter,sans-serif;color:#33464B;text-wrap:pretty;">Romslig passform med tykk krage. Den du tar på under jakka, og den du har på deg i helgene.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">1</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Brystmerke</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Lite Æ på venstre bryst, {{ bmNavn }}.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">2</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Nakkelapp i glød</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Synlig bare når du ser etter.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">3</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Koordinater i nakken</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">60°23′N 5°19′Ø, rett under kragen.</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">4</span><div><div style="font:700 15px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Ryggtrykk</div><div style="font:500 14px/1.45 Inter,sans-serif;color:#4A5B60;margin-top:2px;">Stort Æ med «Ærend · Bergen» under, {{ trykkNavn }}.</div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">STØRRELSER</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;"><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XS</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">S</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">M</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">L</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XL</span><span style="font:700 13px/1 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(18,48,58,.2);">XXL</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font:600 14px/1 Inter,sans-serif;color:#33464B;"><span style="position:relative;width:22px;height:22px;border-radius:50%;background:#1E4F5C;box-shadow:0 0 0 2px #E2DFD8,0 0 0 3px rgba(18,48,58,.25);"><span style="position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:#E95C2C;box-shadow:0 0 0 2px #E2DFD8;"></span></span>Fjord med glød-detaljer</div>
+    </div>
+  </div>
+</section>
+
+<section id="bager" data-screen-label="04 Bager" style="border-top:1px solid rgba(18,48,58,.14);padding:36px 0 56px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:22px;">
+    <span style="font:800 14px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#1E4F5C;">04–05</span>
+    <h2 style="margin:0;font:800 clamp(32px,4.4vw,52px)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.035em;color:#12303A;">Bager</h2>
+    <span style="margin-left:auto;font:600 13px/1.4 Inter,sans-serif;color:#4A5B60;">Vanntett duk · én størrelse</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch;">
+    <div style="flex:1.6 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px;">
+      <div style="border-radius:28px;background:linear-gradient(180deg,#EEECE7,#E5E2DB);padding:24px 20px 16px;display:flex;flex-wrap:wrap;gap:12px;">
+        <div style="flex:1 1 240px;min-width:0;position:relative;">
+          <div style="position:absolute;left:4px;top:0;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">UTSIDE</div>
+          <svg viewBox="0 0 400 440" style="display:block;width:100%;height:auto;"><use href="#g-sekk" width="400" height="440"></use></svg>
+          <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 440" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(86 184)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">1</text></g><g transform="translate(284 204)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">2</text></g><g transform="translate(356 300)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">3</text></g></svg></sc-if>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;position:relative;">
+          <div style="position:absolute;left:4px;top:0;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">BÆRESIDE</div>
+          <svg viewBox="0 0 400 440" style="display:block;width:100%;height:auto;"><use href="#g-sekk-b" width="400" height="440"></use></svg>
+          <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 440" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(234 190)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">4</text></g></svg></sc-if>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px 32px;padding:0 4px;">
+        <div style="flex:1 1 240px;min-width:0;">
+          <div style="font:800 12px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#1E4F5C;">04</div>
+          <div style="font:800 26px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin-top:8px;">Termosekk Torget</div>
+          <p style="margin:10px 0 0;font:500 16px/1.5 Inter,sans-serif;color:#33464B;text-wrap:pretty;">Isolert kube som holder maten varm fra kjøkken til dør. Ryggen er det folk ser, så det er der Æ-en sitter.</p>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px;padding-top:4px;">
+          <div style="display:flex;gap:12px;align-items:center;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">1</span><span style="font:600 14px/1.4 Inter,sans-serif;color:#33464B;">Stort Æ på utsiden</span></div>
+          <div style="display:flex;gap:12px;align-items:center;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">2</span><span style="font:600 14px/1.4 Inter,sans-serif;color:#33464B;">Glød-trekk på lokket</span></div>
+          <div style="display:flex;gap:12px;align-items:center;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">3</span><span style="font:600 14px/1.4 Inter,sans-serif;color:#33464B;">Lite Æ og refleksstripe på sidene</span></div>
+          <div style="display:flex;gap:12px;align-items:center;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">4</span><span style="font:600 14px/1.4 Inter,sans-serif;color:#33464B;">Brystreim med glød-spenne</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px;">
+      <div style="position:relative;border-radius:28px;background:linear-gradient(180deg,#EEECE7,#E5E2DB);padding:24px 20px 16px;">
+        <div style="position:absolute;left:24px;top:24px;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:#4A5B60;">FRONT</div>
+        <div style="position:relative;margin-top:28px;">
+          <svg viewBox="0 0 400 300" style="display:block;width:100%;height:auto;"><use href="#g-sling" width="400" height="300"></use></svg>
+          <sc-if value="{{ visDetaljer }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 400 300" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"><g transform="translate(286 180)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">1</text></g><g transform="translate(320 160)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">2</text></g><g transform="translate(54 84)"><circle r="15" fill="#F4F2EE" stroke="#12303A" stroke-width="2"></circle><text y="5.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#12303A">3</text></g></svg></sc-if>
+        </div>
+      </div>
+      <div style="padding:0 4px;">
+        <div style="font:800 12px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#1E4F5C;">05</div>
+        <div style="font:800 26px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin-top:8px;">Skulderveske Nordnes</div>
+        <p style="margin:10px 0 0;font:500 16px/1.5 Inter,sans-serif;color:#33464B;text-wrap:pretty;">Telefon, nøkler og kvitteringer på brystet, alltid innen rekkevidde.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
+          <div style="display:flex;gap:12px;align-items:center;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">1</span><span style="font:600 14px/1.4 Inter,sans-serif;color:#33464B;">Æ over hele fronten</span></div>
+          <div style="display:flex;gap:12px;align-items:center;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">2</span><span style="font:600 14px/1.4 Inter,sans-serif;color:#33464B;">Glød-trekk på glidelåsen</span></div>
+          <div style="display:flex;gap:12px;align-items:center;"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#12303A;color:#F4F2EE;font:800 12px/26px 'Plus Jakarta Sans',sans-serif;text-align:center;">3</span><span style="font:600 14px/1.4 Inter,sans-serif;color:#33464B;">Justerbar reim</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="naerbilder" data-screen-label="Nærbilder" style="border-top:1px solid rgba(18,48,58,.14);padding:36px 0 56px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:22px;">
+    <h2 style="margin:0;font:800 clamp(32px,4.4vw,52px)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.035em;color:#12303A;">Nærbilder</h2>
+    <span style="margin-left:auto;font:600 13px/1.4 Inter,sans-serif;color:#4A5B60;">Glød brukes bare i detaljene</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+    <figure style="margin:0;display:flex;flex-direction:column;gap:12px;">
+      <div style="aspect-ratio:1;border-radius:24px;overflow:hidden;background:#1E4F5C;"><svg viewBox="218 106 68 68" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;"><use href="#g-jf" width="400" height="490"></use></svg></div>
+      <figcaption style="font:700 14px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Brystmerke <span style="font-weight:500;color:#4A5B60;">· jakke</span></figcaption>
+    </figure>
+    <figure style="margin:0;display:flex;flex-direction:column;gap:12px;">
+      <div style="aspect-ratio:1;border-radius:24px;overflow:hidden;background:#1E4F5C;"><svg viewBox="172 26 56 56" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;"><use href="#g-jf" width="400" height="490"></use></svg></div>
+      <figcaption style="font:700 14px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Glidelåstrekk og krage <span style="font-weight:500;color:#4A5B60;">· jakke</span></figcaption>
+    </figure>
+    <figure style="margin:0;display:flex;flex-direction:column;gap:12px;">
+      <div style="aspect-ratio:1;border-radius:24px;overflow:hidden;background:#1E4F5C;"><svg viewBox="262 386 52 52" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;"><use href="#g-hf" width="400" height="470"></use></svg></div>
+      <figcaption style="font:700 14px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Vevd flagg <span style="font-weight:500;color:#4A5B60;">· hettegenser</span></figcaption>
+    </figure>
+    <figure style="margin:0;display:flex;flex-direction:column;gap:12px;">
+      <div style="aspect-ratio:1;border-radius:24px;overflow:hidden;background:#1E4F5C;"><svg viewBox="104 92 150 150" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;"><use href="#g-tb" width="400" height="440"></use></svg></div>
+      <figcaption style="font:700 14px/1.3 'Plus Jakarta Sans',sans-serif;color:#12303A;">Ryggtrykk <span style="font-weight:500;color:#4A5B60;">· t-skjorte</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer style="border-top:1px solid rgba(18,48,58,.14);padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+  <span style="font:800 18px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;">ærend</span>
+  <span style="font:600 13px/1 Inter,sans-serif;color:#4A5B60;">Klær · Drop 01</span>
+  <span style="margin-left:auto;font:700 12px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;color:#4A5B60;">60°23′N 5°19′Ø</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;trykk&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Is&quot;,&quot;Refleks&quot;,&quot;Tonal&quot;],&quot;default&quot;:&quot;Is&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Trykk&quot;},&quot;brystmerke&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Brodert&quot;,&quot;Gummimerke&quot;],&quot;default&quot;:&quot;Brodert&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Trykk&quot;},&quot;detaljer&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Visning&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.trykk ?? 'Is';
+    const b = this.props.brystmerke ?? 'Brodert';
+    return {
+      trykkIs: t === 'Is',
+      trykkRefleks: t === 'Refleks',
+      trykkTonal: t === 'Tonal',
+      bmBrodert: b === 'Brodert',
+      bmGummi: b === 'Gummimerke',
+      visDetaljer: this.props.detaljer ?? true,
+      trykkNavn: { Is: 'trykket i is-hvitt', Refleks: 'i refleks som lyser i billys', Tonal: 'tone i tone' }[t] || 'trykket i is-hvitt',
+      bmNavn: b === 'Gummimerke' ? 'som gummimerke med hvit kant' : 'brodert i is-tråd',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#D9D5CD;font-family:'Plus Jakarta Sans',sans-serif;color:#23201D;-webkit-font-smoothing:antialiased;}
+a{color:#1E4F5C;} a:hover{color:#173E48;}
+</style>
+</helmet>
+<section data-screen-label="Runde 2 · Portaler som ikke er firkantet" style="padding:56px 64px 40px;">
+  <div style="margin-bottom:36px;">
+    <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#1E4F5C;">RUNDE 2 · VIDERE FRA <a href="#1e" style="text-decoration:none;">1E PORTAL</a></div>
+    <div style="font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-top:6px;">Portaler som ikke er firkantet</div>
+    <div style="font-size:15px;font-weight:600;color:#57534B;margin-top:10px;max-width:760px;line-height:1.5;text-wrap:pretty;">Trykk på Burger King-modulen, en kategoriflis eller produktkortet for å gå gjennom portalen. Tilbakeknappen lukker den samme vei. «Legg i kurven» flyr fortsatt ned i kurven.</div>
+  </div>
+  <div style="display:flex;gap:44px;flex-wrap:wrap;align-items:flex-start;">
+    <sc-for list="{{ runde2 }}" as="v" hint-placeholder-count="4">
+    <div id="{{ v.id }}" style="width:390px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:6px;min-height:104px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="border-radius:10px;padding:4px 10px;background:#F26D3D;color:#FFFFFF;font-size:13px;font-weight:800;letter-spacing:.02em;">{{ v.id }}</span><span style="font-size:22px;font-weight:800;letter-spacing:-0.02em;">{{ v.navn }}</span></div>
+        <div style="font-size:13.5px;font-weight:600;color:#57534B;line-height:1.5;text-wrap:pretty;">{{ v.tx }}</div>
+      </div>
+      <dc-import name="TrykkTelefon" variant="{{ v.key }}" hint-size="390px,800px"></dc-import>
+    </div>
+    </sc-for>
+  </div>
+</section>
+<section data-screen-label="Runde 1 · 3D-trykk" style="padding:40px 64px 80px;border-top:1px solid rgba(35,32,29,.12);">
+  <div style="margin-bottom:36px;">
+    <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#1E4F5C;">RUNDE 1 · ÆREND KUNDE BERGEN</div>
+    <div style="font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-top:6px;">3D-trykk på moduler og knapper</div>
+    <div style="font-size:15px;font-weight:600;color:#57534B;margin-top:10px;max-width:760px;line-height:1.5;text-wrap:pretty;">Fem retninger, samme skjerm. Trykk og hold på Burger King-modulen, kategoriflisene, «Legg i kurven», filterknappene og fanene. Alt kjører på GPU med transform3d, uten filter-skygger.</div>
+  </div>
+  <div style="display:flex;gap:44px;flex-wrap:wrap;align-items:flex-start;">
+    <sc-for list="{{ runde1 }}" as="v" hint-placeholder-count="5">
+    <div id="{{ v.id }}" style="width:390px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:6px;min-height:104px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="border-radius:10px;padding:4px 10px;background:#1E4F5C;color:#FFFFFF;font-size:13px;font-weight:800;letter-spacing:.02em;">{{ v.id }}</span><span style="font-size:22px;font-weight:800;letter-spacing:-0.02em;">{{ v.navn }}</span></div>
+        <div style="font-size:13.5px;font-weight:600;color:#57534B;line-height:1.5;text-wrap:pretty;">{{ v.tx }}</div>
+      </div>
+      <dc-import name="TrykkTelefon" variant="{{ v.key }}" hint-size="390px,800px"></dc-import>
+    </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;intensitet&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0.4, &quot;max&quot;: 1.6, &quot;step&quot;: 0.1, &quot;section&quot;: &quot;Bevegelse&quot;, &quot;tsType&quot;: &quot;number&quot;}, &quot;hastighet&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0.5, &quot;max&quot;: 1.6, &quot;step&quot;: 0.1, &quot;section&quot;: &quot;Bevegelse&quot;, &quot;tsType&quot;: &quot;number&quot;}, &quot;redusertBevegelse&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;section&quot;: &quot;Tilgjengelighet&quot;, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  RUNDE1 = [
+    { id: '1a', key: 'tyngde', navn: 'Tyngde', tx: 'Modulene lener seg mot fingeren, synker inn når du trykker og fjærer tilbake. Glansen følger lyset over flaten.' },
+    { id: '1b', key: 'flipp', navn: 'Flipp', tx: 'Hvert trykk snur elementet i 3D og viser bekreftelsen på baksiden. Knapper og filtre snurrer som en mynt.' },
+    { id: '1c', key: 'bolge', navn: 'Bølge', tx: 'Trykket sender en bølge gjennom Vågen. Nabomodulene løfter seg etter avstand, og en mintring brer seg i dybden.' },
+    { id: '1d', key: 'lag', navn: 'Lag', tx: 'Hold inne, så sprenges modulen i lag: bakgrunn, bilde, tekst og merke skilles i dybden og klikker sammen igjen.' },
+    { id: '1e', key: 'portal', navn: 'Portal', tx: 'Kameraet flyr gjennom modulen og inn i neste skjerm. «Legg i kurven» sender varen i en bue ned i kurven.' }
+  ];
+  RUNDE2 = [
+    { id: '2a', key: 'iris', navn: 'Iris', tx: 'Portalen åpner seg som en sirkel fra der fingeren traff, med en lysende mintring i kanten. Tilbake lukker den inn i tilbakeknappen.' },
+    { id: '2b', key: 'drape', navn: 'Dråpe', tx: 'En dråpe fra Vågen faller fra modulen, sprer seg ujevnt og fyller skjermen som vann. Små dråper spruter ut i kanten.' },
+    { id: '2c', key: 'gavl', navn: 'Gavl', tx: 'Modulen blir en Bryggen-gavl med oransje kant som vokser til hele skjermen. Tilbake krymper den inn i modulen igjen.' },
+    { id: '2d', key: 'tidevann', navn: 'Tidevann', tx: 'En bølge stiger fra bunnen og fyller skjermen, og vannflaten legger seg. Tilbake renner vannet ut igjen.' }
+  ];
+  componentDidMount() {
+    this._h = { pointerdown: (e) => this.ned(e), pointerup: (e) => this.opp(e, true), pointercancel: (e) => this.opp(e, false), pointermove: (e) => this.flytt(e) };
+    Object.entries(this._h).forEach(([k, f]) => document.addEventListener(k, f));
+  }
+  componentWillUnmount() { Object.entries(this._h || {}).forEach(([k, f]) => document.removeEventListener(k, f)); cancelAnimationFrame(this._raf); }
+  get K() { return this.props.redusertBevegelse ? 0 : Math.max(.2, Number(this.props.intensitet ?? 1)); }
+  get T() { return 1 / Math.max(.4, Number(this.props.hastighet ?? 1)); }
+  get F() {
+    if (this._f == null) { const s = 'linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1)'; try { this._f = CSS.supports('transition-timing-function', 'linear(0, 1)') ? s : 'cubic-bezier(.34,1.56,.64,1)'; } catch (e) { this._f = 'cubic-bezier(.34,1.56,.64,1)'; } }
+    return this._f;
+  }
+  erPortal(v) { return ['portal', 'iris', 'drape', 'gavl', 'tidevann'].indexOf(v) >= 0; }
+  pv(t) { return 'perspective(900px) ' + t; }
+  a(el, frames, ms, o) { o = o || {}; const opt = (e) => ({ duration: ms * this.T, easing: e, fill: o.fill || 'none', delay: (o.d || 0) * this.T }); try { return el.animate(frames, opt(o.e || 'cubic-bezier(.2,.8,.2,1)')); } catch (e) { return el.animate(frames, opt('cubic-bezier(.34,1.56,.64,1)')); } }
+  finn(t) { const el = t && t.closest ? t.closest('[data-fx]') : null; if (!el) return null; const s = el.closest('[data-var]'); return s ? { el, s, v: s.dataset.var, fx: el.dataset.fx } : null; }
+  skala(s) { const r = s.getBoundingClientRect(); return r.width / s.offsetWidth || 1; }
+  lokal(s, x, y) { const r = s.getBoundingClientRect(), k = this.skala(s); return [(x - r.left) / k, (y - r.top) / k]; }
+  senter(s, el) { const r = el.getBoundingClientRect(); return this.lokal(s, r.left + r.width / 2, r.top + r.height / 2); }
+  rektLokal(s, el) { const r = el.getBoundingClientRect(), sr = s.getBoundingClientRect(), k = this.skala(s); return { l: (r.left - sr.left) / k, t: (r.top - sr.top) / k, w: r.width / k, h: r.height / k }; }
+  spring(el, ms) { el.style.transition = 'transform ' + ((ms || 700) * this.T / 1000) + 's ' + this.F; }
+
+  // ---- 1a Tyngde ----
+  tilt(el, x, y, z) {
+    const r = el.getBoundingClientRect(), px = (x - r.left) / r.width - .5, py = (y - r.top) / r.height - .5, k = this.K;
+    el.style.transform = this.pv('rotateX(' + (-py * 14 * k).toFixed(2) + 'deg) rotateY(' + (px * 18 * k).toFixed(2) + 'deg) translateZ(' + z + 'px)');
+    const g = el.querySelector(':scope > [data-front] > [data-glare]');
+    if (g) { g.style.opacity = 1; g.style.background = 'radial-gradient(circle at ' + ((px + .5) * 100).toFixed(1) + '% ' + ((py + .5) * 100).toFixed(1) + '%, rgba(255,255,255,.42), rgba(255,255,255,0) 58%)'; }
+  }
+  slippTilt(el) { if (!el) return; this.spring(el, 800); el.style.transform = ''; const g = el.querySelector(':scope > [data-front] > [data-glare]'); if (g) g.style.opacity = 0; }
+  flytt(e) {
+    const h = this.finn(e.target); const el = h && h.v === 'tyngde' && this.K && !h.el.parentElement.closest('[data-fx]') ? h.el : null;
+    if (this._hov && this._hov !== el && !(this._aktiv && this._aktiv.el === this._hov)) { this.slippTilt(this._hov); this._hov = null; }
+    if (!el) return;
+    this._hov = el; el.style.transition = 'transform .12s ease-out';
+    this.tilt(el, e.clientX, e.clientY, el._ned ? -16 * this.K : 8 * this.K);
+  }
+
+  // ---- 1c Bølge ----
+  ring(s, x, y, d, c) {
+    const r = document.createElement('div');
+    Object.assign(r.style, { position: 'absolute', left: x + 'px', top: y + 'px', width: '26px', height: '26px', marginLeft: '-13px', marginTop: '-13px', borderRadius: '50%', border: '2px solid ' + c, boxShadow: '0 0 16px ' + c + ', inset 0 0 10px ' + c, pointerEvents: 'none', zIndex: 30 });
+    s.appendChild(r);
+    this.a(r, [{ transform: 'perspective(600px) rotateX(58deg) scale(.3)', opacity: 1 }, { transform: 'perspective(600px) rotateX(58deg) scale(' + (22 * Math.max(.6, this.K)) + ')', opacity: 0 }], 1150, { e: 'cubic-bezier(.1,.7,.2,1)', d, fill: 'both' }).onfinish = () => r.remove();
+  }
+  bolge(s, el, e) {
+    const [x, y] = this.lokal(s, e.clientX, e.clientY), k = this.K;
+    this.ring(s, x, y, 0, 'rgba(92,224,184,.95)'); this.ring(s, x, y, 140, 'rgba(255,255,255,.7)');
+    s.querySelectorAll('[data-fx]').forEach(n => {
+      if (n === el || n.contains(el) || el.contains(n) || n.closest('[data-portal]') || n.dataset.fx === 'fane') return;
+      const [cx, cy] = this.senter(s, n), dx = cx - x, dy = cy - y, d = Math.hypot(dx, dy) || 1;
+      this.a(n, [{ transform: this.pv('translateZ(0)') }, { transform: this.pv('translateZ(' + (26 * k) + 'px) rotateX(' + (dy / d * -9 * k).toFixed(2) + 'deg) rotateY(' + (dx / d * 9 * k).toFixed(2) + 'deg)'), offset: .32 }, { transform: this.pv('translateZ(0)') }], 760, { d: d * .9, e: 'cubic-bezier(.3,.7,.3,1)' });
+    });
+  }
+
+  // ---- 1d Lag ----
+  lagene(el) { const f = el.querySelector(':scope > [data-front]'); return f ? Array.from(f.querySelectorAll(':scope > [data-lag]')) : []; }
+  lagUt(el) {
+    const k = this.K, L = this.lagene(el);
+    el.style.transition = 'transform ' + (.45 * this.T) + 's cubic-bezier(.2,.9,.3,1)';
+    if (L.length) {
+      el.style.transform = this.pv('rotateX(' + (20 * k) + 'deg) rotateY(' + (-22 * k) + 'deg) scale(.92)');
+      L.forEach((n, i) => { n.style.transition = 'transform ' + (.45 * this.T) + 's cubic-bezier(.2,.9,.3,1) ' + (i * .03 * this.T) + 's'; n.style.transform = 'translateZ(' + (Number(n.dataset.lag) * 20 * k) + 'px)'; });
+    } else el.style.transform = this.pv('rotateX(' + (28 * k) + 'deg) translateZ(' + (12 * k) + 'px)');
+  }
+  lagInn(el) { this.spring(el, 820); el.style.transform = ''; this.lagene(el).forEach((n, i) => { n.style.transition = 'transform ' + (.82 * this.T) + 's ' + this.F + ' ' + (i * .02 * this.T) + 's'; n.style.transform = ''; }); }
+
+  // ---- 1b Flipp ----
+  flipp(el, fx) {
+    if (el._flipper) return; el._flipper = true;
+    el.style.transition = 'transform .12s ease-out'; el.style.transform = '';
+    const ax = el.dataset.akse === 'x' ? 'rotateX' : 'rotateY', k = this.K;
+    const ferdig = () => { el._flipper = false; el.getAnimations().forEach(x => x.cancel()); };
+    if (fx === 'fane' || !el.querySelector(':scope > [data-back]')) { this.a(el, [{ transform: this.pv(ax + '(0deg) translateZ(0)') }, { transform: this.pv(ax + '(180deg) translateZ(' + (14 * k) + 'px)'), offset: .5 }, { transform: this.pv(ax + '(360deg) translateZ(0)') }], 720, { e: 'cubic-bezier(.4,1.4,.5,1)' }).onfinish = ferdig; return; }
+    this.a(el, [{ transform: this.pv(ax + '(0deg) translateZ(0)') }, { transform: this.pv(ax + '(100deg) translateZ(' + (34 * k) + 'px)'), offset: .45 }, { transform: this.pv(ax + '(180deg) translateZ(0)') }], 680, { e: 'cubic-bezier(.3,1.25,.5,1)', fill: 'forwards' }).onfinish = () => { setTimeout(() => { this.a(el, [{ transform: this.pv(ax + '(180deg)') }, { transform: this.pv(ax + '(270deg) translateZ(' + (20 * k) + 'px)'), offset: .5 }, { transform: this.pv(ax + '(360deg)') }], 620, { e: 'cubic-bezier(.3,1.2,.5,1)', fill: 'forwards' }).onfinish = ferdig; }, 1000 * this.T); };
+  }
+
+  // ---- Felles for portaler ----
+  fxIn(s) { return Array.from(s.querySelectorAll('[data-fx]')).filter(n => !n.closest('[data-portal]') && !n.parentElement.closest('[data-fx]')); }
+  bakUt(s, el) { const k = this.K; this.fxIn(s).forEach((n, i) => { if (n === el) return; this.a(n, [{ transform: this.pv('translateZ(0)'), opacity: 1 }, { transform: this.pv('translateZ(' + (-150 * k) + 'px)'), opacity: .15 }], 520, { fill: 'forwards', e: 'cubic-bezier(.55,0,.2,1)', d: i * 12 }); }); }
+  bakInn(s) { const k = this.K; this.fxIn(s).forEach((n, i) => { n.getAnimations().forEach(x => x.cancel()); this.a(n, [{ transform: this.pv('translateZ(' + (-140 * k) + 'px)'), opacity: 0 }, { transform: this.pv('translateZ(0)'), opacity: 1 }], 700, { d: i * 20, e: this.F, fill: 'backwards' }); }); }
+  innhold(P, inn, start) { Array.from(P.children).forEach((c, i) => { c.getAnimations().forEach(x => x.cancel()); if (inn) this.a(c, [{ transform: 'translateY(22px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 560, { d: (start || 300) + i * 45, e: this.F, fill: 'backwards' }); else this.a(c, [{ opacity: 1 }, { opacity: 0 }], 200, { fill: 'forwards' }); }); }
+  lag(s, stil) { const d = document.createElement('div'); Object.assign(d.style, { position: 'absolute', pointerEvents: 'none' }, stil); s.appendChild(d); return d; }
+
+  // ---- 1e Portal (firkantet) ----
+  portal(s, el) {
+    if (s._portal) return; s._portal = true; const k = this.K;
+    el.style.transition = ''; el.style.transform = '';
+    this.bakUt(s, el);
+    this.a(el, [{ transform: this.pv('translateZ(0)'), opacity: 1 }, { transform: this.pv('translateZ(' + Math.min(720, 420 * k) + 'px)'), opacity: 0 }], 600, { fill: 'forwards', e: 'cubic-bezier(.6,0,.3,1)' });
+    const P = s.querySelector('[data-portal]'); P.querySelector('[data-portal-tittel]').textContent = el.dataset.tittel || 'Burger King'; P.style.display = 'flex';
+    this.a(P, [{ transform: this.pv('translateZ(' + (-300 * k) + 'px) scale(.9)'), opacity: 0 }, { transform: this.pv('translateZ(0) scale(1)'), opacity: 1 }], 760, { d: 280, e: this.F, fill: 'both' });
+  }
+  portalTilbake(s) {
+    const P = s.querySelector('[data-portal]'), k = this.K;
+    this.a(P, [{ transform: this.pv('translateZ(0)'), opacity: 1 }, { transform: this.pv('translateZ(' + (-300 * k) + 'px) scale(.9)'), opacity: 0 }], 420, { fill: 'forwards', e: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => { P.style.display = 'none'; P.getAnimations().forEach(x => x.cancel()); this.bakInn(s); s._portal = false; };
+  }
+
+  // ---- Runde 2: formede portaler ----
+  aapne(s, el, e, v) {
+    if (s._portal) return; s._portal = true; const k = this.K;
+    el.style.transition = ''; el.style.transform = '';
+    const P = s.querySelector('[data-portal]'); P.querySelector('[data-portal-tittel]').textContent = el.dataset.tittel || 'Burger King';
+    const [x, y] = e ? this.lokal(s, e.clientX, e.clientY) : this.senter(s, el);
+    s._fra = { x, y, R: this.rektLokal(s, el) };
+    this.bakUt(s, el);
+    this.a(el, [{ transform: this.pv('translateZ(0) scale(1)') }, { transform: this.pv('translateZ(' + (40 * k) + 'px) scale(1.03)'), offset: .3 }, { transform: this.pv('translateZ(0) scale(1)') }], 600, { e: this.F });
+    P.style.display = 'flex';
+    if (!k) { this.a(P, [{ opacity: 0 }, { opacity: 1 }], 250, { fill: 'both' }); return; }
+    if (v === 'iris') { this.iris(s, P, x, y, true); this.innhold(P, true, 320); }
+    else if (v === 'drape') { this.drape(s, P, x, y, true); this.innhold(P, true, 700); }
+    else if (v === 'gavl') { this.gavl(s, P, s._fra.R, true); this.innhold(P, true, 420); }
+    else if (v === 'tidevann') { this.tidevann(s, P, true); this.innhold(P, true, 620); }
+  }
+  lukk(s, v) {
+    const P = s.querySelector('[data-portal]'), b = P.querySelector('[data-fx="tilbake"]'), [bx, by] = this.senter(s, b);
+    const ferdig = () => { cancelAnimationFrame(this._raf); P.style.display = 'none'; P.style.clipPath = ''; P.style.opacity = ''; P.getAnimations().forEach(x => x.cancel()); Array.from(P.children).forEach(c => c.getAnimations().forEach(x => x.cancel())); this.bakInn(s); s._portal = false; };
+    if (!this.K) { this.a(P, [{ opacity: 1 }, { opacity: 0 }], 200, { fill: 'forwards' }).onfinish = ferdig; return; }
+    this.innhold(P, false);
+    if (v === 'iris') this.iris(s, P, bx, by, false, ferdig);
+    else if (v === 'drape') this.drape(s, P, bx, by, false, ferdig);
+    else if (v === 'gavl') this.gavl(s, P, s._fra ? s._fra.R : { l: 18, t: 150, w: 330, h: 176 }, false, ferdig);
+    else if (v === 'tidevann') this.tidevann(s, P, false, ferdig);
+  }
+  // 2a Iris: sirkel fra trykkpunktet med lysende mintkant
+  iris(s, P, x, y, inn, cb) {
+    const W = s.offsetWidth, H = s.offsetHeight, R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 10, ms = inn ? 780 : 560, e = 'cubic-bezier(.7,0,.2,1)';
+    const lite = 'circle(0px at ' + x + 'px ' + y + 'px)', stor = 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)';
+    const an = this.a(P, [{ clipPath: inn ? lite : stor }, { clipPath: inn ? stor : lite }], ms, { e, fill: 'forwards' });
+    const r = this.lag(s, { left: (x - R) + 'px', top: (y - R) + 'px', width: 2 * R + 'px', height: 2 * R + 'px', borderRadius: '50%', boxShadow: '0 0 0 3px rgba(92,224,184,.95), 0 0 28px 8px rgba(92,224,184,.5), inset 0 0 22px 4px rgba(92,224,184,.4)', zIndex: 21 });
+    this.a(r, inn ? [{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(.72)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 0 }] : [{ transform: 'scale(1)', opacity: 0 }, { transform: 'scale(.3)', opacity: 1, offset: .6 }, { transform: 'scale(0)', opacity: 1 }], ms, { e }).onfinish = () => r.remove();
+    this.a(P, [{ transform: this.pv('translateZ(' + (inn ? -60 : 0) + 'px)') }, { transform: this.pv('translateZ(' + (inn ? 0 : -60) + 'px)') }], ms, { e: inn ? this.F : e });
+    an.onfinish = () => { if (inn) { P.style.clipPath = 'none'; an.cancel(); } else if (cb) cb(); };
+  }
+  // 2b Dråpe: organisk vannfylling med sprut
+  drape(s, P, x, y, inn, cb) {
+    const W = s.offsetWidth, H = s.offsetHeight, R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)), S = (2 * R) / 90 * 1.2;
+    const B = this.lag(s, { left: (x - 45) + 'px', top: (y - 45) + 'px', width: '90px', height: '90px', background: 'radial-gradient(40% 40% at 35% 30%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),linear-gradient(180deg,#2A6272,#1E4F5C 55%,#173E48)', boxShadow: 'inset 0 2px 0 rgba(255,255,255,.3)', zIndex: 19 });
+    const R1 = '50%', R2 = '42% 58% 63% 37% / 45% 40% 60% 55%', R3 = '60% 40% 38% 62% / 55% 62% 38% 45%', R4 = '48% 52% 55% 45% / 50% 45% 55% 50%';
+    if (inn) {
+      P.style.opacity = '0';
+      this.a(B, [{ transform: 'scale(.05)', borderRadius: R1 }, { transform: 'scale(.85) translateY(-6px)', borderRadius: R2, offset: .22 }, { transform: 'scale(' + (S * .28) + ')', borderRadius: R3, offset: .5 }, { transform: 'scale(' + S + ')', borderRadius: R4 }], 980, { e: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+      for (let i = 0; i < 7; i++) { const ang = (i / 7) * Math.PI * 2 + Math.random() * .6, dist = (60 + Math.random() * 70) * Math.max(.6, this.K), sz = 8 + Math.random() * 10; const d = this.lag(s, { left: (x - sz / 2) + 'px', top: (y - sz / 2) + 'px', width: sz + 'px', height: sz + 'px', borderRadius: '50%', background: i % 2 ? '#5CE0B8' : '#2A6272', zIndex: 22 }); this.a(d, [{ transform: 'translate(0,0) scale(.2)', opacity: 0 }, { transform: 'translate(' + (Math.cos(ang) * dist * .5) + 'px,' + (Math.sin(ang) * dist * .5) + 'px) scale(1)', opacity: 1, offset: .35 }, { transform: 'translate(' + (Math.cos(ang) * dist) + 'px,' + (Math.sin(ang) * dist + 20) + 'px) scale(0)', opacity: 0 }], 700, { d: 180, e: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }).onfinish = () => d.remove(); }
+      this.a(P, [{ opacity: 0 }, { opacity: 1 }], 280, { d: 680, fill: 'both' }).onfinish = () => { P.style.opacity = ''; P.getAnimations().forEach(x => x.cancel()); B.remove(); };
+    } else {
+      B.style.transform = 'scale(' + S + ')'; B.style.borderRadius = R4;
+      this.a(P, [{ opacity: 1 }, { opacity: 0 }], 220, { fill: 'forwards' }).onfinish = () => {
+        P.style.opacity = '0';
+        this.a(B, [{ transform: 'scale(' + S + ')', borderRadius: R4 }, { transform: 'scale(' + (S * .25) + ')', borderRadius: R3, offset: .45 }, { transform: 'scale(.8)', borderRadius: R2, offset: .8 }, { transform: 'scale(0)', borderRadius: R1 }], 760, { e: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }).onfinish = () => { B.remove(); if (cb) cb(); };
+      };
+    }
+  }
+  // 2c Gavl: Bryggen-gavl med oransje kant som vokser fra modulen
+  gavl(s, P, R, inn, cb) {
+    const W = s.offsetWidth, H = s.offsetHeight, k = this.K;
+    const poly = (l, t, w, h, p) => 'polygon(' + l + 'px ' + (t + h) + 'px, ' + l + 'px ' + (t + p) + 'px, ' + (l + w / 2) + 'px ' + t + 'px, ' + (l + w) + 'px ' + (t + p) + 'px, ' + (l + w) + 'px ' + (t + h) + 'px)';
+    const start = (pad) => poly(R.l - pad, R.t - pad - R.h * .25, R.w + 2 * pad, R.h * 1.25 + 2 * pad, R.h * .55);
+    const mid = (pad) => poly(R.l - 40 - pad, R.t - 120 - pad, R.w + 80 + 2 * pad, R.h + 260 + 2 * pad, R.h * .8);
+    const slutt = (pad) => poly(-70 - pad, -520 - pad, W + 140 + 2 * pad, H + 600 + 2 * pad, 470);
+    const ms = inn ? 900 : 640, e = 'cubic-bezier(.65,0,.25,1)';
+    const K = this.lag(s, { inset: '0', background: 'linear-gradient(180deg,#F9A273,#F26D3D 50%,#C4491A)', zIndex: 19 });
+    const kf = (pad) => inn ? [{ clipPath: start(pad), offset: 0 }, { clipPath: mid(pad), offset: .35 }, { clipPath: slutt(pad), offset: 1 }] : [{ clipPath: slutt(pad), offset: 0 }, { clipPath: mid(pad), offset: .65 }, { clipPath: start(pad), offset: 1 }];
+    this.a(K, kf(7), ms, { e, fill: 'forwards' }).onfinish = () => K.remove();
+    const an = this.a(P, kf(0), ms, { e, fill: 'forwards' });
+    this.a(P, [{ transform: this.pv(inn ? 'rotateX(' + (10 * k) + 'deg) translateZ(-40px)' : 'none') }, { transform: this.pv(inn ? 'none' : 'rotateX(' + (10 * k) + 'deg) translateZ(-40px)') }], ms, { e: inn ? this.F : e });
+    an.onfinish = () => { if (inn) { P.style.clipPath = 'none'; an.cancel(); } else if (cb) cb(); };
+  }
+  // 2d Tidevann: bølgende vannflate som stiger fra bunnen
+  tidevann(s, P, inn, cb) {
+    cancelAnimationFrame(this._raf);
+    const W = s.offsetWidth, H = s.offsetHeight, D = (inn ? 1100 : 760) * this.T, t0 = performance.now(), k = Math.max(.4, this.K);
+    const skum = this.lag(s, { left: '0', right: '0', top: '0', height: '0', zIndex: 21 });
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / D), ez = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, q = inn ? ez : 1 - ez;
+      const lvl = H + 40 - q * (H + 120), A = (22 * k) * (1 - Math.abs(q - .5) * 1.4) + 5, ph = now / 170, pts = [];
+      for (let i = 0; i <= 28; i++) { const x = W * i / 28, y = lvl + A * Math.sin(x / W * Math.PI * 3 + ph) + A * .45 * Math.sin(x / W * Math.PI * 7 - ph * 1.3); pts.push(x.toFixed(1) + 'px ' + y.toFixed(1) + 'px'); }
+      pts.push(W + 'px ' + (H + 10) + 'px', '0px ' + (H + 10) + 'px');
+      P.style.clipPath = 'polygon(' + pts.join(',') + ')';
+      skum.style.transform = 'translateY(' + (lvl - 10) + 'px)'; skum.style.height = '26px'; skum.style.background = 'linear-gradient(180deg,rgba(92,224,184,0),rgba(92,224,184,' + (.35 * (1 - Math.abs(q - .5) * 2)).toFixed(2) + '),rgba(92,224,184,0))';
+      if (p < 1) this._raf = requestAnimationFrame(step);
+      else { skum.remove(); if (inn) P.style.clipPath = 'none'; else if (cb) cb(); }
+    };
+    this._raf = requestAnimationFrame(step);
+  }
+
+  // ---- «Legg i kurven» og små trykk ----
+  fly(s, el) {
+    const kurv = s.querySelector('[data-kurv-ikon]'); if (!kurv) return; const k = this.K;
+    const [x0, y0] = this.senter(s, el), [x1, y1] = this.senter(s, kurv), mx = (x0 + x1) / 2 - 40, my = Math.min(y0, y1) - 180 * k;
+    const d = this.lag(s, { left: '0px', top: '0px', width: '52px', height: '52px', marginLeft: '-26px', marginTop: '-26px', borderRadius: '16px', background: 'radial-gradient(60% 50% at 40% 30%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),linear-gradient(160deg,#E7B36A,#B8672A)', boxShadow: 'inset 0 1.5px 0 rgba(255,255,255,.5),0 16px 24px -10px rgba(120,60,20,.8)', zIndex: 40 });
+    this.a(d, [
+      { transform: 'translate3d(' + x0 + 'px,' + y0 + 'px,0) perspective(600px) rotateX(0) rotateZ(0) scale(.6)', opacity: 0 },
+      { transform: 'translate3d(' + x0 + 'px,' + (y0 - 30) + 'px,0) perspective(600px) rotateX(20deg) rotateZ(-10deg) scale(1.05)', opacity: 1, offset: .15 },
+      { transform: 'translate3d(' + mx + 'px,' + my + 'px,0) perspective(600px) rotateX(' + (50 * k) + 'deg) rotateZ(' + (-40 * k) + 'deg) scale(' + (1 + .35 * k) + ')', opacity: 1, offset: .5 },
+      { transform: 'translate3d(' + x1 + 'px,' + y1 + 'px,0) perspective(600px) rotateX(0) rotateZ(' + (-300 * k) + 'deg) scale(.25)', opacity: .9 }
+    ], 950, { e: 'cubic-bezier(.45,0,.3,1)', fill: 'forwards' }).onfinish = () => { d.remove(); this.bump(s); };
+    this.a(el, [{ transform: this.pv('translateZ(0)') }, { transform: this.pv('translateZ(2px) rotateX(' + (16 * k) + 'deg) scale(.95)'), offset: .3 }, { transform: this.pv('translateZ(0)') }], 500, { e: this.F });
+  }
+  pop(el) { const k = this.K; el.style.transform = ''; this.a(el, [{ transform: this.pv('rotateX(0) translateZ(0)') }, { transform: this.pv('rotateX(' + (-38 * k) + 'deg) translateZ(' + (16 * k) + 'px)'), offset: .38 }, { transform: this.pv('rotateX(0) translateZ(0)') }], 640, { e: 'cubic-bezier(.3,1.35,.5,1)' }); }
+  bump(s) {
+    const b = s.querySelector('[data-kurv]'), ik = s.querySelector('[data-kurv-ikon] svg'); if (!b) return;
+    b.textContent = String(Number(b.textContent || 0) + 1);
+    if (!this.K) return;
+    this.a(b, [{ transform: 'perspective(300px) rotateY(0) scale(1)' }, { transform: 'perspective(300px) rotateY(180deg) scale(1.55)', offset: .5 }, { transform: 'perspective(300px) rotateY(360deg) scale(1)' }], 700, { e: this.F });
+    if (ik) this.a(ik, [{ transform: 'translateY(0)' }, { transform: 'translateY(-7px) rotate(-8deg)', offset: .35 }, { transform: 'translateY(0)' }], 560, { e: this.F });
+  }
+  velgChip(el) { const on = el.dataset.on !== '1'; el.dataset.on = on ? '1' : '0'; const f = el.querySelector(':scope > [data-front]'); if (f) { f.style.background = on ? '#1E4F5C' : ''; f.style.color = on ? '#FFFFFF' : ''; f.style.borderColor = on ? '#1E4F5C' : ''; } }
+  velgFane(s, el) { s.querySelectorAll('[data-fx="fane"]').forEach(n => { n.style.color = n === el ? '#5CE0B8' : 'rgba(255,255,255,.7)'; }); }
+
+  ned(e) {
+    const h = this.finn(e.target); if (!h) return; const { el, s, v, fx } = h, k = this.K; this._aktiv = h; el._ned = true;
+    h.rect = el.getBoundingClientRect();
+    const nest = !!el.parentElement.closest('[data-fx]'), z = (n) => nest ? 2 : n;
+    if (!k) { el.style.transition = 'transform .12s ease-out'; el.style.transform = 'scale(.97)'; return; }
+    if (v === 'tyngde') { el.style.transition = 'transform .12s ease-out'; if (nest) el.style.transform = this.pv('translateZ(2px) rotateX(' + (12 * k) + 'deg) scale(.95)'); else this.tilt(el, e.clientX, e.clientY, -16 * k); if (this._hov && this._hov !== el && !this._hov.contains(el)) this.slippTilt(this._hov); }
+    else if (v === 'flipp') { if (!el._flipper) { el.style.transition = 'transform .14s ease-out'; el.style.transform = this.pv('scale(.95) translateZ(' + z(-8 * k) + 'px)'); } }
+    else if (v === 'bolge') { el.style.transition = 'transform .12s ease-out'; el.style.transform = this.pv('translateZ(' + z(-14 * k) + 'px) scale(.96)' + (nest ? ' rotateX(' + (10 * k) + 'deg)' : '')); this.bolge(s, el, e); }
+    else if (v === 'lag') { this.lagUt(el); }
+    else if (this.erPortal(v)) { el.style.transition = 'transform .12s ease-out'; el.style.transform = this.pv('translateZ(' + z(-16 * k) + 'px) rotateX(' + ((fx === 'cta' ? 12 : 5) * k) + 'deg)' + (nest ? ' scale(.95)' : '')); }
+  }
+  opp(e, slipp) {
+    const h = this._aktiv; this._aktiv = null; if (!h) return; const { el, s, v, fx } = h, k = this.K; el._ned = false;
+    const r = h.rect, m = 10, treff = !!slipp && !!r && e.clientX >= r.left - m && e.clientX <= r.right + m && e.clientY >= r.top - m && e.clientY <= r.bottom + m;
+    if (!k) { el.style.transform = ''; if (treff && this.erPortal(v)) { if (fx === 'tilbake') (v === 'portal' ? this.portalTilbake(s) : this.lukk(s, v)); else if (fx === 'modul' || fx === 'flis' || fx === 'kort') (v === 'portal' ? this.portal(s, el) : this.aapne(s, el, e, v)); } if (treff) this.handling(h, false); return; }
+    if (v === 'tyngde') { this.spring(el, 700); if (treff && e.pointerType === 'mouse' && !el.parentElement.closest('[data-fx]')) this.tilt(el, e.clientX, e.clientY, 8 * k); else this.slippTilt(el); }
+    else if (v === 'flipp') { if (treff) this.flipp(el, fx); else { this.spring(el, 600); el.style.transform = ''; } }
+    else if (v === 'bolge') { this.spring(el, 650); el.style.transform = ''; }
+    else if (v === 'lag') { this.lagInn(el); }
+    else if (this.erPortal(v)) {
+      if (treff && fx === 'tilbake') { el.style.transform = ''; v === 'portal' ? this.portalTilbake(s) : this.lukk(s, v); }
+      else if (treff && (fx === 'modul' || fx === 'flis' || fx === 'kort')) { v === 'portal' ? this.portal(s, el) : this.aapne(s, el, e, v); }
+      else if (treff && fx === 'cta') { el.style.transition = ''; el.style.transform = ''; this.fly(s, el); }
+      else if (treff) this.pop(el);
+      else { this.spring(el, 600); el.style.transform = ''; }
+    }
+    if (treff) this.handling(h, true);
+  }
+  handling(h, anim) {
+    const { el, s, v, fx } = h;
+    if (fx === 'chip') this.velgChip(el);
+    if (fx === 'fane') this.velgFane(s, el);
+    if (fx === 'cta' && !(this.erPortal(v) && anim)) setTimeout(() => this.bump(s), v === 'flipp' && anim ? 420 * this.T : 60);
+  }
+  renderVals() { return { runde1: this.RUNDE1, runde2: this.RUNDE2 }; }
+}
+</script>
+</body>
+</html>

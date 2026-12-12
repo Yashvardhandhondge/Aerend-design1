@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reen · Markedsføringspakke</title>
+<link rel="icon" type="image/svg+xml" href="website/assets/reen/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#16304F;--navy-hi:#1B3A5C;--navy-lo:#12283F;--navy-ink:#0E1F31;--coral:#E86657;--coral-lo:#F0866F;--paper:#FAF7F3;--rule:rgba(22,48,79,.1)}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--paper);color:var(--navy);font-weight:500}
+a{color:var(--coral);text-decoration:none}a:hover{color:var(--navy)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 44px}
+h2{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(22,48,79,.72);margin:0 0 6px}
+.sec{padding:76px 0;border-top:1px solid var(--rule)}
+.sec-lead{font-size:15px;color:rgba(22,48,79,.74);margin:0 0 34px;max-width:62ch;line-height:1.55;text-wrap:pretty}
+
+/* Hero */
+.hero{background:linear-gradient(to bottom,var(--navy-hi) 0%,var(--navy) 55%,var(--navy-lo) 100%);color:#fff;padding:88px 0 92px;position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.hero img{width:min(420px,62vw);display:block;filter:brightness(0) invert(1)}
+.hero .slogan{font-size:clamp(30px,5.2vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:34px 0 0;max-width:15ch;text-wrap:balance}
+.hero .slogan em{font-style:normal;color:var(--coral-lo)}
+.hero .desc{font-size:16px;font-weight:600;color:rgba(255,255,255,.6);margin:18px 0 0}
+.hero .edge{position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--coral-lo))}
+
+/* Slogan */
+.slog-main{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:38px 40px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 4px rgba(8,20,36,.05),0 18px 34px -22px rgba(8,20,36,.4)}
+.slog-main .big{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0}
+.slog-main .why{font-size:14.5px;color:rgba(22,48,79,.76);line-height:1.6;margin:16px 0 0;max-width:58ch;text-wrap:pretty}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px;margin-top:22px}
+.alt{background:#fff;border:1px solid var(--rule);border-radius:15px;padding:20px 22px}
+.alt b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.alt span{display:block;font-size:12.5px;font-weight:600;color:rgba(22,48,79,.74);margin-top:8px;line-height:1.5}
+
+/* Logo grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:18px}
+.tile{border-radius:18px;overflow:hidden;border:1px solid var(--rule);background:#fff}
+.tile .art{aspect-ratio:16/9;display:grid;place-items:center;padding:26px}
+.tile .art img{max-width:100%;max-height:100%;display:block}
+.tile .art.sq img{max-height:78px}
+.tile .cap{padding:13px 16px 15px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tile .cap b{font-size:13.5px;font-weight:800}
+.tile .cap span{font-size:11.5px;font-weight:700;color:rgba(22,48,79,.72);font-variant-numeric:tabular-nums}
+.on-navy{background:var(--navy)}
+.on-coral{background:var(--coral)}
+.on-paper{background:var(--paper)}
+.on-white{background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+
+/* Palette */
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.sw{border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:#fff}
+.sw .chip{height:92px}
+.sw .lbl{padding:13px 15px 15px}
+.sw .lbl b{display:block;font-size:13.5px;font-weight:800}
+.sw .lbl code{display:block;font-size:12px;font-weight:700;color:rgba(22,48,79,.76);margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* Applications */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;align-items:start}
+.app{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:24px;text-align:center}
+.app .row{display:flex;align-items:flex-end;justify-content:center;gap:20px;min-height:80px}
+.app img{display:block;border-radius:22%;box-shadow:0 2px 4px rgba(8,20,36,.14),0 10px 22px -10px rgba(8,20,36,.45)}
+.app .i16{width:16px;height:16px;border-radius:4px}
+.app .i32{width:32px;height:32px;border-radius:8px}
+.app .i64{width:64px;height:64px;border-radius:15px}
+.app p{font-size:12.5px;font-weight:700;color:rgba(22,48,79,.74);margin:18px 0 0}
+
+/* Banner */
+.banner{border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--navy-hi),var(--navy-lo));color:#fff;padding:54px 48px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.banner img{width:186px;filter:brightness(0) invert(1)}
+.banner .t{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0;max-width:16ch}
+.banner .t em{font-style:normal;color:var(--coral-lo)}
+
+/* Do / don't */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.rule{background:#fff;border:1px solid var(--rule);border-radius:15px;padding:20px 22px}
+.rule b{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.rule.ok b{color:#1E7A55}.rule.no b{color:var(--coral)}
+.rule ul{margin:0;padding-left:18px}
+.rule li{font-size:13.5px;line-height:1.65;color:rgba(22,48,79,.78);margin-bottom:5px}
+
+footer{padding:44px 0 60px;border-top:1px solid var(--rule);font-size:12.5px;font-weight:600;color:rgba(22,48,79,.72)}
+@media(max-width:640px){.wrap{padding:0 24px}.sec{padding:52px 0}.banner{padding:36px 28px}}
+</style></head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <img src="website/assets/reen/logo-navy.svg" alt="Reen" />
+  <p class="slogan">Fra handlekurv til <em>klubbkasse</em>.</p>
+  <p class="desc">Dugnadsplattformen for norske idrettslag</p>
+</div><span class="edge"></span></header>
+
+<section class="sec"><div class="wrap">
+  <h2>Slagord</h2>
+  <p class="sec-lead">Ett kort slagord som bærer merket, og én beskrivende linje som forklarer hva Reen er. De to gjør ulike jobber og skal ikke slås sammen.</p>
+  <div class="slog-main">
+    <p class="big">Fra handlekurv til klubbkasse.</p>
+    <p class="why">Den forteller hele mekanikken i fem ord: du handler som vanlig, og pengene havner hos laget. Ingen løfter om verdier eller fellesskap — bare hva som faktisk skjer. Rytmen i «handlekurv» og «klubbkasse» gjør den lett å huske, og den fungerer like godt som overskrift på et banner som lest høyt i en foreldregruppe.</p>
+  </div>
+  <div class="alts">
+    <div class="alt"><b>Dugnadsplattformen for norske idrettslag</b><span>Beskrivende. Bunntekst, plattformstripe, B2B-materiell mot klubbene.</span></div>
+    <div class="alt"><b>Dugnad som går av seg selv</b><span>Til foreldre som er lei av vaffelsalg. Sterkest i annonser og e-post.</span></div>
+    <div class="alt"><b>Hver handletur teller</b><span>Kortest. Til app-butikk, favikon-flate og små annonseformater.</span></div>
+    <div class="alt"><b>Laget tjener mens du handler</b><span>Mest direkte. Til vervekampanjer og verving i klubb.</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Ordmerke — vannrett</h2>
+  <p class="sec-lead">Førstevalget i topplinjer, bunntekster, e-post og alt liggende materiell. Minimumsbredde 96 px; under det bruker du kvadratmerket.</p>
+  <div class="grid">
+    <div class="tile"><div class="art on-navy"><img src="website/assets/reen/logo-white.svg" alt="Reen ordmerke i hvitt på marineblå" /></div><div class="cap"><b>Hvit på marineblå</b><span>Primær</span></div></div>
+    <div class="tile"><div class="art on-paper"><img src="website/assets/reen/logo-navy.svg" alt="Reen ordmerke i marineblå" /></div><div class="cap"><b>Marineblå på lys</b><span>Primær</span></div></div>
+    <div class="tile"><div class="art on-white"><img src="website/assets/reen/logo-coral-navy.svg" alt="Reen ordmerke i korall på marineblå plate" /></div><div class="cap"><b>Korall på marineblå</b><span>Plate</span></div></div>
+    <div class="tile"><div class="art on-coral"><img src="website/assets/reen/logo-white.svg" alt="Reen ordmerke i hvitt på korall" /></div><div class="cap"><b>Hvit på korall</b><span>Aksent</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Kvadratmerke</h2>
+  <p class="sec-lead">Til app-ikon, favikon, profilbilder og alle flater der merket må stå alene. Merket uten plate tåler ikke 32 px — bruk plateversjonen der.</p>
+  <div class="grid">
+    <div class="tile"><div class="art sq on-navy"><img src="website/assets/reen/mark-white.svg" alt="Reen kvadratmerke i hvitt på marineblå" /></div><div class="cap"><b>Hvit på marineblå</b><span>Primær</span></div></div>
+    <div class="tile"><div class="art sq on-paper"><img src="website/assets/reen/mark-navy.svg" alt="Reen kvadratmerke i marineblå" /></div><div class="cap"><b>Marineblå på lys</b><span>Primær</span></div></div>
+    <div class="tile"><div class="art sq on-white"><img src="website/assets/reen/mark-coral-navy.svg" alt="Reen kvadratmerke i korall på marineblå plate" /></div><div class="cap"><b>Korall på marineblå</b><span>Plate</span></div></div>
+    <div class="tile"><div class="art sq on-white"><img src="website/assets/reen/mark-orange-navy.svg" alt="Reen kvadratmerke i oransje på marineblå plate" /></div><div class="cap"><b>Oransje på marineblå</b><span>Favikon</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Farger</h2>
+  <p class="sec-lead">Marineblå er arbeidshesten, korall er handlingen. Klubbenes egne farger overtar så snart brukeren har valgt lag — Reen-paletten eier bare veien inn.</p>
+  <div class="pal">
+    <div class="sw"><div class="chip" style="background:#1B3A5C"></div><div class="lbl"><b>Marineblå lys</b><code>#1B3A5C</code></div></div>
+    <div class="sw"><div class="chip" style="background:#16304F"></div><div class="lbl"><b>Marineblå</b><code>#16304F</code></div></div>
+    <div class="sw"><div class="chip" style="background:#0E1F31"></div><div class="lbl"><b>Marineblå dyp</b><code>#0E1F31</code></div></div>
+    <div class="sw"><div class="chip" style="background:#E86657"></div><div class="lbl"><b>Korall</b><code>#E86657</code></div></div>
+    <div class="sw"><div class="chip" style="background:#F0866F"></div><div class="lbl"><b>Korall lys</b><code>#F0866F</code></div></div>
+    <div class="sw"><div class="chip" style="background:#FAF7F3;box-shadow:inset 0 0 0 1px rgba(22,48,79,.1)"></div><div class="lbl"><b>Papir</b><code>#FAF7F3</code></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Ikoner</h2>
+  <p class="sec-lead">Oransje på marineblå holder best i de minste størrelsene: 5,3:1 mot 4,1:1 for korall. Korall er merkefargen på store flater, oransje på ikoner.</p>
+  <div class="apps">
+    <div class="app"><div class="row"><img class="i16" src="website/assets/reen/favicon-navy-32.png" alt="Favikon 16 px" /><img class="i32" src="website/assets/reen/favicon-navy-32.png" alt="Favikon 32 px" /><img class="i64" src="website/assets/reen/icon-navy-512.png" alt="App-ikon" /></div><p>Favikon og app-ikon · 16 / 32 / 64 px</p></div>
+    <div class="app"><div class="row"><img src="website/assets/reen/apple-touch-icon-navy.png" alt="Hjemskjerm-ikon" style="width:80px;height:80px" /></div><p>Hjemskjerm · 180 px</p></div>
+    <div class="app"><div class="row"><img src="website/assets/reen/icon-coralnavy-512.png" alt="App-ikon i korall" style="width:80px;height:80px" /></div><p>Korallvariant · store flater</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Banner</h2>
+  <p class="sec-lead">Merket til venstre, slagordet til høyre, korall bare på det ene ordet som bærer poenget.</p>
+  <div class="banner">
+    <img src="website/assets/reen/logo-navy.svg" alt="Reen" />
+    <p class="t">Fra handlekurv til <em>klubbkasse</em>.</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Bruk</h2>
+  <div class="rules">
+    <div class="rule ok"><b>Gjør</b><ul>
+      <li>Hold luft rundt merket på minst halve E-høyden.</li>
+      <li>Bruk korall til ett element av gangen — knappen, ordet, streken.</li>
+      <li>La klubbens farger overta så snart laget er valgt.</li>
+      <li>Sett slagordet i Nunito 800 med tett sperring.</li>
+    </ul></div>
+    <div class="rule no"><b>Ikke gjør</b><ul>
+      <li>Ikke sett Reen-merket ved siden av en klubblogo uten skillerom.</li>
+      <li>Ikke bruk korall som flatefarge bak korall tekst.</li>
+      <li>Ikke strekk, roter eller legg skygge på merket.</li>
+      <li>Ikke bruk merket uten plate under 32 px.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Reen Dugnad — et konsept av Ærend AS · Markedsføringspakke, august 2026</div></footer>
+
+</body></html>

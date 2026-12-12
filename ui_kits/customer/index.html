@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Kundeapp</title>
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="stylesheet" href="../kit-shared.css" />
+<script src="../../lib/button-press.js" defer></script>
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="social.css" />
+<link rel="stylesheet" href="feed.css" />
+<link rel="stylesheet" href="sheets.css" />
+<link rel="stylesheet" href="track.css" />
+<link rel="stylesheet" href="catalog.css" />
+<link rel="stylesheet" href="surprise.css" />
+<link rel="stylesheet" href="../../dugnad/dugnad.css" />
+<link rel="stylesheet" href="premium.css" />
+<!-- Kitet ligger to nivåer under prosjektroten; dugnad-prototypene i roten
+     lar denne stå tom, så rot-relative asset-stier virker i begge. -->
+<script>window.__aeAssetBase = "../../";</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="ae-stage">
+  <div id="root"></div>
+</div>
+<script type="text/babel" src="../icons.jsx"></script>
+<script type="text/babel" src="../../dugnad/i18n.jsx"></script>
+<script src="../../lib/prep-sync.js"></script>
+<script src="../../lib/surprise.js"></script>
+<script type="text/babel" src="../../dugnad/swipe.jsx"></script>
+<script type="text/babel" src="Splash.jsx"></script>
+<script type="text/babel" src="Sheets.jsx"></script>
+<script type="text/babel" src="Catalog.jsx"></script>
+<script type="text/babel" src="ProductModal.jsx"></script>
+<script type="text/babel" src="Nav.jsx"></script>
+<script type="text/babel" src="Login.jsx"></script>
+<script type="text/babel" src="ConsumerHome.jsx"></script>
+<script type="text/babel" src="Store.jsx"></script>
+<script type="text/babel" src="Checkout.jsx"></script>
+<script type="text/babel" src="Feed.jsx"></script>
+<script type="text/babel" src="Extra.jsx"></script>
+<script type="text/babel" src="Reels.jsx"></script>
+<script type="text/babel" src="AI.jsx"></script>
+<script type="text/babel" src="Chat.jsx"></script>
+<script type="text/babel" src="Stories.jsx"></script>
+<script type="text/babel" src="Profile.jsx"></script>
+<script type="text/babel" src="Track.jsx"></script>
+<script type="text/babel" src="Search.jsx"></script>
+<script type="text/babel" src="Surprise.jsx"></script>
+<script type="text/babel" src="../../dugnad/auth.jsx"></script>
+<script type="text/babel" src="../../tweaks-panel.jsx"></script>
+<script type="text/babel">
+const CUST_TWEAKS = { liveActivity: new URLSearchParams(location.search).get("live") === "1" };
+
+function App() {
+  const [tw, setTweak] = useTweaks(CUST_TWEAKS);
+  const [screen, setScreen] = React.useState(() => (location.hash || "").replace("#", "") || "splash"); // splash | login | home | store | checkout | feed | search | profile | ai | reels | stories | chatList | chatConvo
+  const [tab, setTab] = React.useState("home");
+  const [store, setStore] = React.useState(null);
+  const [cart, setCart] = React.useState([]);
+  const [convo, setConvo] = React.useState(null);
+  const [feedStory, setFeedStory] = React.useState(null);
+  const [profileSub, setProfileSub] = React.useState(null);
+  const [orderNo, setOrderNo] = React.useState("6273006");
+  const [category, setCategory] = React.useState("food");
+  const [modeSheet, setModeSheet] = React.useState(false);
+  const [toast, setToast] = React.useState(null);
+  const [bag, setBag] = React.useState(null);
+  const [spOrder, setSpOrder] = React.useState(null);
+  const [srch, setSrch] = React.useState(false);
+  const [srchOut, setSrchOut] = React.useState(false);
+  /* Lukking speiler Biorvault: sett ut-flagg, la animasjonen spille, rydd så. */
+  const closeSrch = () => {
+    if (srchOut) return;
+    setSrchOut(true);
+    clearTimeout(window.__srchT);
+    window.__srchT = setTimeout(() => { setSrch(false); setSrchOut(false); }, 400);
+  };
+  const srchGo = (k) => { closeSrch(); if (k === "cart") { setScreen("checkout"); return; } if (k === "feed") { setScreen("feed"); setTab("feed"); return; } if (k === "surprise" || k === "spMine") { setScreen(k); return; } setTab(k); setScreen(k); };
+
+  const showToast = (m) => { setToast(m); clearTimeout(window.__t); window.__t = setTimeout(() => setToast(null), 1600); };
+
+  const goTab = (t) => {
+    if (t === "feed") { setScreen("feed"); setTab("feed"); return; }
+    if (t === "cart") { setScreen("checkout"); return; }
+    if (t === "ai") { setScreen("ai"); return; }
+    setTab(t); setScreen(t);
+  };
+  const openStore = (r) => { setStore(r); setScreen("store"); };
+  const openCategory = (type) => { setCategory(type); setScreen("category"); };
+  const buyBag = (b) => {
+    const code = String(4900 + Math.floor(Math.random() * 90));
+    const o = { id: "FP-" + code, bag: b.id, store: b.store, customer: "Ida Nordvik", mine: true, price: b.price, status: "reservert", date: "I dag", window: b.from + "\u2013" + b.to, code: code };
+    window.AE_SURPRISE.addOrder(o); setSpOrder(o); setScreen("spConfirm");
+  };
+  const addToCart = (p) => { setCart((c) => [...c, { ...p, q: 1 }]); showToast(p.nm + " lagt til"); };
+
+  const navScreens = ["home", "search", "profile"];
+  const showNav = navScreens.includes(screen);
+  const fullBleed = ["home", "feed", "store", "reels", "stories", "surprise", "spDetail"].includes(screen);
+
+  let body;
+  if (screen === "splash") body = <CustomerSplash onDone={() => setScreen("login")} />;
+  else if (screen === "login") body = <ConsumerLogin onLogin={() => { window.__aeWheelSpun = false; setScreen("home"); setTab("home"); }} />;
+  else if (screen === "home") body = <ConsumerHome onOpenStore={openStore} onOpenCategory={openCategory} onSearch={() => setScreen("ai")} onReels={() => setScreen("reels")} onMode={() => setModeSheet(true)} onSurprise={() => setScreen("surprise")} toast={showToast} />;
+  else if (screen === "category") body = <CategoryLanding type={category} onBack={() => { setScreen("home"); setTab("home"); }} onOpenStore={openStore} toast={showToast} />;
+  else if (screen === "store") body = <ConsumerStore store={store} cartCount={cart.length} onBack={() => setScreen("home")} onAdd={addToCart} onCart={() => setScreen("checkout")} toast={showToast} />;
+  else if (screen === "checkout") body = <ConsumerCheckout items={cart} onBack={() => setScreen(store ? "store" : "home")} onPlace={() => { setCart([]); setOrderNo(String(6273000 + Math.floor(Math.random() * 900))); setScreen("orderPlaced"); }} toast={showToast} />;
+  else if (screen === "orderPlaced") body = <CustomerOrderPlaced orderNo={orderNo} onTrack={() => setScreen("track")} onHome={() => { setScreen("home"); setTab("home"); }} />;
+  else if (screen === "track") body = <CustomerTrack liveActivity={tw.liveActivity} orderNo={orderNo} onClose={() => { setScreen("home"); setTab("home"); }} onChat={() => setScreen("chatList")} toast={showToast} />;
+  else if (screen === "feed") body = <ConsumerFeed onClose={() => { setScreen("home"); setTab("home"); }} onVisitStore={() => openStore({ nm: "Forstandsby Store" })} onStories={(s) => { setFeedStory(s); setScreen("stories"); }} comingSoon={() => showToast("Kommer snart")} />;
+  else if (screen === "search") body = <ConsumerSearch onOpenStore={() => openStore({ nm: "Forstandsby Store" })} onSearch={() => setScreen("ai")} toast={showToast} />;
+  else if (screen === "profile") body = <ConsumerProfile onLogout={() => { setScreen("login"); setCart([]); }} onNav={(k) => { if (k === "bags") { setScreen("spMine"); return; } setProfileSub(k); setScreen("profileSub"); }} toast={showToast} />;
+  else if (screen === "profileSub") body = <ProfileSub kind={profileSub} onBack={() => setScreen("profile")} onOpenStore={openStore} toast={showToast} />;
+  else if (screen === "surprise") body = <SurpriseDiscovery onBack={() => { setScreen("home"); setTab("home"); }} onOpen={(b) => { setBag(b); setScreen("spDetail"); }} onMine={() => setScreen("spMine")} />;
+  else if (screen === "spDetail") body = <SurpriseDetail bag={bag} onBack={() => setScreen("surprise")} onBuy={buyBag} />;
+  else if (screen === "spConfirm") body = <SurpriseConfirm order={spOrder} onReceipt={() => setScreen("spReceipt")} onMine={() => setScreen("spMine")} onHome={() => { setScreen("home"); setTab("home"); }} />;
+  else if (screen === "spReceipt") body = <SurpriseReceipt order={spOrder} onBack={() => setScreen("spMine")} toast={showToast} />;
+  else if (screen === "spMine") body = <SurpriseMine onBack={() => { setScreen("home"); setTab("home"); }} onReceipt={(o) => { setSpOrder(o); setScreen("spReceipt"); }} onDiscover={() => setScreen("surprise")} />;
+  else if (screen === "ai") body = <CustomerAI onBack={() => setScreen("home")} onOpenStore={openStore} />;
+  else if (screen === "reels") body = <CustomerReels onClose={() => setScreen("feed")} onTab={(t) => goTab(t)} toast={showToast} />;
+  else if (screen === "stories") body = <CustomerStories store={feedStory} onClose={() => setScreen("feed")} toast={showToast} />;
+  else if (screen === "chatList") body = <CustomerChatList onBack={() => setScreen("feed")} onOpen={(c) => { setConvo(c); setScreen("chatConvo"); }} onStory={() => setScreen("stories")} toast={showToast} />;
+  else if (screen === "chatConvo") body = <CustomerChatConvo convo={convo} onBack={() => setScreen("chatList")} toast={showToast} />;
+
+  const dark = false;
+  return (
+    <div className="ae-screen">
+      {body}
+      {showNav && <ConsumerNav tab={tab} onTab={goTab} cartCount={cart.length} onSearch={() => setSrch(true)} hushed={srch} />}
+      {srch && <CustomerSearchOverlay out={srchOut} onClose={closeSrch} onGo={srchGo} onOpenStore={(s) => { closeSrch(); openStore(s); }} onAI={() => { closeSrch(); setScreen("ai"); }} />}
+      <ModeSheet open={modeSheet} onClose={() => setModeSheet(false)} toast={showToast} />
+      {toast && <div className="ae-toast">{toast}</div>}
+      {showNav && <div className="ae-home-indicator"></div>}
+      <TweaksPanel title="Kundeapp">
+        <TweakSection label="Sporing" />
+        <TweakToggle label="Live-aktivitet over kartet" value={tw.liveActivity} onChange={(v) => setTweak("liveActivity", v)} />
+      </TweaksPanel>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

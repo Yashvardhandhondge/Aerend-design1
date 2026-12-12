@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF;}
+a{color:#1E4F5C;} a:hover{color:#B9441A;}
+</style>
+</helmet>
+<div style="min-height:100vh;padding:40px 24px 80px;font-family:Inter,sans-serif;color:#23201D;display:flex;flex-direction:column;align-items:center;">
+  <div style="width:100%;max-width:1040px;display:flex;flex-direction:column;gap:18px;">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="border-radius:7px;padding:4px 9px;background:#23201D;color:#FFFFFF;font-size:10.5px;font-weight:800;letter-spacing:.06em;">DEVELOPER APPENDIX</span><span style="font-size:12.5px;font-weight:700;color:#57534B;">Hare-Store handoff · data: <a href="aerend-ordre.js">aerend-ordre.js</a> · courier appendix: <a href="Ærend Bud - utviklervedlegg (ordrelivssyklus).dc.html">Ærend Bud</a></span></div>
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;">Ærend · Store side of one shared order<br><span style="color:#57534B;font-size:18px;font-weight:700;letter-spacing:-0.01em;">Hare-Store ↔ aerend-app ↔ Hare-Driver · Hare-AdminPanel (Laravel 8) is the only writer of status</span></div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">1 · Status table — full store column</div>
+      <div style="font-size:12.5px;color:#57534B;line-height:1.5;">The store owns three transitions: <span style="font-family:ui-monospace,Menlo,monospace;color:#1E4F5C;">store_accept</span>, <span style="font-family:ui-monospace,Menlo,monospace;color:#1E4F5C;">store_reject</span>, <span style="font-family:ui-monospace,Menlo,monospace;color:#1E4F5C;">store_mark_ready</span> (idempotent), plus handover <span style="font-family:ui-monospace,Menlo,monospace;color:#1E4F5C;">store_handover_courier</span> / <span style="font-family:ui-monospace,Menlo,monospace;color:#1E4F5C;">store_handover_customer</span>. The order is always paid before the store sees it (Stripe / Vipps ePayment in aerend-app). All timestamps Europe/Oslo.</div>
+      <div style="display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,1fr);gap:0 10px;font-size:12px;">
+        <div style="display:contents;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8C847C;"><span style="padding:6px 0;">#</span><span style="padding:6px 0;">KEY</span><span style="padding:6px 0;">NB</span><span style="padding:6px 0;">TRIGGER</span><span style="padding:6px 0;">STORE (HARE-STORE)</span><span style="padding:6px 0;">CUSTOMER</span><span style="padding:6px 0;">COURIER</span></div>
+        <sc-for list="{{ statuser }}" as="s" hint-placeholder-count="8">
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#8C847C;">{{ s.n }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#1E4F5C;word-break:break-all;">{{ s.key }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">{{ s.nb }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ s.utloser }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:700;color:#B9441A;">{{ s.partnerFull }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);"><span style="font-weight:800;">{{ s.kunde }}</span> · {{ s.kundeLinje }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ s.bud }}</span>
+        </sc-for>
+      </div>
+      <div style="font-size:12px;color:#57534B;line-height:1.5;"><b>Branches without a courier:</b> pickup («Hent selv») <span style="font-family:ui-monospace,Menlo,monospace;">{{ hentSelv }}</span> · mystery bag <span style="font-family:ui-monospace,Menlo,monospace;">{{ pose }}</span>. Store-triggered terminal states: <span style="font-family:ui-monospace,Menlo,monospace;">order_status_rejected</span> (reason required, customer refunded by Ærend) · <span style="font-family:ui-monospace,Menlo,monospace;">order_cancelled</span> (customer, before accept → store's accept returns 422).</div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">2 · Communication matrix — every event lands in at least two apps</div>
+      <div style="font-size:12.5px;color:#57534B;line-height:1.5;">Channel «status» = the order object re-rendered on next poll/push; «varsel» = in-app push; «whatsapp» = sent by the courier-comms agent outside the apps, only after store approval.</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr);gap:0 10px;font-size:12px;">
+        <div style="display:contents;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8C847C;"><span style="padding:6px 0;">EVENT</span><span style="padding:6px 0;">BY</span><span style="padding:6px 0;">STORE SEES</span><span style="padding:6px 0;">CUSTOMER SEES</span><span style="padding:6px 0;">COURIER SEES</span><span style="padding:6px 0;">CHANNEL</span></div>
+        <sc-for list="{{ hendelser }}" as="h" hint-placeholder-count="13">
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#1E4F5C;word-break:break-all;">{{ h.id }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#57534B;">{{ h.utloser }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:700;color:#B9441A;">{{ h.partner }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ h.kunde }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ h.bud }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ h.kanal }}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">3 · Agent matrix — propose-for-approval (OpenClaw + Ollama, local)</div>
+      <div style="font-size:12.5px;color:#57534B;line-height:1.5;">Agents read the same order/catalogue data as the apps and write only <span style="font-family:ui-monospace,Menlo,monospace;">proposals</span> (id, agent, text, proposed_at, status, history[]). A human approves. No agent changes order status or moves money. Same proposal shape in all three apps and in Hare-AdminPanel.</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:0 10px;font-size:12px;">
+        <div style="display:contents;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8C847C;"><span style="padding:6px 0;">AGENT</span><span style="padding:6px 0;">SURFACE</span><span style="padding:6px 0;">PROPOSES</span><span style="padding:6px 0;">APPROVED BY</span><span style="padding:6px 0;">NEVER</span></div>
+        <sc-for list="{{ agenter }}" as="a" hint-placeholder-count="4">
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);"><b>{{ a.navn }}</b><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8C847C;">{{ a.id }}</span></span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ a.hvor }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ a.foreslaar }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:700;color:#2E7E4F;">{{ a.godkjenner }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:700;color:#B9441A;">{{ a.aldri }}</span>
+        </sc-for>
+      </div>
+      <div style="font-size:12px;color:#57534B;line-height:1.5;"><b>Example proposal</b> · <span style="font-family:ui-monospace,Menlo,monospace;">{{ forslagJson }}</span></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+      <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">4 · Business codes the store must render</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.5;">
+          <sc-for list="{{ avvik }}" as="a" hint-placeholder-count="6"><div style="display:flex;gap:10px;border-top:1px solid rgba(35,32,29,.08);padding-top:8px;"><span style="flex:none;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#B9441A;width:150px;word-break:break-all;">{{ a.kode }}<span style="display:block;color:#8C847C;">HTTP {{ a.http }}</span></span><span><b>{{ a.partner }}</b> · {{ a.tekst }}</span></div></sc-for>
+        </div>
+      </div>
+      <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">5 · Gaps and decisions for the team</div>
+        <div style="font-size:12.5px;line-height:1.55;display:flex;flex-direction:column;gap:6px;">
+          <sc-for list="{{ gaps }}" as="g" hint-placeholder-count="8"><span style="display:flex;gap:8px;"><span style="color:#B9441A;font-weight:800;">·</span><span style="font-weight:{{ g.w }};">{{ g.t }}</span></span></sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:10px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">6 · Missing partner counterparts</div>
+      <div style="font-size:12.5px;color:#57534B;line-height:1.5;">What «Ærend Kunde Bergen» shows or collects that the store must supply or answer, checked against «Ærend Partner». Not built in this round.</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,2fr);gap:0 12px;font-size:12px;">
+        <div style="display:contents;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8C847C;"><span style="padding:6px 0;">CUSTOMER SIDE</span><span style="padding:6px 0;">STORE SIDE</span><span style="padding:6px 0;">NOTE</span></div>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">Product options (size, extras, drinks, sides)</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#B9441A;">Missing</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">Store can edit name, price, description, image, allergens and availability, but there is no editor for option groups with per-option price (the catalogue already has them: storrelse / ekstra / styrke).</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">Store page (hero image, categories, search)</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#8A5A12;">Partial</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">Menu, images, opening hours and feed are editable. Store hero/cover image, category order and category names shown in the customer store page have no editor.</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">QR / code at «Hent selv» and mystery bag pickup</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#2E7E4F;">Exists</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">Henting role: «Utlevert til kunden» with customer QR, «Tast kode» for manual entry; mystery bag reservations open the same key-in.</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">«Noe mangler» after delivery</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#B9441A;">Missing</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">Store is only told at the counter (ITEM_MISSING_AT_PICKUP from courier). A customer-reported missing item after delivery has no store notification, no «Trenger deg» row and no effect on the settlement.</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">Tracking stage 0–3</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#2E7E4F;">Mapped</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">Ny → 0 Bekreftet · Tilbereder / Klar / Bud tildelt / Bud er her → 1 Tilberedes · Hentet → 2 På vei · Fullført → 3 Levert. «Kunden ser» on every order card shows the live mirror.</span>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;line-height:1.55;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">7 · Partner self-delivery (delivery_actor)</div>
+      <div><b>Settings model</b>: <span style="font-family:ui-monospace,Menlo,monospace;">can_self_deliver</span> (capability, set in onboarding step «Levering») · <span style="font-family:ui-monospace,Menlo,monospace;">suggest_self_delivery</span> · <span style="font-family:ui-monospace,Menlo,monospace;">suggest_courier</span> · <span style="font-family:ui-monospace,Menlo,monospace;">self_delivery_radius_km</span> (null = same zone as Ærend) · derived <span style="font-family:ui-monospace,Menlo,monospace;">delivery_mode</span> = courier_only | self_only | per_order. Both switches off → 422 <span style="font-family:ui-monospace,Menlo,monospace;">DELIVERY_MODE_REQUIRED</span> «Minst én leveringsmåte må være på», nothing saved. Mode changes apply to NEW orders only. Insurance/food-transport attestation is a legal placeholder.</div>
+      <div><b>Status table with delivery_actor</b> (same keys, two columns):
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px;font-size:11.5px;margin-top:6px;">
+          <span style="font-weight:800;color:#8C847C;">KEY</span><span style="font-weight:800;color:#8C847C;">aerend_courier</span><span style="font-weight:800;color:#8C847C;">partner</span>
+          <span style="font-family:ui-monospace,Menlo,monospace;">order_status_preparing</span><span>Store accepts → offer to pool</span><span>Store accepts → <b>no offer</b></span>
+          <span style="font-family:ui-monospace,Menlo,monospace;">order_status_ready</span><span>Store marks ready</span><span>Store marks ready · reminder after 8 min without «På vei»</span>
+          <span style="font-family:ui-monospace,Menlo,monospace;">order_status_courier_to_store / _at_store</span><span>Courier accepted / arrived</span><span>— never emitted</span>
+          <span style="font-family:ui-monospace,Menlo,monospace;">order_status_out_for_delivery</span><span>Courier confirms pickup</span><span><b>Store</b> marks «På vei» + ETA (default 20 min from config)</span>
+          <span style="font-family:ui-monospace,Menlo,monospace;">order_status_delivered</span><span>Courier enters customer PIN</span><span><b>Store</b> enters customer PIN in Partner app, or «Levert uten kode» + reason</span>
+        </div>
+        Customer app (aerend-app) stages for partner: 0 received/preparing · 1 ready · 2 «På vei» from store · 3 delivered; never waits for courier statuses. Courier app (Hare-Driver) never sees the order; a switch to courier creates a normal offer at that moment.</div>
+      <div><b>Switching</b>: self → courier allowed until «På vei» (offer sent immediately); courier → self allowed until a courier has accepted, then 422 <span style="font-family:ui-monospace,Menlo,monospace;">COURIER_ALREADY_ACCEPTED</span> «Et bud har allerede tatt ordren» (support only). Every switch logged: who, when, from → to (<span style="font-family:ui-monospace,Menlo,monospace;">delivery_actor_switch</span> event).</div>
+      <div><b>422 states</b>: DELIVERY_MODE_REQUIRED · COURIER_ALREADY_ACCEPTED · DELIVERY_REASON_REQUIRED «Levert uten kode krever årsak».</div>
+      <div><b>Config</b>: <span style="font-family:ui-monospace,Menlo,monospace;">delivery_fee_kr</span> 29 (store keeps 100 % on self-delivery; customer pays the same) · <span style="font-family:ui-monospace,Menlo,monospace;">self_delivery_eta_default_min</span> 20 · <span style="font-family:ui-monospace,Menlo,monospace;">self_delivery_reminder_min</span> 8 · radius default «Samme som Ærend». Settlement line: «Leveringsinntekt · Du beholder 29 kr» per order + period total; tips on self-delivered orders is an open question.</div>
+      <div><b>ARB keys</b> (EN default, NB shown): delivery_actor_courier «Ærend-bud» · delivery_actor_partner «Vi leverer» · delivery_choose_self «Vi leverer selv» · delivery_choose_courier «Send til Ærend-bud» · delivery_on_the_way «På vei» · delivery_delivered «Levert» · delivery_delivered_no_code «Levert uten kode» · delivery_switch_to_courier «Bytt til Ærend-bud» · delivery_switch_to_self «Bytt til egen levering» · delivery_reminder «Husk å markere på vei» · settlement_delivery_income «Leveringsinntekt · Du beholder» · customer_delivered_by «Leveres av». Full list in <span style="font-family:ui-monospace,Menlo,monospace;">aerend-ordre.js · LEVERING.arb</span>.</div>
+      <div style="color:#B9441A;font-weight:700;">Not built (v2): GPS, store driver accounts, «butikkmodus» in Hare-Driver. The mock order Æ-46P (delivery_actor = partner) is in aerend-ordre.js as ORDRE_EGEN and shows in the developer view of all three apps.</div>
+    </div>
+
+    <div style="font-size:12px;color:#57534B;line-height:1.55;"><b>In the prototype:</b> «Ærend Partner» → five taps on the Æ logo opens the demo panel; the first eight rows replay Æ-42K through every store transition and business code. Tweaks <b>utvikler / visKunde / visBud</b> show the same order in all three apps under the phone. <b>Out of scope:</b> Reen Dugnad · changes to «Ærend Kunde Bergen» · courier pay model · Kassal.app import beyond a product draft.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { O: null };
+  async componentDidMount() { const O = await import('./aerend-ordre.js'); this.setState({ O }); }
+  renderVals() {
+    const O = this.state.O; if (!O) return { statuser: [], hendelser: [], agenter: [], avvik: [], gaps: [] };
+    const GAPS = [
+      ['Partial refund / replacement after ITEM_OUT_OF_STOCK is not designed in aerend-app. Decide: refund line automatically (Stripe/Vipps partial capture) or offer a swap via support.', 800],
+      ['Store rejection reasons need an enum (closed, out of stock, too busy, address out of range) so aerend-app can show a matching customer copy.', 600],
+      ['Courier-comms agent needs courier consent for WhatsApp (GDPR, Idura onboarding step) and a phone number Hare-Driver does not expose to stores today.', 600],
+      ['«Finner bud» threshold (5 min) and re-offer radius live in config; the store cannot change them — confirm this is intended.', 600],
+      ['Payout sorting: the store sees a proposed settlement per day; the actual payout is approved in Hare-AdminPanel. Show a «proposed / approved / paid» state, not just amounts.', 600],
+      ['Kassal.app import gives name, EAN, brand, image; no allergen or price. Product-onboarding drafts must flag missing allergens before publish.', 600],
+      ['Pickup («Hent selv») uses order_status_picked_up; the customer app currently shows the same four steps as delivery — confirm copy.', 600],
+      ['ARB: every store string in this appendix maps 1:1 to order_status_* / event ids; NB is the second locale, EN is default.', 600]
+    ];
+    const TEKST = { ORDER_ALREADY_CANCELLED: 'Accept after customer cancel → card leaves «Ny», store told customer is refunded by Ærend.', ITEM_OUT_OF_STOCK: 'Store reports the line; customer sees «En vare er utsolgt · vi tar kontakt». Handling → Gaps.', NO_COURIER_FOUND: 'Not an error (200). Order goes to «Finner bud», agent proposal card appears for approval.', STORE_DELAYED: 'Store adds minutes; customer and courier receive new estimate; courier gets waiting supplement.', ITEM_MISSING_AT_PICKUP: 'Courier flags a missing item at the counter; store fixes before pickup is confirmed.', COURIER_ABORTED_BEFORE_PICKUP: 'Order returns to pool; store sees «Finner nytt bud» with a fresh proposal.', ORDER_CANCELLED_BY_CUSTOMER: 'Cancelled before pickup; store stops preparing, card moves to «Hentet» tab as cancelled.', OFFER_ALREADY_TAKEN: 'Courier-side only; store sees courier assigned.', CUSTOMER_UNREACHABLE: 'Courier-side; store not involved.' };
+    return {
+      statuser: O.STATUSER.map(s => ({ ...s, partnerFull: O.PARTNER_KOLONNE[s.key] || s.partner })),
+      hentSelv: O.HENT_SELV.join(' → '), pose: O.POSE_GREN.join(' → '),
+      hendelser: O.HENDELSER, agenter: O.AGENTER,
+      forslagJson: JSON.stringify(O.FORSLAG_EKSEMPEL),
+      avvik: Object.keys(O.AVVIK).filter(k => O.AVVIK[k].partner && O.AVVIK[k].partner !== '–').map(k => ({ kode: k, http: O.AVVIK[k].http, partner: O.AVVIK[k].partner, tekst: TEKST[k] || '' })),
+      gaps: GAPS.map(g => ({ t: g[0], w: g[1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

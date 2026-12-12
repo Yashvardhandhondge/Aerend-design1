@@ -1,0 +1,77 @@
+ÆREND
+Sporing: Google-realistisk kart — masterprompt til Claude Design
+Versjon 1.0 · 24. november 2026 · brukes etter prompt A i «Sporing: levende kart og Ved døra» · hører til spec-dokumentet «Live Tracking: State Sync and the Moving Map v1.0»
+Slik bruker du den
+[ListParagraph] Åpne Claude Design-prosjektet der «Ærend Kunde Bergen» ligger.
+[ListParagraph] Kopier alt mellom de to linjene under, og lim det inn som én melding.
+[ListParagraph] Sammenlign de to kartene med tweaken «Kart» når Claude Design er ferdig, og gå gjennom punktene under «Kontroll før du leverer».
+Prompten bytter bare kartbildet. Bevegelsen til Ægil, nøyaktigheten langs ruten og zoomingen mens budet nærmer seg røres ikke. Det illustrerte kartet tas vare på som egen fil, så det kan hentes frem igjen hvis dere senere bytter kartmotor.
+KOPIER FRA HER
+OPPDRAG
+Bytt det illustrerte kartet på «Sporing» i prototypen «Ærend Kunde Bergen» med et kart som ser ut slik Google Maps faktisk kan vise det i appen. Appen bruker Google Maps, og prototypen skal ikke love et kart appen ikke kan levere.
+Målet er samme opplevelse som i Uber: et rolig, flatt kart der ruten og budet er det øyet ser først.
+Bare kartbildet byttes. Alt som allerede virker, beholdes: Ægil som følger ruten, tiden og avstanden, zoomingen mens budet nærmer seg, «Sentrer», «Like ved» og «Ved døra».
+Finnes «Ærend Kunde Lys» i prosjektet, gjør det samme der.
+FØR DU BEGYNNER
+Ta vare på dagens illustrerte kart som en egen komponentfil, «SporingKartIllustrert». Det skal ikke slettes.
+Legg til tweaken «Kart» med valgene «Google-realistisk» (standard) og «Illustrert», så de to kan sammenlignes.
+HARDE GRENSER
+Ikke endre bevegelsen til Ægil, nøyaktigheten langs ruten, kameraet, zoom-stegene, tilstandene eller tekstene. De er som de skal være.
+Ikke endre noe utenfor kartet. Pillen, tidsblokken, budbrikken, arket, stegene og knappene er uendret.
+Ingen andre skjermer.
+Ærend designsystem gjelder for alt vi tegner selv: fjord #1E4F5C, ull #F5F3EF, bark #23201D, mint #5CE0B8, glød #F26D3D (maks ett glød-element per flate), gull #F2C14E, Plus Jakarta Sans.
+Ikke tegn Google-logoen. Bruk en nøytral plassholder, se punkt 6.
+1. DETTE KAN GOOGLE MAPS VISE
+Et flatt kart sett rett ovenfra, med nord opp.
+Land, vann, parker, veier og bygninger som ensfargede flater og linjer. Bygninger er flate grunnflater i én farge.
+Stedsnavn og gatenavn.
+Fargene kan vi velge selv. Formene kan vi ikke.
+2. DETTE KAN GOOGLE MAPS IKKE VISE
+Fjern alt dette fra kartet: tak, vegger og teglstein, lys i vinduer, trær, biler, båter, gatelys, fontene, bølger, skygger, regn og kveldslys.
+Ingenting i kartet beveger seg, bortsett fra det vi legger oppå selv i punkt 5.
+3. KARTSTILEN
+Bruk den mørke fjordstilen appen har i dag. Startverdier:
+land #1E4651 · bygninger #24505C · parker #1F5548 · vann #16363F
+små veier #2C5E6B · hovedveier #3A7381, litt bredere
+navn #DCE8EA med mørk kant, så de kan leses overalt
+Ingen ikoner for butikker, holdeplasser eller severdigheter.
+Juster verdiene hvis kontrasten blir for svak, men hold deg i fjordfargene.
+4. BERGEN, OG NAVNENE I KARTET
+Tegn Bergen sentrum så riktig du kan: Vågen, Bryggen, Fisketorget, Torgallmenningen, Lille Lungegårdsvann, Byparken, Nordnes og Puddefjorden på riktig plass i forhold til hverandre. Gatenettet kan forenkles.
+Kartet skal tåle alle zoom-stegene som finnes: oversikt over byen, bydel og gatenivå.
+Navnene oppfører seg som i Google Maps:
+Zoomet ut vises bydeler og store steder: «Bergen», «Nordnes», «Sandviken», «Møhlenpris».
+Zoomet inn vises gatenavn, skrevet langs gaten: «Kong Oscars gate», «Strandkaien», «Olav Kyrres gate», «Christies gate».
+Navnene har samme størrelse på skjermen uansett zoom. De blir ikke større når kartet zoomer inn.
+Navn i kartet er ren tekst med kant, ikke brikker, og står i en nøytral skrift. Appen kan ikke velge skrift på Googles navn.
+Navn overlapper aldri hverandre, og aldri Ægil, nålen eller boksen ved Ægil.
+5. DET VI LEGGER OPPÅ KARTET SELV
+Dette kan appen tegne oppå Google-kartet, og det beholdes:
+Ruten: en linje i glød med runde ender og hjørner, og en bredere, svak glød-linje under som gir dybde. Ruten bak Ægil er tynn og svak. Ingen lys eller prikker som beveger seg langs ruten.
+Ægil: et bilde som flyttes langs ruten. Tre utgaver: i fart, står stille og svak (gammel posisjon), hver vendt mot venstre og mot høyre. Når han står stille, veksler han rolig mellom to bilder, omtrent én gang i sekundet.
+Kilen under Ægil, som peker langs ruten.
+Boksen ved Ægil («1,8 km igjen · ca. 6 min»). Den følger Ægil som en del av markøren.
+Hjemmenålen med adressen, og butikkens merke med navn. De er våre egne og bruker vår skrift.
+En rolig ring som pulserer rundt hjemmenålen.
+Budbrikken, «om 6 min», tidsblokken og «Sentrer» ligger fast på skjermen over kartet, som i dag.
+6. KARTLOGO OG RETTIGHETER
+Google krever at logoen og kartrettighetene alltid synes. Sett av plass nederst til venstre i kartet, rett over arket: en liten nøytral plassholder med teksten «kartlogo», og teksten «Kartdata» til høyre for den.
+Ingenting skal dekke dem: verken arket, «Sentrer» eller noe vi legger oppå kartet.
+7. BERØRING
+Kunden kan dra kartet med én finger, zoome med to og dobbelttrykke for å zoome inn. Kartet kan ikke roteres eller tiltes.
+Etter berøring gjelder det som finnes i dag: «Sentrer» dukker opp, og kameraet følger igjen etter 20 sekunder.
+8. DE ANDRE SPORINGSSKJERMENE
+Bruk det samme kartet på alle sporingsskjermene som viser kart: Bekreftet, Tilberedes, På vei, Like ved og Ved døra.
+Illustrasjoner som ikke er kart, for eksempel Ægil ved døra når ærendet er levert, er uendret.
+TWEAKS
+Behold de som finnes, og legg til: kart (Google-realistisk, illustrert).
+KONTROLL FØR DU LEVERER
+Kartet inneholder bare flater, linjer og navn. Ingen tak, trær, biler, lys eller regn.
+Ingenting i kartet beveger seg, bortsett fra Ægil, kilen, boksen og ringen rundt nålen.
+Ægil følger ruten like nøyaktig som før, og zoomingen mens han nærmer seg er uendret.
+Navnene er leselige på alle zoom-steg, endrer ikke størrelse med zoom, og dekker aldri Ægil, nålen eller boksen.
+Plassholderen for kartlogoen synes på alle zoom-steg og i alle tilstander.
+Det illustrerte kartet finnes fortsatt, og kan velges i tweaks.
+Ingenting utenfor kartet er endret.
+Avslutt med en kort liste over hva som ble endret.
+TIL HER

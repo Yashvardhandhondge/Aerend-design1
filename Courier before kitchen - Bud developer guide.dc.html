@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./doc-page.js"></script>
+<style>
+doc-page:not(:defined){visibility:hidden}
+body{margin:0;font-family:Inter,sans-serif;color:#23201D;-webkit-font-smoothing:antialiased;}
+a{color:#1E4F5C;text-decoration:underline;text-underline-offset:2px;}
+a:hover{color:#E95C2C;}
+</style>
+</helmet>
+<doc-page size="a4" margin="0.75in">
+<div lang="en" style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.62;color:#23201D;">
+
+<h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin:0;color:#1E4F5C;">Courier before kitchen – Ærend Bud developer guide</h1>
+<p style="font-size:16px;line-height:1.55;color:#3E4A4E;margin:12px 0 0;">How to build «bud før kjøkken» (courier before kitchen) in the Ærend courier app: booked trips, waiting to leave, handing a trip back, the next trip while delivering, and the rescue bonus. The guide describes the prototype <b>Ærend Bud</b> as it stands in December 2026.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;padding:12px 0;border-top:1px solid #DCD8CF;border-bottom:1px solid #DCD8CF;font-size:12.5px;color:#57534B;">
+<span><b style="color:#23201D;">Spec:</b> Dispatch and Stacking Engine v2.2</span>
+<span><b style="color:#23201D;">Master prompt:</b> 2 of 3 + follow-up fixes and redesigns</span>
+<span><b style="color:#23201D;">Companion:</b> «Courier before kitchen – developer guide» (customer app)</span>
+<span><b style="color:#23201D;">Colour modes:</b> Dark, Light, night and «storvær»</span>
+</div>
+<div style="break-inside:avoid;background:#F4EFE6;border-radius:10px;padding:12px 14px;margin:16px 0 0;font-size:13.5px;">
+<b>About the copy.</b> The app is in Norwegian (Bokmål). UI copy is shown exactly as it must ship, in «Norwegian quotes», with an English gloss in <i>italics</i> where it helps. Implement the Norwegian strings, not the glosses. The assistant is called «Ærend AI». The mascot Ægil is not used in the courier app.
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">1. The principle and the hard rules</h2>
+<p style="margin:0 0 10px;">The store never receives an order before a courier has accepted it. So the courier gets the offer <i>before</i> the kitchen has started. Such an offer is a <b>booked trip</b> («bestilt tur»): it has a pickup time and a time the courier must leave. When the courier accepts, the store gets the order. If the courier can't do it after all, they hand the trip back and it goes to another courier.</p>
+<ul style="margin:0;padding-left:20px;">
+<li>A courier never has more than one offer on screen at a time.</li>
+<li>The app never shows other couriers: no names, positions or rankings.</li>
+<li>Nothing counts or penalises a decline or a hand-back. No acceptance rate, no points, no warning.</li>
+<li>No copy says couriers compete for an offer, and no copy says the customer cancelled a trip the courier holds.</li>
+<li>Before the courier has accepted, an offer shows the <b>district</b>, never the street address (one deliberate exception, see section 8).</li>
+<li>Times are consistent: the offer, the trip, both mirror tiles and the toasts show the same times for the same trip, in every stage.</li>
+</ul>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">2. Offer types</h2>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Offer</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Booked trip?</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Countdown</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Row A · «LEVER» label · row B</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Single (Æ-42K)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Yes</b> · badge «BESTILT TUR»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">30 s</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hent 18:05 · Dra nå» · «Møhlenpris» / «Bergenhus» · «Bergenhus · Møhlenpris»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Single, leave later</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Yes</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">30 s</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hent 18:15 · Dra 18:08» · «Lever 18:22–18:32»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Autopilot (Æ-44M)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Yes</b> · «BESTILT TUR» + «AUTOPILOT»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">30 s</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hent 18:15 · Dra 18:08» · «Sentrum» / «Bergenhus» · «Bergenhus · Sentrum»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Stacked (2 stops)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">40 s</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hent kl. 18:05» · «Møhlenpris og Sentrum» / «2 stopp · 900 m mellom»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">After a hand-back</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No (store already has the order)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">40 s</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hent kl. 18:05» · rescue bonus 15 kr (section 9)</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">From Ærend AI</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No · badge «FRA ÆREND AI»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">40 s</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hent kl. 18:05» · rescue bonus 30 kr</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Practice offer</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No · badge «Øving»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">40 s, frozen</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hent kl. 18:05»</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">«Dra» is when the courier must leave to be at the store when the food is ready. If that time is now, it reads «Dra nå». In the prototype «Dra» = pickup time − 7 min. The countdown ring is calculated from the number the offer starts on. In Light mode all badges next to the code chip get the code chip's dark background so they stay readable on the map.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">3. Time model</h2>
+<p style="margin:0 0 10px;">Every time on a trip is a <b>base time</b> (Æ-42K: pickup 18:05, delivery 18:12–18:22) plus an <b>offset in minutes</b> that is stored on the trip when the courier accepts. One offset moves every clock on the trip, so nothing can drift apart.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Trip</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Offset</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Leave</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Pickup</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Delivery</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">Leave now</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">0</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">now</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">18:05</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;">18:12–18:22</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">Leave later / Autopilot offer</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">+10</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">18:08</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">18:15</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;">18:22–18:32</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">… after «Ny tid» from the store</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">+13</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">18:11</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">18:18</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;">18:25–18:35</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">Next trip (Æ-45N)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">+30</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">18:19</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;">18:35</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;">18:42–18:52</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">In production these are real timestamps from the dispatch engine. The rule to keep is: one source per trip, and every surface reads from it.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">4. The mirror tiles: what the store and the customer see</h2>
+<p style="margin:0 0 10px;">The store gets the order the moment the courier accepts, with the courier's first name. The trip card shows both mirrors stacked in one box: «KUNDEN SER» on top (text plus a chip with the status or time window), «BUTIKKEN SER» below. The small «Kunden ser» line on the map always shows the same as the tile.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">State</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">«BUTIKKEN SER»</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">«KUNDEN SER»</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Hent, before leaving</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Kari · henter 18:15»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Tilberedes» · «Et bud er klart til å hente maten»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Hent, on the way</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Kari · 5 min unna»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Tilberedes» · «Budet er på vei til Burger King»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ankommet · henting, Skann</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Kari · er her» («Bud venter · 3 min» after the wait limit)</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Tilberedes» · «Budet henter bestillingen»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Lever</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hentet»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«På vei til deg» · chip «18:12–18:22»</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">The practice trip shows the same tiles as a real trip. The toast on arrival reads «Ankommet Burger King · butikken ser «Kari · er her»».</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">5. Before the courier must leave</h2>
+<p style="margin:0 0 10px;">A booked trip whose «Dra» time is not «Dra nå» starts in stage Hent, but the courier doesn't have to leave yet. Toast on accept: «Tur tatt · dra 18:08» (not «Tur tatt · kjør til Burger King»). The Hent card adds:</p>
+<ul style="margin:0 0 10px;padding-left:20px;">
+<li>A row above «MATEN», same form: heading «BESTILT TUR», value «Dra 18:08».</li>
+<li>«MATEN» reads «Klar om 15 min · forutsagt 18:15».</li>
+<li>The line «Burger King lager maten. Du trenger ikke dra ennå.» It replaces «Klargjøres når du er innenfor 50 m» while it shows.</li>
+<li>The link «Gi tilbake turen · påvirker ikke tilbudene dine» (neutral glass, never orange).</li>
+</ul>
+<p style="margin:0 0 10px;">The map, «Start navigasjon», «Ankommet» and the bottom row stay as they are: the courier can leave whenever they like. Pressing «Start navigasjon» or «Naviger» means the courier is on the way; the row, the line and the link disappear and the tiles switch (section 4).</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">While waiting</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">The app</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Store moves the time</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Row «Ny tid: Dra 18:11», «MATEN» «Klar om 18 min · forutsagt 18:18», store sees «Kari · henter 18:18», toast «Ny tid: Dra 18:11».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Time to leave</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Row «Dra nå», the «Du trenger ikke dra ennå» line is gone, toast «Dra nå · Burger King».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Not moving, 2 min late</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Question sheet «Er du på vei?» / «Trykk for å beholde turen.», the offer's countdown ring from 60 s, one full-width dark button «Jeg er på vei». No close button, no second button, the backdrop does nothing.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">No answer</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The trip is gone and the shift is paused (section 7).</td></tr>
+</tbody></table>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">6. Handing a trip back</h2>
+<p style="margin:0 0 10px;">Allowed until the bag is picked up: stages Hent, Ankommet · henting and Skann. After that the option does not exist.</p>
+<ul style="margin:0 0 10px;padding-left:20px;">
+<li><b>Entry points:</b> a new top row in «Hva er galt?» («Gi tilbake turen» / «Turen går videre til et annet bud. Påvirker ikke tilbudene dine.»), and the link in section 5.</li>
+<li><b>Question sheet</b> (the white sheet, no text field, no image): «Gi tilbake turen» / «Vil du gi tilbake turen? Den går videre til et annet bud. Påvirker ikke tilbudene dine.» White «Behold turen» left, dark «Gi tilbake» right.</li>
+<li><b>Server sheet:</b> code chip «HAND_BACK · HTTP 200», «Turen er gitt tilbake», «Turen går videre til et annet bud. Påvirker ikke tilbudene dine.», line «Kunden ser: «Tilberedes»».</li>
+<li><b>Going off shift with an unfetched trip</b> is refused: «Du har en bestilt tur 18:05» / «Gi turen tilbake før du går av vakt.» White «Lukk», dark «Gi tilbake turen». The time is the trip's pickup time.</li>
+</ul>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">7. Shift on pause</h2>
+<p style="margin:0;">When a trip is taken back because the courier didn't answer, the shift is paused and the courier gets no offers until they tap. Where «Venter på neste tilbud» normally sits, a card reads «Turen er gitt videre» / «Vi hørte ikke fra deg. Vakten er satt på pause.» with the white button «Fortsett». The status chip reads «På pause» in the same grey as «Av vakt». «Fortsett» restores «Venter på neste tilbud» and «På vakt · Bergenhus». No copy mentions a penalty, because there is none.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">8. The next trip while delivering</h2>
+<p style="margin:0 0 10px;">A courier on the way to the customer can get a booked trip as their next trip. The offer is a card directly above «Ankommet» in stage Lever. The map above stays visible. <b>No toast is shown when the card arrives: the card is the alert.</b> Any toast that appears while the card is up is placed above the card, never over its controls.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Part of the card</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Content</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Top</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">A thin bar that empties with the time, a pulsing dot, «NESTE TUR · MENS DU LEVERER», badge «BESTILT TUR».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Amount and ring</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«112 kr», «+ tips · 100 % til deg», «I kveld 618 kr → 730 kr», countdown ring from 30 s. Ring and bar turn gold for the last 10 s.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Route</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">A «Burger King · Bryggen 7» / «Hent 18:35 · hylle B», then B «Nygårdsgaten 5, 3. etasje» / «Møhlenpris · lever 18:42–18:52», joined by a moving dotted line.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Time tiles</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Three tiles, each with icon, label and time: «DRA» 18:19 (bike, highlighted in mint), «HENT» 18:35 (bag), «LEVERES» 18:42–18:52 (house).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Accept</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Slide to confirm, the same control as «Godta» on a regular offer: «Ta turen · 112 kr».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Decline</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Text link «Avslå · påvirker ikke tilbudene dine».</td></tr>
+</tbody></table>
+<p style="margin:10px 0 10px;"><b>Outcomes.</b> Accept: the card lifts and fades, toast «Tur tatt · dra 18:19». Decline: the card slides down, toast «Avslått · påvirker ikke tilbudene dine». Timeout: the card slides down with no toast. The current trip continues in all three cases.</p>
+<p style="margin:0 0 10px;"><b>With Autopilot on:</b> label «AUTOPILOT TOK NESTE TUR», line «Slipp innen 20 s · ingen konsekvens», slider «OK · 112 kr», link «Slipp · ingen konsekvens». 20 s without a tap accepts the trip.</p>
+<p style="margin:0 0 10px;"><b>After accepting.</b> A module sits under the stage header for the rest of the trip, and under the card on «Godt levert». Collapsed: pin icon with a pulsing dot, «NESTE TUR · BESTILT», «Burger King · Bryggen 7», «Dra 18:19 · hent 18:35», chip «112 kr», chevron. Tapping the row expands it to show the route, the three time tiles and «Starter når du har levert denne turen. Du trenger ikke trykke noe.» Tapping again collapses it. It starts collapsed on every trip. On a stacked trip it sits on its own row under the two route chips.</p>
+<p style="margin:0 0 10px;">«Klar for neste tur» then opens the next trip in stage Hent (code «Æ-45N», 112 kr, all times 30 min later) instead of «Venter på neste tilbud».</p>
+<div style="break-inside:avoid;background:#F4EFE6;border-radius:10px;padding:12px 14px;margin:6px 0 0;font-size:13.5px;">
+<b>Two decisions to confirm with product.</b> (1) The original spec asked for one large button because the courier is cycling; the current design uses slide to confirm, by the product owner's later request. (2) The card and the module show the customer's <b>street address</b> before the courier has accepted, which is an exception to the district-only rule in section 1. Both were explicit requests; flag them in review.
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">9. Rescue bonus</h2>
+<p style="margin:0 0 10px;">When a courier hands a trip back, the store already has the order. The next courier gets a regular offer (not a booked trip) with a rescue bonus from the first offer.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Offer</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Yellow row</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Sum</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Per hour</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">«I KVELD»</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">After a hand-back</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Et bud måtte gi fra seg turen. Redningsbonus +15 kr.»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">133 kr</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">≈ 333 kr</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">618 → 751 kr</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">From Ærend AI</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Ingen bud har tatt turen på 8 min. Redningsbonus +30 kr.»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">148 kr</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">≈ 370 kr</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">618 → 766 kr</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">The payment gets a fourth line in gold, «Redningsbonus 15 kr» (or 30). The slider reads «Godta · 133 kr» (or 148). The sum follows the accepted offer through the trip, «Godt levert» and Earnings. The AI card on the shift screen reads «Ingen bud har tatt turen på 8 min. Redningsbonus +30 kr. Samme vilkår som alle andre.»</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">10. Server sheets and copy that changed</h2>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Code chip</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Title</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Text</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">OFFER_GONE · HTTP 409</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Turen er ikke lenger ledig»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Tilbudet gikk ut før svaret ditt kom fram. Påvirker ikke tilbudene dine.»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">ORDER_CANCELLED · HTTP 422</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bestillingen er avlyst»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bestillingen ble avlyst før henting. Den fjernes fra listen din — du får betalt for kjørt distanse.» Line: «Kunden ser: «Avlyst»».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">(already cancelled)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bestillingen er avlyst»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bestillingen ble avlyst før du svarte. Det er ingenting du trenger å gjøre.»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">HAND_BACK · HTTP 200</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Turen er gitt tilbake»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Turen går videre til et annet bud. Påvirker ikke tilbudene dine.»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">BOOKED_TRIP · HTTP 409</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Du har en bestilt tur 18:05»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Gi turen tilbake før du går av vakt.»</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">Also changed: the outcome of «Butikken er stengt» reads «Butikken svarte ikke · bestillingen er avlyst · kunden er ikke belastet», and the Autopilot sheet adds «Med Autopilot får du neste tur uten å trykke mens du er på vei.» These phrases must not appear anywhere: «først til mølla», «poolen», «Et annet bud tok dette», «Kunden avbestilte», «refunderes» about a cancelled order, «Avbrudd før henting teller ikke mot deg».</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">11. Events the app needs (proposal)</h2>
+<p style="margin:0 0 10px;">The prototype uses timers and test controls. This is a <b>proposal</b> for the events the courier app needs. Names must be agreed with backend, and should line up with the customer-app guide.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Event</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">The app</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">offer.created { booked, leave_at, pickup_at, window, district, rescue_bonus, expires_in }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Shows the offer (section 2). No street address in the payload before accept.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">offer.gone</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Turen er ikke lenger ledig».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">trip.accepted { address, leave_at, pickup_at }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Starts the trip; the full address arrives here.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">trip.time_moved { leave_at, pickup_at }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Ny tid: Dra 18:11» and every clock on the trip.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">trip.time_to_leave</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Dra nå».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">trip.check_in { expires_in: 60 }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Er du på vei?». The app answers with <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;">trip.on_my_way</span>.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">trip.reassigned_no_answer</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Trip removed, shift paused until <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;">shift.resume</span>.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">trip.hand_back → 200</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Turen er gitt tilbake». Rejected after pickup.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">shift.end → 409 BOOKED_TRIP</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Du har en bestilt tur …».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">next_offer.created / .accepted / .declined / .expired</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The card and the module in section 8. With Autopilot, expiry means accepted.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.cancelled</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bestillingen er avlyst».</td></tr>
+</tbody></table>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;break-before:page;">12. Test states in the prototype</h2>
+<p style="margin:0 0 10px;">Tweaks, section <b>«Bud før kjøkken»</b>, at the top of the panel. The first option in each is the normal flow.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Tweak</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Options</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Works when</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Bestilt tur</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Dra nå / Dra senere</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The single offer is shown. Does not change the rescue offers.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Før avreise</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Venter / Ny tid / Tid for å dra / Er du på vei? / Ikke svart</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">A trip with a «Dra» time is in stage Hent and the courier has not left.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Neste tur</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Av / Tilbud / Godtatt</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Tilbud» in stage Lever. «Godtatt» on any live trip.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 10px;">Demo panel (tap the logo five times): «Nytt tilbud · etter tilbakelevering», «409 · Turen er ikke lenger ledig», «422 · Bestillingen er avlyst», «Bud gir tilbake turen», «409 · Bestilt tur ved vaktslutt». The tweak «visKunde» shows what the customer app sees next to the phone: «Finner bud» before accept, «Reservert» until pickup, «Avlyst · ikke belastet» when cancelled.</p>
+
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:22px 0 6px;">Acceptance criteria</h3>
+<ol style="margin:0;padding-left:22px;">
+<li>All tweaks on their first option: the single offer has «BESTILT TUR», «Hent 18:05 · Dra nå», a countdown from 30, and «Møhlenpris» in «LEVER». After accept the store sees «Kari · 5 min unna».</li>
+<li>None of the three regular offers shows a street address. No countdown starts at 42.</li>
+<li>«Dra senere»: offer «Hent 18:15 · Dra 18:08» and «18:22–18:32». The trip shows «BESTILT TUR · Dra 18:08», «Du trenger ikke dra ennå», the hand-back link, «forutsagt 18:15» and «Kari · henter 18:15». No stage shows 18:05 or 18:12–18:22.</li>
+<li>«Ikke svart» ends on the shift screen with «Turen er gitt videre», «På pause» and «Fortsett».</li>
+<li>«Hva er galt?» has «Gi tilbake turen» in Hent, Ankommet · henting and Skann, and not in Lever.</li>
+<li>«Neste tur» = Tilbud in Lever: the card appears with no toast over it; the slider and «Avslå» work immediately.</li>
+<li>«Neste tur» = Godtatt: the module shows collapsed, expands and collapses, and «Klar for neste tur» opens Æ-45N.</li>
+<li>«Nytt tilbud · etter tilbakelevering»: yellow row, «Redningsbonus 15 kr», «Godta · 133 kr», no «BESTILT TUR».</li>
+<li>No screen shows other couriers, an acceptance rate or a ranking.</li>
+<li>Everything works in Dark and Light, at night and with «storvær». Nothing new is orange except the slide thumb, which is the existing control.</li>
+<li>The tour and the practice trip still work.</li>
+</ol>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">13. Where it lives in the prototype</h2>
+<p style="margin:0 0 10px;">In <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">Ærend Bud.dc.html</code>. Methods are named <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">bfk*</code> and sit just before <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">ankVals</code>. Identifiers are Norwegian.</p>
+<table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:6px 12px 6px 0;border-bottom:1.5px solid #1E4F5C;">Name</th><th style="text-align:left;font-weight:700;padding:6px 0;border-bottom:1.5px solid #1E4F5C;">Does</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">bfkErBestilt / bfkTilbudSk / bfkNed0</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Is the offer a booked trip, its time offset, and the countdown start (30 or 40).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">bfkKl(tx, min) / state.bfkSkift</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Shifts every clock in a string by the trip's offset.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">bfkVals(v)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">All display values for the feature; applied in renderVals.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">state.bfkVent / bfkFa / bfkFaSett / bfkDra</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Waiting to leave (section 5).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">state.bfkSpor</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The question sheet: 'gi', 'vaktslutt' or 'paavei'. Drawn first in arkVals.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">bfkGiApne / bfkGiTilbake / bfkVaktslutt</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Hand-back and the end-of-shift check.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">bfkIkkeSvart / state.bfkPause</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No answer and the paused shift.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">state.bfkNeste / bfkNt* / sv_nt / bfkNtUt</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Next-trip card: values, slider, exit animation.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">bfkNb* / state.bfkNbApen</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The expandable next-trip module.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">bfkNesteStart / state.bfkErNeste</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Starts Æ-45N from «Klar for neste tur».</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">state.redning / bfkRedning</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Rescue bonus (15 or 30), included in all sums.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">bfkSeed(S, O)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Patches the displayed copy at start-up. The shared mock <span style="font-family:ui-monospace,Menlo,monospace;">aerend-ordre.js</span> is unchanged, so the Partner app is untouched.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;">speilVals(v)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Splits «Kunden ser» into text and chip for the trip card.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">Animation notes: the countdown bar scales with <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">transform: scaleX()</code>, the route dots move with <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">translate3d</code>, and the module expands with <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">grid-template-rows: 0fr → 1fr</code>. Avoid animating width, stroke-dashoffset or height on this screen; the live map is already redrawing.</p>
+
+<p style="margin:36px 0 0;padding-top:12px;border-top:1px solid #DCD8CF;font-size:12px;color:#57534B;">Ærend · Courier before kitchen · Bud developer guide · December 2026. Applies to the prototype «Ærend Bud».</p>
+</div>
+</doc-page>
+</x-dc>
+</body>
+</html>

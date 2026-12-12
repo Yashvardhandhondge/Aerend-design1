@@ -1,0 +1,119 @@
+/* =====================================================================
+   Ærend Dugnad — legal pages (Kjøpsvilkår + Personvernerklæring)
+   Standalone reading pages. Built on the brand tokens in
+   colors_and_type.css and matched to the club-picker entry screen.
+   Prefix: .wlg-
+   ===================================================================== */
+
+.wlg-body { margin: 0; font-family: var(--ae-font); color: var(--ae-ink);
+  background: var(--ae-lavender); -webkit-font-smoothing: antialiased; min-height: 100vh;
+  display: flex; flex-direction: column; }
+
+.wlg-accent { height: 4px; background: var(--ae-shiny-purple); flex-shrink: 0; }
+
+/* ---- top nav ---- */
+.wlg-nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.85); backdrop-filter: blur(14px); }
+.wlg-nav::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0)); }
+.wlg-nav-in { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px;
+  display: flex; align-items: center; justify-content: space-between; }
+.wlg-logo { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; appearance: none; border: 0; background: transparent; padding: 0; }
+.wlg-logo img { width: 36px; height: 36px; border-radius: 11px; display: block; }
+.wlg-logo span { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ae-midnight); }
+.wlg-lang { display: inline-flex; align-items: center; gap: 2px; background: var(--ae-lavender); border-radius: 14px; padding: 4px; }
+.wlg-lang button { appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 800;
+  letter-spacing: 0.02em; color: var(--ae-gray-500); background: transparent; padding: 7px 15px; border-radius: 10px;
+  transition: color .15s ease, background .15s ease; }
+.wlg-lang button[aria-selected="true"] { background: #fff; color: var(--ae-purple-700); box-shadow: 0 1px 3px rgba(45,27,91,.14); }
+
+/* ---- layout ---- */
+.wlg-main { flex: 1; padding: 28px 0 64px; }
+.wlg-wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+.wlg-crumb { display: inline-flex; align-items: center; gap: 6px; appearance: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 800; color: var(--ae-purple-700); background: transparent;
+  padding: 8px 0; margin-bottom: 14px; transition: color .15s ease, transform .15s ease; }
+.wlg-crumb:hover { color: var(--ae-purple-600); transform: translateX(-2px); }
+
+/* ---- document card ---- */
+.wlg-card { background: #fff; border: 1px solid rgba(45,27,91,0.05); border-radius: 24px;
+  box-shadow: var(--ae-shadow-card); padding: 48px 56px 44px; }
+
+.wlg-title { font-size: 16px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ae-midnight); margin: 0; }
+.wlg-updated { font-size: 14px; font-weight: 600; color: var(--ae-gray-500); margin: 14px 0 0; }
+
+.wlg-sec { margin-top: 34px; }
+.wlg-h { font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ae-midnight); margin: 0; }
+.wlg-p { font-size: 15.5px; font-weight: 500; line-height: 1.62; color: var(--ae-ink); margin: 13px 0 0;
+  max-width: 64ch; text-wrap: pretty; }
+.wlg-ul { list-style: none; margin: 13px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; max-width: 64ch; }
+.wlg-ul li { position: relative; padding-left: 20px; font-size: 15.5px; font-weight: 500; line-height: 1.55;
+  color: var(--ae-ink); text-wrap: pretty; }
+.wlg-ul li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ae-purple-500); }
+
+/* ---- footer ---- */
+.wlg-foot { display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 36px 24px 8px; margin-top: 8px; position: relative; }
+.wlg-foot::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 56px; height: 3px; border-radius: 999px; background: var(--ae-purple-200, rgba(127,95,196,0.35)); }
+
+.wlg-foot-brand { display: inline-flex; align-items: center; gap: 9px; }
+.wlg-foot-brand img { width: 30px; height: 30px; border-radius: 9px; display: block; }
+.wlg-foot-brand span { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ae-midnight); }
+
+.wlg-foot-links { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+.wlg-foot-links a { font-size: 13.5px; font-weight: 800; letter-spacing: -0.005em; color: var(--ae-purple-700);
+  cursor: pointer; padding: 8px 14px; border-radius: 999px; transition: background .15s ease, color .15s ease; }
+.wlg-foot-links a:hover { background: var(--ae-purple-100); color: var(--ae-purple-600); }
+.wlg-foot-links a.on { background: var(--ae-purple-100); color: var(--ae-midnight); }
+
+.wlg-foot-site { font-size: 13.5px; font-weight: 800; color: var(--ae-purple-700); margin-top: 16px;
+  text-decoration: none; transition: color .15s ease; }
+.wlg-foot-site:hover { color: var(--ae-purple-600); text-decoration: underline; }
+.wlg-foot-copy { font-size: 12.5px; color: var(--ae-gray-500); font-weight: 500; margin-top: 10px; white-space: nowrap; }
+
+/* ---- responsive ---- */
+@media (max-width: 720px) {
+  .wlg-wrap { padding: 0 18px; }
+  .wlg-nav-in { padding: 0 18px; }
+  .wlg-card { padding: 30px 22px 28px; border-radius: 22px; }
+  .wlg-sec { margin-top: 28px; }
+  .wlg-p, .wlg-ul li { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wlg-crumb, .wlg-foot-links a, .wlg-lang button { transition: none; }
+}
+
+/* =====================================================================
+   Reen Dugnad — de juridiske sidene ligger FØR klubbvalg og eier derfor
+   Reen-paletten. Selve dokumentkortet blir hvitt: lange vilkårstekster
+   leses ikke på mørk flate. Rammen rundt er marineblå.
+   ===================================================================== */
+.wlg-body { background: linear-gradient(to bottom, #1B3A5C 0%, #16304F 420px, #12283F 100%); color: #fff; }
+.wlg-accent { background: linear-gradient(90deg, #F0866F, #E86657); }
+.wlg-nav { background: rgba(19,41,66,.85); }
+.wlg-nav::after { background: linear-gradient(to bottom, rgba(19,41,66,.8), rgba(19,41,66,0)); }
+.wlg-logo img { width: auto; height: 28px; border-radius: 0; }
+.wlg-lang { background: rgba(255,255,255,.10); }
+.wlg-lang button { color: rgba(255,255,255,.6); }
+.wlg-lang button[aria-selected="true"] { background: #fff; color: #1B3A5C; box-shadow: 0 1px 3px rgba(4,12,24,.3); }
+.wlg-crumb { color: #F0866F; }
+.wlg-crumb:hover { color: #fff; }
+/* Dokumentkortet: hvitt for lesbarhet, med marineblå overskrifter og korall kulepunkter */
+.wlg-card { border-color: rgba(4,12,24,.06); box-shadow: 0 2px 4px rgba(4,12,24,.22), 0 26px 52px -22px rgba(4,12,24,.6); }
+.wlg-title, .wlg-h { color: #1B3A5C; }
+.wlg-updated { color: #7c8899; }
+.wlg-p, .wlg-ul li { color: #22364d; }
+.wlg-ul li::before { background: #E86657; }
+/* Bunnen ligger på navy-flaten */
+.wlg-foot::before { background: rgba(255,255,255,.16); }
+.wlg-foot-brand img { width: auto; height: 24px; border-radius: 0; }
+.wlg-foot-links a { color: #F0866F; }
+.wlg-foot-links a:hover { background: rgba(232,102,87,.14); color: #fff; }
+.wlg-foot-links a.on { background: rgba(232,102,87,.16); color: #F0866F; }
+.wlg-foot-site { color: #F0866F; }
+.wlg-foot-site:hover { color: #fff; }
+.wlg-foot-copy { color: rgba(255,255,255,.5); }
+.wlg-foot-copy b { color: rgba(255,255,255,.78); font-weight: 800; }

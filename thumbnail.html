@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="styles.css">
+<style>
+  html,body{margin:0;padding:0;}
+  .tile{width:1280px;height:854px;display:flex;background:#f4f0fb;overflow:hidden;}
+  .main{width:75%;background:var(--ae-purple-600,#7f5fc4);display:flex;align-items:center;justify-content:center;}
+  .mark{width:340px;height:340px;}
+  .mark rect{fill:#ffffff;}
+  .mark path{stroke:var(--ae-purple-600,#7f5fc4);}
+  .strip{width:25%;display:flex;flex-direction:column;}
+  .strip span{flex:1;display:block;}
+</style>
+</head>
+<body>
+<div class="tile">
+  <div class="main">
+    <svg class="mark" viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect x="6" y="6" width="164" height="164" rx="36"></rect>
+      <path d="M37.6748 130.625L72.8404 45.2375" stroke-width="12.5709" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M72.8403 45.2375L108.006 130.625" stroke-width="12.5709" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M55.2402 91.7812H138.325" stroke-width="12.5709" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M108.006 45.2375H138.325" stroke-width="12.5709" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M108.006 130.625H138.325" stroke-width="12.5709" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+  <div class="strip">
+    <span style="background:var(--ae-acid,#6cc985)"></span>
+    <span style="background:var(--ae-warning,#c98a1a)"></span>
+    <span style="background:var(--ae-success,#22a769)"></span>
+    <span style="background:var(--ae-error,#dc4040)"></span>
+  </div>
+</div>
+</body>
+</html>

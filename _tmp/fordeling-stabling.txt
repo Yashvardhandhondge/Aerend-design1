@@ -1,0 +1,295 @@
+ÆREND
+Bud før kjøkken — masterprompter til Claude Design
+Versjon 1.5 · 30. november 2026 · hører til spec-dokumentet «Dispatch and Stacking Engine v2.2» · for de tre appene i Ai Logistics-kontoen · prompt 1 av 3
+Slik bruker du den
+Åpne prototypen «Ærend Kunde Bergen» i Claude Design, på Ai Logistics-kontoen, med Fable 5.2.
+Kopier alt mellom linjene «KOPIER FRA HER» og «TIL HER», og lim det inn som én melding. Ikke del den opp.
+La Claude Design bli ferdig, og gå gjennom tabellen «Slik tester du resultatet» etter prompten. Den tar fem minutter.
+Eksporter gjerne prototypen som frittstående HTML etterpå og last den opp. Da kontrollerer jeg resultatet mot prompten før prompt 2.
+Prompten erstatter prompt C i versjon 1.4. Den inneholder alt fra 1.4 og alt det nye, så versjon 1.4 skal ikke kjøres først. Del B (Fleks, «Møt budet», «Lever alltid til døren» og planlagt levering) er uendret og ligger bak tweaks som er av fra start. Vil du bare ha del A nå, sletter du alt fra linjen «DEL B» og ned til linjen «TWEAKS», linjen som starter med «Ny seksjon «Neste nivå»», og punkt 11.
+Rekkefølgen
+Nr.
+Prototype
+Hva som endres
+Status
+1
+Ærend Kunde Bergen
+Mest nytt: levering som er stengt, «Finner bud» etter betaling, «Vi fant ikke bud», bestillingen som holdes, og «Jeg henter selv».
+I dette dokumentet
+2
+Ærend Bud
+Tilbudet blir en bestilt tur med «Hent {kl}» og «Dra {kl}», «Gi tilbake turen», og ingen slutt på vakten med en bestilt tur.
+Kommer. Ikke kjør versjon 1.4.
+3
+Ærend Partner
+Bestillingen kommer med budet fra første sekund. «Finner bud» vises bare når et bud har falt fra.
+Kommer. Ikke kjør versjon 1.4.
+Panelet «Fordeling» er ikke med her. Det har sin egen prompt, på engelsk, for Yash og pixofy-kontoen.
+Hvorfor den skal treffe på første forsøk
+Hver nye flate er bundet til en komponent som finnes i prototypen: kortene til «Budet er her!», arkene til det felles arket i appen, lenken til «Kontakt kundeservice». Det står i avsnittet «GJENBRUK» i prompten.
+Ingen nye skjermer. «Finner bud» er en ny tilstand på «Sporing», ikke en ny side. Stengt levering vises på tidsraden og i «Dra for å betale», som finnes.
+Prompten navngir funksjonene og tilstandene i koden der de nye delene skal inn (avsnittet «HVOR DET LIGGER»). Navnene er lest ut av eksporten du lastet opp.
+Hver tilstand har sin egen tweak, og første valg i hver tweak er den vanlige flyten. Da ser prototypen ut som før til du slår noe på.
+Prompten sier om 46 tekster at de står i appen i dag. Alle 46 er kontrollert mot eksporten.
+Prompt 1 · «Ærend Kunde Bergen»
+KOPIER FRA HER
+OPPDRAG
+Bygg «bud før kjøkken» inn i prototypen «Ærend Kunde Bergen», slik kunden møter det. Regelen er: butikken får aldri en bestilling før et bud har sagt ja til å hente den. For kunden betyr det fire ting. Levering kan bare velges når det finnes et bud. Etter betaling finner appen et bud før butikken får bestillingen. Finnes det ikke bud, avlyses bestillingen før noen har begynt på maten, og kunden er ikke belastet. Og tidsvinduet er det samme før og etter betaling.
+Kassen og «Sporing» finnes fra før og skal beholdes. Dette er en utvidelse av det som står der, ikke en ny utforming.
+Del A bygges nå. Del B er neste nivå. Alt i del B ligger bak tweaks som er av fra start.
+SLIK ER APPEN I DAG
+Kassen har bryteren «Levering» og «Henting» øverst, varene, radene for adresse, tid og betaling, «Beskjed til budet» med bryterne «Del dørnotatet med budene dine» og «Kode ved levering», «Beskjed til butikken», tips, kvitteringen og «Dra for å betale» nederst.
+Tidsraden viser «Så fort som mulig» og «Beregnet 25–35 min». «Endre» åpner arket «Når vil du ha det?». Arket har underteksten «Budet leverer på døra.», fanene «Levering» og «Henting», radene «Så fort som mulig · Innen 18:15 · 25–35 min», «18:30 · Til middag» og «19:30 · Kveldskos», og knappen «Bekreft levering · snarest».
+Betalingsraden viser «Vipps · 412 34 567» og «Betales ved bestilling».
+Med «Henting» valgt viser adresseraden «Du henter selv i disken», og kvitteringen «Gratis — du henter selv».
+«Dra for å betale» starter «Sporing».
+«Sporing» har pillen øverst («LIVE · Bekreftet»), tidsblokken «KOMMER 18:12–18:22», brikken «om ca. 13 min», scenen, og arket nederst med Ægils linje, brikken «Neste: Tilberedes · +8 poeng», stegene Bekreftet, Tilberedes, På vei og Levert, knappene «Sammendrag» og «Detaljer», Fjordløpet og knappene for melding og telefon.
+I steget Bekreftet viser scenen butikken med skiltet «MOTTATT». I steget Tilberedes viser den kjøkkenet og brikken «På komfyren · 6 min igjen».
+Ægils linje er i dag «Budet er på vei til Burger King.» i steget Bekreftet, og «Budet er hos Burger King og venter på maten.» i steget Tilberedes.
+På vei: kartet med Ægil, «KOMMER 18:15», brikken «Ett stopp før deg» og linjen «Jeg leverer ett ærende på veien. 6 minutter til deg.»
+Ved døra: kortet «Budet er her!» med ikonruten, tittelen, én tekstlinje og den brede knappen «Jeg kommer ned».
+Appen har ett felles ark for korte valg. Arket «Fast bestilling · nivå 4» viser det med alt: tittel, én linje, rader, og to knapper nederst, den hvite «Avbryt» til venstre og hovedknappen til høyre.
+Appen viser korte meldinger, som «Betaler med Vipps» når kunden bytter betalingsmåte.
+Butikksiden viser «Åpen til 20», butikknavnet, «45–60 min» og «Gratis levering». Butikkortene i listene viser leveringstid, som «18–25 min».
+«Bestillingsdetaljer» viser betalingen med merket «Betalt», og lenken «Kontakt kundeservice».
+GJENBRUK
+Alt nytt lages av en komponent som finnes. Ingen nye farger, skrifter, skygger, hjørner eller ikonstiler.
+Et nytt kort over scenen på «Sporing»: samme kort som «Budet er her!». Samme bakgrunn, ikonrute, tittel, tekst og knapp, på samme sted. I ikonruten står klokkeikonet fra tidsraden i kassen.
+To knapper på et slikt kort: de står side om side og deler bredden. Den mint står til høyre og er lik «Jeg kommer ned». Den hvite står til venstre. Den har samme form, høyde og hjørner som «Jeg kommer ned», og fyllet og tekstfargen til den hvite knappen i arkene.
+Et nytt ark i kassen: det felles arket, slik «Fast bestilling · nivå 4» bruker det, uten rader. Tittel, én linje, den hvite knappen til venstre og hovedknappen til høyre.
+En ny lenke: samme stil som «Kontakt kundeservice» i «Bestillingsdetaljer».
+En ny linje under en rad: samme stil som underteksten på raden.
+En ny brikke på «Sporing»: samme stil som «Ett stopp før deg».
+En kort melding: samme som «Betaler med Vipps».
+En tekst som erstatter en annen: samme stil som teksten den erstatter.
+HVOR DET LIGGER
+Navnene er fra eksporten 30. november. Finner du dem ikke, bruk det som gjør samme jobb.
+startSporing() starter «Sporing». spStadie 0–3 er stegene, spStadieNavn er teksten i pillen, spLinje er Ægils linje, spNesteHint er brikken «Neste: …».
+lkDoerVis styrer kortet «Budet er her!».
+kArk() åpner det felles arket. kArk({ type: 'nivaa4' }) er «Fast bestilling · nivå 4». kArkTittel og kArkLinje er tittelen og linjen, kArkSek er den hvite knappen, og kArkCta er hovedknappen.
+levModus er 'levering' eller 'henting'. setHenting velger «Henting».
+si() viser en kort melding.
+Butikkene har feltet eta.
+HARDE GRENSER
+Behold alt som er nevnt over: utseende, plassering og tekster. Endre bare det som står i denne prompten.
+Ærend designsystem: fjord #1E4F5C, ull #F5F3EF, bark #23201D, mint #5CE0B8, glød #F26D3D (maks ett glød-element per flate), gull #F2C14E, Plus Jakarta Sans.
+Ingenting nytt i denne prompten er i glød. Unntaket er hovedknappen i de to arkene i punkt 4: den er arkets vanlige hovedknapp, og den er det ene glød-elementet på arket. Det som er valgt, markeres i mint, som i arket «Når vil du ha det?».
+Alt nytt skal fungere i Mørk og Lys. Nye tekster skrives på bokmål.
+Appen sier aldri at et bud er på vei før budet faktisk er på vei til butikken. Et bud som har sagt ja og ikke har dratt, er «klart til å hente».
+Appen viser aldri hvor mange bud som er på vakt.
+Tidsvinduet kunden har fått, flytter seg aldri senere fordi budet tar en levering til. Brikken «Ett stopp før deg» og linjen «Jeg leverer ett ærende på veien» beholdes som de er.
+«Så fort som mulig» er alltid valgt fra start når det tilbys. Fleks er aldri forhåndsvalgt, og aldri framhevet over «Så fort som mulig».
+Når et tidsvalg ikke tilbys, vises det ikke. Ingen grå, låste rader.
+Kunden kan avbryte bestillingen bare før butikken har fått den: mens appen finner bud (punkt 5), og mens bestillingen holdes (punkt 7). Etter det tilbyr ingen knapp, lenke, brikke eller tekst avbestilling.
+Valget kunden får når butikken ikke svarer («Torgboden svarer ikke»), kommer før butikken har godtatt. Det beholdes.
+Ingenting i denne prompten vises når kunden henter selv, eller når «Butikken leverer» er valgt. Unntaket er punkt 10.
+Tegn ikke butikkers logoer. Bruk det prototypen har fra før.
+DEL A · BYGGES NÅ
+1. SAMME TIDSVINDU FØR OG ETTER BETALING
+Kassen lover i dag «Beregnet 25–35 min» på tidsraden og «Innen 18:15 · 25–35 min» i arket. Etter betaling viser «Sporing» «KOMMER 18:12–18:22». Kunden skal se det samme vinduet hele veien.
+Tidsraden viser «Så fort som mulig» og «Hos deg 18:12–18:22».
+Den første raden i arket «Når vil du ha det?» viser «Så fort som mulig» og «Hos deg 18:12–18:22».
+Tidsblokken på «Sporing» viser det samme vinduet, som i dag.
+2. BUDENE ER OPPTATT: SENERE TID
+Vises når tweaken «Levering» står på «Senere».
+Tidsraden viser det ekte, senere vinduet: «Hos deg 18:20–18:36».
+Rett under raden står én rolig linje: «Mange bestiller nå. Leveringen tar litt lenger tid enn vanlig.» Den er informasjon, ikke en advarsel.
+Den samme linjen står øverst i arket «Når vil du ha det?», og den første raden viser «Hos deg 18:20–18:36».
+Etter betaling viser «Sporing» «KOMMER 18:20–18:36» og brikken «om ca. 24 min».
+3. INGEN BUD ER LEDIGE: LEVERING STENGT
+Vises når tweaken «Levering» står på «Stengt», og «Levering» er valgt i bryteren øverst i kassen.
+Tidsraden viser tittelen «Ingen ledige bud akkurat nå» og underteksten «Velg et senere tidspunkt, eller hent selv.» «Endre» står som i dag.
+I arket «Når vil du ha det?», under fanen «Levering»: raden «Så fort som mulig» finnes ikke. Radene «18:30 · Til middag» og «19:30 · Kveldskos» står som i dag, og ingen av dem er valgt. Der underteksten «Budet leverer på døra.» står, står «Ingen ledige bud akkurat nå.» Knappen nederst viser «Bekreft levering», og er dempet til en rad er valgt. Fanen «Henting» virker som i dag.
+«Dra for å betale» er dempet til 45 % og kan ikke dras. Teksten i den er «Ingen ledige bud akkurat nå». Knotten står stille.
+Velger kunden et senere tidspunkt, eller «Henting», er kassen som i dag, og «Dra for å betale» virker.
+På butikksiden står «Bare henting nå» der «45–60 min» og «Gratis levering» står i dag. På butikkortene står «Bare henting nå» der leveringstiden står. Ingenting annet på siden eller kortet endres.
+4. I DET KUNDEN BETALER
+Serveren spør motoren en gang til når kunden betaler. To ting kan ha skjedd siden kunden åpnet kassen.
+Budet ble opptatt. Vises når tweaken «Ved betaling» står på «Budet ble opptatt». Når kunden har dratt for å betale, åpnes et ark i stedet for «Sporing». Tittel: «Ingen ledige bud akkurat nå». Linje: «Det siste ledige budet ble opptatt. Du er ikke belastet.» Hvit knapp: «Lukk». Hovedknapp: «Hent selv». «Hent selv» lukker arket og velger «Henting» i bryteren. Etter «Lukk» står kassen som i punkt 3.
+Tiden er flyttet. Vises når tweaken «Ved betaling» står på «Tiden er oppdatert». Arket har tittelen «Tiden er oppdatert» og linjen «Hos deg 18:20–18:36». Hvit knapp: «Avbryt». Hovedknapp: «Bekreft». «Bekreft» fullfører betalingen og starter «Sporing» med det nye vinduet. Etter «Avbryt» står kassen som i punkt 2.
+I begge tilfeller glir «Dra for å betale» tilbake til start.
+5. FINNER BUD
+Hver gang en bestilling med levering fra et Ærend-bud starter «Sporing», starter den i en ny tilstand før steget Bekreftet. Butikken har ikke fått bestillingen ennå.
+Pillen viser «LIVE · Finner bud».
+Tidsblokken og brikken er som i steget Bekreftet: «KOMMER 18:12–18:22» og «om ca. 13 min».
+Scenen er den samme som i steget Bekreftet, uten skiltet «MOTTATT».
+Ægils linje: «Vi finner et bud før Burger King begynner på maten. Det tar som regel noen sekunder.» Brikken under viser «Neste: Bekreftet · +8 poeng».
+Ingen av de fire stegene er nådd. Alle fire prikkene er som prikkene for steg som ikke er nådd i dag.
+Under stegene, over «Sammendrag» og «Detaljer», står lenken «Avbryt bestillingen», midtstilt. Trykk tar kunden tilbake til kassen med kurven som den var, og den korte meldingen «Bestillingen er avbrutt. Du er ikke belastet.»
+I den vanlige flyten varer tilstanden i 3 sekunder. Så kommer steget Bekreftet som i dag, med skiltet «MOTTATT», og lenken «Avbryt bestillingen» er borte.
+Animasjonen som spilles etter betaling i dag, beholdes.
+Står tweaken «Etter betaling» på «Finner bud», blir tilstanden stående.
+6. VI FANT IKKE BUD
+Vises når tweaken «Etter betaling» står på «Fant ikke bud». Etter 4 sekunder i «Finner bud» legger et kort seg over nedre del av scenen.
+Tittel: «Vi fant ikke bud». Tekst: «Bestillingen er avlyst, og du er ikke belastet.»
+To knapper: den hvite «Hent selv» til venstre, den mint «Prøv igjen» til høyre.
+Pillen viser «Avlyst», uten «LIVE». Tidsblokken og brikken «om ca. 13 min» skjules.
+Ægils linje: «Vi fant ikke bud. Du er ikke belastet.» Brikken «Neste: …» og lenken «Avbryt bestillingen» skjules.
+«Prøv igjen» tar kunden tilbake til kassen med kurven som den var. «Hent selv» gjør det samme, med «Henting» valgt.
+Er tweaken for låseskjermen på, viser varselet «Vi fant ikke bud. Bestillingen er avlyst, og du er ikke belastet.»
+7. BUDET ER BOOKET, OG BUTIKKEN BEGYNNER SENERE
+Vises når tweaken «Levering» står på «Senere». Budet har sagt ja, men er opptatt en stund til. Da får butikken bestillingen senere, så maten er fersk når budet kommer.
+Etter «Finner bud» kommer steget Bekreftet uten skiltet «MOTTATT».
+Ægils linje: «Budet er booket. Burger King begynner på maten 18:10, så den er fersk når budet kommer.»
+Tidsblokken viser «KOMMER 18:20–18:36», og brikken «om ca. 24 min».
+Lenken «Avbryt bestillingen» står fortsatt under stegene.
+Etter 4 sekunder kommer skiltet «MOTTATT», Ægils linje blir «Burger King har fått bestillingen.», og lenken er borte.
+8. ÆGILS LINJE FØLGER BUDET
+I dag sier Ægil at budet er på vei til butikken med en gang bestillingen er bekreftet, og at budet står og venter gjennom hele tilberedningen. Nå har et bud sagt ja fra første sekund, men drar først når det må for å være i butikken når maten er klar. Linjen skal følge det som faktisk skjer:
+Bekreftet: «Burger King har fått bestillingen.»
+Tilberedes, og budet har ikke dratt: «Burger King lager maten. Et bud er klart til å hente den.»
+Budet er på vei til butikken: «Budet er på vei til Burger King.»
+Budet er i butikken før maten er klar: «Budet er hos Burger King og venter på maten.»
+I den vanlige flyten viser steget Bekreftet den første linjen. Steget Tilberedes starter med den andre, og går til «Budet er på vei til Burger King.» etter noen sekunder.
+Tweaken «Budet» velger linjen i steget Tilberedes.
+9. BUDET FALT FRA
+Det hender at budet som sa ja, ikke kan komme. Da finner appen et nytt.
+Vises når tweaken «Budet» står på «Falt fra». I steget Tilberedes sier Ægil: «Burger King lager maten. Vi finner et nytt bud.»
+Er maten klar: «Maten er klar. Vi finner et nytt bud.» Brikken «På komfyren · 6 min igjen» blir da «Maten er klar».
+Har bestillingen ventet 12 minutter på nytt bud, får kunden beskjed og ny tid. Vises når tweaken «Ingen bud ennå» står på «Kortet». Et kort legger seg over nedre del av scenen.
+Tittel: «Vi har ikke funnet et bud ennå». Tekst: «Ny tid: 18:24–18:34. Beklager at det tar tid.»
+To knapper: den hvite «Jeg henter selv» til venstre, den mint «Greit» til høyre. Under knappene står lenken «Kontakt kundeservice». Den åpner Kundeservice, slik lenken i «Bestillingsdetaljer» gjør i dag.
+Kortet tilbyr ikke avbestilling.
+Tidsblokken viser «KOMMER 18:24–18:34». Brikken «Ny tid» står ved siden av «om ca. … min».
+Ægils linje: «Vi har ikke funnet et bud ennå. Jeg sier fra med en gang et bud har tatt turen.»
+Med «Greit» lukkes kortet. Brikken «Ny tid» blir stående.
+Med «Jeg henter selv» blir «Sporing» slik den er for henting i dag, med stegene Bekreftet, Tilberedes, Klar for henting og Hentet. Ægils linje: «Du henter selv hos Burger King. Du betaler ikke for levering.»
+Tar et bud turen mens kortet er åpent, lukkes kortet, og linjen blir «Budet er på vei til Burger King.»
+Er tweaken for låseskjermen på, viser varselet «Vi har ikke funnet et bud ennå. Ny tid: 18:24–18:34.»
+I den felles støttefilen support-mock.js har tråden «Forsinket levering» brikkene «Jeg venter», «Avbestill» og «Snakk med et menneske», for en bestilling som er på vei. Ta bort «Avbestill». De to andre beholdes.
+10. BETALINGEN RESERVERES
+Pengene reserveres når kunden bestiller, og trekkes først når posen forlater butikken. Tre tekster skal si det. Dette gjelder også når kunden henter selv.
+Betalingsraden i kassen: «Betales ved bestilling» blir «Reserveres nå · trekkes når maten hentes».
+«Bestillingsdetaljer»: merket «Betalt» blir «Reservert» i stegene Bekreftet og Tilberedes, og «Betalt» fra steget På vei.
+Varselet «Torgboden svarer ikke»: «Vent på nytt vindu, eller avbestill med full refusjon.» blir «Vent på nytt vindu, eller avbestill. Du er ikke belastet.»
+11. ÆGILS TIPS I KASSEN
+Tipset «Har du god tid? Da blir leveringen billigere — og budet kan ta to turer i én.» vises i dag selv om kassen ikke har noe rimeligere valg. Vis det bare når Fleks tilbys (punkt 12).
+DEL B · NESTE NIVÅ
+12. FLEKS
+Vises bare når tweaken «Fleks» er på.
+Fleks er en ny rad i arket «Når vil du ha det?», rett under «Så fort som mulig» og i samme form: tittelen «Fleks» og underteksten «Hos deg 18:12–18:37 · 10 kr rimeligere».
+«Så fort som mulig» er valgt fra start.
+Velger kunden Fleks, står denne linjen under radene: «Vi leverer innen 18:12–18:37. Budet kan ta en levering til på veien.» Knappen blir «Bekreft levering · Fleks».
+Tidsraden i kassen viser da «Fleks» og «Hos deg 18:12–18:37». I kvitteringen står «Levering · Fleks» med 29 kr, og 39 kr strøket over, slik gratis levering vises i dag.
+Fleks tilbys bare når tre ting stemmer: tweaken «Levering» står på «Senere», butikken selger varer og ikke varm mat, og leveringen ikke er gratis fra før. Ellers finnes ikke raden.
+På «Sporing» for en Fleks-bestilling står brikken «Fleks-levering» ved siden av «om … min». Tidsblokken viser 18:12–18:37.
+13. MØT BUDET
+Vises bare når tweaken «Møt budet» er på.
+Når budet er tre minutter unna og har en levering til etter denne, kommer et kort på «Sporing».
+Tittel: «Budet har en levering til etter deg». Tekst: «Kan du møte budet ved inngangen?» Knapp: «Jeg kommer ned».
+Etter trykket viser kortet «Kari vet at du kommer», og meldingen «Kari har fått beskjed: du kommer ned» kommer, begge som i dag.
+Kortet kan lukkes uten å svare. Det er et spørsmål, ikke et krav.
+Kortet vises aldri når kunden har valgt «Legg igjen ved døra», og aldri når «Lever alltid til døren» er på.
+14. LEVER ALLTID TIL DØREN
+Vises bare når tweaken «Møt budet» er på.
+Ny bryter i kassen under «Beskjed til budet», etter «Kode ved levering» og i samme form: «Lever alltid til døren», med underteksten «Da spør vi deg aldri om å møte budet nede.»
+15. PLANLAGT LEVERING
+Vises bare når tweaken «Planlagt levering» er på, og bare for butikker som selger varer.
+Arket «Når vil du ha det?» får planlagte vinduer på to timer under de andre radene, i samme form: «I dag 19–21» og «I morgen 10–12», begge med underteksten «Planlagt · 20 kr rimeligere».
+Et vindu som starter om mindre enn 60 minutter, vises ikke.
+Det valgte vinduet står på tidsraden, i kvitteringen og i «Ordresammendrag».
+TWEAKS
+Ny seksjon «Bud før kjøkken». Hver tweak står på det første valget fra start, og da viser prototypen den vanlige flyten.
+«Levering»: Åpen, Senere, Stengt.
+«Ved betaling»: Går gjennom, Budet ble opptatt, Tiden er oppdatert.
+«Etter betaling»: Bud funnet, Finner bud, Fant ikke bud.
+«Budet»: Klart til å hente, På vei til butikken, Venter i butikken, Falt fra.
+«Ingen bud ennå»: Av, Kortet, Kortet lukket, Henter selv.
+Ny seksjon «Neste nivå»: Fleks (av/på), butikken selger (varm mat, varer), gratis levering (av/på), Møt budet (av/på), Lever alltid til døren (av/på), Planlagt levering (av/på).
+KONTROLL FØR DU LEVERER
+Med alle tweaks på første valg: kassen viser «Hos deg 18:12–18:22», «Dra for å betale» starter «Sporing» i «Finner bud», og etter 3 sekunder står steget Bekreftet med «Burger King har fått bestillingen.»
+Tidsraden, arket og «Sporing» viser det samme tidsvinduet, også når «Levering» står på «Senere».
+Med «Levering» på «Stengt» kan «Dra for å betale» ikke dras før kunden har valgt et senere tidspunkt eller «Henting». Raden «Så fort som mulig» finnes ikke i arket.
+Arkene i punkt 4 er det felles arket, med den hvite knappen til venstre og hovedknappen til høyre. Kortene i punkt 6 og 9 ser ut som «Budet er her!».
+Kortet «Vi fant ikke bud» sier at kunden ikke er belastet. Begge knappene tar kunden tilbake til kassen med kurven som den var.
+Ægil sier ikke at budet er på vei før budet er på vei til butikken.
+Lenken «Avbryt bestillingen» finnes bare i «Finner bud» og mens bestillingen holdes. Ingen skjerm tilbyr avbestilling etter at butikken har fått bestillingen.
+Kortet «Vi har ikke funnet et bud ennå» har knappene «Jeg henter selv» og «Greit» og lenken «Kontakt kundeservice», og ingenting annet.
+Betalingsraden sier «Reserveres nå · trekkes når maten hentes». «Bestillingsdetaljer» viser «Reservert» før budet har hentet.
+«Så fort som mulig» er valgt fra start, og Fleks er ikke framhevet over det.
+For varm mat finnes verken Fleks eller Planlagt levering. Ægils tips om rimeligere levering vises bare når Fleks tilbys.
+«Møt budet» vises ikke når kunden har valgt «Legg igjen ved døra», og ikke når «Lever alltid til døren» er på.
+Tidsblokken flytter seg aldri senere på grunn av et stopp før kunden.
+Ingenting nytt er i glød, bortsett fra hovedknappen i arkene i punkt 4. Alt nytt fungerer i Mørk og Lys, og ser ut som komponenten det er laget av.
+Punkt 1 til 9 og 11 vises ikke når kunden henter selv, eller når butikken leverer.
+Alt i del B er skjult til tweaken er på. Ingenting annet er endret.
+Avslutt med en kort liste over hva som ble lagt til og hva som ble rettet.
+TIL HER
+Slik tester du resultatet
+Tweakene ligger i seksjonen «Bud før kjøkken». Sett alle tilbake til første valg mellom hver rad.
+Sett
+Gjør
+Du skal se
+Ingenting
+Legg to varer i kurven, åpne kassen, dra for å betale.
+Tidsraden «Hos deg 18:12–18:22». «Sporing» åpner med pillen «Finner bud» og lenken «Avbryt bestillingen». Etter 3 sekunder: Bekreftet, «Burger King har fått bestillingen.», skiltet «MOTTATT». I Tilberedes: «Et bud er klart til å hente den.», så «Budet er på vei til Burger King.»
+Levering: Senere
+Åpne kassen. Betal.
+«Hos deg 18:20–18:36» og linjen «Mange bestiller nå …». Etter «Finner bud»: «Budet er booket. Burger King begynner på maten 18:10 …», uten «MOTTATT», med «Avbryt bestillingen». Etter 4 sekunder: «MOTTATT», og lenken er borte.
+Levering: Stengt
+Åpne kassen. Prøv å dra for å betale. Trykk «Endre».
+Tidsraden «Ingen ledige bud akkurat nå». «Dra for å betale» er dempet og står stille. Arket mangler «Så fort som mulig». Velg 18:30 eller «Henting»: da virker betalingen. Butikksiden viser «Bare henting nå».
+Ved betaling: Budet ble opptatt
+Dra for å betale.
+Arket «Ingen ledige bud akkurat nå» med «Lukk» og «Hent selv». Det ser ut som de andre arkene i appen.
+Ved betaling: Tiden er oppdatert
+Dra for å betale. Trykk «Bekreft».
+Arket «Tiden er oppdatert · Hos deg 18:20–18:36». «Sporing» viser 18:20–18:36.
+Etter betaling: Fant ikke bud
+Dra for å betale. Vent 4 sekunder.
+Kortet «Vi fant ikke bud» med «Hent selv» og «Prøv igjen», i samme form som «Budet er her!». Pillen «Avlyst». Begge knappene går til kassen, og kurven er der.
+Etter betaling: Finner bud
+Dra for å betale. Trykk «Avbryt bestillingen».
+Tilbake i kassen med kurven, og meldingen «Bestillingen er avbrutt. Du er ikke belastet.»
+Budet: Falt fra
+Gå til steget Tilberedes.
+«Burger King lager maten. Vi finner et nytt bud.»
+Ingen bud ennå: Kortet
+Gå til steget Tilberedes. Trykk «Jeg henter selv».
+Kortet med «Jeg henter selv», «Greit» og «Kontakt kundeservice», uten avbestilling. Etter trykket: sporingen for henting, og «Du betaler ikke for levering.»
+Ingenting
+Åpne «Detaljer» i steget Tilberedes, og i steget På vei.
+«Reservert» først, «Betalt» etterpå. Betalingsraden i kassen sier «Reserveres nå · trekkes når maten hentes».
+Lys
+Gjenta første og sjette rad i Lys.
+Alt nytt er lesbart, og ser ut som komponenten det er laget av.
+Det prompten gjør annerledes enn spec v2.2
+Tre steder passet spec-en dårlig med prototypen. Prompten følger prototypen, og spec-en rettes i neste utgave, sammen med det prompt 2 og 3 finner.
+Stengt levering. Spec §8.4 sier at leveringsvalget er grått, med knappen «Hent selv». Appen har som regel at valg som ikke tilbys, ikke vises, og den har alt en bryter for «Henting». Prompten viser derfor stengt levering på tidsraden og i «Dra for å betale», og bruker bryteren som finnes.
+Senere tidspunkt. Arket har radene 18:30 og 19:30 fra før. De er planlagte bestillinger, som selges mot avtalte vakter (D37), og de kan velges selv om ingen bud er ledige akkurat nå. Underteksten er derfor «Velg et senere tidspunkt, eller hent selv.» og ikke «Prøv igjen om litt, eller hent selv.»
+Betalingen. Spec D36 sier at pengene reserveres ved bestilling og trekkes ved henting. Prototypen sier «Betales ved bestilling», «Betalt» og «full refusjon». Punkt 10 retter de tre tekstene, ellers ville appen sagt «Betalt» om en bestilling den etterpå sier at kunden ikke er belastet for.
+Tekster som er nye i denne prompten
+Tekstene fra spec v2.2 §15.2 er brukt ordrett. Disse står ikke i spec-en ennå, og legges inn i §15.2 med engelsk ARB-tekst i neste utgave.
+Tekst
+Hvor
+Hvorfor
+Velg et senere tidspunkt, eller hent selv.
+Underteksten på tidsraden når levering er stengt.
+Erstatter «Prøv igjen om litt, eller hent selv.», siden arket har senere tidspunkter.
+Lukk
+Den hvite knappen i arket når budet ble opptatt.
+Arket trenger en vei ut som ikke velger henting.
+Tiden er oppdatert
+Tittelen i arket når vinduet er flyttet.
+Spec-en har teksten som én linje. Arket har tittel og linje hver for seg.
+Bestillingen er avbrutt. Du er ikke belastet.
+Kort melding etter «Avbryt bestillingen».
+Kunden må få bekreftet at ingenting er trukket.
+Avlyst
+Pillen på «Sporing» når det ikke ble funnet bud.
+Pillen viser alltid tilstanden.
+Vi fant ikke bud. Du er ikke belastet.
+Ægils linje og varselet på låseskjermen.
+Ægils linje må si det samme som kortet.
+Neste: Bekreftet · +8 poeng
+Brikken under Ægils linje i «Finner bud».
+Følger mønsteret brikken har i dag.
+Reserveres nå · trekkes når maten hentes
+Betalingsraden i kassen.
+D36.
+Reservert
+Merket i «Bestillingsdetaljer» før budet har hentet.
+D36.
+Vent på nytt vindu, eller avbestill. Du er ikke belastet.
+Varselet «Torgboden svarer ikke».
+D36: det finnes ingenting å refundere.

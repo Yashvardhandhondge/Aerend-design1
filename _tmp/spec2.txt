@@ -1,0 +1,166 @@
+ÆREND
+Support System
+AI-first conversations for customers, partners and couriers, with human escalation in the panel — Developer Specification
+aerend-app · Hare-Store · Hare-Driver · Hare-AdminPanel (commercial part) · Agent F · Knowledge base
+Ai Logistics AS · Org.nr. 936 971 857
+v1.0 — builds on the Support & Exceptions spec (Agent F) and the AI Agents System Spec
+Contents
+TOC \h \o "1-2"
+1. Purpose & Principles
+One support system for all three sides of the platform. Every conversation starts with the Ærend assistant, which answers from the knowledge base and the live state of the order, case, settlement or account — and creates or advances an Agent F case when something needs resolving. A human in the panel is always one tap away, takes over the same conversation, and hands it back when done. The team never rebuilds context: the case, the evidence and the transcript are one thing.
+Three hard rules for a customer-facing assistant
+1. Grounded only. The assistant answers from the knowledge base and server state. If neither has the answer, it says so and escalates. It never guesses a policy.
+2. Never promise an outcome that has not happened. «Du får refusjon» is only said when a refund is executed in the ledger. Before that: «Jeg har sendt saken til vurdering». This is enforced by the response contract in §4.3, not by prompting alone.
+3. A human is always one tap away. «Snakk med et menneske» is visible in every AI conversation, never buried, never argued with. The assistant is labelled as AI; humans are labelled by first name.
+2. Architecture
+2.1 Three layers, one conversation
+Layer
+Who answers
+Handles
+Latency
+Instant
+Deterministic (no LLM)
+Order status, ETA, receipt, settlement status, «hvor er budet», document status — rendered as cards from live data
+&lt; 1 s
+Assistant
+Ærend assistant (LLM on Agent F + knowledge base)
+Questions, problems, how-to, case creation and follow-up, proactive updates
+seconds
+Human
+Ærend team in the panel
+Escalations, disputes, safety, anything above caps or outside the knowledge base
+SLA by queue
+A conversation belongs to one party (customer, partner or courier) and optionally to an order and a support_case. It moves between layers without changing thread: the user sees one chat.
+The assistant is the conversational front of Agent F. Case logic, evidence gathering, the resolution catalogue and the auto-execution caps are unchanged from the Support & Exceptions spec; this document adds the conversation, the knowledge base and the human workflow.
+2.2 Channels
+In-app chat (primary, all three apps). Push notification on reply; conversation persists in the app.
+Phone (urgent lane). For courier safety incidents and partner outages during service; routed to an on-call human. The assistant never handles the urgent lane (§5.3).
+Email transcript on request. WhatsApp support for couriers is v2 (Agent B already uses WhatsApp for offers; mixing support into it needs its own consent scope).
+3. Knowledge Base (the assistant's only source of policy)
+Panel-managed articles in Norwegian bokmål (with EN for couriers): policy (refunds, fees, cancellation, self-delivery, payouts), how-to per app, FAQ per party, operational notices (zone paused, holiday hours).
+Each article is versioned, has an owner, an audience (customer / partner / courier / internal), and an effective date. The assistant cites the article id it used in every answer (visible to humans, not to users).
+Gap loop: every question the assistant could not answer from the KB becomes a «KB gap» item; the assistant proposes a draft article (propose-for-approval); the team publishes or rejects. This is how the KB grows from real questions instead of guesses.
+Internal-only articles (escalation rules, on-call numbers) are never surfaced to users.
+4. The Ærend Assistant
+4.1 What it can do
+Answer from KB + live state; show order/case/settlement cards inline; explain a status in plain language.
+Create a support_case (Agent F) from the conversation, with the user's description as reporter text; follow up when the case changes state; deliver the approved resolution and reply.
+Collect missing facts with short questions (which item, photo, door code issue) — quick-reply chips first, free text second.
+Proactively open a conversation when Agent F detects a problem the user has not reported yet («Budet er forsinket. Vil du vente, eller skal vi hjelpe deg?»).
+Translate: courier conversations in the courier's language (NB/EN and configured others); humans see original and translation; replies are translated back and labelled.
+4.2 What it never does
+Promise or state refunds, credits, payouts or account changes that are not executed in server state.
+Invent policy, prices, times or availability. Discuss other users. Handle safety incidents. Deactivate or warn accounts. Argue against a request for a human.
+4.3 Response contract (enforced in code, not only in the prompt)
+Check
+Rule
+Outcome claims
+Any sentence asserting a refund/credit/payout/status is validated against server state before sending; mismatches are rewritten to the «under vurdering» form or blocked
+Grounding
+Every policy statement must reference a KB article id or a live field; otherwise the assistant must escalate or ask
+Amounts
+Only amounts from the case/resolution objects may appear; no free-text numbers
+Tone
+Du-form, sentence case, short; brand voice rules; no apologies loops; no promises («snart»)
+Transparency
+First message in every AI conversation states it is an assistant; every human takeover is announced with the human's first name
+Loop guard
+Two consecutive turns without progress → offer human; three → escalate automatically
+5. Escalation to Humans
+5.1 Triggers
+Trigger
+Behaviour
+User asks (any wording, or the button)
+Immediate handoff; queue position and expected wait shown honestly
+Amount above auto-execution cap
+Case goes to the support queue (Agent F); conversation stays with the assistant until a human picks it up, with status shown
+Safety, injury, threat, harassment
+Urgent lane: on-call human + phone number shown; assistant stops
+Legal, data-privacy or media mentions
+Human
+Repeated claims / fraud signals
+Human (never automatic outcomes)
+Low confidence or KB gap
+Human, with the gap logged
+Loop guard
+Human after three turns without progress
+Partner dispute of an adjustment; courier earnings dispute
+Human, with Agent C data attached
+5.2 Human workflow in the panel
+Unified inbox with queues: Kunde, Partner, Bud, Haster. Assignment (claim / assign), SLA timers per queue, operating hours per queue.
+Takeover: a human takes the same thread; the assistant becomes copilot — summarises the conversation and case, drafts replies, suggests KB articles and catalogue resolutions. The human decides and sends.
+Handback: the human returns the thread to the assistant for follow-up (e.g. «Refusjonen er sendt, si fra når den er inne»).
+Internal notes (never shown to users), canned responses (KB-linked), merge duplicate conversations, link to order/case/settlement, party profile with history.
+Outside operating hours: the assistant continues, states the hours honestly, and offers «Vi svarer fra 08:00» with a callback/notification; urgent lane is 24/7 on-call.
+5.3 Urgent lane (never AI)
+Courier: accident, injury, threat, unsafe delivery location → «Ring Ærend» with the on-call number, and an incident thread opened for a human. Big button on the on-shift screen.
+Partner: system outage during service, payment failure blocking orders → phone + Haster queue.
+Customer: safety at handover, allergy incident → Haster queue with phone.
+6. Surfaces per App
+App
+Entry points
+Conversation UI essentials
+aerend-app («Ærend Kunde Bergen»)
+Order → «Hjelp» (existing hjelp-ark items open the chat with context); Profile → «Support»; proactive threads from cases
+Order card at top; case status card; quick replies; «Snakk med et menneske» persistent; AI label on first message; refund confirmation card when executed
+Hare-Store («Ærend Partner»)
+Order → «Hjelp»; Oppgjør → «Spørsmål om oppgjør»; Products/Feed → «Hjelp»; Settings → «Support»; urgent phone
+Settlement/adjustment cards; dispute flow links; hours notice; human name on takeover
+Hare-Driver («Ærend Bud»)
+On-shift «Hjelp» (order context); «Ring Ærend» safety button; Inntekt → «Spørsmål om utbetaling»; Profile → «Support»
+Language selector; earnings card from Agent C data; incident thread; never any mention of deductions or account action
+Guest customers (checkout unresolved in production): support requires order number + a one-time code to the phone/email used at checkout before any order detail is shown.
+7. Panel — Support Module (commercial part)
+Inbox (queues, filters, SLA), conversation view (transcript with AI/human/system markers, case panel, order timeline, party profile), takeover/handback, notes, canned responses, assignment, hours and on-call configuration.
+Knowledge base editor with versions, audiences, effective dates, and the KB-gap queue with the assistant's draft articles (Approve / Edit / Reject).
+Quality: CSAT after each conversation; deflection rate (resolved without human); escalation rate by trigger; time to human; resolution time; reopen rate; transcript sampling with grounding audit (claims not backed by KB/state are counted); assistant kill switch and per-queue AI on/off.
+Copilot in every human conversation: summary, suggested reply, suggested resolution, relevant KB — always editable, never auto-sent.
+8. Privacy, Transparency & Legal
+Users are told they are talking to an assistant at the start of every AI conversation, and when a human takes over. Do this regardless of where the AI transparency rules land in the EEA; it is also what keeps trust.
+Transcripts are personal data: retention per policy (suggested 12 months for conversations, longer for cases with money movement per accounting rules); user can request export/deletion; PII minimised in the model context (order-level data, not full profiles); on-premise inference as for the other agents.
+The assistant never gives medical, legal or safety advice; those routes go to humans.
+Couriers: nothing in support may function as performance management — no warnings, no scores, no «pattern» language. Case history is visible to the team as flags only (Support & Exceptions spec).
+9. Data Model (additive)
+Entity
+Purpose
+conversation
+party_type, party_id, order_id?, case_id?, state (ai | human | closed), queue, assignee, language, opened_by (user | proactive), sla_due_at, csat
+message
+conversation_id, sender_type (customer | partner | courier | assistant | human | system), text, cards_json, translated_text?, kb_refs, sent_at
+escalation
+conversation_id, trigger, from_state, to_queue, at, resolved_at
+kb_article / kb_version
+audience, title, body, effective_from, owner, status
+kb_gap
+question, conversation_id, draft_article_id?, status
+canned_response
+queue, title, body, kb_ref
+support_hours / on_call
+per queue hours; on-call number and rotation
+transcript_audit
+conversation_id, sampled_at, grounding_issues, reviewer, notes
+Conventions: additive migrations, reuse notification and case services, English code / Norwegian bokmål UI via ARB (EN default, NO; plus courier languages), Europe/Oslo, 422 business codes with dedicated states.
+10. Build Order
+Conversation + message model, in-app chat UI in the three apps with human-only replies from the panel inbox (no AI yet). This alone replaces email/phone chaos.
+Knowledge base editor and articles; instant layer (status cards from live data).
+Assistant with the response contract, grounded answers, case creation via Agent F, escalation triggers, transparency labels.
+Copilot for humans, takeover/handback, canned responses, hours, urgent lane with on-call.
+Translation for courier conversations; proactive threads; CSAT and quality dashboard; transcript sampling.
+v2: WhatsApp support channel for couriers (separate consent), voice.
+11. Open Questions
+#
+Question
+1
+Operating hours per queue, and who is on-call for the urgent lane (24/7 requires a rota and a number).
+2
+Courier languages beyond NB/EN in v1 (e.g. UK, PL, AR) — decide from the actual courier base.
+3
+CSAT format (thumbs vs 1–5) and whether it is shown after AI-only conversations.
+4
+Transcript retention periods (conversations vs cases with money movement).
+5
+Guest verification method at checkout (phone or email) — depends on the unresolved guest-vs-authenticated decision.
+6
+Whether the assistant may proactively message customers about delays by default, or only opt-in.
+The essence
+One thread per problem, three layers behind it: instant cards from live data, an assistant that only speaks from the knowledge base and the real case state, and a human who takes over the same thread with the whole context and a copilot at hand. Nothing is promised before it happens, nobody is kept from a person, safety never touches AI, and every unanswered question grows the knowledge base instead of the backlog.

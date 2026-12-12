@@ -1,0 +1,200 @@
+/* Ærend UI-kit shared chrome — device frame + primitives.
+   Adapted from the canonical redesigns/_shared.css. Load AFTER
+   ../../colors_and_type.css (which defines all tokens). */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--ae-font);
+  color: var(--ae-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Stage: centers the phone on a soft backdrop ---- */
+.ae-stage {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 800px at 50% -10%, rgba(127,95,196,0.10), transparent 60%),
+    var(--ae-lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ---- Phone frame: 375 × 812 content, no hardware bezel ---- */
+.ae-screen {
+  width: 375px;
+  height: 812px;
+  background: var(--ae-lavender);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ae-ink);
+  box-shadow: var(--ae-shadow-deep);
+  display: flex;
+  flex-direction: column;
+}
+.ae-screen--white { background: var(--ae-white); }
+.ae-screen--dark { background: rgb(13, 11, 22); color: #fff; }
+
+/* ---- iOS status bar ---- */
+.ae-statusbar {
+  height: 50px;
+  padding: 16px 28px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; font-size: 16px; color: var(--ae-ink);
+  flex-shrink: 0; position: relative; z-index: 20;
+}
+.ae-screen--dark .ae-statusbar, .ae-statusbar--light { color: #fff; }
+.ae-statusbar .right { display: flex; align-items: center; gap: 6px; }
+.ae-statusbar .right svg { display: block; }
+
+/* ---- Scrollable body ---- */
+.ae-body {
+  flex: 1;
+  display: flex; flex-direction: column;
+  overflow-y: auto; overflow-x: hidden;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.ae-body::-webkit-scrollbar { display: none; }
+
+/* ---- Home indicator ---- */
+.ae-home-indicator {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  width: 134px; height: 5px; border-radius: 999px;
+  background: var(--ae-ink); pointer-events: none; z-index: 20;
+}
+.ae-screen--dark .ae-home-indicator { background: #fff; }
+
+/* =====================================================
+   PRIMITIVES
+   ===================================================== */
+.ae-btn {
+  appearance: none; border: 0; font: inherit; font-weight: 700;
+  font-size: 16px; letter-spacing: -0.01em;
+  padding: 16px 24px; border-radius: var(--ae-r-md);
+  cursor: pointer; display: inline-flex; align-items: center;
+  justify-content: center; gap: 10px; height: 56px; width: 100%;
+  /* Sprettet kjører som keyframes (ae-btn-pop) — en cubic-bezier kan bare gi
+     ett oversving. transform står her som fallback for sider uten
+     button-press.js; keyframene overstyrer en transition, så sprettet er
+     upåvirket der skriptet er lastet. */
+  transition: background 160ms ease, transform 260ms cubic-bezier(.34,1.56,.64,1), box-shadow 300ms ease;
+  will-change: transform;
+}
+/* .dr-btn er førerkittets knappeprimitiv, brukt blant annet av «Neste» i
+   onboardingen. Den arvet aldri trykket, så den lå helt stille mens .ae-btn
+   klemte og sprettet. Begge primitivene deler nå de samme reglene. */
+/* PRIMÆRE PILLER — alle knappeprimitiver som skal føles like ved trykk.
+   .dr-btn er førerkittets, .dg-tour-next onboardingens, .mk-cart-go kurvlinjens
+   og .sh-entry klubbshop-inngangen. Legg nye piller til i DENNE listen; da
+   arver de klem, skyggekomprimering, sprett og lysring samtidig. */
+.ae-btn, .dr-btn, .dg-tour-next, .mk-cart-go, .sh-entry {
+  /* position: relative må stå her: uten den festes lysringen bare til knappen
+     fordi will-change tilfeldigvis lager en containing block. */
+  position: relative;
+  transition: background 160ms ease, transform 260ms cubic-bezier(.34,1.56,.64,1), box-shadow 300ms ease;
+  will-change: transform;
+}
+
+/* Knappen presses ned i flaten: synker 3px, klemmes flat, og mister nesten hele
+   løftet — den ligger mot bakgrunnen mens fingeren står på. */
+.ae-btn:active, .dr-btn:active, .dg-tour-next:active, .mk-cart-go:active, .sh-entry:active {
+  /* Ulik x og y klemmer knappen flat mot flaten — jevn krymping leser som at
+     den trekker seg unna fingeren i stedet for å gi etter for den. */
+  transform: translateY(3px) scale(.93, .9);
+  transition: transform 90ms cubic-bezier(.32,.72,.4,1), box-shadow 90ms ease, filter 90ms ease;
+  filter: brightness(.94);
+}
+/* Løftet forsvinner nesten helt: står skyggen igjen, ser knappen ut som den
+   svever mens den trykkes. */
+.ae-btn--primary:active, .dr-btn--primary:active, .dg-tour-next:active, .mk-cart-go:active, .sh-entry:active { box-shadow: 0 1px 1px rgba(20,12,40,.2) inset, 0 1px 1px rgba(20,12,40,.14) !important; }
+.ae-btn--secondary:active, .ae-btn--ghost:active, .dr-btn--ghost:active { box-shadow: 0 1px 2px rgba(20,12,40,.14) inset; }
+
+/* Lysringen: en puls som vokser ut fra knappen i det den slippes, i knappens
+   egen farge. Den gjør trykket synlig ETTER at fingeren er borte — det er den
+   delen et rent :active aldri kan vise. */
+.ae-btn::after, .dr-btn::after, .dg-tour-next::after, .mk-cart-go::after, .sh-entry::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--ae-purple-600) 45%, transparent);
+  opacity: 0;
+}
+/* Ringen spilles av .ae-pressed (satt ved pointerdown av button-press.js) og
+   starter etter klemmet, i det knappen skyter opp. Kun på knappeprimitivene —
+   andre kontroller bruker ::after til radioprikker og haker. */
+.ae-btn.ae-pressed::after, .dr-btn.ae-pressed::after, .dg-tour-next.ae-pressed::after, .mk-cart-go.ae-pressed::after, .sh-entry.ae-pressed::after { animation: ae-btn-ring 600ms cubic-bezier(.16,.8,.3,1) 90ms; }
+/* Sprettet: knappen skyter forbi hvilestørrelsen (1.045), faller under (.985),
+   og legger seg til ro. To slag gjør at den leser som gummi, ikke som en
+   glidning tilbake. */
+/* Fjæren svinger ut i fire avtakende slag over 760 ms. Tre slag over en halv
+   sekund leses som «ferdig fort»; fire med lang hale leses som gummi. Skalering
+   alene blir stivt, så hvert slag har også en liten vipp i høyden og en
+   asymmetrisk bredde/høyde (scaleX ≠ scaleY) — knappen strekkes når den skyter
+   opp og trykkes flat når den faller, som en ball. */
+.ae-pressed { animation: ae-btn-pop 700ms linear; }
+@keyframes ae-btn-pop {
+  0%   { transform: none; }
+  13%  { transform: translateY(3px) scale(.93, .9); }
+  30%  { transform: translateY(-4px) scale(1.055, 1.075); }
+  46%  { transform: translateY(1.4px) scale(1.005, .965); }
+  60%  { transform: translateY(-1.6px) scale(1.022, 1.03); }
+  74%  { transform: translateY(.6px) scale(.998, .986); }
+  86%  { transform: translateY(-.6px) scale(1.008, 1.011); }
+  94%  { transform: translateY(.2px) scale(1, .997); }
+  100% { transform: none; }
+}
+@keyframes ae-btn-ring {
+  0%   { opacity: .6;  box-shadow: 0 0 0 0 color-mix(in oklab, var(--ae-purple-600) 58%, transparent); }
+  55%  { opacity: .22; box-shadow: 0 0 0 12px color-mix(in oklab, var(--ae-purple-600) 20%, transparent); }
+  100% { opacity: 0;   box-shadow: 0 0 0 22px color-mix(in oklab, var(--ae-purple-600) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ae-btn { transition: background 160ms ease; }
+  .ae-btn:active, .dr-btn:active, .dg-tour-next:active, .mk-cart-go:active, .sh-entry:active { transform: none; opacity: .82; filter: none; transition: opacity 90ms ease; }
+  .ae-pressed { animation: none; }
+  .ae-btn::after, .dr-btn::after, .dg-tour-next::after, .mk-cart-go::after, .sh-entry::after { display: none; }
+}
+.ae-btn--primary { background: var(--ae-purple-600); color: #fff; box-shadow: var(--ae-shadow-button); }
+.ae-btn--primary:hover { background: var(--ae-purple-700); }
+.ae-btn--primary[disabled], .ae-btn--disabled { background: var(--ae-purple-400); color: #fff; box-shadow: none; cursor: not-allowed; }
+.ae-btn--secondary { background: var(--ae-white); color: var(--ae-midnight); border: 1px solid var(--ae-gray-100); }
+.ae-btn--secondary:hover { background: var(--ae-gray-50); }
+.ae-btn--dark { background: var(--ae-midnight); color: #fff; }
+.ae-btn--ghost { background: transparent; color: var(--ae-purple-700); height: 48px; font-weight: 600; }
+.ae-btn--ghost:hover { background: rgba(127,95,196,0.08); }
+
+.ae-field { display: flex; flex-direction: column; gap: 8px; }
+.ae-flabel { font-weight: 600; font-size: 14px; color: var(--ae-midnight); letter-spacing: -0.005em; }
+.ae-input {
+  appearance: none; border: 1.5px solid transparent; background: var(--ae-white);
+  border-radius: var(--ae-r-md); padding: 16px 18px; font: inherit; font-size: 15px;
+  color: var(--ae-ink); width: 100%; outline: none; height: 56px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.ae-input::placeholder { color: var(--ae-gray-500); }
+.ae-input:focus { border-color: var(--ae-purple-600); box-shadow: 0 0 0 4px rgba(127,95,196,0.12); }
+
+.ae-back {
+  width: 40px; height: 40px; background: var(--ae-white); border-radius: 999px;
+  border: 0; display: grid; place-items: center; cursor: pointer;
+  box-shadow: var(--ae-shadow-card); color: var(--ae-midnight); flex-shrink: 0;
+}
+.ae-back svg { width: 18px; height: 18px; }
+
+/* Æ logo mark (CSS fallback; prefer the SVG asset where possible) */
+.ae-mark {
+  display: grid; place-items: center; background: var(--ae-purple-600); color: #fff;
+  font-weight: 800; letter-spacing: -0.04em; border-radius: 22%; flex-shrink: 0;
+}
+
+.ae-divider { display: flex; align-items: center; gap: 14px; color: var(--ae-gray-500); font-size: 12px; font-weight: 500; }
+.ae-divider::before, .ae-divider::after { content: ""; flex: 1; height: 1px; background: var(--ae-gray-100); }
+
+/* Generic icon sizing helper */
+.ae-ic { width: 20px; height: 20px; display: inline-block; vertical-align: middle; }

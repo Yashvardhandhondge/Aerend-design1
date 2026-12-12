@@ -1,0 +1,587 @@
+ÆREND
+Live Tracking: State Sync and the Moving Map
+What the customer sees while an order is on its way: every tap in Ærend Bud on the customer's screen within two seconds, and a courier marker that moves the way the courier moves
+aerend-app (customer) · Hare-Driver (Ærend Bud) · Hare-AdminPanel (API, realtime, commercial panel) · Ærend commercial only
+Ai Logistics AS · Org.nr. 936 971 857
+Version 1.0 · 24 November 2026 · All decisions are closed · Builds on Order-ops v3 §4, §5, §6.3 and §9.6 and on Courier Battery & Thermal §4–5 · Built as chunks LT0–LT6 · LT1 fixes the fault found in testing and ships first
+[Heading1] Contents
+[Heading1] 1. Purpose
+A test on 24 November showed two faults on the customer's tracking screen. The courier tapped «Ankommet» in Ærend Bud, and the customer's screen went on saying «På vei · om 16 min». And Ægil, the courier's marker, stood still on the map and did not follow the courier.
+They are two different problems. The first is about state: a change made in one app must reach the other at once, and a screen must never go on showing something that is no longer true. The second is about motion: a position that arrives every few seconds has to be turned into a marker that moves all the time and stays truthful.
+In one paragraph
+The server keeps one numbered snapshot per order, and the customer's screen is drawn from it and from nothing else. Every stage tap in Bud produces a new snapshot that is on the customer's screen within two seconds, with three safety nets behind the socket. While the customer is watching, Bud sends a position every five seconds. The server snaps it to the route and works out distance and arrival time. The app moves Ægil along the route between positions, at the courier's speed, so the marker is in motion whenever the courier is, stands still when the courier stands still, and never jumps. The design of the screen stays as it is.
+[Heading1] 2. What the test showed, and what each thing becomes
+Seen on the customer's screen
+Rule from now on
+Where
+«Ankommet» was tapped in Bud; the screen stayed on «På vei · om 16 min».
+A stage change is on the screen within 2 s. A tap in Bud is never silent: it is confirmed, queued or refused in plain sight.
+§4
+Ægil stood still.
+The marker moves along the route between positions, at the courier's speed.
+§6, §7
+Three times at once: «Kommer 11:09», «om 16 min» and «Ankommer om 16:45». The third is a countdown in minutes and seconds, and reads as a quarter to five.
+One estimate from the server, shown as a clock time and as whole minutes. No countdown in seconds.
+§5
+The stepper has no step for the courier being at the door.
+The third step reads «Ved døra» when the courier has arrived.
+§4.5
+«kong oscars gate 5» in lower case, on the map and in Ægil's line.
+Addresses are shown as formatted by the address service: «Kong Oscars gate 5».
+§8.4
+The courier chip lies over the address label.
+The camera keeps the pin, its label and the marker clear of the chip and the time block.
+§8.1
+[Heading1] 3. Decisions closed for the build
+#
+Decision
+Closed as
+Why
+D1
+The source of truth
+One snapshot per order on the server, with a sequence number. The tracking screen draws from the newest snapshot and from position messages. It holds no state of its own.
+A screen that keeps its own timers goes on counting after the world has changed. That is what the test showed.
+D2
+How fast
+Stage change: 2 s from the tap to the customer's screen with the socket up, 12 s at worst without it. Position: 2 s from the fix to the screen.
+Fast enough that the two phones side by side look like one system.
+D3
+Safety nets
+Socket, then a server tick every 15 s, then a refetch on reconnect and on return to the app, then polling every 10 s, and a CRITICAL push for «Ved døra».
+A socket can be dead without saying so.
+D4
+Who moves the marker
+The server says where the courier is on the route. The app moves the marker between those points with a motion model (§7).
+Positions come every 5 s. Motion has to come from somewhere, and it must be the same on every phone.
+D5
+Moving and standing still
+The marker moves whenever the courier moves, and stands still when the courier stands still, with a small idle animation. It never drifts forward to look busy.
+A marker that moves while the courier waits at a red light is a lie the customer discovers at the door.
+D6
+Position cadence while watched
+A fix every 5 s, uploaded at once, only while the order is on its way and the customer has the tracking screen open. Every 3 s in the last 300 m.
+Changes Courier Battery & Thermal §4.1 for two short modes. Outside them the battery rules stand.
+D7
+When positions are shown
+Only from pickup to arrival, as in Order-ops v3 §9.6. Before pickup the map shows the store and the home, and the courier's progress is told in words.
+The customer is told the truth without the courier being followed around town.
+D8
+The time
+Before pickup: the window of v3 §6.3. After pickup: one arrival time from the live position, to the minute.
+Before pickup a single time would be a guess. After pickup it is a measurement.
+D9
+The camera
+North up, flat, no tilt. It keeps the marker and the home in view and zooms in as they close. The customer can move it; «Sentrer» or 20 s without touch brings it back.
+The behaviour people know from Uber, in the design the app already has.
+D10
+Losing contact
+After 20 s without a position the marker is shown as old, with «Sist oppdatert for 40 s siden». It is never frozen in a pose that looks live.
+Courier Battery & Thermal §4.3 already promises this.
+D11
+Arrival away from the door
+Bud asks for a reason when «Ankommet» is tapped more than 100 m from the pin. With a reason the stage changes, and the customer reads «Budet melder at det er framme».
+v3 allows an override. The customer is not told the courier is at the door when the map says otherwise.
+D12
+Testing
+A simulated courier in the panel, for test stores only, drives a route through the real pipeline.
+The team must be able to test tracking from a desk. In the test the courier was 6.4 km from the address.
+[Heading1] 4. State sync: the «Ankommet» fault
+[Heading2] 4.1 The tracking snapshot
+The monolith keeps one snapshot per order and writes a new one whenever any field changes. GET /orders/{id}/tracking returns it, and the same object is sent on the order's channel.
+Field
+Meaning
+seq, server_ts
+seq rises by one for every new snapshot of the order. The client applies a snapshot only if its seq is higher than the last one applied. server_ts lets the client correct its own clock.
+state, customer_status
+The order state of v3 §4.1 and its customer status: placed, preparing, on_the_way, at_door, delivered, cancelled.
+courier_progress
+Before pickup, in words only: none | assigned | en_route_pickup | at_pickup. No position.
+times
+accepted_at, seen_at, picked_up_at, arrived_customer_at, delivered_at.
+eta
+kind (window | point), from, to, at, confidence, changed_at. See §5.
+courier
+first_name, photo, verified, vehicle. From pickup, as in v3.
+route
+v, polyline, distance_m, duration_s. From pickup. A new v after a reroute.
+position
+The newest position message (§6.3), so a client that opens the screen can draw at once.
+stops_before
+How many drops the courier makes before this one (v3 §9.5).
+arrival
+by (geofence | override), distance_m. Set at arrived_customer.
+tracking_mode
+live (positions) | status (no positions: self-delivery by the store, or the flag off).
+[Heading2] 4.2 How a snapshot reaches the customer
+#
+Path
+Rule
+1
+Socket
+Event tracking.snapshot on private-order.{id}, sent when the snapshot is written. Broadcasts go on their own queue, realtime, with its own worker. They never wait behind mail, pushes or reports.
+2
+Tick
+While at least one client is watching, the server sends tracking.tick { seq, eta_at } every 15 s. A client that sees a seq higher than its own fetches the snapshot. A client that hears nothing for 25 s treats the socket as down.
+3
+Refetch
+The client calls GET /orders/{id}/tracking when the screen opens, when the socket connects or reconnects, and when the app returns to the foreground. Always, without waiting for an event.
+4
+Polling
+With the socket down: every 10 s with ETag, as in v3 §5. It stops when the socket has been healthy for 60 s.
+5
+Push
+at_door and delivered are CRITICAL pushes through the Varselsentral, as in the Notification System. Opening the push opens the tracking screen, which refetches.
+[ListParagraph] The screen has no timer that changes what stage or time is shown. The one ticker on the screen, at 1 Hz, only recomputes «om 16 min» from eta.at (§5).
+[ListParagraph] Applying a snapshot replaces everything on the screen that came from the previous one: stage, time, texts, route, marker state. Nothing from an older snapshot survives.
+[Heading2] 4.3 The time budget
+From → to
+Budget, 95th percentile
+Tap in Bud → committed on the server (phone online)
+800 ms
+Committed → broadcast on the order's channel
+300 ms
+Broadcast → the customer's screen redrawn
+500 ms
+Total with the socket up
+2 s
+Total with the socket down (tick or polling)
+12 s
+App in the background → push for «Ved døra»
+5 s
+[ListParagraph] Every stage mutation carries its Idempotency-Key through to the snapshot as cause_event_id. The client reports tracking_snapshot_applied { seq, cause_event_id, latency_ms } in client_events, so the panel can show the real end-to-end time per order (§10).
+[ListParagraph] agent.ops_health watches the depth of the realtime queue and the share of stage changes over budget. Three in ten minutes is an alert.
+[Heading2] 4.4 Ærend Bud: a tap is never silent
+Situation when «Ankommet» is tapped
+What Bud does
+Online, within 100 m of the pin (v3 §19 geofence, accuracy-aware)
+The stage changes at once; the button shows a tick. The server answer confirms it.
+Online, further away
+A sheet: «Du ser ut til å være 6,4 km unna. Er du framme?» with the reasons «GPS-en viser feil», «Leverer et annet sted etter avtale», «Annet», and «Avbryt». With a reason: arrived, by override, logged for agent.exception_triage.
+Offline
+The stage is shown as «Venter på nett» and the tap goes to the outbox, as in v3 §14. It is sent when the phone is online, with the time of the tap.
+The server refuses
+The stage goes back, and the reason is shown in words. Never a spinner that ends in nothing.
+No fresh fix
+The last position is used, as in Courier Battery & Thermal §4.3. The tap is not blocked.
+The same four outcomes apply to every stage button in Bud: «Ankommet» at the store, the pickup scan, and delivery.
+[Heading2] 4.5 What the customer's screen shows in each state
+State
+Pill at the top
+Time block
+Map
+Stepper
+placed, accepted
+Bekreftet
+«Kommer 11:02–11:16»
+Store and home, the planned route as a faint line
+Step 1
+seen, ready
+Tilberedes
+The window
+The same; the store pin pulses
+Step 2
+picked_up
+På vei
+«Kommer 11:09» · «om 16 min»
+Live: Ægil on the route
+Step 3, «På vei»
+picked_up, near (§8.3)
+Like ved
+«Kommer 11:09» · «om 2 min»
+Street level
+Step 3, «På vei»
+arrived_customer
+Ved døra
+«Budet er her»
+Centred on the home; Ægil at the last position
+Step 3, «Ved døra»
+delivered
+Levert
+«Levert 11:10»
+The home
+Step 4
+[ListParagraph] Ægil's line under the map follows the state. The lines are templates filled in by code from the snapshot; no model is called on this screen (§14).
+[ListParagraph] At arrived_customer the delivery code card is shown for orders that need a code, as in v3 §11.
+[ListParagraph] When arrival.by is override and arrival.distance_m is over 300, the pill reads «Ved døra» but the time block reads «Budet melder at det er framme», and the map keeps showing the last real position.
+[Heading1] 5. One time, shown one way
+Rule
+Detail
+Source
+eta in the snapshot, and eta_at in position messages. The app never works out an arrival time itself.
+Before pickup
+kind = window. «Kommer 11:02–11:16», and the small pill «om ca. 25 min», the middle of the window rounded to 5.
+After pickup
+kind = point. «Kommer 11:09», and the pill «om 16 min».
+Minutes
+The time left, rounded up to whole minutes. Under 60 s: «under 1 min». Past the time and not yet arrived: «straks».
+No seconds
+The box by the marker shows distance, not a countdown: «6,4 km igjen», and under it «ca. 16 min». The countdown in minutes and seconds is removed.
+Calm
+The server sends a new eta.at only when it differs by 30 s or more from the last one sent. The clock time on the screen changes only when the new value is a whole minute away from the one shown.
+Later
+When the time moves 3 minutes or more later, the line «Ny tid 11:14» is shown for 10 s under the time block.
+The clock
+«om 16 min» is computed against server time: the client keeps the difference between server_ts and its own clock.
+Distance
+From 1 km: one decimal. Under 1 km: metres rounded to 50. Under 150 m: «Rett rundt hjørnet». Under 40 m: «Like utenfor».
+[Heading1] 6. Positions: from Bud to the customer's screen
+[Heading2] 6.1 In Bud
+Mode (Courier Battery & Thermal §4.1)
+Fix
+Upload
+Change
+WATCHED: on the way to the customer, and the tracking screen is open
+Every 5 s, distance filter 5 m
+Each fix at once
+Was: batch every 10 s, filter 15 m
+APPROACH, to the drop: within 300 m of the pin
+Every 3 s, distance filter 5 m
+Each fix at once
+Was: batch every 10 s
+EN_ROUTE, not watched
+Every 10 s
+Batch every 15 s
+Unchanged
+PARKED, IDLE, WAITING, off shift
+As today
+As today
+Unchanged
+[ListParagraph] On a mobile network the radio stays in its high-power state for several seconds after each request. At one upload per 10 s it hardly sleeps, so one per 5 s costs little more, and only for the minutes a customer is watching.
+[ListParagraph] Each fix carries lat, lng, accuracy, speed, heading, ts and moving, where moving is false when the activity is STILL or the speed has been under 0.5 m/s for two fixes.
+[ListParagraph] watched is set by the customer app: POST /orders/{id}/tracking/watch when the tracking screen opens and every 30 s while it is open. It is cleared 60 s after the last call. Bud is told over its own channel and changes mode within one fix.
+[ListParagraph] When the customer opens the screen in the middle of a trip, the first frame uses the newest position the server has, at most 15 s old, and the marker starts moving from there at once.
+[Heading2] 6.2 On the server
+Step
+Rule
+Filter
+Drop a fix that is older than the newest one, that has accuracy over 50 m (tracking.accuracy_max_m) unless nothing better has come for 30 s, or that implies a speed above the vehicle's cap: on foot 3 m/s, bicycle and e-bike 12, moped 17, car 30.
+Match
+Snap the fix to the nearest point of the route within 40 m (tracking.snap_max_m) that is not more than 30 m behind the last matched point. The result is s_m, the metres travelled along the route.
+Off route
+Two fixes in a row, or 10 s, further than 40 m from the route: off_route. A new route is fetched from the courier's position (§9), at most one per 30 s, and a snapshot with route.v + 1 is sent.
+Standing
+With moving = false the matched point is held. Jitter under 15 m does not move it.
+Estimate
+remaining_m, remaining_s and eta_at from §9.
+Send
+tracking.position on the order's channel within 500 ms of the upload.
+[Heading2] 6.3 The position message
+tracking.position { pos_seq, route_v, s_m, lat, lng, speed_mps, moving, accuracy_m, fix_ts, off_route, remaining_m, eta_at }. When an upload carried several fixes, for instance after a tunnel, the message also has trail[], the matched points and times of the earlier fixes, so the app can play the gap instead of jumping it.
+[Heading1] 7. The moving marker
+The app keeps two numbers for the marker: where it is drawn on the route, in metres, and how fast it is going. Both are updated every frame from the newest position message. The marker's place on the screen is a function of time alone, so two phones watching the same order show the same thing.
+Situation
+What the marker does
+A position arrives, the courier is moving
+The app predicts the present: s_m plus speed × the age of the fix. The marker steers towards that point by adjusting its speed, and closes the gap over about 1.5 s. It does not jump.
+Between positions
+It goes on along the route at the estimated speed: a running average of the speed between the last matched points, kept under the vehicle's cap.
+The courier stands still (moving = false)
+It slows to a stop over 1 s at the matched point and shows the idle pose. It starts again with the first position that says moving.
+The next position is late
+It goes on for at most 10 s after the last fix (tracking.max_extrapolate_s), then slows to a stop over 2 s. It never passes the home or the end of the route.
+No position for 20 s (tracking.stale_after_s)
+The stale look and the line in §8.5.
+It has run ahead of the truth
+It slows to a third of its speed until the truth has caught up. If it is more than 40 m ahead, it glides back over 1 s. That is the only time it moves backwards.
+A position after a gap, far ahead
+It plays the trail at up to three times the speed, for at most 3 s. A gap of more than 300 m without a trail: it fades out and in at the new place in 300 ms.
+off_route, before the new route has come
+It moves in a straight line between the raw positions, with the same easing.
+A new route (route.v + 1)
+The old line fades to the new in 300 ms. The marker keeps its place on the screen and continues on the new line.
+arrived_customer
+It stops at the last matched position. No more positions are sent or drawn.
+[ListParagraph] Direction: Ægil faces the way he is travelling on the screen, left or right, and is never turned upside down. A small wedge under him points along the route.
+[ListParagraph] The route: the part that is left is drawn as today. The part behind the marker is drawn thin and faint.
+[ListParagraph] The figure follows the vehicle in the snapshot: on foot, bicycle or e-bike, moped, car.
+[ListParagraph] Smoothness: the marker is updated at 30 frames per second or more while it moves, from a Ticker, and not at all while it stands. No movement between two frames is larger than the speed allows.
+[Heading1] 8. The map
+The look of the map, the marker, the route, the pin, the chips and the sheet under it stay as they are. This section is about how they behave.
+[Heading2] 8.1 The camera
+[ListParagraph] North up, flat, no tilt and no rotation.
+[ListParagraph] On the way: the frame holds the marker and the home. Before pickup: the store and the home. At the door: the home, at street level.
+[ListParagraph] The frame is padded so that nothing important lies under the time block, the courier chip, or the sheet at the bottom. When the sheet is pulled up or down, the frame is fitted again.
+[ListParagraph] The camera is fitted again when the marker comes within 15 % of the edge of the frame, or when a new fit would be at least 0.4 zoom levels closer. Each fit is animated over 600 ms, and there is at most one every 3 s. The closest zoom is 17.5.
+[ListParagraph] When the customer moves or zooms the map, the camera stops following and the button «Sentrer» appears. A tap on it, or 20 s without touch, brings the camera back.
+[Heading2] 8.2 Before pickup, and orders without positions
+[ListParagraph] No courier marker before pickup (D7). Ægil's line tells the progress from courier_progress: «Budet er på vei til Red Sun», «Budet er hos Red Sun og venter på maten».
+[ListParagraph] At pickup the marker appears at the store and starts along the route.
+[ListParagraph] tracking_mode = status, for an order the store delivers itself: store, home and the planned route, the stage and the time. No marker, and the line «Butikken leverer selv. Du ser status her.»
+[Heading2] 8.3 Close to the door
+When
+What changes
+remaining_m ≤ 500, or eta within 2 minutes
+The pill reads «Like ved». One light haptic. The camera goes to street level. Fjordløpet closes for new runs at the same moment (Fjordløpet v1.3 §7), from the same eta.
+remaining_m ≤ 150
+The box by the marker reads «Rett rundt hjørnet».
+remaining_m ≤ 40
+«Like utenfor». The stage is still «På vei» until the courier has tapped.
+arrived_customer
+§4.5.
+[Heading2] 8.4 Labels
+[ListParagraph] The home pin: «Kong Oscars gate 5 · Hjem», with the address as formatted by the address service and the customer's own name for the place.
+[ListParagraph] The box by the marker sits on the side away from the next stretch of the route and inside the frame. It changes side with a 200 ms fade, at most once every 2 s.
+[ListParagraph] The courier chip stays where it is today. The padding in §8.1 keeps the pin and its label clear of it.
+[Heading2] 8.5 Old positions and lost contact
+Since the last position
+The customer sees
+Up to 20 s
+Nothing special.
+20 s to 2 min
+The marker dimmed and without motion lines; under the pill «Sist oppdatert for 40 s siden»; the time with «ca.» in front.
+Over 2 min
+Ægil's line: «Vi har mistet kontakten med budet et øyeblikk. Ærendet er fortsatt på vei.» The marker stays at the last place.
+Over 5 min
+The same. agent.exception_triage gets the case, as for any silent courier.
+[ListParagraph] When the customer's own phone is offline: a banner «Du er frakoblet. Viser siste kjente.» and a refetch when the network is back.
+[Heading2] 8.6 A stop before this one
+[ListParagraph] stops_before > 0: a chip «Ett stopp før deg» by the pill, and the estimate includes it. The marker and the route are shown as usual. No pin or label is drawn for the other delivery.
+[Heading1] 9. The route and the arrival time
+[ListParagraph] At pickup the monolith fetches a route from the courier's position to the home, with the profile of the vehicle, from the routing service already used for travel_estimate in v3 §6.3. It stores the polyline and the duration of each step.
+[ListParagraph] A new route is fetched only on off_route (§6.2). A normal delivery costs one or two routing calls.
+[ListParagraph] remaining_m is the length of the route from the matched point. remaining_s is the sum of the remaining step durations, in proportion inside the current step.
+[ListParagraph] pace is how fast this courier is going compared with the route's own estimate over the last two minutes of movement, kept between 0.7 and 1.4. Time standing still is not counted into pace.
+[ListParagraph] eta_at = now + remaining_s × pace + 60 s for the last metres to the door (tracking.door_buffer_s), plus the time of earlier stops when stops_before > 0.
+[ListParagraph] A new eta is written to the snapshot when it differs by 30 s or more (§5).
+[Heading1] 10. Test tools and the panel
+[Heading2] 10.1 The simulated courier
+[ListParagraph] In the panel, on an order from a store marked as a test store: «Simuler bud». It takes the order through the stages and drives the route from the store to the home at a chosen speed (×1, ×4), with choices for a stop of 30 s, a gap of 40 s without positions, a detour, and arrival with override.
+[ListParagraph] The simulated positions and stage changes go in through the same endpoints as Bud uses, marked sim = true, so everything after that is the real pipeline.
+[ListParagraph] It cannot be used on an order from a real store. Simulated orders are left out of settlements, statistics and agents, as other sandbox orders are.
+[ListParagraph] In internal builds of Bud, the debug menu gets «Simuler posisjon», which feeds a route into the app's single location source.
+[Heading2] 10.2 Tracking health
+[ListParagraph] On the order page in the panel: the snapshot as the customer has it, with seq, the time each stage change took to reach the customer's screen, the age of the newest position, and how the route has changed.
+[ListParagraph] In Nå: the share of stage changes within 2 s today, the median position age for watched orders, and the number of orders with lost contact.
+[Heading1] 11. Performance and battery
+[ListParagraph] The customer app: the marker is drawn from one Ticker and only that part of the map is redrawn. Texts change from one 1 Hz ticker. Everything stops when the screen is not visible, and the watch calls stop with it.
+[ListParagraph] The map: flat, no 3D buildings, no traffic layer, no «my location» layer. The route is one polyline, simplified to at most 500 points.
+[ListParagraph] Bud: the changes in §6.1 and nothing else. The battery tests of Courier Battery & Thermal are run again with WATCHED on for 15 minutes in the hour; the target for the assignment loop stays at 10 % per hour.
+[ListParagraph] The server: matching a fix is arithmetic on one polyline. No routing call per position.
+[Heading1] 12. Data, API, events, flags
+Where
+Change
+order_tracking (new)
+order_id, seq, snapshot JSON, route_v, updated_at. The stored snapshot behind GET /orders/{id}/tracking.
+order_routes (new)
+id, order_id, v, profile, polyline, distance_m, duration_s, steps JSON, reason (pickup | reroute), created_at.
+courier_locations
+Gains speed, heading, moving, mode and sim where missing. Still a ring buffer with a short life.
+order_events
+arrived_customer gains by (geofence | override), distance_m and reason.
+GET /orders/{id}/tracking
+Returns the snapshot of §4.1. ETag is seq.
+POST /orders/{id}/tracking/watch
+Customer app, every 30 s while the screen is open.
+POST /couriers/me/locations
+As in Courier Battery & Thermal §5, with moving per fix.
+POST /assignments/{id}/arrived_drop
+Accepts override { reason }. 409 with distance_m when outside the geofence without a reason.
+private-order.{id}
+tracking.snapshot, tracking.position, tracking.tick.
+private-courier.{id}
+watch.changed { order_id, watched }.
+Panel
+POST /panel/sim/courier { order_id, speed, script }; GET /panel/orders/{id}/tracking_health.
+client_events
+tracking_snapshot_applied, tracking_socket_down, tracking_stale_shown, tracking_recenter.
+Flags
+tracking.snapshot_v2 (LT1), tracking.live_marker (LT2–LT4), tracking.sim_enabled.
+Policies
+tracking.tick_s 15 · tracking.watch_ttl_s 60 · tracking.accuracy_max_m 50 · tracking.snap_max_m 40 · tracking.max_extrapolate_s 10 · tracking.stale_after_s 20 · tracking.lost_after_s 120 · tracking.near_m 500 · tracking.near_s 120 · tracking.eta_reissue_s 30 · tracking.door_buffer_s 60 · tracking.reroute_min_s 30.
+[Heading1] 13. Edge cases
+Case
+What happens
+The customer opens the screen after the courier has arrived
+The refetch gives at_door. The screen is drawn in that state at once, without playing the trip.
+Two snapshots arrive out of order
+The one with the lower seq is dropped.
+The courier's phone dies on the way
+§8.5. The time is kept with «ca.» until contact returns or ops act.
+The courier taps «Ankommet» by mistake
+Bud has «Angre» for 10 s. A withdrawn arrival is a new snapshot, back to «På vei».
+The courier takes another way than the route
+off_route, a new route, and the time follows.
+A tunnel or a garage
+The marker goes on for 10 s, stops, and plays the trail when the fixes arrive together.
+The customer changes the delivery address on the way
+A new route and a new snapshot; the pin moves and the camera is fitted again.
+The order is cancelled on the way
+The snapshot says cancelled; the marker and the route are removed.
+The customer has no network
+The banner in §8.5. Nothing moves. On reconnect the refetch decides what is shown.
+The phone's clock is wrong
+«om 16 min» is computed against server time (§5).
+The flag tracking.live_marker is off
+The stage and the time work as in §4 and §5. The marker is placed at each position without the motion model.
+[Heading1] 14. Ægil's lines
+Templates in ARB, filled in by code. No model call.
+State
+Bokmål
+English (ARB default)
+Preparing, courier on the way to the store
+Budet er på vei til {butikk}.
+The courier is on the way to {store}.
+Preparing, courier at the store
+Budet er hos {butikk} og venter på maten.
+The courier is at {store}, waiting for the food.
+On the way
+Jeg sykler fra {butikk} nå. {min} minutter til {adresse}.
+I am cycling from {store} now. {min} minutes to {address}.
+On the way, standing still
+Jeg venter et øyeblikk. {min} minutter til {adresse}.
+I am waiting a moment. {min} minutes to {address}.
+On the way, a stop first
+Jeg leverer ett ærende på veien. {min} minutter til deg.
+I have one delivery on the way. {min} minutes to you.
+Near
+Jeg er like ved.
+I am close.
+At the door
+Jeg står utenfor {adresse}.
+I am outside {address}.
+At the door, by override far away
+Budet melder at det er framme.
+The courier reports having arrived.
+Lost contact
+Vi har mistet kontakten med budet et øyeblikk. Ærendet er fortsatt på vei.
+We have lost contact with the courier for a moment. Your order is still on its way.
+[ListParagraph] The verb follows the vehicle: sykler, kjører, går.
+[ListParagraph] Other texts: «Like ved», «Ved døra», «Budet er her», «Sentrer», «Sist oppdatert for {tid} siden», «Ny tid {kl}», «Ett stopp før deg», «Rett rundt hjørnet», «Like utenfor», «Du er frakoblet. Viser siste kjente.», «Butikken leverer selv. Du ser status her.» In Bud: «Du ser ut til å være {avstand} unna. Er du framme?», «Venter på nett», «Angre».
+[Heading1] 15. Acceptance tests
+All with the simulated courier or with two real phones. T1–T9 are the tests of the fault that was found.
+#
+Test
+Expected
+T1
+«Ankommet» tapped in Bud within the geofence, the customer's screen open
+«Ved døra» and «Budet er her» within 2 s. No «om … min» left anywhere. The stepper's third step reads «Ved døra».
+T2
+The same, 6.4 km from the pin
+Bud shows the sheet with the distance. With a reason: the customer sees «Ved døra» and «Budet melder at det er framme» within 2 s. With «Avbryt»: nothing changes.
+T3
+The same, with the customer app's socket blocked
+The screen changes within 12 s.
+T4
+The same, with the customer app in the background
+A push within 5 s. Opening it shows the screen in the at-door state at once.
+T5
+The same, with Bud offline for 30 s
+Bud shows «Venter på nett». The customer's screen changes within 2 s of Bud being online. The event has the time of the tap.
+T6
+The realtime worker stopped for one minute during a stage change
+The customer's screen changes within 12 s through the tick or polling. ops_health raises the alert.
+T7
+Each stage in turn: accepted, seen, picked_up, arrived, delivered
+The screen matches §4.5 after each, within the budget.
+T8
+Two snapshots delivered in the wrong order
+The screen shows the one with the higher seq.
+T9
+«Ankommet» tapped by mistake, then «Angre»
+The customer's screen returns to «På vei» within 2 s.
+T10
+A simulated ride at steady speed, the screen open
+Ægil moves without a pause and without a jump for the whole ride. His place is never more than 30 m from the simulated truth.
+T11
+The courier stops for 30 s
+Ægil stops within 3 s, shows the idle pose, and starts within 3 s of the courier starting.
+T12
+No positions for 40 s, then they return
+Ægil goes on for 10 s, stops, is dimmed after 20 s with «Sist oppdatert for … siden», and plays the trail when the positions return.
+T13
+The courier leaves the route
+A new route within 15 s. The line fades to the new one, the marker does not jump, and the time follows.
+T14
+The screen opened in the middle of a ride
+Ægil is drawn at the right place within 1 s and is moving. Bud changes to WATCHED within one fix.
+T15
+The time on the screen during a ride with uneven speed
+It changes in whole minutes and never flickers back and forth within 20 s. No seconds anywhere.
+T16
+The phone's clock set five minutes wrong
+«om … min» is still right.
+T17
+The ride from 3 km to the door
+The camera always holds Ægil and the home, zooms in step by step, and nothing lies under the time block, the chip or the sheet.
+T18
+The customer pans the map
+The camera stops following; «Sentrer» appears; it follows again on a tap or after 20 s.
+T19
+The last 500 m
+«Like ved» at 500 m or 2 minutes, «Rett rundt hjørnet» at 150 m, «Like utenfor» at 40 m. The stage is «På vei» until the tap.
+T20
+An order that is second in a stacked assignment
+«Ett stopp før deg»; the time includes the stop; no pin for the other delivery.
+T21
+An order the store delivers itself
+No marker; the stage and the time work; the line about status.
+T22
+Before pickup
+No courier position reaches the customer app. Ægil's line follows courier_progress.
+T23
+The screen closed for 90 s during a ride
+Bud leaves WATCHED. No position messages are sent for the order.
+T24
+A 15-minute watched ride on the reference phones
+The customer app holds 30 frames per second on the map. Bud's drain stays inside its target.
+T25
+«Simuler bud» on an order from a real store
+Refused.
+T26
+The address «Kong Oscars gate 5»
+Written with capitals on the pin and in Ægil's line.
+[Heading1] 16. Build order
+Chunk
+Scope
+Done when
+LT0
+Read-only. Reproduce the fault with a trace: was the tap sent, accepted, written as an event, broadcast, received, drawn? Report the map SDK and the routing service in use, where the time on the screen comes from, what the customer app subscribes to, and every timer on the tracking screen.
+A short written report naming the step where the tap stopped. No code changed.
+LT1
+The snapshot with seq; the realtime queue; tick, refetch and polling in the customer app; the screen drawn only from the snapshot; «Ved døra» in pill, time block and stepper; the one time of §5; the four outcomes of a tap in Bud, with the override sheet and «Angre».
+T1–T9, T15, T16, T26.
+LT2
+Bud cadence in WATCHED and APPROACH; watch; the server's filter, matching, off-route and estimate; tracking.position; order_routes.
+T13 (server), T14, T22, T23.
+LT3
+The motion model in the customer app; the route behind the marker; idle, stale and lost contact.
+T10–T12, T13.
+LT4
+The camera, «Sentrer», labels, the last 500 m, before pickup, self-delivery, a stop before.
+T17–T21.
+LT5
+The simulated courier; tracking health in the panel; client_events; the ops_health rule.
+T6, T25, and the panel views.
+LT6
+The live card and the Fjordløpet strip read the same snapshot; VoiceOver and TalkBack announce stage changes; the performance and battery pass.
+T24.
+[ListParagraph] LT1 is released by itself, behind tracking.snapshot_v2, as soon as it passes. It does not wait for the map work.
+[ListParagraph] Additive migrations, feature branches, ARB keys in English with bokmål. No flutter analyze. No full APK per chunk.
+[Heading1] 17. Changes to other documents
+Document · place
+Change
+Order-ops v3 §5
+The customer's order channel carries tracking.snapshot, tracking.position and tracking.tick. The snapshot has seq.
+Order-ops v3 §6.3
+After pickup the customer sees one arrival time from the live position. Before pickup the window stands.
+Order-ops v3 §9.6
+Positions to the customer: each fix, at 5 s and 3 s, while watched (§6.1).
+Order-ops v3 §4.1
+arrived_drop records how the arrival was made, and can be withdrawn for 10 s.
+Courier Battery & Thermal §4.1, §4.4, §10
+WATCHED and APPROACH to the drop as in §6.1. watched is set by the watch call. The battery tests are run again with WATCHED on.
+Notification System v1.1
+No new types. The live card reads the stage and eta from the snapshot.
+Fjordløpet v1.3 §7
+The delivery strip, the closing at two minutes and the pause at the door read the same snapshot.
+Partner Self-Delivery
+Self-delivered orders are tracking_mode = status.
+[Heading1] 18. For the record
+Point
+How it is handled
+Why the tap did not arrive is not known yet
+This document says how it must work and how it is tested. LT0 finds the step where it stopped in the build of 24 November. The likely places are: the tap was refused by the geofence without Bud showing it; the event was written but not broadcast; or the customer's screen kept its own countdown.
+The map SDK and the routing service
+Not named here. The rules are written so that they hold for any of them. LT0 reports which are in use.
+The numbers in §7 and §8
+They are starting values, set as policies. They are tuned with the simulated courier in LT3 and LT4.

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./doc-page.js"></script>
+<style>
+doc-page:not(:defined){visibility:hidden}
+body{margin:0;font-family:Inter,sans-serif;color:#23201D;-webkit-font-smoothing:antialiased;}
+a{color:#1E4F5C;text-decoration:underline;text-underline-offset:2px;}
+a:hover{color:#E95C2C;}
+</style>
+</helmet>
+<doc-page size="a4" margin="0.75in">
+<div lang="en" style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.62;color:#23201D;">
+
+<h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin:0;color:#1E4F5C;">Courier before kitchen – developer guide</h1>
+<p style="font-size:16px;line-height:1.55;color:#3E4A4E;margin:12px 0 0;">How to build «Bud før kjøkken» (courier before kitchen) in the Ærend customer app: states, rules, copy and test states. The guide describes the prototype <b>Ærend Kunde Bergen</b> as it stands after the December 2026 fixes.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;padding:12px 0;border-top:1px solid #DCD8CF;border-bottom:1px solid #DCD8CF;font-size:12.5px;color:#57534B;">
+<span><b style="color:#23201D;">Spec:</b> Dispatch and Stacking Engine v2.2</span>
+<span><b style="color:#23201D;">Master prompt:</b> 1 of 3, v1.5 + seven fixes</span>
+<span><b style="color:#23201D;">Status:</b> Part A done · Part B pending</span>
+<span><b style="color:#23201D;">Colour modes:</b> Dark and Light</span>
+</div>
+<div style="break-inside:avoid;background:#F4EFE6;border-radius:10px;padding:12px 14px;margin:16px 0 0;font-size:13.5px;">
+<b>About the copy.</b> The app is in Norwegian (Bokmål). All UI copy in this guide is shown exactly as it must ship, in «Norwegian quotes», followed by an English gloss in <i>italics</i> for context. Implement the Norwegian strings, not the glosses.
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">1. The principle</h2>
+<p style="margin:0 0 10px;">The store never receives an order before a courier has accepted it. The customer pays, the money is <b>reserved</b> (authorised), and the app finds a courier. Only when a courier has accepted does the order go to the kitchen. The money is <b>captured</b> when the food is picked up.</p>
+<p style="margin:0 0 10px;">The rule applies to one kind of order only. Everything else works as before:</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Order</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Finds a courier before the kitchen?</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Note</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Delivery by an Ærend courier, «Så fort som mulig» <i>(as soon as possible)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Yes</b></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The full flow in this guide.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Delivery by an Ærend courier, «18:30» or «19:30»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The courier is booked later. The order is never cancelled for lack of a courier. See section 9.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Pickup («Henting»)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Only «Reservert» and order status apply (section 6).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Store delivers («Butikken leverer»)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Only «Reservert» and order status apply (section 6).</td></tr>
+</tbody></table>
+<div style="break-inside:avoid;background:#EDF3F3;border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:13.5px;">
+<b>One function decides.</b> Create a single shared check, e.g. <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">findsCourierBeforeKitchen(order)</code> = delivery by an Ærend courier <i>and</i> «Så fort som mulig». Every place in this guide asks it, so the rules don't spread. In the prototype it is <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">bfkPaa(st)</code> (plus <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">levTid === 0</code>).
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">2. State model</h2>
+<p style="margin:0 0 10px;">On top of the four regular steps – «Bekreftet» <i>(confirmed)</i>, «Tilberedes» <i>(preparing)</i>, «På vei» <i>(on the way)</i>, «Levert» <i>(delivered)</i> – the order gets a <b>courier phase</b>. The phase only exists before «Bekreftet». Once a courier has accepted, the phase is empty and the order follows the steps as before.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Courier phase</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Meaning</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">The store</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Moves to</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;"><b>finding</b><br><span style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#57534B;">'finner'</span></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Paid (reserved); the app is looking for a courier.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Has not received the order</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Courier found → <i>empty</i> («Bekreftet»), or <b>holding</b> when delivery is «Senere» <i>(later)</i>. None found → <b>none</b>.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;"><b>holding</b><br><span style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#57534B;">'holdes'</span></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">A courier is booked but busy for a while. The kitchen waits so the food is fresh.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Starts at 18:10</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><i>empty</i> («Bekreftet»); the «MOTTATT» <i>(received)</i> sign is stuck on.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;"><b>none</b><br><span style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#57534B;">'ikke'</span></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No courier found. The order is cancelled and the customer is not charged.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Never received it</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Checkout, with the cart as it was («Hent selv» <i>(pick up myself)</i> or «Prøv igjen» <i>(try again)</i>).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;"><i>empty</i><br><span style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#57534B;">null</span></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">A courier has accepted.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Has the order</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Regular steps: Bekreftet → Tilberedes → På vei → Levert.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;font-size:13px;color:#57534B;">Prototype timings: finding → «Bekreftet» after 3 s, finding → none after 4 s, holding for 4 s, steps advance every 9 s, and «Maten er klar» <i>(food is ready)</i> after 9 s in «Tilberedes». In production everything is driven by events from the dispatch engine (section 12).</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">3. Checkout</h2>
+<p style="margin:0 0 10px;">Checkout shows the same time window on the time row, in the «Når vil du ha det?» <i>(when do you want it?)</i> sheet and on Tracking. The window comes from the delivery availability:</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Delivery</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Time row</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Also</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Open</b> («Åpen»)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hos deg 18:12–18:22» <i>(at yours 18:12–18:22)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">–</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Later</b> («Senere»)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hos deg 18:20–18:36»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The line «Mange bestiller nå. Leveringen tar litt lenger tid enn vanlig.» <i>(Lots of orders right now. Delivery takes a little longer than usual.)</i> under the time row and in the time sheet.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Closed</b> («Stengt»)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Ingen ledige bud akkurat nå» <i>(no couriers available right now)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The «Så fort som mulig» row is removed from the time sheet (subtitle «Ingen ledige bud akkurat nå.»). While «Så fort som mulig» is selected, the payment slider reads «Ingen ledige bud akkurat nå», is dimmed and cannot be dragged. The customer can choose a later time or pickup.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">The payment row always reads «Reserveres nå · trekkes når maten hentes» <i>(reserved now · charged when the food is picked up)</i>.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">4. At the moment of payment</h2>
+<p style="margin:0 0 10px;">The server asks the dispatch engine once more when the customer releases «Dra for å betale» <i>(slide to pay)</i>. Two answers open a sheet instead of Tracking. The sheets only open for «Så fort som mulig». The payment is not completed while a sheet is open.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Answer</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Sheet</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Buttons</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Courier was taken</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>«Ingen ledige bud akkurat nå»</b><br>«Det siste ledige budet ble opptatt. Du er ikke belastet.» <i>(The last available courier was taken. You have not been charged.)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>«Lukk»</b> <i>(close)</i>: delivery becomes Closed; the customer stays in checkout.<br><b>«Hent selv»</b>: switches checkout to pickup.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Window moved</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>«Tiden er oppdatert»</b> <i>(the time has been updated)</i><br>«Hos deg 18:20–18:36»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>«Avbryt»</b> <i>(cancel)</i>: delivery becomes Later; the customer stays in checkout.<br><b>«Bekreft»</b> <i>(confirm)</i>: delivery becomes Later; payment continues to Tracking.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">When payment goes through, the transition plays with the text <b>«Reservert · 112 kr»</b> <i>(reserved)</i> and the line «Ægil gjør seg klar» <i>(Ægil is getting ready)</i>. The amount is the cart total.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">5. Tracking</h2>
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:18px 0 6px;">Before a courier has accepted</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Phase</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Status pill</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Stepper</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Content</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>finding</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Finner bud» <i>(finding a courier)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No step reached</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ægil: «Vi finner et bud før Burger King begynner på maten. Det tar som regel noen sekunder.» <i>(We're finding a courier before Burger King starts on the food. It usually takes a few seconds.)</i> Hint «Neste: Bekreftet · +8 poeng». No «MOTTATT» sign. The link <b>«Avbryt bestillingen»</b> <i>(cancel the order)</i>.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>holding</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bekreftet»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bekreftet</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ægil: «Budet er booket. Burger King begynner på maten 18:10, så den er fersk når budet kommer.» <i>(The courier is booked. Burger King starts on the food at 18:10 so it's fresh when the courier arrives.)</i> No «MOTTATT» sign yet. The link «Avbryt bestillingen».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>none</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Avlyst» <i>(cancelled)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No step reached</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">No time block, minutes or hint. Ægil: «Vi fant ikke bud. Du er ikke belastet.» <i>(We couldn't find a courier. You have not been charged.)</i> The card <b>«Vi fant ikke bud»</b> / «Bestillingen er avlyst, og du er ikke belastet.» with <b>«Hent selv»</b> and <b>«Prøv igjen»</b>.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;"><b>«Avbryt bestillingen»</b>, <b>«Hent selv»</b> and <b>«Prøv igjen»</b> take the customer back to checkout with the cart as it was. Nothing has been charged: the balance is restored and the purchase sequence is stopped. «Hent selv» selects pickup in checkout. Cancelling shows the toast «Bestillingen er avbrutt. Du er ikke belastet.» <i>(The order was cancelled. You have not been charged.)</i></p>
+<p style="margin:10px 0 0;">With delivery «Senere», the time block shows 18:20–18:36 and the chip «om ca. 24 min» <i>(in about 24 min)</i> in «Bekreftet», or «om ca. 21 min» in «Tilberedes».</p>
+
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:22px 0 6px;">Preparing: Ægil never says the courier is on the way before it is</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Courier status</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Ægil's line</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ready to collect</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Burger King lager maten. Et bud er klart til å hente den.» <i>(Burger King is making the food. A courier is ready to collect it.)</i> After 5 s: «Budet er på vei til Burger King.»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">On the way to the store</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Budet er på vei til Burger King.» <i>(The courier is on the way to Burger King.)</i></td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Waiting at the store</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Budet er hos Burger King og venter på maten.» <i>(The courier is at Burger King waiting for the food.)</i></td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Dropped out</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Burger King lager maten. Vi finner et nytt bud.» <i>(…We're finding a new courier.)</i> Once the food is ready: «Maten er klar. Vi finner et nytt bud.» The order is held in «Tilberedes» until a new courier has taken the job.</td></tr>
+</tbody></table>
+
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:22px 0 6px;">No courier yet</h3>
+<p style="margin:0 0 10px;">If no courier has taken the job during «Tilberedes», the customer gets a new window <b>18:24–18:34</b> and the chip <b>«Ny tid»</b> <i>(new time)</i> next to the time block. Ægil: «Vi har ikke funnet et bud ennå. Jeg sier fra med en gang et bud har tatt turen.» <i>(We haven't found a courier yet. I'll let you know as soon as one takes the job.)</i> Kitchen bubble: «Maten lages. Vi leter fortsatt etter et bud.», and once the food is ready: «Maten er klar. Nå venter vi bare på et bud.» The stove chip changes from «På komfyren · 6 min igjen» <i>(on the stove · 6 min left)</i> to <b>«Maten er klar»</b>.</p>
+<p style="margin:0 0 10px;">The card <b>«Vi har ikke funnet et bud ennå»</b> / «Ny tid: 18:24–18:34. Beklager at det tar tid.» <i>(New time … Sorry it's taking a while.)</i> has the buttons <b>«Jeg henter selv»</b> <i>(I'll pick it up)</i> and <b>«Greit»</b> <i>(OK)</i>, plus the link «Kontakt kundeservice» <i>(contact customer service)</i>. «Greit» closes the card; the time block and the chip stay. The order is held in «Tilberedes» until a courier has taken the job.</p>
+<p style="margin:0;">The lock screen then shows the notification «Vi har ikke funnet et bud ennå. Ny tid: 18:24–18:34.»</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">6. Reserved, Paid and Not charged</h2>
+<p style="margin:0 0 10px;">Applies to all orders, including pickup and «Butikken leverer». One rule drives three places: the payment badge in «Bestillingsdetaljer» <i>(order details)</i>, and the heading and badge in «Ordresammendrag» <i>(order summary)</i>.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">State</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Badge</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Summary heading</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Summary badge</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Delivery: Bekreftet, Tilberedes<br>Pickup: Bekreftet, Tilberedes, Klar</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Reservert»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Reservert med Vipps»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Reservert 18:04»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Delivery: På vei, Levert<br>Pickup: Hentet</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Betalt» <i>(paid)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Betalt med Vipps»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Betalt 18:04»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Cancelled (no courier)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Ikke belastet» <i>(not charged)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Vipps»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Ikke belastet»</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;"><b>Order status</b> («Ordrestatus») in «Bestillingsdetaljer» always matches the status pill at the top of Tracking: «Finner bud», «Avlyst», otherwise the name of the step. The time (18:04) is the payment time.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">7. Lock screen and live button</h2>
+<p style="margin:0 0 10px;">The Live Activity on the lock screen and the live button (bottom left in the app) show the courier phase from the first second. Neither says «Bekreftet» before a courier has accepted.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Phase</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Live Activity</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Notification</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Live button</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>finding</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Title «Finner bud», subtitle «Vi finner et bud til bestillingen» <i>(we're finding a courier for your order)</i>. None of the four points reached; progress at 0.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Not shown</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Name «Finner bud», badge «0/4»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>holding</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Title «Bestilling bekreftet», subtitle «Burger King begynner på maten 18:10».</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Takk, Didrik! Bestilling Æ-42K er bekreftet.»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bekreftet», «1/4»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>none</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Not shown</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Alone: «Vi fant ikke bud. Bestillingen er avlyst, og du er ikke belastet.»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Disappears (order ended)</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><i>empty</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">As before: «Bestilling bekreftet» / «Burger King har fått bestillingen».</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Takk, Didrik! …» in «Bekreftet»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">As before</td></tr>
+</tbody></table>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">8. «Bare henting nå» wherever a delivery time is shown</h2>
+<p style="margin:0 0 10px;"><b>The rule:</b> while delivery is Closed, «Bare henting nå» <i>(pickup only right now)</i> replaces every delivery time the app shows for a store. The delivery fee next to it is hidden. It must never read «39 kr · Bare henting nå» or «Gratis · Bare henting nå».</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Where</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Before</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">With delivery Closed</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Home, address button</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Leverer til hjem · 25–35 min»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bare henting nå» (the address below stays)</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Home, «Butikker i Bergen» cards</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«25–35 min» · «39 kr»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bare henting nå»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Explore, posts</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Åpen · 25–35 min»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Åpen · Bare henting nå»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Store page, «Seilasen din»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Levering 25–35 min»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bare henting nå»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Store page, header and hero</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Åpent til 22:30 · 25–35 min · Levering 39 kr»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Åpent til 22:30 · Bare henting nå»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Product page</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Casa Maria · 25–35 min»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Casa Maria · Bare henting nå»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Category lists, search, favourites, gift stores, Ægil's cards</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«30–40 min · Levering 45 kr»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bare henting nå»</td></tr>
+</tbody></table>
+<p style="margin:10px 0 10px;"><b>Unchanged:</b> checkout, Tracking, the address sheet, opening hours, and copy inside posts and Ægil's messages (e.g. «Klar på 12 minutter fra Bryggen.»).</p>
+<div style="break-inside:avoid;background:#EDF3F3;border-radius:10px;padding:12px 14px;margin:6px 0 0;font-size:13.5px;">
+<b>Recommended build.</b> Don't swap copy place by place. Build one component for a store's delivery line, e.g. <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">&lt;DeliveryLine store eta fee /&gt;</code>, that reads delivery availability and itself shows «Bare henting nå» and hides the fee. New screens then can't forget the rule. The prototype does the same after the fact: it replaces every segment that is only «NN–NN min» in all rendered values, except checkout, Tracking, the address sheet and the lock screen.
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">9. Scheduled orders</h2>
+<p style="margin:0 0 10px;">«Finner bud» applies only to «Så fort som mulig». If the customer chose «18:30» or «19:30», the courier is booked later, and the order is never cancelled for lack of a courier.</p>
+<ul style="margin:0;padding-left:20px;">
+<li>Tracking starts directly in «Bekreftet», as it does for pickup. No «Finner bud», no «Avbryt bestillingen», no missing-courier card.</li>
+<li>The sheets «Ingen ledige bud akkurat nå» and «Tiden er oppdatert» do not open. Payment goes through.</li>
+<li>The lock screen and the live button show «Bekreftet» from the start.</li>
+</ul>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">10. «Jeg henter selv» (switching to pickup)</h2>
+<p style="margin:0 0 10px;">The customer can switch to pickup from the card «Vi har ikke funnet et bud ennå». Food that is ready never becomes unready again:</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">The chip shows</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Pickup starts in</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Maten er klar»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Klar</b> («Klar for henting», <i>ready for pickup</i>)</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«På komfyren · 6 min igjen»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Tilberedes</b>. Ægil: «Du henter selv hos Burger King. Du betaler ikke for levering.» <i>(You're picking up at Burger King. You don't pay for delivery.)</i></td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">The delivery fee is dropped. The money stays reserved until the food is picked up.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">11. Time never goes backwards</h2>
+<p style="margin:0 0 10px;">In «På vei» the time is calculated from the ride, and «Levert» shows when the food arrived. If the customer was given a later window, <i>every</i> time in those two steps shifts by the same amount. The «om … min» chip and the rest of the steps stay as they are.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Window the customer got</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Offset</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">«På vei» starts at</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">«Levert»</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:12–18:22 (normal)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">0 min</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«KOMMER 18:15» <i>(arriving)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:11</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:20–18:36 (Later, or «Bekreft» in «Tiden er oppdatert»)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">+8 min</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«KOMMER 18:23»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:19</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:24–18:34 (new time, courier missing)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">+12 min</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«KOMMER 18:27»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:23</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">When a courier takes the job after the customer got a new time, the time block must stay on 18:24–18:34 and the «Ny tid» chip must stay. The card closes, and Ægil's line follows the courier. If the chip showed «Maten er klar», it stays.</p>
+<div style="break-inside:avoid;background:#EDF3F3;border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:13.5px;">
+<b>Production rule.</b> Store the latest window the customer has seen on the order. Clamp every new ETA you display so it is never earlier than the start of that window, and never earlier than the last time shown. The prototype does the latter in <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">lkRest</code> («never earlier than last shown»).
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">12. Events from the dispatch engine (proposal)</h2>
+<p style="margin:0 0 10px;">The prototype uses timers. This is a <b>proposal</b> for the events the app needs to show the same thing for real. Names must be agreed with backend.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Event</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">The app</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">checkout.courier_taken</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Opens the sheet «Ingen ledige bud akkurat nå» (section 4).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">checkout.window_moved</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Opens the sheet «Tiden er oppdatert» with the new window.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.finding_courier</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Courier phase: finding.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.courier_assigned</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Phase empty, «Bekreftet». The store receives the order.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.kitchen_hold { start }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Phase: holding, with the time the kitchen starts.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.cancelled_no_courier</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Phase: none. Authorisation released, «Ikke belastet».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">courier.status { ready | to_store | waiting | dropped }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ægil's line in «Tilberedes» (section 5).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.no_courier_yet { new_window }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Ny tid», the card «Vi har ikke funnet et bud ennå», +12 min offset.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">kitchen.food_ready</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The «Maten er klar» chip. Also decides where «Jeg henter selv» starts.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">delivery.availability { open | later | closed }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The checkout window (section 3) and «Bare henting nå» (section 8).</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">The lock-screen Live Activity must be updated from the same events, including when the app is closed.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;break-before:page;">13. Test states in the prototype</h2>
+<p style="margin:0 0 10px;">Every state can be set in the prototype under Tweaks, section <b>«Bud før kjøkken»</b>. The first option is the normal flow.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Tweak</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Options</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Shows</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Levering</b> <i>(delivery)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Åpen / Senere / Stengt <i>(open / later / closed)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Checkout window, «Bare henting nå», +8 min</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Ved betaling</b> <i>(at payment)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Går gjennom / Budet ble opptatt / Tiden er oppdatert <i>(goes through / courier taken / time updated)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">The sheets in section 4</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Etter betaling</b> <i>(after payment)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bud funnet / Finner bud / Fant ikke bud <i>(found / finding / none)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Courier phases, lock screen, live button</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Budet</b> <i>(the courier)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Klart til å hente / På vei til butikken / Venter i butikken / Falt fra <i>(ready / to store / waiting / dropped)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ægil's line in «Tilberedes»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Ingen bud ennå</b> <i>(no courier yet)</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Av / Kortet / Kortet lukket / Henter selv <i>(off / card / card closed / picks up)</i></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">New time, the card, +12 min, «Jeg henter selv»</td></tr>
+</tbody></table>
+
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:22px 0 6px;">Acceptance criteria</h3>
+<ol style="margin:0;padding-left:22px;">
+<li>All tweaks on their first option: the transition shows «Reservert · 112 kr». Tracking starts in «Finner bud», and after 3 s shows «Bekreftet».</li>
+<li>«Ordresammendrag» shows «Reservert med Vipps» and «Reservert 18:04» in «Bekreftet» and «Tilberedes», and «Betalt» in «På vei».</li>
+<li>After payment = Finner bud: order status «Finner bud». The lock screen shows «Finner bud» without «Takk, Didrik! …». The live button shows «Finner bud» and «0/4».</li>
+<li>After payment = Fant ikke bud: order status «Avlyst», both sheets show «Ikke belastet», and the lock screen shows only the notification.</li>
+<li>Delivery = Stengt: no delivery time on Home, Explore, the store page, the product page or in category lists. No delivery fee next to «Bare henting nå».</li>
+<li>«18:30» selected: Tracking starts in «Bekreftet», also with Fant ikke bud and Budet ble opptatt.</li>
+<li>Delivery = Senere: 18:20–18:36 → «KOMMER 18:23» → 18:19.</li>
+<li>Ingen bud ennå = Kortet and Budet = På vei til butikken: the time block stays on 18:24–18:34 with «Ny tid».</li>
+<li>«Jeg henter selv» while the chip shows «Maten er klar»: pickup starts in «Klar».</li>
+<li>Pickup or «Butikken leverer»: only section 6 (Reservert/Betalt, order status) applies.</li>
+<li>Everything above works in Dark and Light mode.</li>
+</ol>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">14. Where it lives in the prototype</h2>
+<p style="margin:0 0 10px;">For those reading the code in <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">Ærend Kunde Bergen.dc.html</code>. All methods are named <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">bfk*</code> (short for «bud før kjøkken») and sit just before <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">startSporing</code>. Identifiers are Norwegian.</p>
+<table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:6px 12px 6px 0;border-bottom:1.5px solid #1E4F5C;">Name</th><th style="text-align:left;font-weight:700;padding:6px 0;border-bottom:1.5px solid #1E4F5C;">Does</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkPaa(st)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Delivery by an Ærend courier (not pickup, not store delivers).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkLev / bfkVindu / bfkSenere / bfkStengt</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Delivery availability, time window, and whether checkout is closed.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkVedBetaling()</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Opens the sheets at payment (only when levTid is 0).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">startSporing / bfkFunnet / bfkIkke</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Sets and ends the courier phase (state.bfkFase).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkTilKasse / bfkAvbryt</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Back to checkout with the cart; balance restored.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkHold()</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Holds the order in «Tilberedes» while a courier is missing.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkHentSelv(ib) / bfkMatKlar</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Jeg henter selv»; starts in «Klar» when the food is ready.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkSkift(st)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">0, 8 or 12 minutes (section 11).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkSpVals(st, v)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Everything shown on Tracking: pill, time block, Ægil, cards, Reserved/Paid.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">lsVals / liveData</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Lock screen and live button.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkBareHent / bfkEtaUt(v)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bare henting nå». In the template: <span style="font-family:ui-monospace,Menlo,monospace;">bfkLevApen</span> / <span style="font-family:ui-monospace,Menlo,monospace;">bfkBareHent</span>.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">sjekkBfk()</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Reacts when the test tweaks change.</td></tr>
+</tbody></table>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">15. Not included yet (Part B)</h2>
+<p style="margin:0 0 10px;">These parts of the spec are not built in the prototype and should not be implemented from this guide:</p>
+<ul style="margin:0;padding-left:20px;">
+<li>Flex (cheaper delivery with a longer window), and Ægil's tip about it.</li>
+<li>Meet the courier («Møt budet»).</li>
+<li>Always deliver to the door («Lever alltid til døren»).</li>
+<li>Scheduled delivery beyond today's time options.</li>
+<li>The tweak section «Neste nivå» <i>(next level)</i>.</li>
+</ul>
+
+<p style="margin:36px 0 0;padding-top:12px;border-top:1px solid #DCD8CF;font-size:12px;color:#57534B;">Ærend · Courier before kitchen · developer guide · December 2026. Applies to the prototype «Ærend Kunde Bergen».</p>
+</div>
+</doc-page>
+</x-dc>
+</body>
+</html>

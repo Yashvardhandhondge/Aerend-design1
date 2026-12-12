@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#F5F3EF"></rect><g transform="translate(34,42)"><circle cx="10" cy="16" r="9.5" fill="none" stroke="#3A7D8C" stroke-width="6.5"></circle><path d="M19.5 6.5 V25.5 M19.5 16 H38.5 M38.5 16 A9.5 9.5 0 1 0 35.3 23" fill="none" stroke="#3A7D8C" stroke-width="6.5" stroke-linecap="round"></path><path d="M-8 18 H-1 M-5 25 H0" stroke="#F26D3D" stroke-width="4" stroke-linecap="round"></path></g></svg></template>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF;}
+a{color:#1E4F5C;} a:hover{color:#B9441A;}
+@keyframes regn{0%{transform:translateY(-14px);opacity:0;}15%{opacity:.7;}100%{transform:translateY(46px);opacity:0;}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;}}
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <filter id="b-soft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+    <linearGradient id="b-gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".22" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".26"></stop><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".1"></stop><stop offset=".4" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+    <linearGradient id="b-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F1EA"></stop><stop offset="1" stop-color="#B4BBC0"></stop></linearGradient>
+    <linearGradient id="b-peel" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C9D0D4"></stop><stop offset=".14" stop-color="#F7F8F9"></stop><stop offset=".42" stop-color="#FFFFFF"></stop><stop offset=".72" stop-color="#E4E8EA"></stop><stop offset="1" stop-color="#AEB7BD"></stop></linearGradient>
+    <radialGradient id="b-peel-ao" cx=".9" cy=".9" r=".9"><stop offset="0" stop-color="#0F1F2B" stop-opacity=".18"></stop><stop offset=".45" stop-color="#0F1F2B" stop-opacity="0"></stop></radialGradient>
+    <filter id="b-soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1"></feGaussianBlur></filter>
+    <linearGradient id="b-lim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D5DCE0" stop-opacity=".82"></stop><stop offset=".55" stop-color="#E9EEF0" stop-opacity=".7"></stop><stop offset="1" stop-color="#C3CBD0" stop-opacity=".78"></stop></linearGradient>
+    <mask id="b-mask" maskUnits="userSpaceOnUse" x="-30" y="-20" width="180" height="150"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path></mask>
+    <symbol id="merke" viewBox="-30 -14 172 138">
+      <g transform="rotate(-5 60 53)">
+        <g opacity=".22" filter="url(#b-soft)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#0F1F2B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5,6)"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#0F1F2B" stroke-width="8" stroke-linecap="round" transform="translate(1.5,6)"></path></g>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#0F1F2B" stroke-width="25.5" stroke-linecap="round" stroke-linejoin="round" opacity=".14" transform="translate(0,1.4)"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#0F1F2B" stroke-width="16.5" stroke-linecap="round" opacity=".14" transform="translate(0,1.4)"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#DFE5E8" stroke-width="22.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#DFE5E8" stroke-width="13.6" stroke-linecap="round"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="12.4" stroke-linecap="round"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path>
+        <path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#8FC2CF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75" transform="translate(-1.6,-2.2)"></path>
+        <rect x="-30" y="-20" width="180" height="150" fill="url(#b-gloss)" mask="url(#b-mask)"></rect>
+        <path d="M107.6 78 Q113.5 84.5 116 95 A12.5 12.5 0 0 0 107.6 78 Z" fill="url(#b-lim)"></path>
+        <g fill="#FFFFFF" opacity=".55"><circle cx="113.2" cy="84.6" r="1.1"></circle><circle cx="115.4" cy="89.8" r=".8"></circle><circle cx="111" cy="80.8" r=".7"></circle><circle cx="115.8" cy="93.2" r=".6"></circle></g>
+        <path d="M107.6 78 Q113.5 84.5 116 95" stroke="#0F1F2B" stroke-width="1.2" stroke-linecap="round" opacity=".18" filter="url(#b-soft2)"></path>
+        <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="#0F1F2B" opacity=".3" filter="url(#b-soft)" transform="translate(-2.5,4.5)"></path>
+        <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="url(#b-peel)"></path>
+        <path d="M107.6 78 Q113.5 84.5 116 95 C106.5 95.5 98.5 87.5 102.4 79.6 C104 78.6 105.8 78 107.6 78 Z" fill="url(#b-peel-ao)"></path>
+        <path d="M103.6 81.2 C106.5 86.5 110 90.5 114.6 93.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".7" filter="url(#b-soft2)"></path>
+      </g>
+    </symbol>
+    <symbol id="merke-flat" viewBox="-30 -14 172 138"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path></g></symbol>
+    <symbol id="merke-mono" viewBox="-30 -14 172 138"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#F5F3EF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F5F3EF" stroke-width="6.5" stroke-linecap="round"></path></g></symbol>
+    <symbol id="b-pose" viewBox="0 0 120 150"><path d="M40 34 C40 10 80 10 80 34" fill="none" stroke="#8A7350" stroke-width="4" stroke-linecap="round"></path><path d="M16 34 H104 L98 144 H22 Z" fill="#E8DCC4"></path><path d="M16 34 H104 L103.3 46 H16.7 Z" fill="#D9CBB0"></path><path d="M22 144 L16 34 L26 34 L31 144 Z" fill="rgba(90,70,40,.14)"></path></symbol>
+    <symbol id="b-eske" viewBox="0 0 140 110"><path d="M10 40 L70 14 L130 40 L130 96 L70 108 L10 96 Z" fill="#C9A87A"></path><path d="M10 40 L70 60 L130 40 L70 14 Z" fill="#E3CBA0"></path><path d="M70 60 V108 L10 96 V40 Z" fill="#B8935F"></path><path d="M70 60 L130 40 V96 L70 108 Z" fill="#D2B283"></path></symbol>
+    <symbol id="b-jakke" viewBox="0 0 200 220"><path d="M100 6 C76 6 63 20 63 40 L54 45 L16 64 L4 150 L36 157 L46 104 L46 206 C46 211 50 214 55 214 L145 214 C150 214 154 211 154 206 L154 104 L164 157 L196 150 L184 64 L146 45 L137 40 C137 20 124 6 100 6 Z" fill="#1E4F5C"></path><path d="M63 40 C78 50 122 50 137 40" fill="none" stroke="rgba(0,0,0,.24)" stroke-width="2.5" stroke-linecap="round"></path><path d="M54 45 L46 104 M146 45 L154 104 M4 150 L36 157 M196 150 L164 157" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="2" stroke-linecap="round"></path></symbol>
+    <symbol id="b-jakke-ull" viewBox="0 0 200 220"><path d="M100 6 C76 6 63 20 63 40 L54 45 L16 64 L4 150 L36 157 L46 104 L46 206 C46 211 50 214 55 214 L145 214 C150 214 154 211 154 206 L154 104 L164 157 L196 150 L184 64 L146 45 L137 40 C137 20 124 6 100 6 Z" fill="#F4F1EA"></path><path d="M63 40 C78 50 122 50 137 40" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2.5" stroke-linecap="round"></path><path d="M54 45 L46 104 M146 45 L154 104 M4 150 L36 157 M196 150 L164 157" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="2" stroke-linecap="round"></path></symbol>
+    <symbol id="b-lue" viewBox="0 0 120 100"><path d="M16 72 C12 30 40 12 60 12 C80 12 108 30 104 72 Z" fill="#1E4F5C"></path><path d="M50 16 C55 36 56 50 55 62 M70 16 C65 36 64 50 65 62 M36 24 C42 40 44 52 44 62 M84 24 C78 40 76 52 76 62" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2.5" stroke-linecap="round"></path><rect x="10" y="62" width="100" height="28" rx="9" fill="#1E4F5C"></rect><path d="M12 66 H108" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="2"></path></symbol>
+    <symbol id="b-van" viewBox="0 0 260 130"><path d="M14 96 V50 C14 40 22 32 34 32 H150 L178 36 L214 44 C230 48 240 58 240 72 V96 Z" fill="#1E4F5C"></path><path d="M150 32 L178 36 L214 44 C230 48 240 58 240 72 V78 H150 Z" fill="#173E48"></path><path d="M158 40 L176 42 L206 50 C216 53 222 58 226 66 H158 Z" fill="#9FB6C2"></path><rect x="14" y="96" width="226" height="10" fill="#0F1F2B"></rect><circle cx="60" cy="104" r="16" fill="#23201D"></circle><circle cx="60" cy="104" r="8" fill="#8A97A2"></circle><circle cx="200" cy="104" r="16" fill="#23201D"></circle><circle cx="200" cy="104" r="8" fill="#8A97A2"></circle><rect x="228" y="62" width="10" height="10" rx="2" fill="#F2C14E"></rect><path d="M14 66 H150" stroke="rgba(255,255,255,.1)" stroke-width="1.5"></path></symbol>
+    <symbol id="b-gavler" viewBox="0 0 390 44" preserveAspectRatio="none"><path d="M0 44 V26 L10 18 L20 26 V44 M24 44 V22 L36 12 L48 22 V44 M52 44 V27 L61 20 L70 27 V44 M76 44 V21 L89 10 L102 21 V44 M106 44 V25 L116 17 L126 25 V44 M132 44 V22 L145 11 L158 22 V44 M162 44 V27 L172 19 L182 27 V44 M188 44 V23 L200 13 L212 23 V44 M216 44 V26 L226 18 L236 26 V44 M242 44 V21 L255 10 L268 21 V44 M272 44 V27 L282 20 L292 27 V44 M298 44 V23 L311 12 L324 23 V44 M328 44 V26 L338 18 L348 26 V44 M354 44 V22 L366 11 L378 22 V44 M382 44 V28 L390 22" fill="#1E4F5C" fill-opacity="0.72" stroke="#1E4F5C" stroke-opacity="0.72" stroke-width="1.5" stroke-linejoin="round"></path><g fill="#F2C14E" opacity="0.9"><rect x="33" y="28" width="4" height="5" rx="1"></rect><rect x="86" y="27" width="4" height="5" rx="1"></rect><rect x="142" y="29" width="4" height="5" rx="1"></rect><rect x="197" y="30" width="4" height="5" rx="1"></rect><rect x="252" y="28" width="4" height="5" rx="1"></rect><rect x="308" y="30" width="4" height="5" rx="1"></rect><rect x="363" y="29" width="4" height="5" rx="1"></rect></g></symbol>
+  </defs>
+</svg>
+<section style="padding:56px 64px 96px;font-family:Inter,sans-serif;color:#23201D;">
+  <div style="max-width:1120px;">
+    <div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:32px;letter-spacing:-0.025em;">Ærend — brand og markedsmateriell</div>
+    <div style="font-size:14px;color:#57534B;margin-top:6px;line-height:1.55;max-width:920px;">Låst merke: «Fart» i bre-blå på klistremerke, vinklet −5°. Alt under er bygget av tre deler — merket, ordmerket <i>ærend</i> i Schibsted Grotesk 800 og slagordet — og fire farger. Hvis noe på et flatt papir ikke kan lages av disse, er det ikke Ærend.</div>
+  </div>
+
+  <div style="display:flex;gap:24px;margin-top:28px;flex-wrap:wrap;align-items:flex-start;">
+
+    <div id="b1" style="flex:none;width:560px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">1</span><span style="font-size:14.5px;font-weight:800;">Merket · låst</span><span style="margin-left:auto;font-size:11px;font-weight:700;color:#6E6862;">−5° alltid, også som favikon</span></div>
+      <div style="position:relative;height:260px;border-radius:18px;background:#F5F3EF;display:flex;align-items:center;justify-content:center;"><svg width="290" height="232"><use href="#merke" width="290" height="232"></use></svg></div>
+      <div style="display:flex;gap:10px;margin-top:10px;align-items:flex-end;">
+        <div style="display:flex;gap:8px;align-items:flex-end;padding:10px;border-radius:14px;background:#EFEDE8;">
+          <div style="width:84px;height:84px;border-radius:22px;background:#1E4F5C;box-shadow:0 10px 20px -12px rgba(35,32,29,.5);display:flex;align-items:center;justify-content:center;"><svg width="76" height="61"><use href="#merke" width="76" height="61"></use></svg></div>
+          <div style="width:84px;height:84px;border-radius:22px;background:#F5F3EF;box-shadow:0 10px 20px -12px rgba(35,32,29,.45);display:flex;align-items:center;justify-content:center;"><svg width="76" height="61"><use href="#merke" width="76" height="61"></use></svg></div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:center;"><div style="width:44px;height:44px;border-radius:12px;background:#1E4F5C;display:flex;align-items:center;justify-content:center;"><svg width="40" height="32"><use href="#merke-flat" width="40" height="32"></use></svg></div><div style="width:24px;height:24px;border-radius:7px;background:#1E4F5C;display:flex;align-items:center;justify-content:center;"><svg width="22" height="18"><use href="#merke-flat" width="22" height="18"></use></svg></div><div style="width:16px;height:16px;border-radius:4px;background:#1E4F5C;display:flex;align-items:center;justify-content:center;"><svg width="15" height="12" style="color:#F5F3EF;"><use href="#merke-mono" width="15" height="12"></use></svg></div></div>
+        </div>
+        <div style="flex:1;font-size:11.5px;color:#57534B;line-height:1.55;"><b style="color:#23201D;">Tre nivåer.</b> Full (glans, skygge, hjørne) fra 48 px. Flat (kant + farge) 24–48 px, appikon og favikon 32. Mono (én farge, ingen kant) under 24 px og på broderi. Vinkelen −5° holdes alltid — det er vinkelen som gjør det til et klistremerke.</div>
+      </div>
+    </div>
+
+    <div id="b2" style="flex:none;width:560px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">2</span><span style="font-size:14.5px;font-weight:800;">Ordmerke og oppstillinger</span><span style="margin-left:auto;font-size:11px;font-weight:700;color:#6E6862;">Schibsted Grotesk 800 · −0.04 em</span></div>
+      <div style="height:124px;border-radius:18px;background:#F5F3EF;display:flex;align-items:center;justify-content:center;gap:10px;">
+        <svg width="112" height="90"><use href="#merke" width="112" height="90"></use></svg>
+        <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:66px;letter-spacing:-0.04em;line-height:1;color:#1E4F5C;margin-left:-14px;">rend</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:10px;">
+        <div style="flex:1;height:96px;border-radius:14px;background:#1E4F5C;display:flex;align-items:center;justify-content:center;gap:8px;"><svg width="66" height="53"><use href="#merke" width="66" height="53"></use></svg><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:38px;letter-spacing:-0.04em;line-height:1;color:#F5F3EF;margin-left:-8px;">rend</span></div>
+        <div style="flex:1;height:96px;border-radius:14px;background:#F5F3EF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;"><svg width="72" height="58"><use href="#merke" width="72" height="58"></use></svg><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.035em;line-height:1;color:#1E4F5C;">ærend</span></div>
+        <div style="flex:1;height:96px;border-radius:14px;background:#F5F3EF;display:flex;align-items:center;justify-content:center;"><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:38px;letter-spacing:-0.04em;line-height:1;color:#1E4F5C;">ærend</span></div>
+      </div>
+      <div style="display:flex;gap:14px;margin-top:10px;font-size:11.5px;color:#57534B;line-height:1.55;"><span style="flex:1;"><b style="color:#23201D;">Primær.</b> Merket <i>er</i> æ-en: klistremerket + «rend» i fjord. Bare på flater ≥ 120 px bredde.</span><span style="flex:1;"><b style="color:#23201D;">Stablet.</b> Merke over ordmerke, til appikon-splash og profilbilder.</span><span style="flex:1;"><b style="color:#23201D;">Ren tekst.</b> «ærend» alene der merket ikke kan gjengis: e-postsignatur, kvittering, juridisk.</span></div>
+    </div>
+
+    <div id="b3" style="flex:none;width:1144px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">3</span><span style="font-size:14.5px;font-weight:800;">Slagord og stemme</span><span style="margin-left:auto;font-size:11px;font-weight:700;color:#6E6862;">du-form · sentence case · aldri to utropstegn</span></div>
+      <div style="display:flex;gap:14px;">
+        <div style="flex:1.3;border-radius:18px;background:#1E4F5C;padding:26px 28px;position:relative;overflow:hidden;">
+          <div style="position:absolute;right:-30px;bottom:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(242,109,61,.28), rgba(242,109,61,0) 70%);"></div>
+          <div style="font-size:11px;font-weight:800;color:#9FB6C2;letter-spacing:.02em;">Hovedslagord</div>
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:44px;letter-spacing:-0.035em;line-height:1.02;color:#F5F3EF;margin-top:10px;">Alt du trenger,<br>ett ærend.</div>
+          <div style="font-size:13px;color:#DCE9EC;margin-top:14px;line-height:1.5;max-width:380px;">Sier hva vi gjør (alt), hvordan (ett ærend) og hva vi heter — i fem ord. Ordspillet er dobbelt: et ærend er både turen og tjenesten.</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px;">
+          <div style="border-radius:16px;background:#F5F3EF;padding:14px 16px;"><div style="font-size:10.5px;font-weight:800;color:#8C847C;">Lansering · Bergen</div><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.03em;line-height:1.1;margin-top:4px;">Bergens eget ærend.</div></div>
+          <div style="border-radius:16px;background:#F5F3EF;padding:14px 16px;"><div style="font-size:10.5px;font-weight:800;color:#8C847C;">Vær</div><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.03em;line-height:1.1;margin-top:4px;">Det regner. Vi kommer likevel.</div></div>
+          <div style="border-radius:16px;background:#F5F3EF;padding:14px 16px;"><div style="font-size:10.5px;font-weight:800;color:#8C847C;">Lokalt</div><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.03em;line-height:1.1;margin-top:4px;">Kronene blir i byen.</div></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px;">
+          <div style="border-radius:16px;background:#F5F3EF;padding:14px 16px;"><div style="font-size:10.5px;font-weight:800;color:#8C847C;">Fart</div><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.03em;line-height:1.1;margin-top:4px;">Innen 18:15. Ikke «snart».</div></div>
+          <div style="border-radius:16px;background:#F5F3EF;padding:14px 16px;"><div style="font-size:10.5px;font-weight:800;color:#8C847C;">Ærlighet</div><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.03em;line-height:1.1;margin-top:4px;">Prisen du ser er prisen du betaler.</div></div>
+          <div style="border-radius:16px;background:#FFF1EA;padding:14px 16px;"><div style="font-size:10.5px;font-weight:800;color:#B9441A;">Aldri</div><div style="font-size:12.5px;font-weight:600;color:#57534B;line-height:1.5;margin-top:4px;">«Revolusjonerende» · «Bestill nå!!» · «Vi elsker mat» · engelske ord der norske finnes · løfter om «gratis» uten grunnlag</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b4" style="flex:none;width:560px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">4</span><span style="font-size:14.5px;font-weight:800;">Farger og typografi</span></div>
+      <div style="display:flex;gap:6px;">
+        <div style="flex:1.6;"><div style="height:64px;border-radius:12px;background:#1E4F5C;"></div><div style="font-size:11px;font-weight:800;margin-top:5px;">fjord</div><div style="font-size:9.5px;color:#6E6862;">#1E4F5C · flater, ordmerke, betal</div></div>
+        <div style="flex:1;"><div style="height:64px;border-radius:12px;background:#3A7D8C;"></div><div style="font-size:11px;font-weight:800;margin-top:5px;">bre</div><div style="font-size:9.5px;color:#6E6862;">#3A7D8C · merket</div></div>
+        <div style="flex:1;"><div style="height:64px;border-radius:12px;background:#F26D3D;"></div><div style="font-size:11px;font-weight:800;margin-top:5px;">glød</div><div style="font-size:9.5px;color:#6E6862;">#F26D3D · fart, CTA</div></div>
+        <div style="flex:1.4;"><div style="height:64px;border-radius:12px;background:#F5F3EF;border:1px solid rgba(35,32,29,.1);"></div><div style="font-size:11px;font-weight:800;margin-top:5px;">ull</div><div style="font-size:9.5px;color:#6E6862;">#F5F3EF · bakgrunn, tekst på fjord</div></div>
+        <div style="flex:.8;"><div style="height:64px;border-radius:12px;background:#23201D;"></div><div style="font-size:11px;font-weight:800;margin-top:5px;">bark</div><div style="font-size:9.5px;color:#6E6862;">tekst</div></div>
+      </div>
+      <div style="margin-top:14px;border-radius:16px;background:#F5F3EF;padding:14px 16px;">
+        <div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:30px;letter-spacing:-0.035em;line-height:1.05;">Ærend æ ø å 18:15</div>
+        <div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:16px;margin-top:6px;">Schibsted Grotesk 800 / 600 — overskrifter, priser, tider</div>
+        <div style="font-family:Inter,sans-serif;font-weight:500;font-size:14px;color:#57534B;margin-top:8px;line-height:1.5;">Inter 500 / 600 — brødtekst og UI. Tabular tall på alt som er kroner og klokke. Minimum 13 px. Aldri versaler, aldri kursiv, aldri farget enkeltord i en overskrift.</div>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;color:#57534B;line-height:1.55;"><b style="color:#23201D;">Regel.</b> Fjord er brandet, glød er appetitten. Glød brukes på maks ett element per flate (fartsstrekene teller som det elementet når merket er med). Bre finnes bare i merket.</div>
+    </div>
+
+    <div id="b5" style="flex:none;width:560px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">5</span><span style="font-size:14.5px;font-weight:800;">Digitalt · appikon, splash, favikon, sosiale profiler</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+          <div style="width:120px;height:120px;border-radius:30px;background:#1E4F5C;box-shadow:0 16px 30px -16px rgba(35,32,29,.6);display:flex;align-items:center;justify-content:center;"><svg width="108" height="87"><use href="#merke" width="108" height="87"></use></svg></div>
+          <span style="font-size:10px;font-weight:800;color:#57534B;">Appikon 1024</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+          <div style="width:120px;height:120px;border-radius:30px;background:#F5F3EF;border:1px solid rgba(35,32,29,.08);box-shadow:0 16px 30px -16px rgba(35,32,29,.4);display:flex;align-items:center;justify-content:center;"><svg width="108" height="87"><use href="#merke" width="108" height="87"></use></svg></div>
+          <span style="font-size:10px;font-weight:800;color:#57534B;">Lys variant</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+          <div style="width:120px;height:120px;border-radius:50%;background:#1E4F5C;box-shadow:0 16px 30px -16px rgba(35,32,29,.6);display:flex;align-items:center;justify-content:center;"><svg width="100" height="80"><use href="#merke" width="100" height="80"></use></svg></div>
+          <span style="font-size:10px;font-weight:800;color:#57534B;">Profilbilde</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;"><div style="width:32px;height:32px;border-radius:8px;background:#1E4F5C;display:flex;align-items:center;justify-content:center;"><svg width="30" height="24"><use href="#merke-flat" width="30" height="24"></use></svg></div><div style="width:16px;height:16px;border-radius:4px;background:#1E4F5C;display:flex;align-items:center;justify-content:center;"><svg width="15" height="12" style="color:#F5F3EF;"><use href="#merke-mono" width="15" height="12"></use></svg></div><span style="font-size:10.5px;font-weight:700;color:#57534B;">Favikon 32 / 16</span></div>
+          <div style="height:70px;border-radius:14px;background:linear-gradient(180deg,#7E93A3 0%,#9FB2BD 44%,#456E7C 62%,#2F5462 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;"><svg width="390" height="44" style="position:absolute;left:0;top:0;opacity:.6;"><use href="#b-gavler"></use></svg><svg width="48" height="39" style="position:relative;"><use href="#merke" width="48" height="39"></use></svg><span style="position:relative;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.04em;color:#F5F3EF;margin-left:-6px;">rend</span></div>
+          <span style="font-size:10px;font-weight:800;color:#57534B;">Splash · Bergen-scenen bak</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="b6" style="flex:none;width:1144px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">6</span><span style="font-size:14.5px;font-weight:800;">Utendørs og print · plakat, bussholdeplass, avis</span><span style="margin-left:auto;font-size:11px;font-weight:700;color:#6E6862;">ett budskap per flate</span></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="flex:none;width:300px;height:424px;border-radius:14px;background:#1E4F5C;position:relative;overflow:hidden;box-shadow:0 24px 44px -24px rgba(15,31,43,.6);">
+          <span style="position:absolute;left:24%;top:6%;width:1px;height:14px;background:rgba(255,255,255,.5);animation:regn 1.6s .1s linear infinite;"></span><span style="position:absolute;left:58%;top:10%;width:1px;height:12px;background:rgba(255,255,255,.45);animation:regn 1.4s .6s linear infinite;"></span><span style="position:absolute;left:82%;top:4%;width:1px;height:14px;background:rgba(255,255,255,.5);animation:regn 1.7s 1s linear infinite;"></span>
+          <div style="position:absolute;left:24px;top:28px;right:24px;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:40px;letter-spacing:-0.035em;line-height:1.0;color:#F5F3EF;">Det regner.<br>Vi kommer<br>likevel.</div>
+          <div style="position:absolute;left:24px;top:190px;font-size:13px;color:#DCE9EC;font-weight:500;line-height:1.5;max-width:230px;">Middag fra Casa Maria, reker fra Torgboden, blomster fra Nordnes — innen 18:15.</div>
+          <svg width="150" height="120" style="position:absolute;left:18px;bottom:64px;"><use href="#merke" width="150" height="120"></use></svg>
+          <div style="position:absolute;left:24px;bottom:22px;right:90px;display:flex;flex-direction:column;gap:2px;"><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.04em;color:#F5F3EF;line-height:1;">ærend</span><span style="font-size:11px;color:#9FB6C2;font-weight:600;">Alt du trenger, ett ærend.</span></div>
+          <div style="position:absolute;right:20px;bottom:22px;width:56px;height:56px;border-radius:10px;background:#F5F3EF;display:flex;align-items:center;justify-content:center;"><div style="width:40px;height:40px;background-image:linear-gradient(90deg,#1E4F5C 50%,transparent 50%),linear-gradient(#1E4F5C 50%,transparent 50%);background-size:8px 8px;opacity:.85;"></div></div>
+        </div>
+        <div style="flex:none;width:300px;height:424px;border-radius:14px;background:#F5F3EF;position:relative;overflow:hidden;box-shadow:0 24px 44px -24px rgba(15,31,43,.35);border:1px solid rgba(35,32,29,.08);">
+          <svg width="280" height="224" style="position:absolute;left:10px;top:60px;"><use href="#merke" width="280" height="224"></use></svg>
+          <div style="position:absolute;left:24px;bottom:88px;right:24px;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.035em;line-height:1.02;color:#1E4F5C;">Bergens<br>eget ærend.</div>
+          <div style="position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:8px;"><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.04em;color:#1E4F5C;">ærend</span><span style="font-size:11px;color:#6E6862;font-weight:600;">Last ned · App Store · Google Play</span></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+          <div style="height:200px;border-radius:14px;background:#F26D3D;position:relative;overflow:hidden;box-shadow:0 24px 44px -24px rgba(242,109,61,.5);">
+            <div style="position:absolute;left:26px;top:26px;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:38px;letter-spacing:-0.035em;line-height:1.0;color:#23201D;max-width:300px;">Innen 18:15.<br>Ikke «snart».</div>
+            <div style="position:absolute;left:26px;bottom:24px;font-size:13px;color:#23201D;font-weight:600;">Ekte tider fra ekte butikker i Bergenhus, Årstad og Fyllingsdalen.</div>
+            <svg width="190" height="152" style="position:absolute;right:14px;top:24px;"><use href="#merke" width="190" height="152"></use></svg>
+          </div>
+          <div style="height:210px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);position:relative;overflow:hidden;padding:22px 26px;">
+            <div style="font-size:10px;font-weight:800;color:#8C847C;letter-spacing:.04em;">BERGENS TIDENDE · HELSIDE</div>
+            <div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:30px;letter-spacing:-0.035em;line-height:1.05;color:#23201D;margin-top:10px;max-width:420px;">Kronene blir i byen. Maten kommer til deg.</div>
+            <div style="font-size:12.5px;color:#57534B;line-height:1.55;margin-top:10px;max-width:430px;">Ærend er eid i Bergen og leverer fra butikker som er det samme. Ingen skjulte gebyrer, ingen «serviceavgift» — prisen du ser er prisen du betaler.</div>
+            <div style="position:absolute;right:22px;bottom:18px;display:flex;align-items:center;gap:6px;"><svg width="54" height="43"><use href="#merke" width="54" height="43"></use></svg><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.04em;color:#1E4F5C;margin-left:-6px;">rend</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b7" style="flex:none;width:560px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">7</span><span style="font-size:14.5px;font-weight:800;">Sosiale medier · post og story</span></div>
+      <div style="display:flex;gap:12px;">
+        <div style="flex:none;width:250px;height:250px;border-radius:14px;background:#1E4F5C;position:relative;overflow:hidden;">
+          <svg width="390" height="44" style="position:absolute;left:0;bottom:0;opacity:.5;"><use href="#b-gavler"></use></svg>
+          <div style="position:absolute;left:20px;top:20px;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.035em;line-height:1.02;color:#F5F3EF;">Fredag.<br>Reker fra<br>Torgboden.</div>
+          <div style="position:absolute;left:20px;top:128px;font-size:12px;color:#DCE9EC;font-weight:500;">149 kr · gratis levering over 300</div>
+          <svg width="120" height="96" style="position:absolute;right:6px;bottom:22px;"><use href="#merke" width="120" height="96"></use></svg>
+          <span style="position:absolute;left:20px;bottom:16px;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.04em;color:#F5F3EF;">ærend</span>
+        </div>
+        <div style="flex:none;width:141px;height:250px;border-radius:14px;background:linear-gradient(180deg,#7E93A3 0%,#9FB2BD 30%,#456E7C 44%,#2F5462 100%);position:relative;overflow:hidden;">
+          <svg width="141" height="30" viewBox="0 0 390 44" preserveAspectRatio="none" style="position:absolute;left:0;top:82px;"><use href="#b-gavler"></use></svg>
+          <div style="position:absolute;left:12px;top:14px;right:12px;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.03em;line-height:1.05;color:#23201D;">Det regner.<br>Vi kommer likevel.</div>
+          <svg width="86" height="69" style="position:absolute;left:28px;top:120px;"><use href="#merke" width="86" height="69"></use></svg>
+          <div style="position:absolute;left:12px;right:12px;bottom:14px;height:34px;border-radius:999px;background:#F26D3D;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#23201D;">Bestill nå</div>
+        </div>
+        <div style="flex:1;font-size:11.5px;color:#57534B;line-height:1.55;"><b style="color:#23201D;">Post.</b> Fjord-flate, én rett eller én butikk, ekte pris. Merket nede til høyre, alltid samme størrelse og vinkel.<br><br><b style="color:#23201D;">Story.</b> Bergen-scenen bak, merket midt på, én CTA i glød. Aldri mer enn to linjer tekst.</div>
+      </div>
+    </div>
+
+    <div id="b8" style="flex:none;width:560px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">8</span><span style="font-size:14.5px;font-weight:800;">Emballasje og kjøretøy</span></div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;position:relative;height:200px;border-radius:16px;background:#E6E3DC;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;"><span style="position:absolute;left:10px;top:9px;font-size:10px;font-weight:800;color:#57534B;">Pose</span><svg width="128" height="160" viewBox="0 0 120 150"><use href="#b-pose" width="120" height="150"></use><use href="#merke" x="8" y="62" width="104" height="84"></use></svg></div>
+        <div style="flex:1;position:relative;height:200px;border-radius:16px;background:#E6E3DC;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;"><span style="position:absolute;left:10px;top:9px;font-size:10px;font-weight:800;color:#57534B;">Eske</span><svg width="180" height="142" viewBox="0 0 140 110"><use href="#b-eske" width="140" height="110"></use><use href="#merke" x="72" y="50" width="60" height="48" transform="skewY(-18) translate(0,22)"></use></svg></div>
+      </div>
+      <div style="position:relative;height:150px;border-radius:16px;background:#E6E3DC;margin-top:10px;display:flex;align-items:center;justify-content:center;"><span style="position:absolute;left:10px;top:9px;font-size:10px;font-weight:800;color:#57534B;">Ærend Bud · varebil</span><svg width="300" height="150" viewBox="0 0 260 130"><use href="#b-van" width="260" height="130"></use><use href="#merke" x="34" y="34" width="74" height="60"></use><text x="112" y="80" fill="#F5F3EF" font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="24" letter-spacing="-1">rend</text></svg></div>
+    </div>
+
+    <div id="b9" style="flex:none;width:560px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">9</span><span style="font-size:14.5px;font-weight:800;">Budets klær</span><span style="margin-left:auto;font-size:11px;font-weight:700;color:#6E6862;">klesmerke, ikke uniform</span></div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1.2;position:relative;height:230px;border-radius:16px;background:#E6E3DC;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;"><span style="position:absolute;left:10px;top:9px;font-size:10px;font-weight:800;color:#57534B;">Regnjakke · rygg</span><svg width="180" height="198" viewBox="0 0 200 220" style="color:#1E4F5C;"><use href="#b-jakke"></use><use href="#merke" x="38" y="70" width="124" height="100"></use></svg></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px;">
+          <div style="flex:1;position:relative;border-radius:16px;background:#E6E3DC;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;"><span style="position:absolute;left:10px;top:9px;font-size:10px;font-weight:800;color:#57534B;">Lue</span><svg width="96" height="80" viewBox="0 0 120 100" style="color:#1E4F5C;"><use href="#b-lue"></use><use href="#merke" x="40" y="60" width="40" height="32"></use></svg></div>
+          <div style="flex:1;position:relative;border-radius:16px;background:#E6E3DC;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;"><span style="position:absolute;left:10px;top:9px;font-size:10px;font-weight:800;color:#57534B;">Bryst · 30 mm</span><svg width="100" height="110" viewBox="0 0 200 220"><use href="#b-jakke-ull"></use><use href="#merke" x="104" y="84" width="44" height="36"></use></svg></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;color:#57534B;line-height:1.55;">Rygg 20 cm, bryst 30 mm, lue vevd. Refleks-utgave av kanten på alle ryggtrykk. Aldri «Bud» eller slagord på klærne — merket og navnet holder.</div>
+    </div>
+
+    <div id="b10" style="flex:none;width:560px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">10</span><span style="font-size:14.5px;font-weight:800;">Kontor og partner</span></div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:none;width:250px;height:142px;border-radius:12px;background:#1E4F5C;position:relative;box-shadow:0 14px 26px -16px rgba(15,31,43,.6);"><svg width="70" height="56" style="position:absolute;left:12px;top:12px;"><use href="#merke" width="70" height="56"></use></svg><div style="position:absolute;left:18px;bottom:16px;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:14px;color:#F5F3EF;letter-spacing:-0.02em;">Didrik Haugland</div><div style="font-size:10px;color:#9FB6C2;font-weight:600;margin-top:2px;">Partneransvarlig · Bergen</div><div style="font-size:10px;color:#DCE9EC;font-weight:500;margin-top:5px;">didrik@aerend.no · 55 00 00 00</div></div><span style="position:absolute;right:16px;bottom:16px;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.04em;color:#F5F3EF;">ærend</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px;">
+          <div style="flex:1;border-radius:12px;background:#F5F3EF;border:1px solid rgba(35,32,29,.08);padding:10px 12px;position:relative;"><div style="font-size:9.5px;font-weight:800;color:#8C847C;">E-post · topp</div><div style="display:flex;align-items:center;gap:5px;margin-top:6px;"><svg width="36" height="29"><use href="#merke" width="36" height="29"></use></svg><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.04em;color:#1E4F5C;margin-left:-4px;">rend</span><span style="margin-left:auto;font-size:9px;color:#6E6862;font-weight:600;">Levert. Håper det smaker.</span></div></div>
+          <div style="flex:1;border-radius:12px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);padding:10px 12px;display:flex;align-items:center;gap:10px;"><svg width="40" height="32"><use href="#merke" width="40" height="32"></use></svg><div><div style="font-size:11px;font-weight:800;">Vi leverer med Ærend</div><div style="font-size:9.5px;color:#6E6862;font-weight:600;">Vindusmerke til partnerbutikker · 12 cm</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</x-dc>
+</body>
+</html>

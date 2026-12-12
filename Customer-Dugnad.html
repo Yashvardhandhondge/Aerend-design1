@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Customer-Dugnad" subtitle="5-step dugnad customer flow" viewport="2100x1000" -->
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Kunde-dugnad</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="ui_kits/kit-shared.css" />
+<link rel="stylesheet" href="ui_kits/customer/app.css" />
+<link rel="stylesheet" href="ui_kits/customer/track.css" />
+<link rel="stylesheet" href="dugnad/dugnad.css" />
+<style>
+  html, body { margin: 0; height: 100%; background: #f0eee9; }
+  /* Stylised map background (borrowed from the driver kit so the tracking
+     screen reads identically) — scoped inline to avoid pulling the whole
+     driver stylesheet into the customer prototype. */
+  .dr-map-bg { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(127,95,196,0.05), transparent 60%), #eef0ee; overflow: hidden; }
+  .dr-map-bg::before { content: ""; position: absolute; inset: -20%;
+    background-image: linear-gradient(rgba(120,130,140,0.10) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(120,130,140,0.10) 1.5px, transparent 1.5px), linear-gradient(38deg, rgba(120,130,140,0.14) 2px, transparent 2px);
+    background-size: 46px 46px, 46px 46px, 120px 120px; }
+  .dr-map-bg .water { position: absolute; border-radius: 40% 50% 45% 55%; background: rgba(150,196,214,0.35); }
+  .dr-map-bg .park { position: absolute; border-radius: 38px; background: rgba(150,196,150,0.30); }
+  .dr-map-bg .road { position: absolute; height: 7px; border-radius: 7px; background: rgba(255,255,255,0.85); box-shadow: 0 0 0 1px rgba(120,130,140,0.12); }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg"><rect width="176" height="176" rx="40" fill="#7F5FC4"/><path d="M52 132L88 44l36 88M66 96h60M104 44h22M104 132h22" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+<div id="root"></div>
+<script type="text/babel" src="ui_kits/icons.jsx"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="dugnad/i18n.jsx"></script>
+<script src="dugnad/image-slot.js"></script>
+<script src="dugnad/club-theme.js"></script>
+<script type="text/babel" src="dugnad/swipe.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/Splash.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/Login.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/ProductModal.jsx"></script>
+<script type="text/babel" src="dugnad/auth.jsx"></script>
+<script type="text/babel" src="dugnad/customer-screens.jsx"></script>
+<script type="text/babel" src="dugnad/matkasse.jsx"></script>
+<script type="text/babel" src="dugnad/club-select.jsx"></script>
+<script type="text/babel" src="dugnad/offers.jsx"></script>
+<script type="text/babel" src="dugnad/leaderboard.jsx"></script>
+<script type="text/babel" src="dugnad/donate.jsx"></script>
+<script type="text/babel" src="dugnad/gamify.jsx"></script>
+<script type="text/babel" src="dugnad/player-card.jsx"></script>
+<script type="text/babel" src="dugnad/visibility.jsx"></script>
+<script type="text/babel" src="dugnad/account.jsx"></script>
+<script type="text/babel" src="dugnad/dialogs.jsx"></script>
+<script type="text/babel" src="dugnad/auth-screens.jsx"></script>
+<script type="text/babel" src="dugnad/address-order.jsx"></script>
+<script type="text/babel" src="dugnad/legal-support.jsx"></script>
+<script type="text/babel" src="dugnad/settings-screens.jsx"></script>
+<script type="text/babel" src="dugnad/checkout-screens.jsx"></script>
+<script type="text/babel">
+  const FRAME = { borderRadius: 44, boxShadow: "var(--ae-shadow-deep)", background: "transparent" };
+  const Phone = ({ children }) => <div className="ae-screen">{children}</div>;
+
+  function App() {
+    return (
+      <DesignCanvas>
+        <DCSection id="kunde-dugnad" title="Ærend Kunde — Dugnad" subtitle="Bestill gjennom laget ditt · 5-stegs flyt">
+          <DCArtboard id="home" label="1 · Hjem — velg lag" width={375} height={812} style={FRAME}><Phone><DGHome /></Phone></DCArtboard>
+          <DCArtboard id="team" label="2 · Lagside (Fana IL)" width={375} height={812} style={FRAME}><Phone><DGTeam /></Phone></DCArtboard>
+          <DCArtboard id="store" label="3 · Butikkmeny (Pizzabakeren)" width={375} height={812} style={FRAME}><Phone><DGStore foodCart={[{nm:"Margherita",price:189,qty:1},{nm:"Pepperoni",price:209,qty:2}]} addFood={()=>{}} setFoodQty={()=>{}} /></Phone></DCArtboard>
+          <DCArtboard id="checkout" label="4 · Handlekurv / kasse" width={375} height={812} style={FRAME}><Phone><DGCheckout foodCart={[{nm:"Margherita",price:189,qty:1},{nm:"Pepperoni",price:209,qty:2}]} addFood={()=>{}} setFoodQty={()=>{}} /></Phone></DCArtboard>
+          <DCArtboard id="track" label="5 · Bekreftelse / sporing" width={375} height={812} style={FRAME}><Phone><DGTrack /></Phone></DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

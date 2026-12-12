@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Customer" subtitle="Shopper app — login, marketplace, store, checkout, feed" viewport="440x900" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Customer</title>
+<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100vh;display:block}</style>
+</head>
+<body>
+<iframe src="ui_kits/customer/index.html" title="Ærend Customer app"></iframe>
+<script>
+/* Tweaks-panelet lever inne i iframen; broen sender vertens meldinger inn og
+   iframens meldinger opp, slik at panelet kan åpnes herfra. */
+(function(){var f=document.querySelector("iframe");window.addEventListener("message",function(e){if(!f.contentWindow)return;if(e.source===f.contentWindow)window.parent.postMessage(e.data,"*");else if(e.source===window.parent)f.contentWindow.postMessage(e.data,"*")})})();
+</script>
+</body>
+</html>

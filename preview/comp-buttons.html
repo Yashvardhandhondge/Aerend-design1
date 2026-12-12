@@ -1,0 +1,31 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="_card.css" />
+<style>
+.btn { appearance:none; border:0; font-family:var(--ae-font); font-weight:700; font-size:15px; letter-spacing:-0.01em;
+  padding:0 22px; height:52px; border-radius:14px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:9px; }
+.btn--primary { background:var(--ae-purple-600); color:#fff; box-shadow:var(--ae-shadow-button); }
+.btn--secondary { background:var(--ae-white); color:var(--ae-midnight); border:1px solid var(--ae-gray-100); }
+.btn--dark { background:var(--ae-midnight); color:#fff; }
+.btn--ghost { background:transparent; color:var(--ae-purple-700); font-weight:600; }
+.btn--disabled { background:var(--ae-purple-400); color:#fff; box-shadow:none; }
+.btn--pill { border-radius:999px; height:40px; font-size:13px; padding:0 18px; }
+</style>
+</head><body>
+<div class="row" style="align-items:center">
+  <button class="btn btn--primary">Create account</button>
+  <button class="btn btn--secondary">More information</button>
+  <button class="btn btn--dark">Continue with Apple</button>
+  <button class="btn btn--ghost">Cancel</button>
+  <button class="btn btn--disabled">Verify</button>
+</div>
+<div class="row" style="align-items:center;margin-top:12px">
+  <button class="btn btn--primary btn--pill">Order</button>
+  <button class="btn btn--primary btn--pill" style="background:var(--ae-success)">Accept</button>
+  <button class="btn btn--primary btn--pill" style="background:var(--ae-error)">Reject</button>
+  <button class="btn btn--secondary btn--pill">Following</button>
+</div>
+<p class="note">Primary = Purple 600 with a purple glow. Hover darkens to 700; press nudges down 1px; disabled flattens to 400. Sentence-case verbs.</p>
+</body></html>

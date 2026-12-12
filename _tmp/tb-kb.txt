@@ -1,0 +1,103 @@
+@@@ KB_MEDIA
+<sc-if value="{{ p.tilbud }}" hint-placeholder-val="{{ false }}"><div onScroll="{{ p.tbRull }}" aria-label="Bilder fra tilbudet" style="position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;" data-screen-label="Feed · tilbudsbilder">
+<sc-for list="{{ p.tbBilder }}" as="tb" hint-placeholder-count="1"><div style="position:relative;flex:none;width:100%;height:100%;scroll-snap-align:start;background:{{ tb.tint }};">
+<div style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;border-radius:999px;padding:7px 13px;background:rgba(10,26,34,.32);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);font-size:11.5px;font-weight:700;color:rgba(255,255,255,.88);white-space:nowrap;pointer-events:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.6"></circle></svg><span>{{ tb.tx }}</span></div>
+<image-slot id="{{ tb.slot }}" shape="rect" placeholder="{{ tb.ph }}" style="position:absolute;inset:0;width:100%;height:100%;color:transparent;"></image-slot>
+</div></sc-for>
+</div></sc-if>
+@@@ KB_LOGO
+<sc-if value="{{ p.lBokstav }}" hint-placeholder-val="{{ false }}"><span style="display:flex;width:38px;height:38px;background:#23201D;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#F5F3EF;">{{ p.bokstav }}</span></sc-if>
+@@@ KB_MERKE
+<sc-if value="{{ p.tilbud }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:10px;top:58px;height:26px;padding:0 10px 0 8px;border-radius:999px;background:linear-gradient(180deg,#F8D777,#F2C14E);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 #B8821A,0 8px 12px -8px rgba(3,16,24,.8);color:#3A2A08;font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;pointer-events:none;" data-screen-label="Feed · tilbudsmerke"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3A2A08" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z M8 8.5v.01"></path></svg>Tilbud</span></sc-if>
+@@@ KB_PRIKKER
+<sc-if value="{{ p.tbFlere }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="display:flex;justify-content:center;gap:5px;padding:10px 0 0;" data-screen-label="Feed · bildeprikker"><sc-for list="{{ p.tbPrikker }}" as="pk" hint-placeholder-count="4"><span style="width:{{ pk.w }}px;height:6px;border-radius:3px;background:{{ pk.bg }};transition:width .2s ease,background .2s ease;"></span></sc-for></div></sc-if>
+@@@ KB_PRIS
+<sc-if value="{{ p.tilbud }}" hint-placeholder-val="{{ false }}"><div data-screen-label="Feed · tilbudspris">
+<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-variant-numeric:tabular-nums;"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1;" class="mkb">{{ p.pris }}</span><sc-if value="{{ p.tbFoer }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:700;text-decoration:line-through;" class="mk5o">{{ p.tbFoerTx }}</span></sc-if><sc-if value="{{ p.tbFoer }}" hint-placeholder-val="{{ false }}"><span style="align-self:center;height:20px;padding:0 7px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;" class="mkdd">{{ p.tbPst }}</span></sc-if></div>
+<div style="font-size:11.5px;font-weight:800;margin-top:6px;white-space:nowrap;" class="mk21">{{ p.tbGjelder }}</div>
+</div></sc-if>
+@@@ KB_ARK
+<sc-if value="{{ kArkErTilbudPost }}" hint-placeholder-val="{{ false }}">
+<div style="position:relative;flex:none;height:184px;border-radius:24px;overflow:hidden;background:{{ kTp.tint }};box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 0 0 1px rgba(255,255,255,.12),0 18px 28px -16px rgba(0,10,16,.9);animation:spOpp .35s ease-out both;" data-screen-label="Tilbud · bilde" class="mkz">
+<div style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;border-radius:999px;padding:7px 13px;background:rgba(10,26,34,.32);border:1px solid rgba(255,255,255,.22);font-size:11.5px;font-weight:700;color:rgba(255,255,255,.88);white-space:nowrap;pointer-events:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.6"></circle></svg><span>Bilde av {{ kTp.bildeNavn }}</span></div>
+<image-slot id="{{ kTp.slot }}" shape="rect" placeholder="Slipp bilde av {{ kTp.bildeNavn }}" style="position:absolute;inset:0;width:100%;height:100%;color:transparent;"></image-slot>
+<sc-if value="{{ kTp.aktiv }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;left:11px;top:11px;height:26px;padding:0 10px 0 8px;border-radius:999px;background:linear-gradient(180deg,#F8D777,#F2C14E);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 #B8821A,0 8px 12px -8px rgba(3,16,24,.8);color:#3A2A08;font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;pointer-events:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3A2A08" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z M8 8.5v.01"></path></svg>Tilbud</span></sc-if>
+<sc-if value="{{ kTp.over }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:11px;top:11px;height:26px;padding:0 11px;border-radius:999px;background:rgba(6,22,30,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#FFFFFF;font-size:12px;font-weight:800;display:flex;align-items:center;pointer-events:none;">Tilbudet er over</span></sc-if>
+</div>
+<div style="position:relative;flex:none;overflow:hidden;padding:14px 16px 13px;animation:spOpp .35s .06s ease-out both;" data-screen-label="Tilbud · pris" class="mkd8">
+<div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-variant-numeric:tabular-nums;"><sc-if value="{{ kTp.fra }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:800;" class="mk6">fra</span></sc-if><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;letter-spacing:-0.035em;line-height:1;" class="mkb">{{ kTp.pris }}</span><sc-if value="{{ kTp.harFoer }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:800;text-decoration:line-through;" class="mkd">{{ kTp.foer }}</span></sc-if><sc-if value="{{ kTp.harFoer }}" hint-placeholder-val="{{ false }}"><span style="align-self:center;height:24px;padding:0 9px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;" class="mkdd">{{ kTp.pst }}</span></sc-if></div>
+<div style="font-size:12.5px;font-weight:800;margin-top:9px;line-height:1.4;text-wrap:pretty;" class="mk6">{{ kTp.gjelder }}</div>
+</div>
+<sc-if value="{{ kTp.harTekst }}" hint-placeholder-val="{{ true }}"><div style="flex:none;padding:0 4px;font-size:14px;font-weight:600;line-height:1.5;text-wrap:pretty;animation:spOpp .35s .1s ease-out both;" class="mk21">{{ kTp.tekst }}</div></sc-if>
+<sc-if value="{{ kTp.flere }}" hint-placeholder-val="{{ false }}">
+<div style="flex:none;display:flex;flex-direction:column;gap:8px;" data-screen-label="Tilbud · produkter">
+<div style="padding:4px 4px 0;font-size:11px;font-weight:800;letter-spacing:.06em;" class="mk8">{{ kTp.listeLbl }}</div>
+<sc-for list="{{ kTp.rader }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:9px 9px 9px 14px;animation:spOpp .35s .12s ease-out both;" class="mkdg">
+<div style="flex:1;min-width:0;"><div style="font-size:14.5px;font-weight:800;line-height:1.25;" class="mkb">{{ r.navn }}</div><div style="display:flex;align-items:baseline;gap:7px;margin-top:3px;font-variant-numeric:tabular-nums;"><span style="font-size:14px;font-weight:800;" class="mkb">{{ r.pris }}</span><sc-if value="{{ r.harFoer }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:700;text-decoration:line-through;" class="mkd">{{ r.foer }}</span></sc-if></div></div>
+<span onClick="{{ r.leggTil }}" role="button" aria-label="{{ r.aria }}" style-active="transform:scale(.94);" style="cursor:pointer;flex:none;width:44px;height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;transition:transform .12s ease;" class="mkdh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FF0D4" stroke-width="2.8" stroke-linecap="round" class="mk1i"><path d="M12 5v14M5 12h14"></path></svg></span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+@@@ KB_LOGIKK
+  // ---- Tilbudskort i feeden (spec «Feed Posts: Scheduled Publishing and Posts from Offers v1.0» §7, tb*) ----
+  // Pris, førpris, prosent og sluttdato leses fra tilbudet. produkter: [navn, tilbudspris, førpris (null = ingen), tekst, vanlig pris].
+  TB_POSTER = [
+    { id: 'tb-dragon', etter: 'p1', butikk: 'Sushi Bryggen', logo: 'bokstav', kat: 'restaurant', bydel: 'Bryggen', avstand: '550 m', naar: 'i dag 11:00', merke: 'Til lunsj', tint: 'linear-gradient(165deg,#34474E,#1B2B32)', h: 240, tittel: 'Black Dragon Roll til lunsj', tekst: 'Tempurareke, avokado og ål, åtte biter. Rullet når du bestiller.', status: 'Åpen · 25–35 min', apen: true, likes: 143, kommN: 11, bergensk: true, kilde: 'naer',
+      tilbud: { slutt: 'søn 29. nov', sluttKl: '22:00', produkter: [['Black Dragon Roll', 149, 189, 'Tempurareke, avokado og ål, åtte biter. Rullet når du bestiller.', 189]], bilder: [{ navn: 'Black Dragon Roll', tint: 'linear-gradient(165deg,#34474E,#1B2B32)' }] } },
+    { id: 'tb-maki', etter: 'skrei', butikk: 'Sushi Bryggen', logo: 'bokstav', kat: 'restaurant', bydel: 'Bryggen', avstand: '550 m', naar: 'i går', merke: 'Hele uken', tint: 'linear-gradient(165deg,#34474E,#1B2B32)', h: 240, tittel: 'Maki-uke', tekst: 'Seks makiruller til ukespris. Rullet for hånd, åtte biter i hver.', status: 'Åpen · 25–35 min', apen: true, likes: 207, kommN: 16, bergensk: true, kilde: 'folger',
+      tilbud: { slutt: 'søn 29. nov', sluttKl: '22:00', produkter: [['Laksemaki', 119, 149, '', 149], ['Avokadomaki', 119, null, '', 139], ['Rekemaki', 127, 159, '', 159], ['Tunfiskmaki', 135, 169, '', 169], ['Spicy kyllingmaki', 127, 159, '', 159], ['California maki', 143, 179, '', 179]],
+        bilder: [{ navn: 'Laksemaki', tint: 'linear-gradient(165deg,#F3D9C4,#D99A78)' }, { navn: 'Avokadomaki', tint: 'linear-gradient(165deg,#E3EDD6,#A9C48C)' }, { navn: 'Rekemaki', tint: 'linear-gradient(165deg,#F6E3D2,#E0B08E)' }, { navn: 'Tunfiskmaki', tint: 'linear-gradient(165deg,#4A3A40,#2A1F25)' }] } },
+    { id: 'tb-hotpot', etter: 'boller', butikk: 'Sushi Bryggen', logo: 'bokstav', kat: 'restaurant', bydel: 'Bryggen', avstand: '550 m', naar: 'i dag 12:30', merke: 'Nyhet på menyen', tint: 'linear-gradient(165deg,#5A2E22,#2E1711)', h: 240, tittel: 'Nyhet: Chili Hot Pot', tekst: 'Kraft med chili og ingefær, nudler, reker og pak choi. Kommer rykende varm.', status: 'Åpen · 25–35 min', apen: true, likes: 96, kommN: 8, bergensk: true, kilde: 'naer',
+      tilbud: { slutt: 'tir 24. nov', sluttKl: '22:00', sisteDag: true, produkter: [['Chili Hot Pot', 179, null, 'Kraft med chili og ingefær, nudler, reker og pak choi. Kommer rykende varm.', 199]], bilder: [{ navn: 'Chili Hot Pot', tint: 'linear-gradient(165deg,#5A2E22,#2E1711)' }] } }
+  ];
+  tbValg() { return (this.props && this.props.tilbudskort) || 'Alle tre'; }
+  tbPost(p, valg) {
+    const T = p.tilbud, siste = !!T.sisteDag || (valg === 'Siste dag' && p.id === 'tb-dragon');
+    const P = T.produkter.map(x => ({ navn: x[0], pris: x[1], foer: x[2] && x[2] > x[1] ? x[2] : null, tx: x[3] || '', vanlig: x[4] || x[2] || x[1] }));
+    const lav = P.reduce((a, b) => (!a || b.pris < a.pris ? b : a), null), flere = P.length > 1, foer = flere ? (P.slice(0, 4).every(x => x.foer) ? lav.foer : null) : lav.foer;
+    return { ...p, pris: (flere ? 'fra ' : '') + lav.pris + ' kr', ctaTx: flere ? 'Se tilbudene' : 'Legg til', ctaKurv: !flere, vare: [lav.navn, lav.pris],
+      tilbud: { ...T, P, lav, flere, foer, pst: foer ? Math.floor((foer - lav.pris) / foer * 100) : 0, siste, gjelder: siste ? 'Slutter i kveld ' + T.sluttKl : 'Gjelder til ' + T.slutt } };
+  }
+  // Feeden med tilbudskortene mellom de vanlige innleggene. Når tilbudet er over, er kortet borte.
+  tbPosterAlle() {
+    const valg = this.tbValg(); if (valg === 'Tilbudet er over') return this.POSTER;
+    const T = this.TB_POSTER.map(p => this.tbPost(p, valg)); let ut = [];
+    this.POSTER.forEach(p => { ut.push(p); T.forEach(t => { if (t.etter === p.id) ut.push(t); }); });
+    const forst = { 'Ett produkt': 'tb-dragon', 'Siste dag': 'tb-dragon', 'Flere produkter': 'tb-maki', 'Uten førpris': 'tb-hotpot' }[valg], f = forst ? ut.find(x => x.id === forst) : null;
+    return f ? [f].concat(ut.filter(x => x !== f)) : ut;
+  }
+  tbKortVals(p, st) {
+    if (!p.tilbud) return { tilbud: false, ikkeTilbud: true, lBokstav: false, tbFlere: false, tbFoer: false, tbBilder: [], tbPrikker: [] };
+    const T = p.tilbud, n = T.bilder.length, bi = Math.max(0, Math.min(n - 1, (st.tbIdx || {})[p.id] || 0));
+    const apne = () => { this.setState({ feedSpiller: null }); this.kArk({ type: 'tilbudPost', id: p.id }); };
+    return { tilbud: true, ikkeTilbud: false, lBokstav: p.logo === 'bokstav', bokstav: p.butikk.charAt(0), tbFlere: n > 1,
+      tbBilder: T.bilder.map((b, i) => ({ slot: 'feed-' + p.id + '-' + i, tint: b.tint, tx: n > 1 ? 'Bilde ' + (i + 1) + ' av ' + n + ' · ' + b.navn : 'Bilde av ' + b.navn, ph: 'Slipp bilde av ' + b.navn })),
+      tbPrikker: T.bilder.map((b, i) => ({ w: i === bi ? 16 : 6, bg: i === bi ? __aeM('#FFFFFF', 'var(--lys-tittel)') : __aeM('rgba(255,255,255,.35)', 'rgba(30,79,92,.25)') })),
+      tbRull: (e) => { const el = e.currentTarget, i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); if (i !== ((this.state.tbIdx || {})[p.id] || 0)) this.setState(s => ({ tbIdx: { ...(s.tbIdx || {}), [p.id]: i } })); },
+      tbFoer: !!T.foer, tbFoerTx: T.foer ? T.foer + ' kr' : '', tbPst: T.pst ? '−' + T.pst + ' %' : '', tbGjelder: T.gjelder,
+      aapne: apne, profil: (e) => { if (e && e.stopPropagation) e.stopPropagation(); apne(); }, profilAria: 'Se tilbudet fra ' + p.butikk, ...(p.ctaKurv ? {} : { cta: apne }) };
+  }
+  // Det som åpnes fra kortet: ett produkt = produktet med tilbudspris og førpris, flere = butikkens tilbud. «over» = åpnet fra en gammel lenke.
+  tbArkVals(ark, base) {
+    const valg = this.tbValg(), p = this.tbPost(this.TB_POSTER.find(x => x.id === ark.id) || this.TB_POSTER[0], valg), T = p.tilbud, over = !!ark.over || valg === 'Tilbudet er over', en = !T.flere, x0 = T.lav;
+    const pris = over ? x0.vanlig : x0.pris, lavVanlig = T.P.reduce((a, b) => Math.min(a, b.vanlig), 1e9);
+    return { ...base, kArkErTilbudPost: true, kArkTittel: en ? x0.navn : p.tittel, kArkLinje: (over ? 'Vanlig pris · ' : 'Tilbud · ') + p.butikk + ' · ' + p.bydel,
+      kTp: { slot: 'feed-' + p.id + '-0', tint: T.bilder[0].tint, bildeNavn: T.bilder[0].navn, aktiv: !over, over, fra: !en, flere: !en,
+        pris: (en ? pris : (over ? lavVanlig : x0.pris)) + ' kr', harFoer: !over && !!T.foer, foer: T.foer ? T.foer + ' kr' : '', pst: T.pst ? '−' + T.pst + ' %' : '',
+        gjelder: over ? 'Tilbudet gjaldt til ' + T.slutt + '. Du kan fortsatt bestille til vanlig pris.' : T.gjelder,
+        harTekst: !!(en ? x0.tx || p.tekst : p.tekst), tekst: en ? (x0.tx || p.tekst) : p.tekst, listeLbl: over ? 'PRODUKTENE TIL VANLIG PRIS' : T.P.length + ' PRODUKTER PÅ TILBUD',
+        rader: en ? [] : T.P.map(x => ({ navn: x.navn, pris: (over ? x.vanlig : x.pris) + ' kr', harFoer: !over && !!x.foer, foer: x.foer ? x.foer + ' kr' : '', aria: 'Legg ' + x.navn + ' i kurven', leggTil: () => this.leggTil(over ? x.vanlig : x.pris, x.navn) })) },
+      kVisArkCta: en, kArkCta: 'Legg i kurven · ' + pris + ' kr', kArkCtaFn: () => { this.kLukk(); this.leggTil(pris, x0.navn); },
+      kVisArkSek: !en, kArkSek: 'Ferdig', kArkSekFn: () => this.kLukk() };
+  }
+  // Tweaken «Tilbudskort»: går til feeden med valgt kort øverst. «Tilbudet er over» fjerner kortene og åpner den gamle lenken.
+  sjekkTilbudskort() {
+    const v = this.tbValg(); if (this._tbTw === undefined) { this._tbTw = v; return; } if (v === this._tbTw) return; this._tbTw = v;
+    clearTimeout(this._tbT);
+    this.setState({ splash: false, onbFerdig: true, kArk: null, kDemoAapen: false, vsAapent: false, skjerm: 'utforsk', utfSeg: 'feed', feedFane: 'naer', feedKat: 'alle', feedSpiller: null, tbIdx: {} }, () => {
+      if (v === 'Tilbudet er over') this._tbT = setTimeout(() => this.kArk({ type: 'tilbudPost', id: 'tb-dragon', over: true }), 450); });
+  }
+@@@ SLUTT

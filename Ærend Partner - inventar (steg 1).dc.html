@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F1EFEA;} a{color:#1E4F5C;} a:hover{color:#173E48;}</style>
+</helmet>
+<div style="font-family:'IBM Plex Sans',sans-serif;color:#23201D;max-width:1100px;margin:0 auto;padding:40px 24px 80px;">
+  <div style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#6E6862;">ÆREND PARTNER · MASTER BRIEF · STEP 1 OF 4</div>
+  <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 6px;">Inventory — current state of the prototype</h1>
+  <p style="font-size:15px;line-height:1.5;margin:0 0 22px;max-width:760px;">Source read: <em>Ærend Partner.dc.html</em> (1 398 lines), <em>AErend-partner-P.dc.html</em> (agent player, 30 states) and the tweak props. Status per brief §3 screen and a ledger of every interactive element as it behaves today. Nothing has been built yet; step 2 (seed) starts after this.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:28px;">
+    <sc-for list="{{ sammendrag }}" as="k" hint-placeholder-count="4">
+      <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:14px 16px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:{{ k.c }};">{{ k.n }}</div>
+        <div style="font-size:12.5px;font-weight:600;color:#6E6862;">{{ k.navn }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 12px;">A · Screen map (brief §3) — status before</h2>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:32px;">
+    <sc-for list="{{ skjermer }}" as="s" hint-placeholder-count="6">
+      <div style="display:grid;grid-template-columns:52px 200px 110px minmax(0,1fr);gap:14px;align-items:start;border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:12px 14px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:#6E6862;">{{ s.nr }}</div>
+        <div style="font-size:14px;font-weight:600;">{{ s.navn }}</div>
+        <div><span style="display:inline-block;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700;background:{{ s.bg }};color:{{ s.c }};">{{ s.status }}</span></div>
+        <div style="font-size:13.5px;line-height:1.5;">
+          <div><strong>Exists:</strong> {{ s.har }}</div>
+          <div style="margin-top:3px;"><strong>Gaps:</strong> {{ s.mangler }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 6px;">B · Button ledger — as it behaves today</h2>
+  <p style="font-size:13.5px;color:#6E6862;margin:0 0 12px;">One row per interactive element. “Toast only” means the tap produces a confirmation line but no state change or destination — those count as Partial. Rows marked Missing are elements the brief requires that do not exist yet; they are listed so the ledger is complete going into step 3.</p>
+  <sc-for list="{{ ledger }}" as="g" hint-placeholder-count="5">
+    <div style="margin-bottom:18px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;"><span>{{ g.skjerm }}</span><span style="font-size:12px;font-weight:600;color:#6E6862;">{{ g.tall }}</span></div>
+      <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(180px,1.6fr) minmax(160px,1.6fr) 88px 70px;gap:12px;padding:8px 14px;background:#F4F2EC;font-size:11px;font-weight:700;letter-spacing:.06em;color:#6E6862;">
+          <div>ELEMENT · LABEL</div><div>ACTION TODAY</div><div>REQUIRED BY BRIEF</div><div>STATUS</div><div>REF</div>
+        </div>
+        <sc-for list="{{ g.rader }}" as="r" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(180px,1.6fr) minmax(160px,1.6fr) 88px 70px;gap:12px;padding:9px 14px;border-top:1px solid rgba(35,32,29,.08);font-size:13px;line-height:1.45;align-items:start;">
+            <div style="font-weight:600;">{{ r.el }}</div>
+            <div>{{ r.naa }}</div>
+            <div style="color:#57534B;">{{ r.krav }}</div>
+            <div><span style="display:inline-block;border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:700;background:{{ r.bg }};color:{{ r.c }};">{{ r.status }}</span></div>
+            <div style="font-size:12px;color:#6E6862;">{{ r.ref }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:28px 0 10px;">C · Seed conflicts to resolve in step 2</h2>
+  <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:6px 16px;margin-bottom:28px;">
+    <sc-for list="{{ konflikter }}" as="k" hint-placeholder-count="5">
+      <div style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid rgba(35,32,29,.08);font-size:13.5px;line-height:1.5;"><div style="font-weight:600;">{{ k.hva }}</div><div>{{ k.tekst }}</div></div>
+    </sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 10px;">D · Assumptions log (opened)</h2>
+  <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:6px 16px;margin-bottom:28px;">
+    <sc-for list="{{ antakelser }}" as="a" hint-placeholder-count="5">
+      <div style="display:grid;grid-template-columns:52px minmax(0,1fr) 120px;gap:14px;padding:10px 0;border-top:1px solid rgba(35,32,29,.08);font-size:13.5px;line-height:1.5;"><div style="font-weight:700;color:#6E6862;">{{ a.id }}</div><div>{{ a.tekst }}</div><div style="color:#6E6862;font-size:12.5px;">{{ a.ref }}</div></div>
+    </sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 10px;">E · Build order for step 3</h2>
+  <ol style="font-size:14px;line-height:1.7;margin:0;padding-left:22px;">
+    <li>Seed module (<em>partner-seed.js</em>): store, devices, staff, 24 menu items, 14 orders, feed, campaign, settlement, insight — every screen reads from it.</li>
+    <li>Shell rebuild: flat app bar, Drift/Butikk switch, role indicator, mic entry, banners, demo drawer (five-tap). Bergen scene and glass removed per brief.</li>
+    <li>Drift — Kasse (3.3) incl. escalation states, Kjøkken (3.4), Henting (3.5) rendered from the same order state.</li>
+    <li>Autodrift panel (3.6) with consequence confirmations.</li>
+    <li>Butikk: Meny og varer with P1/P2 inline (3.7); Bilder, Åpningstider with P5 inline, Enheter, Tilgang, Innstillinger (3.8); Feed, Kampanjeforslag (P3), Forundringspose (3.9).</li>
+    <li>Trenger deg resolution flows (3.10); Oppgjør and Innsikt with real charts and exports (3.11); Ægil mic and chat (3.12); offline states (3.13); onboarding 7 steps with P4 inline (3.2).</li>
+    <li>Verification pass (§6) and deliverables (§7).</li>
+  </ol>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const ST = {
+      Done: ['rgba(46,126,79,.16)', '#2E7E4F'], Partial: ['rgba(138,90,18,.18)', '#8A5A12'],
+      Missing: ['rgba(35,32,29,.1)', '#57534B'], Broken: ['rgba(185,68,26,.16)', '#B9441A']
+    };
+    const S = (nr, navn, status, har, mangler) => ({ nr, navn, status, har, mangler, bg: ST[status][0], c: ST[status][1] });
+    const skjermer = [
+      S('3.1', 'Shell', 'Partial', 'App bar with Æ mark, clock, Åpen/Pauset pill; five-tab bottom nav (Drift · Varer · Poser · Feed · Mer); toast line; agent-player overlay.', 'No Drift/Butikk switch (nav is five tabs); no device-role indicator; no mic; no offline / muted / low-battery banners; no pending markers; no demo control (tweak props partly substitute). Bergen scene and glass styling present — brief says none.'),
+      S('3.2', 'Onboarding', 'Partial', 'Six-step status list (Velkommen, BankID, Butikkinfo, Ordreflyt, Pakking, Klar) with saved position; BankID mock (timeout → verified).', 'Brief has seven different steps. Steps are toasts, not screens. Missing: menu import/scan, Bilder, Tider with Sett opp med Ægil (P4 exists only in player), Kapasitet og enheter, Autodrift-nivå (Assistert preselected), Første ordre test run.'),
+      S('3.3', 'Drift — Kasse', 'Partial', 'Solgt i kveld + count + comparison; Autodrift line; Trenger deg (4 conditional items); five stage tabs; cards with code, name, two lines +N, pill, sum, promised window, kundeblikk, +5/+10/+15, primary advance, … menu (details, change time, message, reject with reason); new-order sheet with 60 s ring, seen-tap, mute, accept/reject; Assistert time confirm; pause sheet (15/30/60/rest/extend); auto-pause explanation card (via tweak).', 'Stages are five (Under levering, Levert) — brief says four. No courier name/ETA, “Bud venter”, hylleplass, “Kode ved levering”, allergen flag, pending marker. +5/+10/+15 have no consequence line. No Utlevert til bud, no courier relay contact. Escalation 60/120/240 s is a static tweak, not live. Codes mix “#2211” and “Æ-11K”. Broken: at level Auto a new order card has no primary action (dead end). “Skriv til kunden” is a toast.'),
+      S('3.4', 'Drift — Kjøkken', 'Missing', 'enhetsrolle prop computes erKjokken but nothing renders for it.', 'Whole screen: large cards, allergen line, full note, tap/voice bump, seen-on-render, banner, wake-lock note.'),
+      S('3.5', 'Drift — Henting', 'Missing', 'erHenting computed, not rendered. A 4-digit code pad exists for Forundringspose pickup only.', 'Whole screen: tiles, rotating QR with ring, samle-QR, scan confirmation, slide to Hentet, self-pickup tile, typed-code fallback, Utlevert til bud.'),
+      S('3.6', 'Autodrift panel', 'Partial', 'Nivå rows (switch works), Puls rows (3 devices), Tider three rows incl. Unntak nå with reset, Kapasitet (tap cycles 1–10), Lyd test (toast).', 'No consequence confirmation on change; default times not editable; kapasitet rule not stated; liveness rule stated in header only; Puls rows have no action except Kjøkken toast.'),
+      S('3.7', 'Butikk — Meny og varer', 'Partial', 'Search, category chips, grouped list with availability toggle and offer badge; item sheet (availability, offer type, limited qty, save); Tilbud list with toggle/edit/delete.', 'No one-tap sold-out from search with re-availability line; no sold-out suggestions; price/name fields are toasts (“tastatur i produksjon”); no description field or Skriv beskrivelsen inline (P1 only in player); no photo or Bildeforbedring inline (P2 only in player); no options/allergens; batch review not linked to real items.'),
+      S('3.8', 'Butikk — Bilder · Åpningstider · Enheter · Tilgang · Innstillinger', 'Partial', 'Generic row-list subs for Bilder, Åpningstider, Profil og tilgang, Preferanser, Bankkonto, Butikker, Passord, Lommebok; each has one CTA.', 'All CTAs are toasts (“— åpnet”). Åpningstider: no weekly grid, exceptions only in P5 player, no holiday prompt, no parse-failure state. Enheter: not a screen (only Puls rows). Tilgang: no invite/remove actions. Innstillinger: no nb/nn/en, no “Ærend kan skrive om butikken min” with frequency + preview + Skjul, no Din bestillingslenke.'),
+      S('3.9', 'Butikk — Feed · Kampanjeforslag · Forundringspose', 'Partial', 'Feed: 3 posts with views/orders, post detail, compose (post/story, gradient, product link, publish), share sheet, delete. Forundringspose: header with price stepper and fee split, bag list with pause/edit, create/edit sheet, pickup-code pad, reservations list.', 'Feed: no capture frame, no drafts/auto-drafts, no campaign draft, no attribution sorting or weekly line, no schedule/expiry, no service-down state. Kampanjeforslag exists only in P3 player (Publiser/Endre/Ikke nå/result card). Forundringspose: no allergen exclusions; value floor not enforced; results not reconciled to Innsikt.'),
+      S('3.10', 'Trenger deg — resolution flows', 'Partial', 'Unseen order → Sett; allergen → Kvitter (toast); low battery → Autodrift panel; courier problem → order menu sheet.', 'No courier-waiting → prioritise flow; no sold-out suggestion; no return-to-store from code delivery; courier problem card lacks the courier’s words and customer status; allergen flow does not show the note.'),
+      S('3.11', 'Oppgjør and Innsikt', 'Partial', 'Oppgjør row list (7 rows); Innsikt 11 rows, tap opens an eight-week chart; Ukens melding stored; extra Salgsanalyse screen with week/month bars.', 'Chart is the same bars for every row. “Se per ordre” is a toast. No exports (Fiken/Tripletex/PowerOffice). No role gating for drift staff. Numbers do not reconcile (see C). Salgsanalyse and Lommebok are not in the brief.'),
+      S('3.12', 'Ægil in Partner', 'Missing', 'Agent flows P1–P5 (30 states) run in a detached player behind “Agent-tweaks”; each has its AV note.', 'No mic control in Drift/Kjøkken, no Butikk chat, no confirm-with-Angre line, no AI disclosure line, and the agent flows are not wired into the real screens they belong to.'),
+      S('3.13', 'Offline and failure', 'Missing', 'Nothing.', 'Offline banner with last_synced_at, paused_auto on reconnect, pending markers, queued feed post, Feed service down.'),
+      S('§4', 'Demo control', 'Missing', 'Tweak props (kveld, enhetsrolle, eskalering, autodrift, nattmodus, regn) and a “Simuler ny ordre” button.', 'Five-tap drawer with the 16 actions; every action must drive all screens consistently.')
+    ];
+    const R = (el, naa, krav, status, ref) => ({ el, naa, krav, status, ref, bg: ST[status][0], c: ST[status][1] });
+    const groups = [
+      ['Shell', [
+        R('Æ mark', 'None', 'Five taps → demo drawer', 'Missing', '§3.1, §4'),
+        R('Status pill · Åpen/Pauset', 'Opens pause sheet', 'Travelmodus press-and-hold with consequence', 'Partial', '§3.3'),
+        R('Bottom nav · Drift/Varer/Poser/Feed/Mer', 'Switches screen; Drift badge = new count', 'Drift/Butikk switch in fixed place', 'Partial', '§3.1'),
+        R('Mic (Ægil)', 'None', 'Voice commands with confirm + Angre', 'Missing', '§3.12'),
+        R('Offline / muted / battery banner', 'None', 'Banner with last_synced_at', 'Missing', '§3.1, §3.13'),
+        R('Toast line', 'Shows confirmation, auto-hides', 'Confirmation with consequence; Angre where applicable', 'Partial', '§6')
+      ]],
+      ['Drift — Kasse', [
+        R('Solgt i kveld card', 'Static from kveld prop', 'Sum of today’s delivered orders in seed', 'Partial', '§3.3, §6'),
+        R('Autodrift line', 'Opens Autodrift panel', 'Same + capacity and queue load, next courier ETA from seed', 'Partial', '§3.3'),
+        R('Trenger deg · Sett', 'Marks all new as seen', 'Open card → seen', 'Partial', '§3.10'),
+        R('Trenger deg · Kvitter (allergen)', 'Removes item, toast', 'Acknowledge with the note shown', 'Partial', '§3.10'),
+        R('Trenger deg · Puls (battery)', 'Opens Autodrift panel', 'Open device row', 'Partial', '§3.10'),
+        R('Trenger deg · Svar (courier problem)', 'Opens order menu sheet', 'Courier problem card with courier’s words + customer status', 'Partial', '§3.10'),
+        R('Trenger deg · Bud venter', 'None', 'Prioritise → Klar', 'Missing', '§3.10'),
+        R('Trenger deg · Utsolgt-forslag', 'None', 'Confirm → sold out until tomorrow', 'Missing', '§3.10'),
+        R('Trenger deg · Kommer tilbake (kode)', 'None', '“Æ-42K kommer tilbake” → Mottatt', 'Missing', '§3.10'),
+        R('Store toggle (Forstandsby Store)', 'Opens pause sheet', 'Pause with consequence', 'Partial', '§3.3'),
+        R('Stage tabs (5)', 'Filters cards', 'Four tabs: Ny · Tilberedes · Klar · Hentet', 'Partial', '§3.3'),
+        R('Order card tap', 'Marks seen if new', 'Seen; open detail', 'Partial', '§3.3'),
+        R('Card · … menu', 'Sheet: details, change time, message, reject', 'Item detail sheet incl. options/allergens fixed position/full note; courier contact via relay', 'Partial', '§3.3'),
+        R('Card · +5/+10/+15', 'Adds minutes, toast, kundeblikk updates', 'Consequence line + kundeblikk update', 'Partial', '§3.3'),
+        R('Card · Bekreft tiden (Assistert)', 'Confirms, toast', 'Confirm predicted time', 'Done', '§3.3'),
+        R('Card · primary advance', 'Moves ny→prep→klar→levering→hentet→archive', 'Accept / Klar (optional) / fallbacks; no action needed in Auto except Klar', 'Broken', '§3.3'),
+        R('Card · Avvis', 'Via menu → reason list → confirm', 'Reason list, consequence, confirm', 'Done', '§3.3'),
+        R('Card · Utlevert til bud', 'None', 'Fallback with courier-confirm state', 'Missing', '§3.3, §3.5'),
+        R('Card · Skriv til kunden', 'Toast', 'Message in order (or remove)', 'Partial', '§3.3'),
+        R('Simuler ny ordre', 'Opens new-order sheet with 60 s ring', 'Belongs to demo drawer: Ny ordre kommer', 'Partial', '§4'),
+        R('New-order sheet · tap anywhere (seen)', 'Sets seen', 'Seen-signal marking', 'Done', '§3.3'),
+        R('New-order sheet · Demp', 'Toggles mute', 'Escalating sound until acknowledged; mute = banner', 'Partial', '§3.3'),
+        R('New-order sheet · Godta · N min', 'Adds order 2212 as prep', 'Accept variants per level; order from seed', 'Partial', '§3.3'),
+        R('New-order sheet · Avvis', 'Opens reject sheet', 'Same', 'Done', '§3.3'),
+        R('New-order sheet · Klargjøringstid row / −/+', 'Opens prep sheet; steppers change minutes', 'Accept with adjusted time', 'Done', '§3.3'),
+        R('Prep sheet · 10/15/20/30 · Sett tiden', 'Sets prep, toast', 'Same with consequence', 'Done', '§3.3'),
+        R('Pause sheet · 15/30/60/Resten/Forleng alle/Åpne nå', 'Sets paused, toast', 'Press-and-hold entry, consequence shown, customer-facing sentence', 'Partial', '§3.3'),
+        R('Explanation card · Fortsett', 'Unpauses', 'Resume after paused_auto', 'Done', '§3.3'),
+        R('Escalation 60 s / 120 s / 240 s', 'Only via tweak prop', 'Live timer or demo drawer; push mock at 120 s', 'Partial', '§3.3, §4')
+      ]],
+      ['Drift — Kjøkken · Henting', [
+        R('Kjøkken card · tap to Klar', 'None', 'Bump with confirmation + Angre', 'Missing', '§3.4'),
+        R('Kjøkken · voice “Æ-42 klar”', 'None', 'Confirmation line with Angre', 'Missing', '§3.4, §3.12'),
+        R('Henting tile · QR / samle-QR', 'None', 'Rotating every 60 s with ring', 'Missing', '§3.5'),
+        R('Henting · slide to Hentet', 'None', 'Slide with courier name and time', 'Missing', '§3.5'),
+        R('Henting · Utlevert (self-pickup) · customer QR', 'None', 'Utlevert + scan entry', 'Missing', '§3.5'),
+        R('Henting · typed code fallback', 'Code pad exists for Forundringspose only', 'Typed code for courier pickup', 'Partial', '§3.5')
+      ]],
+      ['Autodrift panel', [
+        R('Nivå · Manuell/Assistert/Auto', 'Switches level, toast', 'Same + consequence confirmation, learning week', 'Partial', '§3.6'),
+        R('Puls · device rows', 'Kjøkken row toasts; others toast name', 'Open device row (Enheter)', 'Partial', '§3.6'),
+        R('Tider · Dine standardtider · Rediger', 'Toast', 'Editable defaults', 'Partial', '§3.6'),
+        R('Tider · Lært av kjøkkenet · Les', 'Toast', 'Read-only sentence (no action needed)', 'Partial', '§3.6'),
+        R('Tider · Unntak nå · Nullstill', 'Clears ekstraTid', 'Same', 'Done', '§3.6'),
+        R('Kapasitet', 'Tap cycles 1–10', 'Number with rule + confirm', 'Partial', '§3.6'),
+        R('Lyd · Test lyd', 'Toast', 'Plays test on all devices (mock) with confirm', 'Partial', '§3.6')
+      ]],
+      ['Butikk — Meny og varer', [
+        R('Segment Produkter/Tilbud', 'Switches', 'OK', 'Done', '§3.7'),
+        R('Search field', 'Filters list', 'Filter + one-tap sold out with re-availability line', 'Partial', '§3.7'),
+        R('Category chips', 'Filters', 'OK', 'Done', '§3.7'),
+        R('Item row · availability toggle', 'Toggles, toast', 'Same with scheduled re-availability', 'Partial', '§3.7'),
+        R('Item row · open editor', 'Opens item sheet', 'Full editor: name, description (P1), price, options, allergens, availability, photo (P2)', 'Partial', '§3.7'),
+        R('Item sheet · Pris', 'Toast “tastatur i produksjon”', 'Editable price', 'Partial', '§3.7'),
+        R('Item sheet · offer type / Begrenset antall / Lagre', 'Sets type, saves, toast', 'OK', 'Done', '§3.7'),
+        R('Nytt tilbud', 'Toast', 'Create offer flow', 'Partial', '§3.7'),
+        R('Tilbud row · toggle / Rediger −/+ / Lagre / Slett', 'Works with toasts', 'OK', 'Done', '§3.7'),
+        R('Skriv beskrivelsen · Bruk/Skriv om/Forkast, allergen chips, category chip', 'Only in agent player (P1.1–P1.7)', 'Inline in item editor; batch review “Beskrivelser å se over (6)”', 'Partial', '§3.7, P1'),
+        R('Bildeforbedring · Original/Forbedret, chips, QA state', 'Only in agent player (P2.1–P2.4)', 'Inline in photo field', 'Partial', '§3.7, P2'),
+        R('Sold-out suggestion · confirm', 'None', 'From sales velocity, confirm → sold out', 'Missing', '§3.7')
+      ]],
+      ['Butikk — Bilder · Åpningstider · Enheter · Tilgang · Innstillinger', [
+        R('Bilder rows · Bytt/Mangler/Les · Last opp bilde', 'Toasts', 'Requirements, missing list with performance line, crop, photographer booking', 'Partial', '§3.8'),
+        R('Åpningstider rows · Legg til unntak', 'Toast', 'Weekly grid; free-text exception → rows → Lagre; customer sentence; holiday prompt; parse failure', 'Partial', '§3.8, P5'),
+        R('Åpningstidsunntak (P5.1–P5.7)', 'Only in agent player', 'Inline in Åpningstider', 'Partial', 'P5'),
+        R('Enheter · rename/remove/sound test', 'None (Puls rows only)', 'Device roles screen', 'Missing', '§3.8'),
+        R('Profil og tilgang · Legg til ansatt', 'Toast', 'Invite/remove with roles', 'Partial', '§3.8'),
+        R('Preferanser rows', 'Toast per row', 'Innstillinger: nb/nn/en, sounds, notifications, “Ærend kan skrive om butikken min” + frequency + preview + Skjul, bestillingslenke, support', 'Partial', '§3.8'),
+        R('Bankkonto · Endre konto / Passord · Lagre / Butikker · Bytt', 'Toasts', 'Not in brief — keep only what §3.8 lists, or wire to real state', 'Partial', '§3.8')
+      ]],
+      ['Butikk — Feed · Kampanjeforslag · Forundringspose', [
+        R('Nytt innlegg / Ny historie', 'Opens compose with prefilled text', 'Three-frame flow: capture → line+type+product → preview → Publiser', 'Partial', '§3.9'),
+        R('Compose · text, gradient, product link, Publiser', 'Works, toast', 'Same + schedule/expiry; queued when offline', 'Partial', '§3.9, §3.13'),
+        R('Post row · open / Del', 'Detail screen / share sheet', 'Detail with attribution; delete/expire', 'Partial', '§3.9'),
+        R('Post detail · Del / Slett', 'Share sheet / deletes, toast', 'OK', 'Done', '§3.9'),
+        R('Drafts · auto-drafts / campaign draft', 'None', 'Drafts list with previous-post line', 'Missing', '§3.9'),
+        R('Kampanjeforslag · Publiser / Endre / Ikke nå / result card / Foreslå', 'Only in agent player (P3.1–P3.5)', 'Card in Innsikt and Ukens melding; live forecast', 'Partial', '§3.9, P3'),
+        R('Poser · price −/+ / Pause posene / Ny pose', 'Work with toasts', 'Value floor, allergen exclusions, window', 'Partial', '§3.9'),
+        R('Pose row · toggle / Rediger → sheet → Lagre', 'Works', 'OK', 'Done', '§3.9'),
+        R('Pose sheet · Tittel', 'Toast', 'Editable', 'Partial', '§3.9'),
+        R('Registrer henting · code pad', 'Works, toast on 4 digits', 'OK (customer QR scan alternative)', 'Done', '§3.9')
+      ]],
+      ['Mer · Oppgjør · Innsikt · Onboarding · Support', [
+        R('Mer menu rows (15 + 6 agent rows)', 'Navigate to subs / player', 'Only §3.8, §3.9, §3.11 entries; agent entries inline where they belong', 'Partial', '§3.8'),
+        R('Oppgjør · Se per ordre', 'Toast', 'Per-order breakdown', 'Partial', '§3.11'),
+        R('Oppgjør · exports Fiken/Tripletex/PowerOffice', 'None', 'Actions with confirmation', 'Missing', '§3.11'),
+        R('Innsikt row → chart', 'Same eight bars for every row', 'Real eight-week series per row', 'Partial', '§3.11'),
+        R('Ukens melding', 'Stored rows', 'Push mock + view; good week and flat week', 'Partial', '§3.11'),
+        R('Salgsanalyse · uke/mnd', 'Works', 'Not in brief — fold into Innsikt or remove', 'Partial', '§8'),
+        R('Onboarding · step rows / Fortsett / BankID verify', 'Toasts; advances index; mock verify', 'Seven real steps with skip/back, lands in Drift', 'Partial', '§3.2'),
+        R('Sett opp med Ægil (P4.1–P4.8)', 'Only in agent player', 'Inline in Tider step', 'Partial', '§3.2, P4'),
+        R('Support chat · quick chips / send', 'Works with canned reply', 'Keep under Innstillinger → support', 'Done', '§3.8'),
+        R('Agent-tweaks sheet · P1–P5 toggles', 'Toggles AV per group', 'Keep as tweaks; no-agent path on every screen', 'Done', '§6')
+      ]],
+      ['Demo control (§4)', [
+        R('Ny ordre kommer / Ordre sett / Bud ankommer / Bud venter +1', 'Only “Simuler ny ordre”', 'Drawer actions', 'Missing', '§4'),
+        R('Skann (henting) / Skann (samle-QR) / Levert / Kunde svarer ikke', 'None', 'Drawer actions', 'Missing', '§4'),
+        R('Mist puls / Puls tilbake / Offline / Online / Feed-tjeneste nede', 'None', 'Drawer actions', 'Missing', '§4'),
+        R('Tid: 60/120/240 s usett', 'Tweak prop eskalering', 'Drawer actions', 'Partial', '§4'),
+        R('Neste dag', 'None', 'Rolls settlement and Ukens melding', 'Missing', '§4'),
+        R('Bytt rolle / Bytt nivå', 'Tweak props enhetsrolle, autodrift', 'Drawer actions', 'Partial', '§4')
+      ]]
+    ];
+    const ledger = groups.map(g => ({ skjerm: g[0], rader: g[1], tall: g[1].length + ' rows · ' + ['Done', 'Partial', 'Missing', 'Broken'].map(s => s + ' ' + g[1].filter(r => r.status === s).length).join(' · ') }));
+    const alle = groups.flatMap(g => g[1]);
+    const tell = s => alle.filter(r => r.status === s).length;
+    return {
+      skjermer, ledger,
+      sammendrag: [
+        { navn: 'Ledger rows', n: alle.length, c: '#23201D' },
+        { navn: 'Done', n: tell('Done'), c: '#2E7E4F' },
+        { navn: 'Partial', n: tell('Partial'), c: '#8A5A12' },
+        { navn: 'Missing', n: tell('Missing'), c: '#57534B' },
+        { navn: 'Broken', n: tell('Broken'), c: '#B9441A' },
+        { navn: 'Screens Done', n: skjermer.filter(s => s.status === 'Done').length + ' / ' + skjermer.length, c: '#23201D' }
+      ],
+      konflikter: [
+        { hva: 'Store identity', tekst: 'Prototype: Forstandsby Store, Bryggen 11, sushi/ramen/bakery menu. Seed: Torgboden, Fisketorget, Mat & fisk with 5 fish categories, 24 items. Whole menu, orders and feed content will be replaced.' },
+        { hva: 'Order codes', tekst: 'Cards show “#2211”, Trenger deg shows “Æ-11K”. Seed uses Æ-31K … Æ-44M everywhere.' },
+        { hva: 'Solgt i kveld', tekst: 'Header 7 860 kr / 14; Innsikt “Beste dag · fredag” 9 860 kr / 14; Oppgjør “Utbetalt for i går” 8 412 kr / 14. Must all derive from the same 14 seed orders (delivered subset).' },
+        { hva: 'Stage model', tekst: 'Five tabs today; brief specifies four (Ny · Tilberedes · Klar · Hentet) with picked_up/delivered/cancelled as states under Hentet. Assumed, see A2.' },
+        { hva: 'Autodrift level', tekst: 'Seed says Auto; the user’s current tweak is Manuell. Demo drawer “Bytt nivå” replaces the tweak; default follows the seed (Auto).' },
+        { hva: 'Devices', tekst: 'Prototype: Kasse-iPhone 82 %, Kjøkken-iPad 9 % muted, Henting-iPad 64 %. Seed: Kasse 64 % sound on, Kjøkken 91 %, Henting 12 % (low battery). Trenger deg item changes from Kjøkken to Henting.' },
+        { hva: 'Campaign numbers', tekst: 'P3 player already uses 12 orders · 1 790 kr; result card 9 (12) · 1 340 kr — matches seed. Innsikt “Svinn til salg 1 340 kr” collides with the campaign result value; will be recomputed from 3 bags sold 2.' },
+        { hva: 'Screens not in brief', tekst: 'Salgsanalyse, Lommebok, Bankkonto, Endre passord, Butikker. §8 forbids features not in the briefs → removed or folded (bank/payout details into Oppgjør, staff into Tilgang).' }
+      ],
+      antakelser: [
+        { id: 'A1', tekst: 'Ops spec v3.1 and the earlier Partner briefs are not in the project; this brief’s §3 is treated as the authoritative summary of them.', ref: 'Precedence' },
+        { id: 'A2', tekst: 'Queue has four tabs. “Hentet” holds picked_up and delivered (courier orders) and utlevert (self-pickup); cancelled orders show in a collapsed row under Hentet with the reason.', ref: '§3.3, §2' },
+        { id: 'A3', tekst: 'In Auto, a new order is accepted silently; the card’s only action is Klar (optional) and the menu. This is the fix for the Broken row and matches “ingen trykk”.', ref: '§3.3' },
+        { id: 'A4', tekst: 'Bergen scene, glass surfaces and gradients are removed from Partner; surfaces use the brand’s flat roles (paper, card, ink, accent, status). Brand tokens come from colors_and_type.css.', ref: 'Brief intro' },
+        { id: 'A5', tekst: 'Tablet landscape is rendered as a second frame beside the phone in the same file, driven by the same state, so every action can be checked on both layouts.', ref: '§6 Layouts' },
+        { id: 'A6', tekst: 'Voice is mocked: the mic control opens a transcript sheet with the four example phrases as chips; the no-voice path is always the tap.', ref: '§3.12' },
+        { id: 'A7', tekst: 'The P1–P5 agent player is retired as an entry point; its 30 states move inline to the screens that own them, keeping the P-ids as data-screen-labels for the state coverage matrix.', ref: '§3.7–3.9, §7' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

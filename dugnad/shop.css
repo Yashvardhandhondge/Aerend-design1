@@ -1,0 +1,297 @@
+/* Reen Dugnad — klubbshop. Handel, ikke gamification: ingen poeng-, nivå- eller
+   metallelementer her. Bygger på appens eksisterende kortstil, radier og
+   klubbtema (--ae-purple-*), så shopen arver klubbens farger som resten. */
+
+/* ---- Låst tilstand ---- */
+.sh-lock { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 4px 0; }
+.sh-lock-ic { width: 74px; height: 74px; border-radius: 24px; display: grid; place-items: center; margin-bottom: 18px;
+  background: var(--ae-purple-100); color: var(--ae-purple-700);
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 2px 4px rgba(45,27,91,.12), 0 14px 28px -12px rgba(45,27,91,.4); }
+.sh-lock h2 { margin: 0; font-size: 21px; letter-spacing: -.02em; color: var(--ae-midnight); }
+.sh-lock p { margin: 9px 0 0; font-size: 14px; line-height: 1.55; color: var(--ae-gray-500); font-weight: 600; max-width: 30ch; text-wrap: pretty; }
+.sh-lock-form { width: 100%; margin-top: 24px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.sh-lock-form label { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ae-gray-500); }
+.sh-lock-form .ae-input { text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.sh-err { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; font-weight: 600; line-height: 1.45;
+  color: #b02a37; background: rgba(214,63,77,.09); border: 1px solid rgba(214,63,77,.2); border-radius: 13px; padding: 11px 13px; }
+.sh-err svg { flex-shrink: 0; margin-top: 1px; }
+.sh-hint { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; text-align: left;
+  background: var(--ae-purple-100); border-radius: 15px; padding: 13px 14px; }
+.sh-hint .ic { flex-shrink: 0; color: var(--ae-purple-700); margin-top: 1px; }
+.sh-hint .tx { font-size: 12.5px; line-height: 1.5; color: var(--ae-gray-600, #4b4458); font-weight: 600; }
+.sh-hint code { font-family: inherit; font-weight: 800; color: var(--ae-purple-700); letter-spacing: .04em; }
+
+/* ---- Verifisert-stripe ---- */
+.sh-verified { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 14px;
+  background: rgba(34,167,105,.1); border: 1px solid rgba(34,167,105,.2); }
+.sh-verified .ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: var(--ae-success); color: #fff; }
+.sh-verified .t { font-size: 13px; font-weight: 800; color: #14663f; }
+.sh-verified .s { font-size: 11.5px; font-weight: 700; color: rgba(20,102,63,.72); margin-top: 1px; }
+
+/* ---- Kolleksjonshode ---- */
+/* .ae-body er en flex-kolonne. Et flex-item med overflow ≠ visible mister sin
+   automatiske minstestørrelse, så alt med overflow: hidden/auto direkte i
+   kroppen klappes sammen til nesten null. flex-shrink: 0 holder dem åpne. */
+/* Heltbleiende klubbflate øverst, samme oppbygning som kampanjeskjermens
+   .mk-chero: klubbnavnet som vannmerke, merket, eyebrow, tittel og partnerpille.
+   Bildefeltet ligger UNDER innholdet, så et droppet kolleksjonsbilde blir
+   bakgrunn — ikke en boks man må se forbi. */
+.sh-chero { position: relative; overflow: hidden; flex-shrink: 0; padding: 22px 18px 26px; color: #fff; text-align: center;
+  border-radius: 0 0 24px 24px; background: linear-gradient(155deg, var(--ae-purple-600), var(--ae-purple-700)); }
+.sh-chero image-slot { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: .9; }
+/* Gradienten holder hvit tekst lesbar når et bilde er lagt inn. */
+.sh-chero .grad { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(20,12,40,.62) 0%, rgba(20,12,40,.26) 55%, rgba(20,12,40,.42) 100%); }
+.sh-chero .wm { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 2;
+  font-size: 34px; font-weight: 900; color: rgba(255,255,255,.10); white-space: nowrap; pointer-events: none; }
+.sh-chero .crestwrap { position: relative; z-index: 3; display: flex; justify-content: center; margin-bottom: 10px; }
+.sh-chero .crestwrap img { width: 70px; height: 70px; border-radius: 50%; object-fit: contain; background: #fff; padding: 7px;
+  box-shadow: 0 2px 5px rgba(20,12,40,.28), 0 12px 26px -10px rgba(20,12,40,.55); }
+.sh-chero .supp { position: relative; z-index: 3; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .92; }
+.sh-chero .ttl { position: relative; z-index: 3; font-size: 21px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; text-wrap: balance; }
+.sh-chero .partnerpill { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+  font-size: 12px; font-weight: 800; color: var(--ae-midnight); background: #fff; border-radius: 999px; padding: 7px 13px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 4px rgba(20,12,40,.24), 0 10px 20px -8px rgba(20,12,40,.45); }
+.sh-blurb { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ae-gray-500); font-weight: 600; text-wrap: pretty; text-align: center; }
+
+/* ---- Hovedkategori (Herre / Dame / Barn) ----
+   Segmentkontroll og ikke en tredje pillerad: to like rader over hverandre
+   leser som to sidestilte filtre, ikke som nivåer. Sporet er senket, den valgte
+   pillen hevet — samme relieff som resten av appens kontroller. */
+.sh-aud { flex-shrink: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px;
+  padding: 3px; border-radius: 14px; background: rgba(45,27,91,.055);
+  box-shadow: 0 1.5px 3px rgba(45,27,91,.11) inset, 0 -1px 0 rgba(255,255,255,.6) inset; }
+.sh-aud button { appearance: none; border: 0; cursor: pointer; font: inherit; padding: 9px 8px;
+  border-radius: 11px; background: none; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em;
+  color: var(--ae-gray-500); transition: background .16s ease, color .16s ease, box-shadow .18s ease; }
+.sh-aud button.on { color: var(--ae-purple-700); background: linear-gradient(180deg, #fff, #f7f6fc);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(45,27,91,.16), 0 4px 10px -4px rgba(45,27,91,.3); }
+.sh-aud button:not(.on):active { background: rgba(255,255,255,.5); }
+
+/* ---- Kategorifilter ----
+   Egen pillestil er fjernet: raden bruker appens .scl-filter (dugnad/gamify.css),
+   samme pille som kampanje- og varselfiltrene. En parallell stil her ville bare
+   drifte fra dem igjen. Rullefeltet bleeder til skjermkanten, som der. */
+.sh-shop-cats { flex-shrink: 0; }
+
+/* ---- Produktrutenett ---- */
+.sh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; align-items: stretch; }
+.sh-prod { flex-shrink: 0; appearance: none; border: 0; padding: 0; cursor: pointer; font: inherit; text-align: left;
+  background: #fff; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 0 0 1px rgba(45,27,91,.05), 0 1px 2px rgba(45,27,91,.1),
+              0 3px 6px -2px rgba(45,27,91,.12), 0 14px 28px -12px rgba(45,27,91,.42);
+  transition: transform .16s ease, box-shadow .2s ease; }
+@media (hover: hover) { .sh-prod:hover { transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(45,27,91,.07), 0 2px 3px rgba(45,27,91,.1),
+              0 5px 10px -3px rgba(45,27,91,.14), 0 22px 38px -14px rgba(45,27,91,.48); } }
+.sh-prod:active { transform: translateY(1px) scale(.985);
+  box-shadow: 0 0 0 1px rgba(45,27,91,.06), 0 1px 2px rgba(45,27,91,.12); }
+/* 5:4 — liggende. Kvadrat og 4:5 gjorde kortet høyt og smalt i en to-kolonners
+   rute på 375px; liggende bilde gir kortet samme bredde og halve høyden. */
+.sh-prod .img { position: relative; aspect-ratio: 5 / 4; background: var(--ae-purple-100);
+  box-shadow: 0 1px 0 rgba(45,27,91,.07); }
+.sh-prod .img image-slot { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sh-prod .disc { position: absolute; top: 9px; left: 9px; z-index: 2; font-size: 11.5px; font-weight: 800; color: #fff;
+  background: var(--ae-purple-700); border-radius: 999px; padding: 4px 9px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.28) inset, 0 1px 2px rgba(20,12,40,.35), 0 6px 12px -4px rgba(20,12,40,.45); }
+.sh-prod .sold { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(255,255,255,.72);
+  font-size: 12.5px; font-weight: 800; color: var(--ae-gray-500); letter-spacing: .02em; }
+/* Navnet får to linjer med fast høyde, ellers står prisene i ulik høyde fra
+   kort til kort og rutenettet ser skjevt ut. */
+.sh-prod .tx { padding: 9px 11px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.sh-prod .nm { font-size: 13px; font-weight: 800; color: var(--ae-midnight); line-height: 1.28; letter-spacing: -.01em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.56em; }
+.sh-prod .cat { font-size: 11px; font-weight: 700; color: var(--ae-gray-500); }
+/* Pris til venstre, «Se mer» nede til høyre — skilt med en hårfin linje så
+   bunnen leser som kortets handlingsrad. */
+.sh-prod .foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--ae-gray-100);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+/* Ingen wrap, og ingen klipping: klipping kuttet gammelprisen på midten. Den
+   settes derfor uten «kr» i markup, så raden får plass. */
+.sh-prod .prices { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.sh-prod .mp { font-size: 14.5px; font-weight: 800; color: var(--ae-midnight); white-space: nowrap; }
+/* text-decoration-color demper streken, så tallet leser som referanse og ikke
+   som noe strøket ut med kraft. */
+.sh-prod .op { font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); white-space: nowrap;
+  text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ae-gray-500) 55%, transparent); text-decoration-thickness: 1.5px; }
+.sh-prod .more { flex-shrink: 0; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap;
+  font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-purple-700);
+  background: var(--ae-purple-100); border-radius: 999px; padding: 4px 7px 4px 9px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 1px 2px rgba(45,27,91,.14);
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease; }
+.sh-prod:active .more { background: var(--ae-purple-600); color: #fff; }
+
+/* ---- Produktdetalj ---- */
+.sh-hero { flex-shrink: 0; position: relative; aspect-ratio: 4 / 3; background: var(--ae-purple-100); border-radius: 0 0 22px 22px; overflow: hidden; }
+.sh-hero image-slot { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sh-pd { padding: 16px 18px 8px; }
+.sh-pd h1 { margin: 0; font-size: 21px; letter-spacing: -.02em; color: var(--ae-midnight); line-height: 1.22; }
+.sh-pd .cat { margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--ae-gray-500); }
+.sh-pricerow { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 13px; }
+.sh-pricerow .mp { font-size: 25px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -.02em; }
+.sh-pricerow .op { font-size: 15px; font-weight: 700; color: var(--ae-gray-500); text-decoration: line-through; }
+.sh-pricerow .tag { font-size: 11.5px; font-weight: 800; color: #fff; background: var(--ae-purple-700); border-radius: 999px; padding: 4px 10px; }
+.sh-desc { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--ae-gray-600, #4b4458); font-weight: 500; text-wrap: pretty; }
+.sh-lbl { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ae-gray-500); margin: 20px 0 10px; }
+.sh-sizes { display: flex; flex-wrap: wrap; gap: 10px; }
+.sh-size { appearance: none; cursor: pointer; font: inherit; min-width: 60px; padding: 10px 13px; border-radius: 15px;
+  border: 0; text-align: center; position: relative;
+  background: linear-gradient(180deg, #fff 0%, #fbfbfd 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(45,27,91,.07),
+              0 1px 2px rgba(45,27,91,.1), 0 6px 14px -8px rgba(45,27,91,.3);
+  transition: box-shadow .18s ease, transform .14s ease, background .15s ease; }
+.sh-size .s { display: block; font-size: 14.5px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -.01em; }
+.sh-size .n { display: block; font-size: 10.5px; font-weight: 700; margin-top: 2px; color: var(--ae-gray-500); }
+@media (hover: hover) { .sh-size:not(:disabled):not(.on):hover { transform: translateY(-1px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(45,27,91,.1), 0 2px 3px rgba(45,27,91,.1), 0 10px 20px -9px rgba(45,27,91,.36); } }
+/* Valgt: løftet, ring i klubbfargen og en glød i samme farge — samme språk som
+   den aktive filterpillen. */
+.sh-size.on { transform: translateY(-1px);
+  background: linear-gradient(180deg, #fff 0%, var(--ae-purple-100) 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 0 0 2px var(--ae-purple-600),
+              0 2px 3px rgba(45,27,91,.14), 0 12px 24px -10px color-mix(in oklab, var(--ae-purple-600) 55%, transparent); }
+.sh-size.on .s { color: var(--ae-purple-700); }
+.sh-size.low .n { color: #b4791b; }
+/* Utsolgt er senket i flaten i stedet for bare blek — det skiller «kan ikke
+   trykkes» fra «ikke valgt». */
+.sh-size:disabled { cursor: not-allowed; background: var(--ae-gray-100);
+  box-shadow: 0 1px 2px rgba(45,27,91,.09) inset, 0 0 0 1px rgba(45,27,91,.05); }
+.sh-size:disabled .s { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ae-gray-500) 60%, transparent); color: var(--ae-gray-500); }
+.sh-size:disabled .n { color: var(--ae-gray-500); }
+.sh-size:not(:disabled):active { transform: translateY(1.5px) scale(.96);
+  box-shadow: 0 1px 1px rgba(45,27,91,.16) inset, 0 0 0 1px rgba(45,27,91,.1); }
+
+/* ---- Kurv ---- */
+.sh-line { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--ae-gray-100); }
+.sh-line:last-child { border-bottom: 0; }
+.sh-line .thumb { flex-shrink: 0; position: relative; width: 62px; height: 62px; flex-shrink: 0; border-radius: 14px; overflow: hidden; background: var(--ae-purple-100); }
+.sh-line .thumb image-slot { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sh-line .thumb image-slot::part(empty), .sh-line .thumb image-slot::part(ring) { display: none; }
+.sh-line .tx { flex: 1; min-width: 0; }
+.sh-line .nm { font-size: 14px; font-weight: 800; color: var(--ae-midnight); line-height: 1.3; }
+.sh-line .meta { font-size: 12px; font-weight: 700; color: var(--ae-gray-500); margin-top: 3px; }
+.sh-line .prices { margin-top: 5px; display: flex; align-items: baseline; gap: 7px; }
+.sh-line .mp { font-size: 14px; font-weight: 800; color: var(--ae-midnight); }
+.sh-line .op { font-size: 11.5px; font-weight: 700; color: var(--ae-gray-500); text-decoration: line-through; }
+.sh-qty { display: inline-flex; align-items: center; gap: 2px; background: var(--ae-purple-100); border-radius: 999px; padding: 3px; align-self: flex-start; }
+.sh-qty button { appearance: none; border: 0; cursor: pointer; width: 28px; height: 28px; border-radius: 50%; background: #fff;
+  color: var(--ae-purple-700); display: grid; place-items: center; box-shadow: 0 1px 2px rgba(45,27,91,.14); }
+.sh-qty button:active { transform: scale(.93); }
+.sh-qty .n { min-width: 24px; text-align: center; font-size: 13.5px; font-weight: 800; color: var(--ae-purple-700); }
+
+.sh-sum { background: #fff; border-radius: 18px; padding: 15px 16px; box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 14px 30px -18px rgba(45,27,91,.35); }
+.sh-sum .r { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; font-weight: 700; color: var(--ae-gray-500); padding: 5px 0; }
+.sh-sum .r.disc { color: var(--ae-success); font-weight: 800; }
+.sh-sum .r.tot { font-size: 17px; font-weight: 800; color: var(--ae-midnight); border-top: 1px solid var(--ae-gray-100); margin-top: 8px; padding-top: 12px; }
+.sh-sum .r.tot span:last-child { letter-spacing: -.02em; }
+
+/* ---- Ordrebekreftelse ---- */
+.sh-ok-ic { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 16px;
+  background: var(--ae-success); color: #fff; box-shadow: 0 2px 5px rgba(20,102,63,.3), 0 16px 32px -12px rgba(20,102,63,.55); }
+.sh-ticket { flex-shrink: 0; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 2px 4px rgba(45,27,91,.06), 0 20px 42px -20px rgba(45,27,91,.45); }
+.sh-ticket .top { padding: 20px 18px 18px; text-align: center; }
+.sh-ticket .lbl { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ae-gray-500); }
+.sh-orderno { margin-top: 7px; font-size: 27px; font-weight: 800; letter-spacing: .04em; color: var(--ae-midnight); font-variant-numeric: tabular-nums; }
+/* 190px: i prototypen inneholder verifiserings-URL-en hele den lokale stien og
+   blir en versjon 9-kode (53 moduler). Med 168px ble hver modul 3,2px, som er
+   i tynneste laget for et telefonkamera. Mot reen.no/verify/ blir koden v4. */
+.sh-qr { margin: 16px auto 0; width: 190px; height: 190px; padding: 11px; background: #fff; border-radius: 16px; border: 1px solid var(--ae-gray-100); }
+.sh-qr svg { display: block; width: 100%; height: 100%; }
+/* Koden skal leses av en skanner — den holder nær-svart uansett klubbtema. */
+.sh-qr svg g { fill: #16181f; }
+.sh-ticket .scan { margin: 12px 0 0; font-size: 12px; font-weight: 700; color: var(--ae-gray-500); }
+/* Perforeringen mellom kode og innhold — de to halvsirklene i kanten */
+.sh-perf { position: relative; height: 22px; }
+.sh-perf::before, .sh-perf::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: var(--ae-lavender); }
+.sh-perf::before { left: -11px; }
+.sh-perf::after { right: -11px; }
+.sh-perf .dash { position: absolute; left: 18px; right: 18px; top: 50%; border-top: 2px dashed var(--ae-gray-100); }
+.sh-ticket .bottom { padding: 4px 18px 20px; }
+.sh-ticket .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; font-weight: 700; color: var(--ae-gray-500); padding: 7px 0; }
+.sh-ticket .meta b { color: var(--ae-midnight); font-weight: 800; text-align: right; }
+.sh-pickup { display: flex; gap: 11px; align-items: flex-start; background: var(--ae-purple-100); border-radius: 15px; padding: 13px 14px; margin-top: 14px; }
+.sh-pickup .ic { flex-shrink: 0; color: var(--ae-purple-700); margin-top: 1px; }
+.sh-pickup .t { font-size: 13px; font-weight: 800; color: var(--ae-midnight); }
+.sh-pickup .s { font-size: 12.5px; font-weight: 600; color: var(--ae-gray-600, #4b4458); line-height: 1.5; margin-top: 3px; }
+
+/* ---- Mine ordrer ---- */
+.sh-order { appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; width: 100%;
+  display: flex; align-items: center; gap: 13px; background: #fff; border-radius: 17px; padding: 14px 15px;
+  box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 12px 26px -16px rgba(45,27,91,.35); transition: transform .14s ease; }
+.sh-order:active { transform: scale(.99); }
+.sh-order .ic { flex-shrink: 0; width: 42px; height: 42px; flex-shrink: 0; border-radius: 13px; display: grid; place-items: center; background: var(--ae-purple-100); color: var(--ae-purple-700); }
+/* .tx er en <span> med tre <span>-barn. Uten en egen formateringskontekst
+   forblir barna inline og flyter sammen på én linje — samme kolonneoppsett
+   som .sh-prod .tx løser det. */
+.sh-order .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.sh-order .no { font-size: 14px; font-weight: 800; color: var(--ae-midnight); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.sh-order .s { font-size: 12px; font-weight: 700; color: var(--ae-gray-500); margin-top: 3px; }
+.sh-order .amt { font-size: 14px; font-weight: 800; color: var(--ae-midnight); white-space: nowrap; }
+.sh-status { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .03em; border-radius: 999px; padding: 3px 8px; margin-top: 5px; }
+.sh-status.klar { background: rgba(34,167,105,.13); color: #14663f; }
+.sh-status.behandles { background: rgba(180,121,27,.14); color: #8a5a10; }
+.sh-status.utlevert { background: var(--ae-gray-100); color: var(--ae-gray-500); }
+
+/* ---- Inngang på klubbhjem ---- */
+/* Samme relieff som hovedknappen: --ae-shiny-purple er klubbens egen rampe,
+   med hvitt topplys innvendig, en mørkning mot bunnen som gir volum, og en
+   glød i knappens egen farge. */
+.sh-entry { appearance: none; border: 0; cursor: pointer; font: inherit; text-align: left; width: 100%;
+  display: flex; align-items: center; gap: 13px; border-radius: 18px; padding: 15px 16px; color: #fff;
+  background: var(--ae-shiny-purple);
+  box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 -8px 14px -8px rgba(0,0,0,.28) inset,
+              0 1px 2px rgba(20,12,40,.28),
+              0 10px 24px -8px color-mix(in oklab, var(--ae-purple-600) 62%, transparent);
+  transition: transform .15s ease, box-shadow .18s ease; }
+/* Bevegelsen kommer fra pille-listen i kit-shared.css; her bare skyggen, som
+   må komprimeres sammen med den innvendige mørkningen denne knappen har. */
+.sh-entry:active { box-shadow: 0 1px 1px rgba(255,255,255,.32) inset, 0 -6px 12px -8px rgba(0,0,0,.3) inset, 0 1px 2px rgba(20,12,40,.3) !important; }
+/* Klubbmerket ligger på hvit flate — logoene er laget for lys bakgrunn og
+   forsvinner mot knappens mørke gradient. */
+.sh-entry .ic { width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px; overflow: hidden; display: grid; place-items: center;
+  background: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 5px rgba(8,12,30,.28); }
+.sh-entry .ic img { width: 100%; height: 100%; object-fit: contain; padding: 5px; display: block; }
+.sh-entry .ic .init { font-size: 15px; font-weight: 800; color: var(--ae-purple-700); letter-spacing: -.01em; }
+.sh-entry .t { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.sh-entry .s { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.78); margin-top: 3px; line-height: 1.4; }
+.sh-entry .chev { opacity: .7; flex-shrink: 0; }
+
+/* ---- Betaling ---- */
+.sh-pay-method { display: flex; align-items: center; gap: 12px; width: 100%; background: #fff; border: 1.5px solid var(--ae-gray-100);
+  border-radius: 16px; padding: 14px 15px; cursor: pointer; font: inherit; text-align: left; appearance: none; transition: border-color .15s, background .15s; }
+.sh-pay-method.on { border-color: var(--ae-purple-600); background: var(--ae-purple-100); }
+.sh-pay-method .ic { width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; display: grid; place-items: center; background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.sh-pay-method.on .ic { background: #fff; }
+.sh-pay-method .nm { flex: 1; font-size: 14px; font-weight: 800; color: var(--ae-midnight); }
+.sh-pay-method .rad { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ae-gray-300, #cfd1d7); flex-shrink: 0; display: grid; place-items: center; }
+.sh-pay-method.on .rad { border-color: var(--ae-purple-600); }
+.sh-pay-method.on .rad::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ae-purple-600); }
+
+.sh-processing { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; text-align: center;
+  background: color-mix(in srgb, var(--ae-lavender) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.sh-processing .spin { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 16px;
+  border: 5px solid color-mix(in srgb, var(--ae-purple-600) 18%, transparent); border-top-color: var(--ae-purple-600);
+  animation: sh-spin .8s linear infinite; }
+@keyframes sh-spin { to { transform: rotate(360deg); } }
+.sh-processing .t { font-size: 16px; font-weight: 800; color: var(--ae-midnight); }
+.sh-processing .s { font-size: 13px; font-weight: 600; color: var(--ae-gray-500); margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .sh-processing .spin { animation-duration: 2.4s; } }
+
+/* ---- Medlemsfordeler hos partneren ----
+   To satser med ulik rekkevidde: kolleksjonsrabatten trekkes i appen, den
+   ordinære gjelder i butikk. Prosenten står derfor som egen kolonne med fast
+   bredde, så tallene ligger på linje og raden leses som en tabell — ikke som
+   to setninger som tilfeldigvis begynner med et tall. */
+.sh-perks { background: #fff; border-radius: 18px; padding: 14px 16px 6px;
+  box-shadow: 0 1px 2px rgba(45,27,91,.05), 0 14px 30px -18px rgba(45,27,91,.35); }
+.sh-perks .hd { display: flex; align-items: center; gap: 11px; padding-bottom: 12px; }
+.sh-perks .hd .ic { width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center;
+  background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.sh-perks .hd .t { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ae-midnight); }
+.sh-perks .hd .s { font-size: 12px; font-weight: 700; color: var(--ae-gray-500); margin-top: 2px; }
+.sh-perks .rows { display: flex; flex-direction: column; }
+.sh-perks .r { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px solid var(--ae-gray-100); }
+.sh-perks .pct { flex: 0 0 52px; font-size: 17px; font-weight: 900; letter-spacing: -.02em; color: var(--ae-purple-700);
+  font-variant-numeric: tabular-nums; }
+.sh-perks .lbl { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--ae-gray-600, #4b4458); text-wrap: pretty; }
+.sh-perks .lbl em { font-style: normal; font-weight: 600; color: var(--ae-gray-500); }

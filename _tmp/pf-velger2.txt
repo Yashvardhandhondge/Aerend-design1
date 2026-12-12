@@ -1,0 +1,163 @@
+@@@ MAL
+    <!-- NYTT INNLEGG · velg dato og tid (start og slutt) -->
+    <sc-if value="{{ pfVelgerVis }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ pfVelgLukk }}" style="position:absolute;inset:0;background:rgba(15,31,43,.55);z-index:44;animation:bmFade .2s ease both;"></div>
+    <div role="dialog" aria-label="Velg dato og tid" style="position:absolute;left:0;right:0;bottom:0;top:14px;z-index:45;border-radius:28px 28px 0 0;display:flex;flex-direction:column;animation:arkOpp .42s cubic-bezier(.2,.9,.3,1) both;" data-screen-label="Innlegg · velg dato og tid" class="mk22">
+      <div style="flex:none;display:flex;justify-content:center;padding:8px 0 0;"><span style="width:44px;height:5px;border-radius:3px;" class="mkap"></span></div>
+      <div style="flex:none;display:flex;align-items:flex-start;gap:10px;padding:10px 16px 6px;">
+        <div style="flex:1;min-width:0;"><div style="font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;">{{ pfV.tittel }}</div><div style="font-size:12.5px;font-weight:600;margin-top:3px;line-height:1.4;text-wrap:pretty;" class="mk4">{{ pfV.under }}</div></div>
+        <span onClick="{{ pfVelgLukk }}" role="button" aria-label="Lukk" style="cursor:pointer;flex:none;width:40px;height:40px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;" class="mkbb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" class="mkz"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+      </div>
+      <div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:6px 16px 8px;display:flex;flex-direction:column;gap:10px;">
+        <div role="tablist" aria-label="Start og slutt" style="flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;" data-screen-label="Velger · start og slutt">
+          <sc-for list="{{ pfV.ender }}" as="en" hint-placeholder-count="2"><div onClick="{{ en.fn }}" role="tab" aria-selected="{{ en.on }}" style-active="transform:scale(.98);" style="cursor:pointer;position:relative;min-width:0;border-radius:16px;padding:9px 12px 10px;background:{{ en.pfBg }};border:1.5px solid {{ en.pfBd }};transition:background .2s ease,border-color .2s ease,transform .12s ease;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.09em;color:{{ en.pfLbl }};"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ en.ikon }}"></path></svg>{{ en.lbl }}</div>
+            <div style="font-size:15px;font-weight:800;margin-top:4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:{{ en.padR }};">{{ en.dag }}</div>
+            <div style="font-size:12.5px;font-weight:700;margin-top:2px;line-height:1.3;font-variant-numeric:tabular-nums;" class="mk4">{{ en.kl }}</div>
+            <sc-if value="{{ en.harFjern }}" hint-placeholder-val="{{ false }}"><span onClick="{{ en.fjern }}" role="button" aria-label="Fjern sluttdato" style="cursor:pointer;position:absolute;right:4px;top:4px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;" class="mk4"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></sc-if>
+          </div></sc-for>
+        </div>
+        <sc-if value="{{ pfV.stegDager }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:none;padding:12px 10px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);animation:bmInnA .25s ease both;" data-screen-label="Velger · kalender" class="mkb2">
+          <div style="display:flex;align-items:center;gap:8px;padding:0 4px;">
+            <div style="flex:1;min-width:0;"><div style="font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;">{{ pfV.mndNavn }}</div>[[PERIODE]]</div>
+            <span onClick="{{ pfV.forrige }}" role="button" aria-label="Forrige måned" style="cursor:pointer;flex:none;width:40px;height:40px;opacity:{{ pfV.forrigeOp }};display:flex;align-items:center;justify-content:center;" class="mkb3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+            <span onClick="{{ pfV.neste }}" role="button" aria-label="Neste måned" style="cursor:pointer;flex:none;width:40px;height:40px;opacity:{{ pfV.nesteOp }};display:flex;align-items:center;justify-content:center;" class="mkb3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:8px;">
+            <sc-for list="{{ pfV.ukedager }}" as="ud" hint-placeholder-count="7"><span style="height:26px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;letter-spacing:.06em;" class="mk7">{{ ud.tx }}</span></sc-for>
+            <sc-for list="{{ pfV.dager }}" as="dg" hint-placeholder-count="35"><span onClick="{{ dg.fn }}" role="button" aria-label="{{ dg.aria }}" aria-pressed="{{ dg.on }}" style="cursor:{{ dg.cur }};position:relative;height:50px;box-sizing:border-box;padding-top:2px;display:flex;flex-direction:column;align-items:center;gap:4px;"><span style="position:absolute;top:2px;height:38px;left:{{ dg.bL }};right:{{ dg.bR }};background:{{ dg.band }};pointer-events:none;transition:background .2s ease;"></span><span style="position:relative;width:42px;height:38px;box-sizing:border-box;border-radius:13px;background:{{ dg.pfBg }};border:1.5px solid {{ dg.pfBd }};color:{{ dg.pfC }};opacity:{{ dg.pfOp }};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;transition:background .2s ease;">{{ dg.n }}</span><span style="position:relative;display:flex;gap:2.5px;height:6px;"><sc-for list="{{ dg.prikker }}" as="dp" hint-placeholder-count="0"><span style="width:6px;height:6px;border-radius:50%;background:{{ dp.pfBg }};"></span></sc-for></span></span></sc-for>
+          </div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:6px;padding:0 4px;font-size:11.5px;font-weight:700;" class="mk7"><span style="display:flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:{{ pfV.prikkPlan }};"></span>Planlagt</span><span style="display:flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:{{ pfV.prikkPub }};"></span>Publisert</span><span style="margin-left:auto;">Høyst tre innlegg per dag</span></div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ pfV.stegTid }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:none;padding:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);animation:bmInnA .25s ease both;" data-screen-label="Velger · klokkeslett" class="mkb2">
+          <div style="display:flex;align-items:baseline;gap:8px;"><span style="flex:1;font-size:10.5px;font-weight:800;letter-spacing:.09em;" class="mk4">KLOKKESLETT</span><span style="font-size:11.5px;font-weight:700;" class="mk7">Steg på fem minutter</span></div>
+          <div style="display:grid;grid-template-columns:repeat({{ pfV.hjulKol }},minmax(0,1fr));gap:8px;margin-top:10px;">
+            <sc-for list="{{ pfV.hjul }}" as="hj" hint-placeholder-count="2"><div style="min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;">
+              <div style="display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.09em;color:{{ hj.pfLbl }};"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ hj.ikon }}"></path></svg>{{ hj.lbl }}</div>
+              <div style="font-size:13px;font-weight:800;white-space:nowrap;">{{ hj.dag }}</div>
+              <div style="position:relative;display:flex;justify-content:center;align-items:center;gap:2px;width:100%;height:132px;margin-top:4px;">
+                <span style="position:absolute;left:50%;top:50%;width:136px;max-width:100%;height:44px;transform:translate(-50%,-50%);box-sizing:border-box;border-radius:14px;background:rgba(92,224,184,.14);border:1.5px solid rgba(92,224,184,.55);pointer-events:none;"></span>
+                <div ref="{{ hj.hRef }}" onScroll="{{ hj.hRull }}" role="listbox" aria-label="{{ hj.hAria }}" style="position:relative;width:54px;height:132px;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;padding:44px 0;mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 32%,#000 68%,rgba(0,0,0,0));">
+                  <sc-for list="{{ hj.timer }}" as="tv" hint-placeholder-count="24"><span onClick="{{ tv.fn }}" role="option" aria-selected="{{ tv.on }}" style="cursor:pointer;display:flex;height:44px;align-items:center;justify-content:center;scroll-snap-align:center;font-size:{{ tv.fs }}px;font-weight:800;color:{{ tv.pfC }};font-variant-numeric:tabular-nums;transition:font-size .15s ease,color .15s ease;">{{ tv.tx }}</span></sc-for>
+                </div>
+                <span style="position:relative;font-size:22px;font-weight:800;line-height:1;margin-top:-3px;">:</span>
+                <div ref="{{ hj.mRef }}" onScroll="{{ hj.mRull }}" role="listbox" aria-label="{{ hj.mAria }}" style="position:relative;width:54px;height:132px;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;padding:44px 0;mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 32%,#000 68%,rgba(0,0,0,0));">
+                  <sc-for list="{{ hj.minutter }}" as="tv" hint-placeholder-count="12"><span onClick="{{ tv.fn }}" role="option" aria-selected="{{ tv.on }}" style="cursor:pointer;display:flex;height:44px;align-items:center;justify-content:center;scroll-snap-align:center;font-size:{{ tv.fs }}px;font-weight:800;color:{{ tv.pfC }};font-variant-numeric:tabular-nums;transition:font-size .15s ease,color .15s ease;">{{ tv.tx }}</span></sc-for>
+                </div>
+              </div>
+            </div></sc-for>
+          </div>
+          <sc-if value="{{ pfV.harPeriode }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:center;margin-top:8px;">[[PERIODE_RAD]]</div></sc-if>
+        </div>
+        </sc-if>
+      </div>
+      <div style="flex:none;padding:8px 16px 16px;display:flex;flex-direction:column;gap:9px;">
+        [[VARSLER]]
+        <div aria-live="polite" style="text-align:center;font-size:13.5px;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums;text-wrap:pretty;">{{ pfV.oppsum }}</div>
+        <div style="display:flex;gap:8px;">
+          <sc-if value="{{ pfV.stegTid }}" hint-placeholder-val="{{ false }}"><span onClick="{{ pfV.tilbake }}" role="button" style-active="transform:translateY(2px);" style="cursor:pointer;flex:none;height:56px;padding:0 16px;box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease;" class="mk60"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Dager</span></sc-if>
+          <span onClick="{{ pfV.bruk }}" role="button" aria-disabled="{{ pfV.brukAv }}" style-active="transform:translateY(3px);" style="cursor:pointer;flex:1;min-width:0;height:56px;border-radius:18px;background:linear-gradient(160deg,#F26D3D,#E95C2C 55%,#D0552A);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 4px 0 #B9441A,0 14px 20px -10px rgba(185,68,26,.7);color:#FFFFFF;opacity:{{ pfV.brukOp }};display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;transition:transform .12s ease,opacity .2s ease;">{{ pfV.knapp }}<sc-if value="{{ pfV.stegDager }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></sc-if></span>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+@@@ LOGIKK
+  // Velgeren for dato og tid: start og slutt. Steg «dager» (kalender med perioden markert) og steg «tid» (tidshjul for start og slutt).
+  pfVelgApne(hvem) {
+    const st = this.state, A = st.bmArk, naa = this.pfNaa(), post = hvem === 'ark' ? null : this.pfPoster(st).find(p => p.id === hvem);
+    const tId = post ? post.tilbud : (A && A.kilde === 'tilbud' && !A.redigerId ? A.tilbud : null), o = tId ? this.pfTilbudAlle(st).find(x => x.id === tId) : null, T = o ? this.pfT(o, st) : null;
+    let t = post ? post.tid : (A && A.tid != null ? A.tid : null);
+    if (t == null || this.pfTidFeil(t, T)) { const FS = this.pfForslagFor(T, st); t = FS[0] ? FS[0].tid : Math.ceil((naa.getTime() + 6e5) / 3e5) * 3e5; if (T && t < T.o.start.getTime()) t = T.o.start.getTime(); }
+    let e = post ? (post.slutt != null ? post.slutt : null) : (A && A.slutt != null ? A.slutt : null); if (e == null && T) e = T.o.slutt.getTime();
+    const pk = (d) => ({ mo: d.getMonth(), d: d.getDate(), h: d.getHours(), mi: (Math.round(d.getMinutes() / 5) * 5) % 60 }), ds = new Date(t);
+    this.setState({ pfMeny: null, pfVelger: { hvem, tilbud: tId || null, steg: 'dager', aktiv: 's', s: pk(ds), e: e != null ? pk(new Date(e)) : null, vis: ds.getMonth(), apnet: Date.now(), melding: '' } });
+  }
+  pfVelgBruk(ts, te) {
+    const V = this.state.pfVelger, F = this.pfF(); if (!V) return; te = te == null ? null : te;
+    if (V.hvem === 'ark') { this.setState(s => ({ pfVelger: null, bmArk: s.bmArk ? { ...s.bmArk, pub: 'plan', tid: ts, slutt: te, tidKilde: 'egen' } : s.bmArk })); return; }
+    const p = this.pfPoster().find(x => x.id === V.hvem); if (!p) { this.setState({ pfVelger: null }); return; }
+    this.setState(s => ({ pfVelger: null, pfPoster: this.pfPoster(s).map(x => x.id === V.hvem ? { ...x, tid: ts, slutt: te, status: x.status === 'missed' ? 'scheduled' : x.status, grunn: x.status === 'missed' ? null : x.grunn } : x) }));
+    this.bmLogg('Du flyttet «' + p.tittel + '» til ' + F.dagKl(new Date(ts)), 'handling'); this.si('Ny tid: ' + F.dagKl(new Date(ts)) + (te != null ? ' – ' + F.dagKl(new Date(te)) : '') + ' · ingen ny sjekk');
+  }
+  pfSluttFeil(ts, te, T) {
+    const F = this.pfF(); if (te == null) return T ? 'Velg når innlegget skal tas ned' : '';
+    if (te < ts + 36e5) return 'Slutt må være minst én time etter start';
+    if (T && te > T.o.slutt.getTime()) return 'Senest når tilbudet slutter · ' + F.dagKl(T.o.slutt);
+    if (te > this.pfNaa().getTime() + 31 * 864e5) return 'Slutt kan være høyst 30 dager frem';
+    return '';
+  }
+  // Trykk på en dag: i start-modus blir dagen start (og velgeren går over til slutt). I slutt-modus blir dagen slutt; en dag før start blir ny start.
+  pfVelgDag(mo, n, k) {
+    const V = this.state.pfVelger; if (!V) return; const F = this.pfF(), nr = F.nr(new Date(2026, mo, n)), nrS = F.nr(new Date(2026, V.s.mo, V.s.d));
+    const o = V.tilbud ? this.pfTilbudAlle().find(x => x.id === V.tilbud) : null, slutt0 = o ? { mo: o.slutt.getMonth(), d: o.slutt.getDate(), h: o.slutt.getHours(), mi: o.slutt.getMinutes() } : null;
+    const sett = (q) => this.setState(s => (s.pfVelger ? { pfVelger: { ...s.pfVelger, melding: '', ...q } } : null));
+    if (V.aktiv === 's' || nr < nrS) {
+      if (k.uteS) { if (V.aktiv === 'e') sett({ melding: 'Innlegget kan ikke starte denne dagen.' }); return; }
+      if (k.full) { sett({ melding: 'Denne dagen er full. Velg en annen dag.' }); return; }
+      let e = V.e; if (e && F.nr(new Date(2026, e.mo, e.d)) < nr) e = slutt0;
+      sett({ s: { ...V.s, mo, d: n }, e, aktiv: 'e' }); return;
+    }
+    if (k.uteE) { sett({ melding: o ? 'Innlegget tas senest ned når tilbudet slutter, ' + F.dag(o.slutt) + '.' : 'Velg en dag innen 30 dager.' }); return; }
+    let h = V.e ? V.e.h : 22, mi = V.e ? V.e.mi : 0;
+    if (slutt0 && F.nr(o.slutt) === nr && h * 60 + mi > slutt0.h * 60 + slutt0.mi) { h = slutt0.h; mi = slutt0.mi; }
+    sett({ e: { mo, d: n, h, mi } });
+  }
+  pfVelgerVals(st) {
+    const V = st.pfVelger; if (!V) return { pfVelgerVis: false, pfVelgLukk: () => {}, pfV: { ukedager: [], dager: [], ender: [], hjul: [], harPeriode: false, harMelding: false, harTidFeil: false, stengt: false, stegDager: true, stegTid: false } };
+    const F = this.pfF(), M = (d, l) => (window.__aeLys ? l : d), naa = this.pfNaa(), tidl = naa.getTime() + 6e5, sen = naa.getTime() + 30 * 864e5, MINT = 'linear-gradient(180deg,#A6F7DD,#5CE0B8)';
+    const o = V.tilbud ? this.pfTilbudAlle(st).find(x => x.id === V.tilbud) : null, T = o ? this.pfT(o, st) : null;
+    const dt = (p) => (p ? new Date(2026, p.mo, p.d, p.h, p.mi) : null), S0 = dt(V.s), E0 = dt(V.e), ts = S0.getTime(), te = E0 ? E0.getTime() : null;
+    const sFeil = this.pfTidFeil(ts, T), eFeil = sFeil ? '' : this.pfSluttFeil(ts, te, T), feil = sFeil || eFeil, dager0 = V.steg === 'dager';
+    const sett = (q) => this.setState(s => (s.pfVelger ? { pfVelger: { ...s.pfVelger, melding: '', ...q } } : null));
+    const nrS = F.nr(S0), nrE = E0 ? F.nr(E0) : null, sluttMaks = T ? F.nr(T.o.slutt) : F.nr(new Date(sen + 864e5)), sMaks = T ? F.nr(new Date(T.o.slutt.getTime() - 36e5)) : F.nr(new Date(sen));
+    const blank = (new Date(2026, V.vis, 1).getDay() + 6) % 7, nDager = new Date(2026, V.vis + 1, 0).getDate(), dager = [], BAND = M('rgba(92,224,184,.2)', 'rgba(92,224,184,.26)');
+    for (let i = 0; i < blank; i++) dager.push({ n: '', on: false, aria: '', cur: 'default', pfOp: 0, pfBg: 'rgba(255,255,255,0)', pfBd: 'rgba(255,255,255,0)', pfC: 'inherit', band: 'rgba(255,255,255,0)', bL: '0', bR: '0', prikker: [], fn: () => {} });
+    for (let n = 1; n <= nDager; n++) {
+      const d0 = new Date(2026, V.vis, n), nr = F.nr(d0), tall = this.pfDagTall(d0, st), idag = nr === F.nr(naa);
+      const uteS = new Date(2026, V.vis, n, 23, 59).getTime() < tidl || nr > sMaks || (!!T && nr < F.nr(T.o.start));
+      const uteE = nr < nrS || nr > sluttMaks;
+      const ute = V.aktiv === 'e' ? (uteE && (uteS || nr >= nrS)) : uteS, fullS = (V.aktiv === 's' || nr < nrS) && tall.full && !uteS;
+      const erS = nr === nrS, erE = nrE != null && nr === nrE, inni = nrE != null && nr > nrS && nr < nrE, on = erS || erE, spenn = nrE != null && nrE !== nrS;
+      const nP = Math.min(3, tall.plan), nU = Math.min(3 - nP, tall.pub);
+      dager.push({ n: String(n), on, aria: F.dag(d0) + (erS ? ' · start' : '') + (erE ? ' · slutt' : '') + (inni ? ' · innlegget er ute' : '') + (fullS ? ' · dagen er full' : ute ? ' · kan ikke velges' : ''),
+        cur: ute ? 'default' : 'pointer', pfOp: on || inni ? 1 : (ute || fullS ? .32 : 1),
+        pfBg: on ? MINT : 'rgba(255,255,255,0)', pfBd: on ? 'rgba(92,224,184,.9)' : idag ? M('rgba(255,255,255,.5)', 'rgba(30,79,92,.45)') : 'rgba(255,255,255,0)', pfC: on ? '#0F2A33' : M('#F5F3EF', '#03313C'),
+        band: inni || (on && spenn) ? BAND : 'rgba(255,255,255,0)', bL: erS && spenn ? '50%' : '0', bR: erE && spenn ? '50%' : '0',
+        prikker: Array(nP).fill(0).map(() => ({ pfBg: M('#5CE0B8', '#0A8466') })).concat(Array(nU).fill(0).map(() => ({ pfBg: M('rgba(255,255,255,.62)', 'rgba(30,79,92,.45)') }))),
+        fn: () => this.pfVelgDag(V.vis, n, { uteS, uteE, full: tall.full }) });
+    }
+    const IK = { s: 'M5 4v16 M5 4h11l-2.5 4L16 12H5', e: 'M6 4v16 M6 4h12v8H6 M6 8h12 M10 4v8 M14 4v8' };
+    const ender = [['s', 'START', S0], ['e', 'SLUTT', E0]].map(x => { const on = dager0 && V.aktiv === x[0], d = x[2], fjern = x[0] === 'e' && !T && !!d;
+      return { lbl: x[1], ikon: IK[x[0]], on, dag: d ? F.stor(F.dag(d)) : 'Ingen slutt', kl: d ? 'kl. ' + F.kl(d) : (on ? 'Trykk på en dag' : 'Valgfritt'), harFjern: fjern, padR: fjern ? '22px' : '0',
+        fjern: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); sett({ e: null, aktiv: 's' }); },
+        pfBg: on ? 'rgba(92,224,184,.16)' : M('rgba(255,255,255,.06)', 'rgba(30,79,92,0.04)'), pfBd: on ? 'rgba(92,224,184,.75)' : M('rgba(255,255,255,.14)', 'rgba(30,79,92,0.12)'), pfLbl: on ? M('#7FF0CB', '#046850') : M('#9FB6C2', '#627276'),
+        fn: () => sett({ aktiv: x[0], steg: 'dager', vis: (x[0] === 'e' && V.e ? V.e.mo : V.s.mo) }) }; });
+    // Tidshjulene: ett par per ende
+    this._pfHjul = this._pfHjul || {}; const nok = V.apnet + '|' + V.steg;
+    const hjul = (key, n, steg, cur, q) => Array(n).fill(0).map((_, i) => { const on = i * steg === cur; return { tx: F.to(i * steg), on, pfC: on ? M('#FFFFFF', '#03313C') : M('#9FB6C2', '#627276'), fs: on ? 24 : 18,
+      fn: () => { const el = this._pfHjul[key]; if (el && el.scrollTo) el.scrollTo({ top: i * 44, behavior: 'smooth' }); this.setState(s => (s.pfVelger ? { pfVelger: { ...s.pfVelger, melding: '', ...q(i * steg, s.pfVelger) } } : null)); } }; });
+    const ref = (key, v) => (el) => { if (!el) return; this._pfHjul[key] = el; if (el.__pfNok !== nok) { el.__pfNok = nok; el.scrollTop = v * 44; } };
+    const rull = (key, n, steg, q) => (ev) => { const el = ev.currentTarget; this._pfHT = this._pfHT || {}; clearTimeout(this._pfHT[key]); this._pfHT[key] = setTimeout(() => { const i = Math.max(0, Math.min(n - 1, Math.round(el.scrollTop / 44))); this.setState(s => (s.pfVelger ? { pfVelger: { ...s.pfVelger, melding: '', ...q(i * steg, s.pfVelger) } } : null)); }, 90); };
+    const par = (x, lbl, d, P) => ({ lbl, ikon: IK[x], dag: F.stor(F.dag(d)), pfLbl: M('#7FF0CB', '#046850'), hAria: lbl.toLowerCase() + ', time', mAria: lbl.toLowerCase() + ', minutt',
+      timer: hjul(x + 'h', 24, 1, P.h, (v, V2) => ({ [x]: { ...V2[x], h: v } })), minutter: hjul(x + 'm', 12, 5, P.mi, (v, V2) => ({ [x]: { ...V2[x], mi: v } })),
+      hRef: ref(x + 'h', P.h), mRef: ref(x + 'm', P.mi / 5), hRull: rull(x + 'h', 24, 1, (v, V2) => ({ [x]: { ...V2[x], h: v } })), mRull: rull(x + 'm', 12, 5, (v, V2) => ({ [x]: { ...V2[x], mi: v } })) });
+    const hj = [par('s', 'START', S0, V.s)].concat(E0 ? [par('e', 'SLUTT', E0, V.e)] : []);
+    const antall = E0 ? nrE - nrS + 1 : 0, hele = !!(T && E0 && nrS === F.nr(T.o.start) && te === T.o.slutt.getTime());
+    const under = !dager0 ? 'Velg klokkeslett for start' + (E0 ? ' og slutt' : '') + '. Butikkens åpningstid gjelder ikke innlegget.' : V.aktiv === 's' ? 'Trykk på dagen innlegget skal publiseres.' + (T ? ' Bare dagene i tilbudsperioden kan velges.' : '') : (T ? 'Trykk på dagen innlegget skal tas ned. Tilbudet slutter ' + F.dag(T.o.slutt) + '.' : 'Trykk på dagen innlegget skal tas ned, eller la det ligge ute.');
+    return { pfVelgerVis: true, pfVelgLukk: () => this.setState({ pfVelger: null }),
+      pfV: { tittel: dager0 ? 'Velg dager' : 'Velg klokkeslett', under, stegDager: dager0, stegTid: !dager0,
+        harPeriode: !!T, periode: T ? 'Tilbudet gjelder ' + F.periode(T.o.start, T.o.slutt) : '', ender,
+        mndNavn: F.stor(F.ML[V.vis]) + ' 2026', forrige: () => { if (V.vis > 10) sett({ vis: 10 }); }, neste: () => { if (V.vis < 11) sett({ vis: 11 }); }, forrigeOp: V.vis > 10 ? 1 : .35, nesteOp: V.vis < 11 ? 1 : .35,
+        ukedager: ['MAN', 'TIR', 'ONS', 'TOR', 'FRE', 'LØR', 'SØN'].map(tx => ({ tx })), dager, prikkPlan: M('#5CE0B8', '#0A8466'), prikkPub: M('rgba(255,255,255,.62)', 'rgba(30,79,92,.45)'),
+        harMelding: !!V.melding, melding: V.melding || '',
+        hjul: hj, hjulKol: hj.length,
+        harTidFeil: !dager0 && !!feil, tidFeil: feil, stengt: !dager0 && !sFeil && this.pfStengt(S0),
+        oppsum: dager0 ? F.stor(F.dag(S0)) + (E0 ? (nrE === nrS ? ' · samme dag' : ' – ' + F.dag(E0) + ' · ' + antall + ' dager') + (hele ? ' · hele tilbudet' : '') : ' · ingen slutt') : (feil ? 'Velg et annet klokkeslett' : 'Fra ' + F.dagKl(S0) + (E0 ? ' til ' + F.dagKl(E0) : ' · ligger ute til du tar det ned')),
+        knapp: dager0 ? 'Velg klokkeslett' : 'Bruk tidspunktene', brukAv: !dager0 && !!feil, brukOp: !dager0 && feil ? .45 : 1,
+        bruk: () => { if (dager0) { sett({ steg: 'tid' }); return; } if (!feil) this.pfVelgBruk(ts, te); },
+        tilbake: () => sett({ steg: 'dager', aktiv: 's', vis: V.s.mo }) } };
+  }
+@@@ SLUTT

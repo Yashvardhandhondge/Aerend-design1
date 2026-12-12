@@ -1,0 +1,246 @@
+ÆREND
+Support &amp; Exceptions, Refunds, and Feed Pre-Publication Screening
+Agent F (support) · Refund &amp; compensation flow · Agent G (content screening) — Developer Specification
+aerend-app · Hare-Store · Hare-Driver · Hare-AdminPanel (commercial part) · aerend-feed-service · Stripe · Vipps ePayment
+Ai Logistics AS · Org.nr. 936 971 857
+v1.0 — extends the AI Agents System Spec; supersedes §1.1 «live immediately» in the Store App &amp; Feed Update Spec
+Contents
+TOC \h \o &quot;1-2&quot;
+1. Purpose &amp; Scope
+Three things are missing from the platform today: nobody handles what goes wrong with an order after payment, there is no refund flow, and partner feed posts go live with no check. This spec adds two agents and one money flow to close all three.
+Part
+What it covers
+Status
+Agent F — Support &amp; exceptions
+Intake of every order problem from customer, courier, partner and system; evidence gathering; resolution proposals; customer replies; escalation
+New
+Refund &amp; compensation flow
+Refunds and cancellations on Stripe and Vipps ePayment; who bears the cost; settlement adjustments; ledger
+New — required regardless of the agent
+Agent G — Feed content screening
+Every partner feed post is reviewed BEFORE publication; clean posts publish automatically within a minute; the rest go to a human
+New — changes an earlier decision (see §5.5)
+Governing rules (same as the AI Agents System Spec)
+Propose, never execute — with one explicit, bounded exception. Agents propose resolutions and screenings; humans decide. The single exception is in §3.4: goodwill and refunds BELOW a configurable cap, with strong evidence, may execute automatically with daily limits. This is a product-owner decision, not a default; ship with the cap at 0 kr until it is consciously set.
+No significant decision about a person without a human. Agents never deactivate or restrict a courier or partner. They flag; humans decide (EU platform-work rules require human review of such decisions).
+2. Agent F — Support &amp; Exceptions
+2.1 Case sources
+Every problem becomes a support_case, whoever raises it. The agent never waits for a customer to complain when the system already knows something went wrong.
+Source
+Trigger
+Case type
+Customer (hjelp-ark)
+«Noe mangler», «Feil vare», «Finner ikke døra» unresolved, «Kom aldri», free-text kundeservice
+missing_item · wrong_item · not_delivered · quality · other
+Courier (Hare-Driver)
+«Vare mangler ved henting», customer unreachable after N attempts, address not found, courier cancels mid-delivery
+pickup_shortfall · unreachable · address · courier_cancel
+Partner (Hare-Store)
+Out of stock after payment, reject after accept, long delay, «Levert uten kode»
+partner_shortfall · partner_reject · delay · no_pin
+System
+No courier found after T min, order stuck in a state past its SLA, payment captured but order never accepted, delivery marked outside the promised window
+no_courier · stuck · unaccepted · late
+Direct contact
+Customer calls/messages courier or store — NOT a case by itself; becomes one only if unresolved after X min or escalated
+escalation
+2.2 Pipeline
+Intake: case created with source, type, order_id, reporter, free text if any. Customer gets an immediate acknowledgement («Vi ser på det · svar innen 30 min») within 1 minute, automatic.
+Evidence (tools, deterministic): order timeline with timestamps, statuses and actors; pickup checklist result; PIN handover result; courier presence during delivery; partner prep time vs promised; payment state (authorized/captured); customer&apos;s case history; partner&apos;s and courier&apos;s recent case rates.
+Classification: type confirmed or corrected; severity; fault attribution proposal (partner / courier / Ærend / customer / unknown) with the evidence that supports it.
+Resolution proposal from the catalogue in §2.3, with amount if any, the party bearing the cost, and a drafted Norwegian reply to the customer plus, where relevant, a message to the partner or courier.
+Routing: auto-execute if within §3.4 guardrails; otherwise to the panel support queue with SLA timer. Fraud or repeat signals always route to a human.
+Execution by existing services (refund service §3, settlement adjustments, re-dispatch). Case closed; customer informed; metrics updated.
+2.3 Resolution catalogue &amp; who bears the cost
+Resolution
+Typical case
+Customer gets
+Cost borne by
+Reply only
+Question, misunderstanding, resolved by contact
+Answer
+—
+Goodwill credit
+Minor delay, poor experience without fault
+Small credit (see open q. #1) or small refund
+Ærend
+Partial refund
+Missing or wrong item confirmed by pickup checklist or partner
+Item price (+ proportional delivery fee if config says so)
+Partner (settlement adjustment)
+Full refund
+Never delivered, cancelled after payment, partner rejected after accept
+Full amount incl. fees
+Partner if partner-caused; Ærend if no courier / system; courier cases: Ærend in v1 (see below)
+Redelivery
+Lost or damaged in transit, customer wants the goods
+New order dispatched, no charge
+Ærend in v1
+Escalate
+Fraud signals, safety, repeated claims, disputes
+Human handling
+—
+Courier-caused loss: Ærend absorbs in v1
+Deducting earnings from freelance couriers for lost or damaged orders is legally sensitive and destroys trust. In v1 Ærend bears courier-caused loss, the case is logged on the courier&apos;s record, and repeated patterns are surfaced to a human (never automatic action). Revisit only with legal advice.
+2.4 Surfaces
+Surface
+What is shown / done
+aerend-app («Ærend Kunde Bergen»)
+Case status on the order («Vi ser på det» → «Løst · 89 kr refundert»), the reply, and a one-tap «Ikke løst» to reopen. No agent branding; the sender is Ærend.
+Hare-Store («Ærend Partner»)
+Notification when a partner-cost adjustment is proposed, with evidence and «Bestrid» within a window (config, e.g. 48 h); disputes go to a human. Adjustments appear as lines in Oppgjør.
+Hare-Driver («Ærend Bud»)
+Informational only: «Saken er håndtert av Ærend». No deductions in v1. The courier can add context to a case from the order history.
+Hare-AdminPanel (commercial) — Support queue
+Case cards with timeline, evidence, proposal, amounts, cost party, drafted messages; Approve / Edit / Reject; SLA timer; filters by type, fault, amount; the courier/partner pattern views (flag, never auto-action).
+2.5 SLAs &amp; metrics
+Acknowledgement ≤ 1 min (automatic). Proposal ready ≤ 5 min. Human decision ≤ 30 min in operating hours (config). Reopen handled ≤ 15 min.
+Metrics: cases per 100 orders by type and fault; auto-resolved share; refund rate and amount; time to resolution; reopen rate; partner dispute rate; overturn rate of agent proposals (the health signal).
+3. Refund &amp; Compensation Flow
+3.1 Payment states and the right operation
+Authorized, not captured → cancel/void the authorization (no refund needed). Captured → refund, full or partial. Both Stripe and Vipps ePayment support partial refunds on captured payments; the refund service must not attempt a refund on an uncaptured payment.
+Confirm in the audit when Ærend captures (at order, at pickup, or at delivery) — it decides how often cancel vs refund applies.
+3.2 Refund service
+Element
+Requirement
+Idempotency
+Every refund request carries an idempotency key (case_id + amount + attempt). Retries never double-refund. Provider idempotency keys are used where supported.
+Provider adapters
+Stripe (card, Apple Pay, Google Pay) and Vipps ePayment behind one interface: create_refund, cancel_authorization, get_status. Provider-specific limits (e.g. refund window, partial rules) surface as 422 business codes.
+States
+requested → submitted → succeeded | failed (with provider error) | pending_provider. Failed refunds re-queue once, then escalate to a human.
+Ledger
+Every money movement writes a ledger entry: order, case, party (customer/partner/courier/Ærend), amount, direction, provider ref. Settlements read the ledger; nothing is computed twice.
+Settlement adjustments
+Partner-borne amounts become adjustment lines in the next settlement (Agent C reads them); disputes freeze the line until resolved.
+Customer communication
+Refund confirmation with amount and expected arrival («2–5 virkedager» for card; Vipps typically same day) via the notification system.
+3.3 Guardrails for automatic execution (the bounded exception)
+Rule
+Default
+Goodwill auto-cap per case
+0 kr at launch; product owner sets (suggested 50 kr once trusted)
+Refund auto-cap per case
+0 kr at launch; suggested 150 kr with strong evidence (pickup checklist mismatch or partner-confirmed shortfall)
+Daily auto-execution cap
+Total kr per day and per customer; exceeding routes to human
+Evidence requirement
+Auto only when at least one server-side evidence source confirms the claim; customer statement alone never auto-executes
+Fraud signals
+Repeat claims, mismatched device/payment patterns, high case rate → human, always
+Kill switch
+Per agent in the panel; also a global «no automatic money movement» switch
+4. Agent G — Feed Content Screening (before publication)
+4.1 Flow
+Partner submits a post in Hare-Store. Status «Til gjennomgang». The partner is told: «Publiseres normalt innen ett minutt.»
+Agent G screens the post (target ≤ 60 s): text, image, linked product, price.
+Outcome CLEAN → published automatically. Partner sees «Publisert».
+Outcome HOLD (uncertain) → panel moderation queue with the agent&apos;s reasons; human decides within the SLA. Partner sees «Til gjennomgang · vi svarer innen 2 timer».
+Outcome PROPOSE REJECT (clear violation) → held, human confirms; partner then sees the reason and «Endre og send på nytt». Rejections are always human-confirmed.
+Post-publication: the panel can still hide any post (existing behaviour). Hidden posts show «Skjult av Ærend» to the partner as before.
+4.2 Rules the agent checks
+Check
+Rule
+Outcome if failed
+Price consistency
+Price in the post equals the linked product&apos;s current price; no free-text prices that differ
+Hold
+Reference-price claims
+«Før»/«spar»/«−30 %» claims require a documented reference price (lowest price in the preceding 30 days, Norwegian rule). No documentation on the product → not allowed
+Propose reject
+«Gratis» and superlatives
+«Gratis» only with a real basis; brand rule bans «revolusjonerende», «!!», etc.
+Hold (wording suggestion attached)
+Prohibited categories
+Alcohol marketing (prohibited in Norway), tobacco/vape, gambling, medicines and health claims
+Propose reject
+Product linkage
+Post must link to a live product of the SAME partner; product hidden/out of stock → hold
+Hold
+Image
+Not the product, third-party branding/IP, watermark from another platform, unsafe content
+Hold or propose reject
+Duplicates &amp; spam
+Same post repeated within X hours; more than N posts per day (config)
+Hold
+Language
+Norwegian bokmål expected; other languages held for review, not rejected
+Hold
+4.3 Guardrails
+The agent may PUBLISH automatically (clean) and HOLD automatically. It never rejects on its own: rejection is a decision about the partner&apos;s content and is human-confirmed.
+Every screening stores its checks and reasons as evidence; partners see the reason in plain Norwegian, never a score.
+Ærend-team posts from the panel go through the same screening; an Ærend author may publish over a hold with a logged reason.
+Hold SLA: human decision within 2 h in operating hours (config). A post held longer than the SLA raises a Slack alert; it is never auto-published by timeout.
+4.4 Surfaces
+Surface
+What is shown / done
+Hare-Store («Ærend Partner»)
+Statuses «Til gjennomgang» / «Publisert» / «Avvist» with reason and «Endre og send på nytt»; preview unchanged.
+Hare-AdminPanel (commercial) — Moderation queue
+Held and proposed-reject posts with the agent&apos;s checks; Approve / Edit-and-publish / Reject; SLA timer; screening metrics.
+aerend-app («Ærend Kunde Bergen»)
+No change. Only published posts are ever served by aerend-feed-service.
+4.5 Change to the Store App &amp; Feed Update Spec
+Supersedes §1.1 «Store feed posts go live immediately»
+New rule: posts are screened before publication by Agent G; clean posts publish automatically within about a minute; held posts wait for a human; rejections are human-confirmed. Post-publication hiding in the panel remains as a second line. Update the store-feed spec and the Partner prototype status copy accordingly.
+5. Governance for Both Agents
+Approval fatigue is the failure mode. The panel shows, per agent: approval rate, median decision time, edit-before-approve rate, and overturn rate on sampled audits. Approval rate above ~95 % with decision time under a few seconds triggers a review of guardrails, not celebration.
+Random sampling: a configurable share of auto-executed and approved items (suggested 5 %) is re-reviewed weekly by a human; findings feed guardrail changes.
+Shared event stream: Agent F subscribes to order, payment, geo (zone paused) and courier events; Agent G to feed events. A zone pause cancels pending outreach and pauses feed publication for affected partners if configured.
+Kill switches per agent; global «no automatic money movement» switch (§3.3).
+6. Data Model (additive)
+Entity
+Purpose
+support_case
+type, source, order_id, reporter, severity, fault_party, status (open/proposed/approved/auto_executed/executed/closed/escalated/reopened), sla_due_at
+case_event
+timeline of intake, evidence, proposals, decisions, executions, messages
+resolution
+case_id, kind (reply/goodwill/partial_refund/full_refund/redelivery/escalate), amount, cost_party, proposed_by, decided_by, executed_at
+refund
+case_id, provider (stripe/vipps), operation (cancel/refund), amount, idempotency_key, provider_ref, status, error
+ledger_entry
+order_id, case_id, party, amount, direction, provider_ref, created_at
+settlement_adjustment
+partner_id, order_id, case_id, amount, status (proposed/disputed/applied), settlement_id
+feed_post (extend)
+status adds screening (pending_review/held/rejected), screening_result_id, published_at
+screening_result
+post_id, checks_json, outcome (clean/hold/propose_reject), reasons_no, decided_by, decided_at
+agent_config (extend)
+support caps, daily limits, evidence rule, feed SLAs, post limits
+Conventions: additive migrations, reuse existing services (payment, notifications, settlements), English code / Norwegian bokmål UI via ARB (EN default, NO), Europe/Oslo, 422 business codes with dedicated states. Agents act only through the Agent API (proposal model from the AI Agents System Spec).
+7. Build Order
+Refund service + ledger + provider adapters (Stripe, Vipps), with panel-manual refunds first. This is needed with or without agents.
+support_case model + intake from all four sources + panel support queue (manual handling).
+Agent F proposals (evidence tools, classification, catalogue, drafted replies) with caps at 0 kr — fully human-approved.
+Agent G screening in aerend-feed-service pipeline; Partner status copy; panel moderation queue.
+Governance views (rates, sampling), shared event stream hooks, kill switches.
+Only then: consider raising auto-execution caps above 0 kr, after at least one month of overturn-rate data.
+8. Open Questions
+#
+Question
+Blocks
+1
+Goodwill as app credit requires a customer credit balance/wallet, which does not exist today. v1: goodwill as small refunds to the original payment method, or build the wallet?
+Agent F goodwill
+2
+When does Ærend capture payment (order / pickup / delivery)? Decides cancel vs refund frequency.
+§3.1
+3
+Proportional delivery-fee refund on partial refunds — yes or no?
+Catalogue
+4
+Partner dispute window (48 h?) and who decides disputes.
+Adjustments
+5
+Auto-execution caps: keep at 0 kr for how long; who sets them.
+§3.3
+6
+Feed hold SLA in operating hours, and whether Slack alerts go to a named channel.
+Agent G
+7
+Partner reference-price documentation: field on product for «lowest price last 30 days», or partner attestation?
+Agent G reject rule
+The essence
+Every order problem becomes a case with evidence, whoever noticed it; the agent proposes a resolution from a fixed catalogue with a clear cost party and a drafted reply; humans decide, with a bounded, switchable exception for small amounts that ships at zero. Refunds run through one idempotent service on Stripe and Vipps with a ledger settlements read from. Feed posts are screened before they go live: clean ones publish in a minute, doubtful ones wait for a person, and nothing is rejected without a human. And the panel measures whether the humans are actually deciding.

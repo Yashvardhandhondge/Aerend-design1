@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorbet · Kassen</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0}
+body{font-family:"Fredoka",sans-serif;background:#F6E3D3;display:flex;justify-content:center;padding:34px 12px;min-height:100vh}
+.phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:40px;background:#FFF9F1;box-shadow:0 34px 80px -30px rgba(140,70,40,.5);color:#4A2E22}
+@keyframes pop{0%{transform:scale(.6) rotate(var(--r,0deg));opacity:0}70%{transform:scale(1.07) rotate(var(--r,0deg))}100%{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
+@keyframes nudge{0%,60%,100%{transform:translateX(0)}70%{transform:translateX(7px)}80%{transform:translateX(0)}90%{transform:translateX(4px)}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(340%) skewX(-18deg)}}
+@keyframes unlockpop{0%{transform:scale(.4) rotate(-14deg);opacity:0}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+.status{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14.5px;padding:12px 22px 6px}
+.sic{display:flex;gap:5px;align-items:center}
+.head{display:flex;align-items:center;gap:12px;padding:6px 18px 12px}
+.hbtn{width:40px;height:40px;border-radius:44% 56% 52% 48%/52% 48% 56% 44%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -10px rgba(170,90,50,.55);border:0;color:#EA5A38;cursor:pointer;flex-shrink:0}
+.head h1{font-size:22px;font-weight:800;flex:1}
+.save{font-size:11px;font-weight:800;background:#FFD9E9;color:#C64B86;padding:6px 12px;border-radius:999px;transform:rotate(2deg);box-shadow:0 4px 10px -4px rgba(190,70,120,.5);animation:pop .5s cubic-bezier(.34,1.56,.64,1) both .2s}
+.seg{display:flex;gap:8px;margin:2px 18px 14px;background:#FBEEDF;border-radius:999px;padding:5px}
+.seg span{flex:1;text-align:center;font-size:13.5px;font-weight:800;padding:10px 0;border-radius:999px;color:#A2795C}
+.seg .on{background:linear-gradient(160deg,#FFA466,#F4602F);color:#fff;box-shadow:0 8px 16px -6px rgba(230,90,40,.5)}
+.card{margin:0 18px 11px;background:#fff;border-radius:22px;padding:13px 14px;box-shadow:0 12px 26px -18px rgba(170,90,50,.5);animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.rrow{display:flex;align-items:center;gap:12px}
+.rrow + .rrow{margin-top:12px;padding-top:12px;border-top:1.5px dashed #F0E2D2}
+.ric{width:38px;height:38px;border-radius:40% 60% 55% 45%/55% 45% 60% 40%;display:grid;place-items:center;flex-shrink:0}
+.i1{background:#DBF2CF;color:#4C8A3F}.i2{background:#FFF0BE;color:#B08718}.i3{background:#FFE3D6;color:#E8500F}
+.rtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.rtx .t{font-size:14px;font-weight:800}
+.rtx .s{font-size:11.5px;font-weight:600;color:#A2795C;margin-top:1px}
+.chg{font-size:11.5px;font-weight:800;background:#FFF0E2;color:#D25A22;padding:6px 12px;border-radius:999px;border:0;cursor:pointer}
+.items .it{display:flex;align-items:center;gap:11px}
+.items .it + .it{margin-top:11px}
+.qty{width:26px;height:26px;border-radius:9px;background:#FFF0E2;color:#D25A22;font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.items .n{flex:1;font-size:13.5px;font-weight:700}
+.items .p{font-size:13px;font-weight:800;color:#8A6A52}
+.tiplbl{font-size:13px;font-weight:800;margin-bottom:9px}
+.tips{display:flex;gap:8px}
+.tip{flex:1;text-align:center;font-size:13.5px;font-weight:800;padding:11px 0;border-radius:16px;background:#FBEEDF;color:#A2795C;border:0;cursor:pointer;transform:rotate(-1deg)}
+.tip:nth-child(even){transform:rotate(1deg)}
+.tip.on{background:#DBF2CF;color:#3E7E33;box-shadow:inset 0 -3px 0 rgba(80,140,60,.25),0 6px 14px -8px rgba(80,140,60,.5);transform:rotate(0) scale(1.06)}
+.tot .tr{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#8A6A52}
+.tot .tr + .tr{margin-top:8px}
+.tot .tr b{color:#4A2E22}
+.freetag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;background:#DBF2CF;color:#3E7E33;padding:4px 10px;border-radius:999px;animation:unlockpop .6s cubic-bezier(.34,1.56,.64,1) both .5s}
+.freetag s{color:#9DBb90}
+.tot .sum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1.5px dashed #F0E2D2;font-size:17px;font-weight:800}
+.pay{position:absolute;left:16px;right:16px;bottom:26px;height:64px;border-radius:999px;background:linear-gradient(160deg,#FFA466,#F4602F);color:#fff;display:flex;align-items:center;padding:8px;box-shadow:0 20px 40px -14px rgba(230,90,40,.6);overflow:hidden;z-index:5}
+.pay .shine{position:absolute;top:0;bottom:0;width:70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.6s ease-in-out infinite}
+.pay .knob{width:48px;height:48px;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;background:#fff;color:#F4602F;display:grid;place-items:center;box-shadow:0 6px 14px -4px rgba(140,50,20,.5);animation:nudge 2.6s ease-in-out infinite}
+.pay .t{flex:1;text-align:center;font-size:15.5px;font-weight:800}
+.pay .a{font-size:15.5px;font-weight:800;padding-right:16px}
+.homebar{position:absolute;left:50%;bottom:8px;width:132px;height:5px;margin-left:-66px;border-radius:999px;background:#4A2E22;z-index:6}
+</style>
+<style id="glass2026">
+body{background:#F3E2D4}
+.phone{color:#45281C;border-radius:44px;background:radial-gradient(250px 250px at -8% 2%,rgba(255,178,122,.5),transparent 70%),radial-gradient(230px 230px at 108% 22%,rgba(255,199,224,.5),transparent 70%),radial-gradient(220px 190px at 12% 52%,rgba(255,233,168,.55),transparent 70%),radial-gradient(250px 250px at 112% 78%,rgba(255,217,196,.6),transparent 70%),#FFF5EC}
+.homebar{background:#45281C}
+.navpill{background:rgba(255,252,248,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 44px -18px rgba(140,70,40,.55),inset 0 1px 0 rgba(255,255,255,.95)}
+.navsearch{background:rgba(255,252,248,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 44px -18px rgba(140,70,40,.55);color:#F4602F}
+.nhome,.nfeed,.nprof{background:linear-gradient(160deg,rgba(255,164,102,.95),rgba(244,96,47,.95));border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 26px -10px rgba(235,95,45,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.nit{color:#A98A74}
+.hbtn{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 26px -16px rgba(180,90,40,.45),inset 0 1px 0 rgba(255,255,255,.9);border-radius:16px}
+.save{background:rgba(255,217,233,.88);transform:none;box-shadow:none}
+.seg{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.seg .on{background:linear-gradient(160deg,rgba(255,164,102,.95),rgba(244,96,47,.95));border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 26px -10px rgba(235,95,45,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.card{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 34px -20px rgba(180,90,40,.5),inset 0 1px 0 rgba(255,255,255,.95);border-radius:22px}
+.rrow + .rrow{border-top:1px solid rgba(69,40,28,.08)}
+.ric{border-radius:14px}
+.chg{background:rgba(255,240,226,.88)}
+.tip{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);transform:none}
+.tip:nth-child(even){transform:none}
+.tip.on{background:rgba(219,242,207,.88);transform:scale(1.04);box-shadow:none}
+.qty{background:rgba(255,240,226,.88)}
+.freetag{background:rgba(219,242,207,.88)}
+.items .it + .it{margin-top:11px}
+.tot .sum{border-top:1px solid rgba(69,40,28,.1)}
+.pay{background:linear-gradient(160deg,rgba(255,164,102,.96),rgba(244,96,47,.96));border:1px solid rgba(255,255,255,.5);box-shadow:0 20px 44px -14px rgba(235,95,45,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.pay .knob{border-radius:38%}
+</style>
+<style id="gallery9a">
+body{background:#EBE9E6}
+.phone{background:#F2F1EF;color:#45281C}
+.phone::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 54px 130px,rgba(255,201,61,.6) 0 4px,transparent 5px),radial-gradient(circle at 338px 98px,rgba(255,155,192,.55) 0 3.5px,transparent 4.5px),radial-gradient(circle at 28px 360px,rgba(140,216,103,.45) 0 3px,transparent 4px),radial-gradient(circle at 356px 500px,rgba(255,178,122,.55) 0 4px,transparent 5px),radial-gradient(circle at 62px 640px,rgba(215,236,251,.9) 0 3px,transparent 4px)}
+.navpill{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 3px 5px -2px rgba(60,42,32,.28),0 16px 24px -12px rgba(60,42,32,.38),0 40px 64px -22px rgba(60,42,32,.48),inset 0 1px 0 rgba(255,255,255,.95)}
+.navsearch{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 3px 5px -2px rgba(60,42,32,.28),0 16px 24px -12px rgba(60,42,32,.38),0 40px 64px -22px rgba(60,42,32,.48),inset 0 1px 0 rgba(255,255,255,.95);color:#F4602F}
+.nhome,.nfeed,.nprof{box-shadow:0 3px 5px -1px rgba(200,80,35,.35),0 16px 22px -10px rgba(230,90,40,.4),0 42px 60px -20px rgba(230,90,40,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.homebar{background:#45281C}
+.hbtn{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.18),0 10px 16px -10px rgba(70,50,38,.26),0 24px 36px -18px rgba(70,50,38,.34),inset 0 1px 0 rgba(255,255,255,.95)}
+.seg{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9)}
+.seg .on{box-shadow:0 3px 5px -1px rgba(200,80,35,.35),0 16px 22px -10px rgba(230,90,40,.4),0 42px 60px -20px rgba(230,90,40,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.card{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.2),0 12px 18px -10px rgba(70,50,38,.3),0 34px 50px -22px rgba(70,50,38,.42),inset 0 1px 0 rgba(255,255,255,.95)}
+.chg{background:#F3F0EC}
+.tip{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9)}
+.qty{background:#F3F0EC}
+.rtx .s{color:#8C847C}
+.pay{box-shadow:0 3px 5px -1px rgba(200,80,35,.35),0 16px 22px -10px rgba(230,90,40,.4),0 42px 60px -20px rgba(230,90,40,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="sic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".7" y=".7" width="20" height="9.6" rx="2.6" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="17" height="6.6" rx="1.6" fill="currentColor"/></svg></span></div>
+  <div class="head">
+    <button class="hbtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="14 5 7 12 14 19"/></svg></button>
+    <h1>Kassen</h1>
+    <span class="save">Du sparer 48 kr i dag</span>
+  </div>
+  <div class="seg"><span class="on">Levering</span><span>Henting</span></div>
+  <div class="card" style="animation-delay:.05s">
+    <div class="rrow">
+      <span class="ric i1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span class="rtx"><span class="t">Hjem · Strandgaten 12</span><span class="s">Ring på hos Hansen, 3. etasje</span></span>
+      <button class="chg">Endre</button>
+    </div>
+    <div class="rrow">
+      <span class="ric i2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
+      <span class="rtx"><span class="t">Så fort som mulig</span><span class="s">Beregnet 25–40 min</span></span>
+      <button class="chg">Endre</button>
+    </div>
+    <div class="rrow">
+      <span class="ric i3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><line x1="2.5" y1="10" x2="21.5" y2="10"/></svg></span>
+      <span class="rtx"><span class="t">Vipps · 412 34 567</span><span class="s">Betales ved bestilling</span></span>
+      <button class="chg">Endre</button>
+    </div>
+  </div>
+  <div class="card items" style="animation-delay:.12s">
+    <div class="it"><span class="qty">2×</span><span class="n">Midori-rull 12 biter</span><span class="p">358 kr</span></div>
+    <div class="it"><span class="qty">1×</span><span class="n">Laksesashimi 8 stk</span><span class="p">149 kr</span></div>
+    <div class="it"><span class="qty">1×</span><span class="n">Misosuppe</span><span class="p">59 kr</span></div>
+  </div>
+  <div class="card" style="animation-delay:.19s">
+    <div class="tiplbl">Gi litt ekstra til sjåføren?</div>
+    <div class="tips"><button class="tip">0 kr</button><button class="tip">15 kr</button><button class="tip on">25 kr</button><button class="tip">40 kr</button></div>
+  </div>
+  <div class="card tot" style="animation-delay:.26s">
+    <div class="tr"><span>Varer</span><b>566 kr</b></div>
+    <div class="tr"><span>Levering</span><span class="freetag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.7-1.5"/></svg>Gratis — låst opp! <s>29 kr</s></span></div>
+    <div class="tr"><span>Tips til Mayank</span><b>25 kr</b></div>
+    <div class="sum"><span>Totalt</span><span>591 kr</span></div>
+  </div>
+  <div class="pay">
+    <span class="shine"></span>
+    <span class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></span>
+    <span class="t">Sveip for å betale</span>
+    <span class="a">591 kr</span>
+  </div>
+  <div class="homebar"></div>
+</div>
+
+<script>
+(function(){
+function go(t,d){parent.postMessage({nav:t,dir:d||1},'*')}
+if(location.hash.indexOf('embed')>-1){document.body.style.padding='0';var bg=document.querySelector('.badge');if(bg)bg.style.display='none'}
+function tap(sel,t,d){document.querySelectorAll(sel).forEach(function(el){el.style.cursor='pointer';el.addEventListener('click',function(ev){ev.stopPropagation();if(typeof t==='function'){t(el,ev)}else{go(t,d)}})})}
+
+tap('.hbtn','butikk',-1);
+document.querySelectorAll('.tip').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tip').forEach(function(x){x.classList.remove('on')});t.classList.add('on')})});
+document.querySelectorAll('.seg span').forEach(function(t){t.style.cursor='pointer';t.addEventListener('click',function(){document.querySelectorAll('.seg span').forEach(function(x){x.classList.remove('on')});t.classList.add('on')})});
+})();
+</script>
+
+<script>
+(function(){
+var p=document.querySelector('.phone');if(!p)return;
+var move=[];
+[].slice.call(p.children).forEach(function(c){
+  var pos=getComputedStyle(c).position;
+  if(pos!=='absolute'&&pos!=='fixed'&&!c.classList.contains('kb'))move.push(c);
+});
+var sc=document.createElement('div');sc.className='om-scroll';
+sc.style.cssText='position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch';
+p.insertBefore(sc,p.firstChild);
+move.forEach(function(c){sc.appendChild(c)});
+var st=document.createElement('style');st.textContent='.om-scroll::-webkit-scrollbar{width:0;height:0}';document.head.appendChild(st);
+var kb=p.querySelector('.kb');
+if(kb){kb.style.position='absolute';kb.style.left='0';kb.style.right='0';kb.style.bottom='0';sc.style.paddingBottom=kb.offsetHeight+'px'}
+else if(!p.querySelector('.sheet,.list'))sc.style.paddingBottom='112px';
+})();
+</script>
+<script>
+(function(){
+var pay=document.querySelector('.pay'),knob=pay.querySelector('.knob'),label=pay.querySelector('.t');
+var max=0,x0=null,dx=0,done=false;
+function fire(){
+ if(done)return;done=true;
+ label.textContent='Betaler …';
+ knob.style.transition='transform .28s cubic-bezier(.22,1,.36,1)';knob.style.transform='translateX('+max+'px)';
+ pay.animate([{filter:'brightness(1)'},{filter:'brightness(1.2)'},{filter:'brightness(1)'}],{duration:420,easing:'ease-out'});
+ setTimeout(function(){parent.postMessage({nav:'betal'},'*');setTimeout(function(){done=false;label.textContent='Sveip for å betale';knob.style.transform='';},1200)},260);
+}
+function reset(){knob.style.transition='transform .42s cubic-bezier(.34,1.4,.5,1)';knob.style.transform='';setTimeout(function(){knob.style.transition=''},440)}
+function down(e){if(done)return;max=pay.clientWidth-knob.offsetWidth-16;x0=(e.touches?e.touches[0].clientX:e.clientX);dx=0;knob.style.transition=''}
+function move(e){if(x0===null)return;dx=Math.max(0,Math.min(max,(e.touches?e.touches[0].clientX:e.clientX)-x0));knob.style.transform='translateX('+dx+'px)';label.style.opacity=String(Math.max(.25,1-dx/max))}
+function up(){if(x0===null)return;x0=null;label.style.opacity='';dx>max*.5?fire():reset()}
+knob.style.cursor='grab';knob.style.touchAction='none';knob.style.position='relative';knob.style.zIndex='2';
+knob.addEventListener('mousedown',down);window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+knob.addEventListener('touchstart',down,{passive:true});knob.addEventListener('touchmove',move,{passive:true});knob.addEventListener('touchend',up);
+pay.style.cursor='pointer';
+pay.addEventListener('click',function(e){if(e.target.closest('.knob')&&dx>4)return;fire()});
+})();
+</script>
+</body>
+</html>

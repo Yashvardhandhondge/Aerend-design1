@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorbet · Profil</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0}
+body{font-family:"Fredoka",sans-serif;background:#F6E3D3;display:flex;justify-content:center;padding:34px 12px;min-height:100vh}
+.phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:40px;background:#FFF9F1;box-shadow:0 34px 80px -30px rgba(140,70,40,.5);color:#4A2E22}
+@keyframes pop{0%{transform:scale(.6) rotate(var(--r,0deg));opacity:0}70%{transform:scale(1.07) rotate(var(--r,0deg))}100%{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
+@keyframes stamp{0%{transform:scale(2) rotate(-20deg);opacity:0}60%{transform:scale(.92) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes shim{0%{background-position:-160px 0}100%{background-position:260px 0}}
+.status{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14.5px;padding:12px 22px 6px}
+.sic{display:flex;gap:5px;align-items:center}
+.top{display:flex;align-items:center;gap:15px;padding:8px 22px 4px}
+.avwrap{position:relative;width:86px;height:86px;flex-shrink:0}
+.ringp{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#F4602F 0 68%,#F0E2D2 68% 100%);-webkit-mask:radial-gradient(circle,transparent 60%,#000 61%);mask:radial-gradient(circle,transparent 60%,#000 61%)}
+.av{position:absolute;inset:8px;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;background:linear-gradient(160deg,#FFD36B,#EBA23A);color:#7A5210;font-size:24px;font-weight:800;display:grid;place-items:center;box-shadow:inset 0 3px 0 rgba(255,255,255,.5)}
+.lvl{position:absolute;right:-6px;bottom:-2px;font-size:9.5px;font-weight:800;background:#F4602F;color:#fff;padding:3px 8px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 3px 8px rgba(200,70,30,.4)}
+.who h1{font-size:21px;font-weight:800}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;font-weight:800;background:#FFD9E9;color:#C64B86;padding:5px 11px;border-radius:999px;transform:rotate(1.5deg);box-shadow:0 4px 10px -4px rgba(190,70,120,.5)}
+.who p{font-size:11.5px;font-weight:700;color:#A2795C;margin-top:5px}
+.stats{display:flex;gap:10px;padding:16px 18px 4px}
+.stat{flex:1;background:#fff;border-radius:20px;padding:12px 8px;text-align:center;box-shadow:0 10px 22px -16px rgba(170,90,50,.5);animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.stat b{display:block;font-size:19px;font-weight:800;color:#EA5A38}
+.stat span{font-size:10.5px;font-weight:700;color:#A2795C}
+.punch{margin:14px 18px 0;background:#fff;border-radius:24px;padding:15px;box-shadow:0 14px 30px -18px rgba(170,90,50,.5);animation:pop .5s cubic-bezier(.34,1.56,.64,1) both .1s}
+.punch .ph1{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.punch .ph1 .gift{width:30px;height:30px;border-radius:40% 60% 55% 45%/55% 45% 60% 40%;background:#FFE4CC;color:#D25A22;display:grid;place-items:center}
+.punch .ph1 b{color:#EA5A38}
+.holes{display:flex;gap:8px;margin-top:13px;justify-content:space-between}
+.hole{width:32px;height:32px;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;background:#FBEEDF;display:grid;place-items:center;color:#fff}
+.hole.st{background:linear-gradient(160deg,#FFA466,#F4602F);box-shadow:0 5px 10px -4px rgba(230,90,40,.5);animation:stamp .45s cubic-bezier(.34,1.56,.64,1) both}
+.hole.next{border:2.5px dashed #F0C9A8;background:#FFF9F1}
+.punch p{font-size:11px;font-weight:700;color:#B07E60;margin-top:11px}
+.album{margin:14px 18px 0}
+.album h3{font-size:15.5px;font-weight:800;margin-bottom:10px;padding:0 4px}
+.stick{display:flex;gap:10px}
+.badge{flex:1;background:#fff;border-radius:20px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;box-shadow:0 10px 22px -16px rgba(170,90,50,.5);animation:pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.badge .bic{width:44px;height:44px;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;display:grid;place-items:center;transform:rotate(var(--r,-3deg));box-shadow:inset 0 3px 0 rgba(255,255,255,.5)}
+.badge b{font-size:9.5px;font-weight:800;color:#8A6A52;text-align:center}
+.b1 .bic{background:#FFF0BE;color:#B08718}
+.b2 .bic{background:#DBF2CF;color:#3E7E33}
+.b3 .bic{background:#FFD9E9;color:#C64B86}
+.badge.lock{opacity:.7}
+.badge.lock .bic{background:#FBEEDF;color:#C9A98F;border:2.5px dashed #E8D2BC;box-shadow:none}
+.badge.lock b{color:#C9A98F}
+.menu{margin:16px 18px 0;background:#fff;border-radius:24px;box-shadow:0 14px 30px -18px rgba(170,90,50,.5);overflow:hidden;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both .2s}
+.mrow{display:flex;align-items:center;gap:12px;padding:12.5px 15px}
+.mrow + .mrow{border-top:1.5px dashed #F5E8D8}
+.mic{width:36px;height:36px;border-radius:40% 60% 55% 45%/55% 45% 60% 40%;display:grid;place-items:center;flex-shrink:0}
+.m1{background:#FFE4CC;color:#D25A22}.m2{background:#FFD9E9;color:#C64B86}.m3{background:#DBF2CF;color:#3E7E33}.m4{background:#FFF0BE;color:#B08718}.m5{background:#D7ECFB;color:#3E85B0}.m6{background:#EBDFFB;color:#7A55B8}
+.mrow .t{flex:1;font-size:14px;font-weight:800}
+.mrow .arr{color:#D9C6B4}
+.mrow .pill{font-size:10px;font-weight:800;background:#FFE4CC;color:#D25A22;padding:3px 9px;border-radius:999px}
+.logout{margin:12px 18px 0;text-align:center;font-size:13px;font-weight:800;color:#C77E5E;padding:11px;border-radius:999px;background:#FBEEDF}
+.nav{position:absolute;left:14px;right:14px;bottom:24px;display:flex;gap:10px;align-items:center;z-index:5}
+.navpill{flex:1;display:flex;align-items:center;gap:2px;padding:8px;height:64px;background:#fff;border-radius:999px;box-shadow:0 18px 36px -16px rgba(140,70,40,.5)}
+.nprof{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;padding:0 15px;height:48px;border-radius:999px;white-space:nowrap;background:linear-gradient(160deg,#FFA466,#F4602F);color:#fff;box-shadow:0 8px 16px -6px rgba(230,90,40,.5)}
+.nit{flex:1;display:grid;place-items:center;height:48px;color:#A98A74}
+.navsearch{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;border:0;cursor:pointer;background:#fff;color:#F4602F;box-shadow:0 18px 36px -16px rgba(140,70,40,.5)}
+.homebar{position:absolute;left:50%;bottom:8px;width:132px;height:5px;margin-left:-66px;border-radius:999px;background:#4A2E22;z-index:6}
+</style>
+<style id="glass2026">
+body{background:#F3E2D4}
+.phone{color:#45281C;border-radius:44px;background:radial-gradient(250px 250px at -8% 2%,rgba(255,178,122,.5),transparent 70%),radial-gradient(230px 230px at 108% 22%,rgba(255,199,224,.5),transparent 70%),radial-gradient(220px 190px at 12% 52%,rgba(255,233,168,.55),transparent 70%),radial-gradient(250px 250px at 112% 78%,rgba(255,217,196,.6),transparent 70%),#FFF5EC}
+.homebar{background:#45281C}
+.navpill{background:rgba(255,252,248,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 44px -18px rgba(140,70,40,.55),inset 0 1px 0 rgba(255,255,255,.95)}
+.navsearch{background:rgba(255,252,248,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 44px -18px rgba(140,70,40,.55);color:#F4602F}
+.nhome,.nfeed,.nprof{background:linear-gradient(160deg,rgba(255,164,102,.95),rgba(244,96,47,.95));border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 26px -10px rgba(235,95,45,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.nit{color:#A98A74}
+.stat{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 34px -20px rgba(180,90,40,.5),inset 0 1px 0 rgba(255,255,255,.95);border-radius:20px}
+.punch{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 34px -20px rgba(180,90,40,.5),inset 0 1px 0 rgba(255,255,255,.95);border-radius:24px}
+.punch .ph1 .gift{border-radius:13px}
+.hole{background:rgba(255,240,226,.85);border-radius:30%}
+.hole.st{background:linear-gradient(160deg,rgba(255,164,102,.95),rgba(244,96,47,.95))}
+.hole.next{border:2px dashed rgba(240,201,168,.9);background:transparent}
+.album .badge{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 34px -20px rgba(180,90,40,.5),inset 0 1px 0 rgba(255,255,255,.95);border-radius:20px}
+.badge .bic{border-radius:30%;transform:none;box-shadow:none}
+.badge.lock .bic{background:rgba(251,238,223,.75)}
+.av{border-radius:26px}
+.lvl{transform:none}
+.hero-badge{transform:none;background:rgba(255,217,233,.88);box-shadow:none}
+.menu{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 34px -20px rgba(180,90,40,.5),inset 0 1px 0 rgba(255,255,255,.95);border-radius:24px}
+.mrow + .mrow{border-top:1px solid rgba(69,40,28,.08)}
+.mic{border-radius:13px}
+.mrow .pill{background:rgba(255,228,204,.9)}
+.logout{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7)}
+</style>
+<style id="gallery9a">
+body{background:#EBE9E6}
+.phone{background:#F2F1EF;color:#45281C}
+.phone::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 54px 130px,rgba(255,201,61,.6) 0 4px,transparent 5px),radial-gradient(circle at 338px 98px,rgba(255,155,192,.55) 0 3.5px,transparent 4.5px),radial-gradient(circle at 28px 360px,rgba(140,216,103,.45) 0 3px,transparent 4px),radial-gradient(circle at 356px 500px,rgba(255,178,122,.55) 0 4px,transparent 5px),radial-gradient(circle at 62px 640px,rgba(215,236,251,.9) 0 3px,transparent 4px)}
+.navpill{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 3px 5px -2px rgba(60,42,32,.28),0 16px 24px -12px rgba(60,42,32,.38),0 40px 64px -22px rgba(60,42,32,.48),inset 0 1px 0 rgba(255,255,255,.95)}
+.navsearch{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 3px 5px -2px rgba(60,42,32,.28),0 16px 24px -12px rgba(60,42,32,.38),0 40px 64px -22px rgba(60,42,32,.48),inset 0 1px 0 rgba(255,255,255,.95);color:#F4602F}
+.nhome,.nfeed,.nprof{box-shadow:0 3px 5px -1px rgba(200,80,35,.35),0 16px 22px -10px rgba(230,90,40,.4),0 42px 60px -20px rgba(230,90,40,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.homebar{background:#45281C}
+.stat{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.18),0 10px 16px -10px rgba(70,50,38,.26),0 24px 36px -18px rgba(70,50,38,.34),inset 0 1px 0 rgba(255,255,255,.95)}
+.punch,.menu{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.2),0 12px 18px -10px rgba(70,50,38,.3),0 34px 50px -22px rgba(70,50,38,.42),inset 0 1px 0 rgba(255,255,255,.95)}
+.album .badge{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.18),0 10px 16px -10px rgba(70,50,38,.26),0 24px 36px -18px rgba(70,50,38,.34),inset 0 1px 0 rgba(255,255,255,.95)}
+.hole{background:#EFECE8}
+.hole.st{box-shadow:0 3px 5px -1px rgba(200,80,35,.35),0 16px 22px -10px rgba(230,90,40,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.who p{color:#9A928A}
+.stat span{color:#9A928A}
+.punch p{color:#9A928A}
+.logout{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9);color:#A08A78}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="sic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".7" y=".7" width="20" height="9.6" rx="2.6" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="17" height="6.6" rx="1.6" fill="currentColor"/></svg></span></div>
+  <div class="top">
+    <div class="avwrap">
+      <span class="ringp"></span>
+      <span class="av">DH</span>
+      <span class="lvl">Nivå 3</span>
+    </div>
+    <div class="who">
+      <h1>Didrik Hansen</h1>
+      <span class="hero-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Nabolagshelt</span>
+      <p>340 poeng til nivå 4 — du er nesten der!</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat" style="animation-delay:.05s"><b>23</b><span>ærender</span></div>
+    <div class="stat" style="animation-delay:.11s"><b>312 kr</b><span>spart totalt</span></div>
+    <div class="stat" style="animation-delay:.17s"><b>4</b><span>stambutikker</span></div>
+  </div>
+  <div class="punch">
+    <div class="ph1"><span class="gift"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><rect x="5" y="12" width="14" height="9"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M12 8c-2 0-4.5-1-4.5-3A2.3 2.3 0 0 1 12 4a2.3 2.3 0 0 1 4.5 1c0 2-2.5 3-4.5 3z"/></svg></span><span style="flex:1">Stempelkortet ditt — <b>3 igjen</b> til gratis levering</span></div>
+    <div class="holes">
+      <span class="hole st" style="animation-delay:.25s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span>
+      <span class="hole st" style="animation-delay:.34s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span>
+      <span class="hole st" style="animation-delay:.43s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span>
+      <span class="hole st" style="animation-delay:.52s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span>
+      <span class="hole st" style="animation-delay:.61s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span>
+      <span class="hole st" style="animation-delay:.7s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span>
+      <span class="hole next"></span>
+      <span class="hole next"></span>
+      <span class="hole next"></span>
+    </div>
+    <p>Tips: forundringsposer teller dobbelt på stempelkortet ✦</p>
+  </div>
+  <div class="album">
+    <h3>Merkesamlingen din</h3>
+    <div class="stick">
+      <div class="badge b1" style="--r:-3deg;animation-delay:.15s"><span class="bic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 14 9 21 12 14 15 12 22 10 15 3 12 10 9z"/></svg></span><b>Første ærend</b></div>
+      <div class="badge b2" style="--r:2deg;animation-delay:.22s"><span class="bic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><b>Helgehandler</b></div>
+      <div class="badge b3" style="--r:-2deg;animation-delay:.29s"><span class="bic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><b>Lokal helt</b></div>
+      <div class="badge lock" style="animation-delay:.36s"><span class="bic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Pose-jeger</b></div>
+      <div class="badge lock" style="animation-delay:.43s"><span class="bic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Superstamgjest</b></div>
+    </div>
+  </div>
+  <div class="menu">
+    <div class="mrow"><span class="mic m1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.5-1.6L14 21l-2-1.4L10 21l-2.5-1.6L5 21z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg></span><span class="t">Dine bestillinger</span><span class="pill">2 aktive</span><span class="arr">›</span></div>
+    <div class="mrow"><span class="mic m2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="t">Lagrede steder</span><span class="arr">›</span></div>
+    <div class="mrow"><span class="mic m3"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="t">Adresser</span><span class="arr">›</span></div>
+    <div class="mrow"><span class="mic m4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><line x1="2.5" y1="10" x2="21.5" y2="10"/></svg></span><span class="t">Betalingsmåter</span><span class="arr">›</span></div>
+    <div class="mrow"><span class="mic m5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="t">Varsler</span><span class="arr">›</span></div>
+    <div class="mrow"><span class="mic m6"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.2-2.8 4"/><circle cx="12" cy="17.8" r=".4" fill="currentColor"/></svg></span><span class="t">Hjelp og støtte</span><span class="arr">›</span></div>
+  </div>
+  <div class="logout">Logg ut</div>
+  <div class="nav">
+    <div class="navpill">
+      <span class="nit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 22V12h6v10"/></svg></span>
+      <span class="nit"><b style="font-size:18px;font-weight:800">Æ</b></span>
+      <span class="nit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 14 9 21 12 14 15 12 22 10 15 3 12 10 9z"/></svg></span>
+      <span class="nit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="20" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="20" r="1.5" fill="currentColor" stroke="none"/><path d="M3 4h2.4l2.2 11h10.1l2-8H6.1"/></svg></span>
+      <span class="nprof"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5.2 20a6.8 6.8 0 0 1 13.6 0"/></svg> Profil</span>
+    </div>
+    <button class="navsearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"/></svg></button>
+  </div>
+  <div class="homebar"></div>
+</div>
+
+<script>
+(function(){
+function go(t,d){parent.postMessage({nav:t,dir:d||1},'*')}
+if(location.hash.indexOf('embed')>-1){document.body.style.padding='0';var bg=document.querySelector('.badge');if(bg)bg.style.display='none'}
+function tap(sel,t,d){document.querySelectorAll(sel).forEach(function(el){el.style.cursor='pointer';el.addEventListener('click',function(ev){ev.stopPropagation();if(typeof t==='function'){t(el,ev)}else{go(t,d)}})})}
+
+var ni=document.querySelectorAll('.nit'),nm=[['hjem',-1],['feed',-1],['pose',1],['kasse',1]];ni.forEach(function(el,i){el.style.cursor='pointer';el.addEventListener('click',function(){go(nm[i][0],nm[i][1])})});
+tap('.navsearch','sok');
+var mr=document.querySelectorAll('.mrow');if(mr[0]){mr[0].style.cursor='pointer';mr[0].addEventListener('click',function(){go('levering')})}
+})();
+</script>
+
+<script>
+(function(){
+var p=document.querySelector('.phone');if(!p)return;
+var move=[];
+[].slice.call(p.children).forEach(function(c){
+  var pos=getComputedStyle(c).position;
+  if(pos!=='absolute'&&pos!=='fixed'&&!c.classList.contains('kb'))move.push(c);
+});
+var sc=document.createElement('div');sc.className='om-scroll';
+sc.style.cssText='position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch';
+p.insertBefore(sc,p.firstChild);
+move.forEach(function(c){sc.appendChild(c)});
+var st=document.createElement('style');st.textContent='.om-scroll::-webkit-scrollbar{width:0;height:0}';document.head.appendChild(st);
+var kb=p.querySelector('.kb');
+if(kb){kb.style.position='absolute';kb.style.left='0';kb.style.right='0';kb.style.bottom='0';sc.style.paddingBottom=kb.offsetHeight+'px'}
+else if(!p.querySelector('.sheet,.list'))sc.style.paddingBottom='112px';
+})();
+</script>
+</body>
+</html>

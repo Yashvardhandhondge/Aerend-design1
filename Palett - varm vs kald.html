@@ -1,0 +1,111 @@
+<!-- @dsCard group="Brand" name="Reen — palett for dugnad" subtitle="Tre Reen-kandidater på favikon, splash og den ekte appen" viewport="1740x1720" -->
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Reen — palett for dugnad</title><meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--ae-font);background:#e8e6ea;width:1740px;height:1720px;position:relative;-webkit-font-smoothing:antialiased}
+a{color:var(--ae-purple-600)}a:hover{color:var(--ae-purple-700)}
+.col{position:absolute;width:460px}
+.c1{left:80px;--brand:#E86657;--deep:#213D61;--surf:#FBF3F1;--mut:#6B5A57}
+.c2{left:640px;--brand:#E86657;--deep:#5E2A22;--surf:#FDF1EE;--mut:#7A5A54}
+.c3{left:1200px;--brand:#213D61;--deep:#14273F;--surf:#EDF2F7;--mut:#5A6B7D}
+.ovl{font-size:var(--ae-overline-size);font-weight:var(--ae-overline-weight);letter-spacing:var(--ae-overline-track);text-transform:uppercase;color:#8a8590;margin-bottom:10px}
+.hd{position:absolute;top:60px;width:460px}
+.hd h2{font-size:var(--ae-h1-size);font-weight:800;letter-spacing:-.02em;color:#1a1720;margin-bottom:6px}
+.hd .hex{font-family:var(--ae-font-mono);font-size:12px;font-weight:600;color:var(--brand);margin-bottom:8px}
+.hd p{font-size:13.5px;font-weight:500;line-height:1.5;color:#615c69;margin-bottom:16px;text-wrap:pretty;min-height:60px}
+.sw{display:flex;gap:8px}
+.swi{flex:1}
+.swi div{height:44px;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.swi span{display:block;font-size:9.5px;font-weight:700;color:#8a8590;margin-top:6px}
+.favrow{position:absolute;top:300px;width:460px}
+.favbar{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:12px}
+.favbar+.favbar{margin-top:10px}
+.fw{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.fd{background:#2b2b2e}
+.favbar b{font-size:12px;font-weight:600}
+.fw b{color:#5c5866}.fd b{color:#a8a4b0}
+.tile{border-radius:22%;background:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.tile img{width:60%;height:60%;object-fit:contain}
+.t32{width:32px;height:32px}.t16{width:16px;height:16px}
+.splash{position:absolute;top:470px;left:100px;width:260px;height:540px;border-radius:34px;overflow:hidden;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 24px 64px -16px rgba(45,27,91,.28),0 0 0 1px rgba(0,0,0,.06)}
+.splash .lg{width:150px}
+.splash .tag{font-size:13px;font-weight:600;color:rgba(255,255,255,.72)}
+.splash .by{position:absolute;bottom:44px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:500;color:rgba(255,255,255,.5)}
+.splash .by svg{width:15px;height:15px;border-radius:4px}
+.splash .by strong{font-weight:800;color:rgba(255,255,255,.75)}
+.aplbl{position:absolute;top:1030px;width:460px}
+.appwrap{position:absolute;top:1060px;left:100px;width:260px;height:540px;border-radius:34px;overflow:hidden;box-shadow:0 24px 64px -16px rgba(45,27,91,.28),0 0 0 1px rgba(0,0,0,.06);background:var(--surf)}
+.appwrap iframe{width:400px;height:831px;border:0;transform:scale(.65);transform-origin:0 0;display:block}
+.note{position:absolute;top:1622px;width:460px;font-size:12.5px;font-weight:500;line-height:1.5;color:#615c69;text-wrap:pretty}
+.note b{font-weight:700;color:#33303a}
+</style></head><body>
+
+<div class="col c1">
+  <div class="hd"><div class="ovl">A · Anbefalt</div><h2>Korall på marineblå</h2><div class="hex">#E86657 + #213D61</div><p>Korall bærer handling og beløp, marineblå bærer overskrifter og dybde. Begge er Reen-farger fra logopakken — ingen nye farger innføres.</p>
+    <div class="sw"><div class="swi"><div style="background:#E86657"></div><span>Korall</span></div><div class="swi"><div style="background:#213D61"></div><span>Marineblå</span></div><div class="swi"><div style="background:#FBF3F1"></div><span>Flate</span></div><div class="swi"><div style="background:#22A769"></div><span>Penger</span></div></div>
+  </div>
+  <div class="favrow"><div class="ovl">Favikon — hvitt kvadratmerke, 22 % radius</div>
+    <div class="favbar fw"><div class="tile t32"><img src="website/assets/reen-mark-white.svg" alt=""></div><div class="tile t16"><img src="website/assets/reen-mark-white.svg" alt=""></div><b>Lys fane</b></div>
+    <div class="favbar fd"><div class="tile t32"><img src="website/assets/reen-mark-white.svg" alt=""></div><div class="tile t16"><img src="website/assets/reen-mark-white.svg" alt=""></div><b>Mørk fane</b></div>
+  </div>
+  <div class="splash"><img class="lg" src="website/assets/reen-logo-white.svg" alt="Reen"><div class="tag">Dugnad, levert.</div>
+    <div class="by"><svg viewBox="0 0 176 176"><rect width="176" height="176" rx="39.5" fill="#7f5fc4"/><g stroke="#fff" stroke-width="12.57" stroke-linecap="round" stroke-linejoin="round"><path d="M37.67 130.63 72.84 45.24"/><path d="M72.84 45.24 108.01 130.63"/><path d="M55.24 91.78h83.09"/><path d="M108.01 45.24h30.32"/><path d="M108.01 130.63h30.32"/></g></svg><span>et konsept av <strong>Ærend</strong></span></div>
+  </div>
+  <div class="ovl aplbl">Appen — ekte skjerm, klubbtema slått av</div><div class="appwrap"><iframe data-pal="duo" src="Custom Dugnad.html?embed=home" scrolling="no" title="Reen Dugnad — korall pa marinebla"></iframe></div>
+  <div class="note"><b>Varm der det teller, rolig ellers.</b> Korall møter brukeren på knapper og beløp; marineblå holder teksten lesbar over lange skjermer. Skiller Reen tydelig fra Ærend-lilla.</div>
+</div>
+
+<div class="col c2">
+  <div class="hd"><div class="ovl">B · Varmest</div><h2>Korall alene</h2><div class="hex">#E86657</div><p>Korall hele veien, med varm brun som dyp farge og sandtonet flate. Mest utpreget dugnad-følelse.</p>
+    <div class="sw"><div class="swi"><div style="background:#E86657"></div><span>Korall</span></div><div class="swi"><div style="background:#5E2A22"></div><span>Varm dyp</span></div><div class="swi"><div style="background:#FDF1EE"></div><span>Flate</span></div><div class="swi"><div style="background:#22A769"></div><span>Penger</span></div></div>
+  </div>
+  <div class="favrow"><div class="ovl">Favikon — hvitt kvadratmerke, 22 % radius</div>
+    <div class="favbar fw"><div class="tile t32"><img src="website/assets/reen-mark-white.svg" alt=""></div><div class="tile t16"><img src="website/assets/reen-mark-white.svg" alt=""></div><b>Lys fane</b></div>
+    <div class="favbar fd"><div class="tile t32"><img src="website/assets/reen-mark-white.svg" alt=""></div><div class="tile t16"><img src="website/assets/reen-mark-white.svg" alt=""></div><b>Mørk fane</b></div>
+  </div>
+  <div class="splash"><img class="lg" src="website/assets/reen-logo-white.svg" alt="Reen"><div class="tag">Dugnad, levert.</div>
+    <div class="by"><svg viewBox="0 0 176 176"><rect width="176" height="176" rx="39.5" fill="#7f5fc4"/><g stroke="#fff" stroke-width="12.57" stroke-linecap="round" stroke-linejoin="round"><path d="M37.67 130.63 72.84 45.24"/><path d="M72.84 45.24 108.01 130.63"/><path d="M55.24 91.78h83.09"/><path d="M108.01 45.24h30.32"/><path d="M108.01 130.63h30.32"/></g></svg><span>et konsept av <strong>Ærend</strong></span></div>
+  </div>
+  <div class="ovl aplbl">Appen — ekte skjerm, klubbtema slått av</div><div class="appwrap"><iframe data-pal="korall" src="Custom Dugnad.html?embed=home" scrolling="no" title="Reen Dugnad — korall alene"></iframe></div>
+  <div class="note"><b>Sterkest signatur, tyngst å lese.</b> Korall som overskriftsfarge blir varmt, men med lavere kontrast enn marineblå. Vurder om lange lister og tall tåler det.</div>
+</div>
+
+<div class="col c3">
+  <div class="hd"><div class="ovl">C · Kald</div><h2>Marineblå med korall-aksent</h2><div class="hex">#213D61 + #E86657</div><p>Reen-logoens standardfarge som bærer. Korall reservert til hovedhandlingen. Mest institusjonell.</p>
+    <div class="sw"><div class="swi"><div style="background:#213D61"></div><span>Marineblå</span></div><div class="swi"><div style="background:#E86657"></div><span>Korall</span></div><div class="swi"><div style="background:#EDF2F7"></div><span>Flate</span></div><div class="swi"><div style="background:#22A769"></div><span>Penger</span></div></div>
+  </div>
+  <div class="favrow"><div class="ovl">Favikon — hvitt kvadratmerke, 22 % radius</div>
+    <div class="favbar fw"><div class="tile t32"><img src="website/assets/reen-mark-white.svg" alt=""></div><div class="tile t16"><img src="website/assets/reen-mark-white.svg" alt=""></div><b>Lys fane</b></div>
+    <div class="favbar fd"><div class="tile t32"><img src="website/assets/reen-mark-white.svg" alt=""></div><div class="tile t16"><img src="website/assets/reen-mark-white.svg" alt=""></div><b>Mørk fane</b></div>
+  </div>
+  <div class="splash"><img class="lg" src="website/assets/reen-logo-white.svg" alt="Reen"><div class="tag">Dugnad, levert.</div>
+    <div class="by"><svg viewBox="0 0 176 176"><rect width="176" height="176" rx="39.5" fill="#7f5fc4"/><g stroke="#fff" stroke-width="12.57" stroke-linecap="round" stroke-linejoin="round"><path d="M37.67 130.63 72.84 45.24"/><path d="M72.84 45.24 108.01 130.63"/><path d="M55.24 91.78h83.09"/><path d="M108.01 45.24h30.32"/><path d="M108.01 130.63h30.32"/></g></svg><span>et konsept av <strong>Ærend</strong></span></div>
+  </div>
+  <div class="ovl aplbl">Appen — ekte skjerm, klubbtema slått av</div><div class="appwrap"><iframe data-pal="marine" src="Custom Dugnad.html?embed=home" scrolling="no" title="Reen Dugnad — marineblå"></iframe></div>
+  <div class="note"><b>Roligst.</b> Leser som forening og forvaltning heller enn dugnad. Ligger dessuten nær Sædalens klubblå, som svekker effekten av klubbtemaet.</div>
+</div>
+
+<script>
+/* Skinner den EKTE appen i hver kolonne ved å overstyre nøyaktig de tokenene
+   dugnad/club-theme.js allerede temaer på — samme plugg-punkt som klubbtemaene. */
+var PALETTES = {
+  duo:    {"--ae-midnight":"#213D61","--ae-ink":"#14273F","--ae-purple-700":"#C94F41","--ae-purple-600":"#E86657","--ae-purple-500":"#F08D80","--ae-purple-400":"#F5B8AF","--ae-purple-100":"#FCE4E0","--ae-lavender":"#FBF3F1","--ae-shiny-purple":"linear-gradient(150deg,#F08D80 0%,#E86657 55%,#C94F41 100%)","--ae-shadow-button":"0 1px 2px rgba(94,42,34,.10), 0 6px 18px -8px rgba(232,102,87,.5)","--ae-shiny-shadow-purple":"0 1px 1px rgba(255,255,255,.45) inset, 0 2px 6px rgba(94,42,34,.4)","--mk-banner":"linear-gradient(150deg, var(--ae-purple-600), var(--ae-purple-700))"},
+  korall: {"--ae-midnight":"#5E2A22","--ae-ink":"#2A1714","--ae-purple-700":"#C94F41","--ae-purple-600":"#E86657","--ae-purple-500":"#F08D80","--ae-purple-400":"#F5B8AF","--ae-purple-100":"#FCE4E0","--ae-lavender":"#FDF1EE","--ae-shiny-purple":"linear-gradient(150deg,#F08D80 0%,#E86657 55%,#C94F41 100%)","--ae-shadow-button":"0 1px 2px rgba(94,42,34,.10), 0 6px 18px -8px rgba(232,102,87,.5)","--ae-shiny-shadow-purple":"0 1px 1px rgba(255,255,255,.45) inset, 0 2px 6px rgba(94,42,34,.4)","--mk-banner":"linear-gradient(150deg, var(--ae-purple-600), var(--ae-purple-700))"},
+  marine: {"--ae-midnight":"#14273F","--ae-ink":"#131F2E","--ae-purple-700":"#1A3250","--ae-purple-600":"#213D61","--ae-purple-500":"#5C7B9E","--ae-purple-400":"#A3B6CB","--ae-purple-100":"#DDE5EE","--ae-lavender":"#EDF2F7","--club-accent":"#E86657","--ae-shiny-purple":"linear-gradient(150deg,#3A5C84 0%,#213D61 55%,#152A44 100%)","--ae-shadow-button":"0 1px 2px rgba(20,39,63,.10), 0 6px 18px -8px rgba(33,61,97,.5)","--ae-shiny-shadow-purple":"0 1px 1px rgba(255,255,255,.45) inset, 0 2px 6px rgba(20,39,63,.4)","--mk-banner":"linear-gradient(150deg, var(--ae-purple-600), var(--ae-purple-700))"}
+};
+document.querySelectorAll('.appwrap iframe').forEach(function (f) {
+  var pal = PALETTES[f.dataset.pal];
+  f.addEventListener('load', function () {
+    var d = f.contentDocument; if (!d) return;
+    if (pal) {
+      var css = ':root,body,.dg-app,#root>*{' + Object.keys(pal).map(function (k) { return k + ':' + pal[k] + ' !important'; }).join(';') + '}';
+      var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s);
+    }
+  });
+});
+</script>
+</body></html>

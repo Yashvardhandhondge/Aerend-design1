@@ -1,0 +1,53 @@
+{
+ "ut": "partner-lys-work.dc.html",
+ "behold": [],
+ "tving": [
+  {
+   "linje": "<sc-for list=\"{{ bannere }}\"",
+   "pluss": 1,
+   "som": "keep"
+  }
+ ],
+ "illBehold": [],
+ "hullFlate": {
+  "vCtaBg": "sterk",
+  "primBg": "sterk",
+  "arkCtaBg": "sterk",
+  "arkSekBg": "sterk",
+  "micBg": "sterk",
+  "nyBandIkonBg": "sterk",
+  "suSendBg": "sterk",
+  "chatSendBg": "sterk"
+ },
+ "knapp": [
+  "vCtaBg",
+  "primBg",
+  "arkCtaBg",
+  "arkSekBg",
+  "micBg",
+  "suSendBg",
+  "chatSendBg"
+ ],
+ "aldri": [
+  "nyBandIkonBg"
+ ],
+ "ekstraNokler": {},
+ "hoppOverTopp": [],
+ "fellesLapper": [
+  {
+   "finn": "<div style=\"flex:none;position:relative;z-index:20;display:flex;align-items:center;gap:8px;margin:10px 8px 0;",
+   "erstatt": "<div data-fjordsone=\"1\" style=\"flex:none;position:relative;z-index:20;display:flex;align-items:center;gap:8px;margin:10px 8px 0;"
+  },
+  {
+   "finn": "padding:4px 9px;background:rgba(255,255,255,.1);font-size:11px;font-weight:800;color:#B9CDD4;\">Trykk for å flytte hentestedet",
+   "erstatt": "padding:4px 9px;background:rgba(15,42,51,.78);font-size:11px;font-weight:800;color:#FFFFFF;\">Trykk for å flytte hentestedet"
+  }
+ ],
+ "lysLapper": [],
+ "logikkLapper": [],
+ "css": [],
+ "flate": [],
+ "ikkeFlate": [
+  "bg"
+ ]
+}

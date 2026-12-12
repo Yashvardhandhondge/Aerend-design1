@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorbet · Se alle</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0}
+body{font-family:"Fredoka",sans-serif;background:#F6E3D3;display:flex;justify-content:center;padding:34px 12px;min-height:100vh}
+.phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:40px;background:#FFF9F1;box-shadow:0 34px 80px -30px rgba(140,70,40,.5);color:#4A2E22}
+@keyframes pop{0%{transform:scale(.6) rotate(var(--r,0deg));opacity:0}70%{transform:scale(1.07) rotate(var(--r,0deg))}100%{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
+.status{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14.5px;padding:12px 22px 6px}
+.sic{display:flex;gap:5px;align-items:center}
+.head{display:flex;align-items:center;gap:12px;padding:6px 18px 10px}
+.hbtn{width:40px;height:40px;border-radius:44% 56% 52% 48%/52% 48% 56% 44%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -10px rgba(170,90,50,.55);border:0;color:#EA5A38;cursor:pointer;flex-shrink:0}
+.head .tx{flex:1;display:flex;flex-direction:column}
+.head h1{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.head .sub{font-size:11.5px;font-weight:700;color:#A2795C;margin-top:1px}
+.seg{display:flex;gap:8px;margin:0 18px 12px;background:#FBEEDF;border-radius:999px;padding:5px}
+.seg span{flex:1;text-align:center;font-size:13.5px;font-weight:800;padding:10px 0;border-radius:999px;color:#A2795C;cursor:pointer}
+.seg .on{background:linear-gradient(160deg,#FFA466,#F4602F);color:#fff;box-shadow:0 8px 16px -6px rgba(230,90,40,.5)}
+.filters{display:flex;gap:8px;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{height:0}
+.fchip{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:8px 14px;border-radius:999px;background:#fff;color:#8A6A52;box-shadow:0 8px 16px -12px rgba(170,90,50,.5);cursor:pointer;transform:rotate(-1deg)}
+.fchip:nth-child(even){transform:rotate(1deg)}
+.fchip.on{background:#DBF2CF;color:#3E7E33;box-shadow:inset 0 -3px 0 rgba(80,140,60,.22),0 6px 14px -8px rgba(80,140,60,.5);transform:rotate(0)}
+.list{padding:14px 18px 130px;display:flex;flex-direction:column;gap:13px}
+.srow{display:flex;gap:13px;background:#fff;border-radius:24px;padding:11px;box-shadow:0 14px 30px -20px rgba(170,90,50,.5);cursor:pointer;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.thumb{position:relative;width:96px;height:96px;flex-shrink:0;border-radius:18px;display:grid;place-items:center}
+.b1{background:linear-gradient(150deg,#FF9A6B,#EA5A38)}
+.b2{background:linear-gradient(150deg,#FFD36B,#EBA23A)}
+.b3{background:linear-gradient(150deg,#FF9BC0,#E75D93)}
+.thumb .slogo{position:absolute;left:-8px;bottom:-8px;width:38px;height:38px;border-radius:14px;background:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;color:#D25A22;transform:rotate(-4deg);box-shadow:0 6px 14px -6px rgba(120,60,30,.45)}
+.thumb .tag{font:600 9px ui-monospace,monospace;background:rgba(255,255,255,.85);color:#B0552E;padding:2px 7px;border-radius:6px}
+.stx{flex:1;display:flex;flex-direction:column;min-width:0;padding:3px 0}
+.stx .n{font-size:15px;font-weight:800}
+.stx .k{font-size:11.5px;font-weight:700;color:#A2795C;margin-top:2px}
+.stx .m{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:#8A6A52;margin-top:auto}
+.stx .m .star{color:#EBA23A}
+.dot{width:6px;height:6px;border-radius:50%;background:#3FA26B}
+.badges{display:flex;gap:6px;margin-top:7px;align-self:flex-start}
+.mini{font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#FFF0E2;color:#D25A22}
+.mini.free{background:#DBF2CF;color:#3E7E33}
+.mini.hot{background:#FFD9E9;color:#C64B86}
+.heart{align-self:flex-start;width:32px;height:32px;border-radius:44% 56% 52% 48%/52% 48% 56% 44%;background:#FFF4E8;color:#EA5A38;display:grid;place-items:center;flex-shrink:0;border:0;cursor:pointer}
+.pgrid{padding:14px 18px 130px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcard{background:#fff;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 14px 30px -18px rgba(170,90,50,.4);animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.pban{position:relative;height:118px;display:grid;place-items:center;margin:8px;border-radius:18px;background-color:#FFF4E8;background-image:radial-gradient(#FFDDBE 3px,transparent 3.6px);background-size:24px 24px}
+.ptag{font:600 10px ui-monospace,monospace;background:#fff;color:#B07E60;padding:3px 8px;border-radius:6px}
+.disc{position:absolute;top:9px;left:9px;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:#E75D93;color:#fff;transform:rotate(-5deg);box-shadow:0 3px 8px rgba(180,60,110,.35)}
+.pname{font-size:14px;font-weight:800;margin:4px 12px 1px}
+.pstore{font-size:11.5px;font-weight:600;color:#A2795C;margin:0 12px 4px}
+.pprice{font-size:14px;font-weight:800;color:#EA5A38;margin:0 12px 12px}
+.nav{position:absolute;left:14px;right:14px;bottom:24px;display:flex;gap:10px;align-items:center;z-index:5}
+.navpill{flex:1;display:flex;align-items:center;gap:2px;padding:8px;height:64px;background:#fff;border-radius:999px;box-shadow:0 18px 36px -16px rgba(140,70,40,.5)}
+.nhome{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;padding:0 15px;height:48px;border-radius:999px;white-space:nowrap;background:linear-gradient(160deg,#FFA466,#F4602F);color:#fff;box-shadow:0 8px 16px -6px rgba(230,90,40,.5);cursor:pointer}
+.nit{flex:1;display:grid;place-items:center;height:48px;color:#A98A74;cursor:pointer}
+.navsearch{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;border:0;cursor:pointer;background:#fff;color:#F4602F;box-shadow:0 18px 36px -16px rgba(140,70,40,.5)}
+.homebar{position:absolute;left:50%;bottom:8px;width:132px;height:5px;margin-left:-66px;border-radius:999px;background:#4A2E22;z-index:6}
+</style>
+<style id="glass2026">
+body{background:#F3E2D4}
+.phone{color:#45281C;border-radius:44px;background:radial-gradient(250px 250px at -8% 2%,rgba(255,178,122,.5),transparent 70%),radial-gradient(230px 230px at 108% 22%,rgba(255,199,224,.5),transparent 70%),radial-gradient(220px 190px at 12% 52%,rgba(255,233,168,.55),transparent 70%),radial-gradient(250px 250px at 112% 78%,rgba(255,217,196,.6),transparent 70%),#FFF5EC}
+.homebar{background:#45281C}
+.navpill{background:rgba(255,252,248,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 44px -18px rgba(140,70,40,.55),inset 0 1px 0 rgba(255,255,255,.95)}
+.navsearch{background:rgba(255,252,248,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 44px -18px rgba(140,70,40,.55);color:#F4602F}
+.nhome,.nfeed,.nprof{background:linear-gradient(160deg,rgba(255,164,102,.95),rgba(244,96,47,.95));border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 26px -10px rgba(235,95,45,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.nit{color:#A98A74}
+.hbtn{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 26px -16px rgba(180,90,40,.45),inset 0 1px 0 rgba(255,255,255,.9);border-radius:16px}
+.seg{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.seg .on{background:linear-gradient(160deg,rgba(255,164,102,.95),rgba(244,96,47,.95));border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 26px -10px rgba(235,95,45,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.fchip{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 26px -16px rgba(180,90,40,.45),inset 0 1px 0 rgba(255,255,255,.9);transform:none}
+.fchip:nth-child(even){transform:none}
+.fchip.on{background:rgba(219,242,207,.88);transform:none;box-shadow:none}
+.srow{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 34px -20px rgba(180,90,40,.5),inset 0 1px 0 rgba(255,255,255,.95);border-radius:24px}
+.thumb .slogo{background:rgba(255,255,255,.92);transform:none;border-radius:14px}
+.heart{background:rgba(255,244,232,.85);border-radius:14px}
+.mini{background:rgba(255,240,226,.88)}
+.mini.free{background:rgba(219,242,207,.88)}
+.mini.hot{background:rgba(255,217,233,.88)}
+.pcard{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 34px -20px rgba(180,90,40,.5),inset 0 1px 0 rgba(255,255,255,.95);border-radius:24px}
+.pban{background:rgba(255,244,232,.75)}
+</style>
+<style id="gallery9a">
+body{background:#EBE9E6}
+.phone{background:#F2F1EF;color:#45281C}
+.phone::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 54px 130px,rgba(255,201,61,.6) 0 4px,transparent 5px),radial-gradient(circle at 338px 98px,rgba(255,155,192,.55) 0 3.5px,transparent 4.5px),radial-gradient(circle at 28px 360px,rgba(140,216,103,.45) 0 3px,transparent 4px),radial-gradient(circle at 356px 500px,rgba(255,178,122,.55) 0 4px,transparent 5px),radial-gradient(circle at 62px 640px,rgba(215,236,251,.9) 0 3px,transparent 4px)}
+.navpill{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 3px 5px -2px rgba(60,42,32,.28),0 16px 24px -12px rgba(60,42,32,.38),0 40px 64px -22px rgba(60,42,32,.48),inset 0 1px 0 rgba(255,255,255,.95)}
+.navsearch{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 3px 5px -2px rgba(60,42,32,.28),0 16px 24px -12px rgba(60,42,32,.38),0 40px 64px -22px rgba(60,42,32,.48),inset 0 1px 0 rgba(255,255,255,.95);color:#F4602F}
+.nhome,.nfeed,.nprof{box-shadow:0 3px 5px -1px rgba(200,80,35,.35),0 16px 22px -10px rgba(230,90,40,.4),0 42px 60px -20px rgba(230,90,40,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.homebar{background:#45281C}
+.hbtn{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.18),0 10px 16px -10px rgba(70,50,38,.26),0 24px 36px -18px rgba(70,50,38,.34),inset 0 1px 0 rgba(255,255,255,.95)}
+.seg{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9)}
+.seg .on{box-shadow:0 3px 5px -1px rgba(200,80,35,.35),0 16px 22px -10px rgba(230,90,40,.4),0 42px 60px -20px rgba(230,90,40,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.fchip{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.18),0 10px 16px -10px rgba(70,50,38,.26),0 24px 36px -18px rgba(70,50,38,.26),inset 0 1px 0 rgba(255,255,255,.95)}
+.srow{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.2),0 12px 18px -10px rgba(70,50,38,.3),0 34px 50px -22px rgba(70,50,38,.42),inset 0 1px 0 rgba(255,255,255,.95)}
+.pcard{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95);box-shadow:0 2px 3px -1px rgba(70,50,38,.2),0 12px 18px -10px rgba(70,50,38,.3),0 34px 50px -22px rgba(70,50,38,.42),inset 0 1px 0 rgba(255,255,255,.95)}
+.pban{background:rgba(247,243,238,.95)}
+.head .sub{color:#9A928A}
+.stx .k{color:#8C847C}
+.heart{background:#F3F0EC}
+.mini{background:#F3F0EC;color:#A08A78}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="sic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".7" y=".7" width="20" height="9.6" rx="2.6" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="17" height="6.6" rx="1.6" fill="currentColor"/></svg></span></div>
+  <div class="head">
+    <button class="hbtn back"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="14 5 7 12 14 19"/></svg></button>
+    <span class="tx"><h1 id="ttl">Restaurant</h1><span class="sub" id="cnt">12 butikker åpne nå i Bergen</span></span>
+  </div>
+  <div class="seg"><span class="on" data-t="stores">Butikker</span><span data-t="prods">Produkter</span></div>
+  <div class="filters">
+    <span class="fchip on"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg>Åpen nå</span>
+    <span class="fchip">Gratis levering</span>
+    <span class="fchip">Under 30 min</span>
+    <span class="fchip">Topprangert</span>
+    <span class="fchip">Nytt</span>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="nav">
+    <div class="navpill">
+      <span class="nhome"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 22V12h6v10"/></svg> Hjem</span>
+      <span class="nit"><b style="font-size:18px;font-weight:800">Æ</b></span>
+      <span class="nit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 14 9 21 12 14 15 12 22 10 15 3 12 10 9z"/></svg></span>
+      <span class="nit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="20" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="20" r="1.5" fill="currentColor" stroke="none"/><path d="M3 4h2.4l2.2 11h10.1l2-8H6.1"/></svg></span>
+      <span class="nit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5.2 20a6.8 6.8 0 0 1 13.6 0"/></svg></span>
+    </div>
+    <button class="navsearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"/></svg></button>
+  </div>
+  <div class="homebar"></div>
+</div>
+<script>
+(function(){
+var CATS=[
+ {t:'Restaurant',stores:[['S','Sushi no Midori','Japansk · sushi og sashimi','4,8','20–40 min','b1',['Gratis levering','Topprangert']],['M','Mola Udon','Nudler og varmmat','4,7','25–45 min','b2',[]],['C','Casa Maria','Meksikansk · taco og bowls','4,9','20–40 min','b3',['Populær nå']],['S','Shanti Wok','Asiatisk wok','4,5','15–35 min','b1',['Under 30 min']],['P','Pizza Forno','Steinovnspizza','4,6','25–45 min','b2',[]],['B','Bien Bar','Kafé og småretter','4,8','30–50 min','b3',['Nytt']]],
+  prods:[['Laksesashimi 8 stk','Sushi no Midori','149 kr','−20%'],['Margherita','Pizza Forno','169 kr',''],['Udon med and','Mola Udon','198 kr',''],['Taco-pakke for 2','Casa Maria','189 kr','−10%']]},
+ {t:'Interiør',stores:[['L','Lys & Ly','Belysning og duft','4,7','30–50 min','b2',['Topprangert']],['N','Nordnes Hjem','Tekstil og pledd','4,6','40–60 min','b1',[]],['T','Tekstilhuset','Gardiner og puter','4,4','35–55 min','b3',[]],['B','Bruktloftet','Vintage møbler','4,8','30–50 min','b3',['Nytt']],['G','Grønn Plante','Planter og potter','4,9','25–45 min','b2',['Under 30 min']],['K','Keramikk & Co','Håndlaget keramikk','4,7','40–60 min','b1',[]]],
+  prods:[['Lykt i keramikk','Lys & Ly','249 kr','−15%'],['Ullpledd grå','Nordnes Hjem','599 kr',''],['Monstera 40 cm','Grønn Plante','329 kr',''],['Duftlys furu','Lys & Ly','189 kr','']]},
+ {t:'Mote',stores:[['B','Bryggen Bekledning','Regntøy og yttertøy','4,6','25–45 min','b3',['Gratis levering']],['K','Kjeledress & Co','Barneklær','4,8','35–55 min','b1',[]],['S','Sko-loftet','Sko og sokker','4,5','30–50 min','b2',[]],['V','Vintage Vest','Brukt og retro','4,9','35–55 min','b2',['Populær nå']],['S','Strikkeloftet','Ull og strikk','4,7','25–45 min','b3',['Under 30 min']],['R','Regntøyhuset','Bergens beste regntøy','4,8','30–50 min','b1',[]]],
+  prods:[['Regnjakke barn','Bryggen Bekledning','449 kr','−25%'],['Ullsokker 3-pk','Sko-loftet','249 kr',''],['Sydvest gul','Regntøyhuset','299 kr',''],['Votter i lammeull','Strikkeloftet','199 kr','']]},
+ {t:'Gaver',stores:[['G','Gavehuset','Gaver til alle','4,7','20–40 min','b1',['Gratis levering']],['B','Blomsterbua','Buketter og planter','4,9','15–30 min','b3',['Under 30 min','Topprangert']],['P','Papirloftet','Kort og innpakning','4,5','30–45 min','b2',[]],['S','Sjokoladefabrikken','Konfekt og sjokolade','4,9','25–40 min','b1',['Populær nå']],['L','Leketøyloftet','Leker og spill','4,6','30–50 min','b2',[]],['G','Glassblåseriet','Munnblåst glass','4,8','40–60 min','b3',['Nytt']]],
+  prods:[['Bursdagsbukett','Blomsterbua','349 kr','−10%'],['Gavekort 500 kr','Gavehuset','500 kr',''],['Konfekteske 24 biter','Sjokoladefabrikken','279 kr',''],['Vase munnblåst','Glassblåseriet','649 kr','']]},
+ {t:'Mat & fisk',stores:[['F','Fiskebrygga','Fersk fisk og skalldyr','4,9','20–35 min','b2',['Topprangert']],['G','Grønt & Godt','Frukt og grønt','4,8','15–30 min','b3',['Under 30 min']],['M','Meieributikken','Ost og meieri','4,6','25–40 min','b1',[]],['B','Bakeriet på hjørnet','Surdeig og bakst','4,9','15–30 min','b1',['Populær nå']],['K','Kjøttbua','Kjøtt og pålegg','4,5','25–40 min','b3',[]],['H','Honningcentralen','Honning og syltetøy','4,7','30–45 min','b2',['Nytt']]],
+  prods:[['Fersk kveite 400 g','Fiskebrygga','189 kr','−20%'],['Jordbær 500 g','Grønt & Godt','79 kr',''],['Surdeigsbrød','Bakeriet på hjørnet','69 kr',''],['Reker 1 kg','Fiskebrygga','229 kr','−15%']]}
+];
+var ci=parseInt((location.hash.match(/cat=(\d)/)||[])[1]||0)||0,mode='stores';
+var list=document.getElementById('list');
+function heart(){return '<button class="heart"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>'}
+function render(dir){
+  var c=CATS[ci];
+  document.getElementById('ttl').textContent=c.t;
+  document.getElementById('cnt').textContent=(mode==='stores'?c.stores.length+' butikker åpne nå i Bergen':c.prods.length+' produkter valgt for deg');
+  if(mode==='stores'){
+    list.className='list';
+    list.innerHTML=c.stores.map(function(s,n){
+      var mini=s[6].map(function(m){return '<span class="mini '+(m==='Gratis levering'?'free':(m==='Populær nå'?'hot':''))+'">'+m+'</span>'}).join('');
+      return '<div class="srow" style="animation-delay:'+(n*.06)+'s"><span class="thumb '+s[5]+'"><span class="tag">butikkbilde</span><span class="slogo">'+s[0]+'</span></span><span class="stx"><span class="n">'+s[1]+'</span><span class="k">'+s[2]+'</span>'+(mini?'<span class="badges">'+mini+'</span>':'')+'<span class="m"><span class="star">★ '+s[3]+'</span>·<span class="dot"></span>'+s[4]+'</span></span>'+heart()+'</div>'
+    }).join('');
+  }else{
+    list.className='pgrid';
+    list.innerHTML=c.prods.map(function(p,n){
+      return '<div class="pcard" style="animation-delay:'+(n*.06)+'s"><div class="pban">'+(p[3]?'<span class="disc">'+p[3]+'</span>':'')+'<span class="ptag">produktbilde</span></div><div class="pname">'+p[0]+'</div><div class="pstore">'+p[1]+'</div><div class="pprice">'+p[2]+'</div></div>'
+    }).join('');
+  }
+  list.querySelectorAll('.srow,.pcard').forEach(function(el){el.addEventListener('click',function(e){
+    if(e.target.closest('.heart')){e.stopPropagation();return}
+    parent.postMessage({nav:'butikk',dir:1},'*');
+  })});
+  list.querySelectorAll('.heart').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();b.style.background='#FFD9E9';b.style.color='#C64B86';b.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.34,1.56,.64,1)'})})});
+}
+document.querySelectorAll('.seg span').forEach(function(t){t.addEventListener('click',function(){
+  if(t.classList.contains('on'))return;
+  var d=t.dataset.t==='prods'?1:-1;
+  document.querySelectorAll('.seg span').forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+  mode=t.dataset.t;render();
+  list.animate([{transform:'translateX('+(d*64)+'px)',filter:'blur(12px)',opacity:.2},{transform:'none',filter:'blur(0px)',opacity:1}],{duration:440,easing:'cubic-bezier(.22,1,.36,1)'});
+})});
+document.querySelectorAll('.fchip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on');f.animate([{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:300,easing:'ease-out'})})});
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.cat==='number'){ci=e.data.cat;render()}});
+render();
+})();
+</script>
+<script>
+(function(){
+function go(t,d){parent.postMessage({nav:t,dir:d||1},'*')}
+if(location.hash.indexOf('embed')>-1)document.body.style.padding='0';
+document.querySelector('.back').addEventListener('click',function(){go('hjem',-1)});
+document.querySelector('.nhome').addEventListener('click',function(){go('hjem',-1)});
+var ni=document.querySelectorAll('.nit'),nm=[['feed',1],['pose',1],['kasse',1],['profil',1]];
+ni.forEach(function(el,i){el.addEventListener('click',function(){go(nm[i][0],nm[i][1])})});
+document.querySelector('.navsearch').addEventListener('click',function(){go('sok')});
+})();
+</script>
+<script>
+(function(){
+var p=document.querySelector('.phone');if(!p)return;
+var move=[];
+[].slice.call(p.children).forEach(function(c){
+  var pos=getComputedStyle(c).position;
+  if(pos!=='absolute'&&pos!=='fixed')move.push(c);
+});
+var sc=document.createElement('div');sc.className='om-scroll';
+sc.style.cssText='position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch';
+p.insertBefore(sc,p.firstChild);
+move.forEach(function(c){sc.appendChild(c)});
+var st=document.createElement('style');st.textContent='.om-scroll::-webkit-scrollbar{width:0;height:0}';document.head.appendChild(st);
+})();
+</script>
+</body>
+</html>

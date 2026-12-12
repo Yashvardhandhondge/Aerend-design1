@@ -1,0 +1,145 @@
+/* =====================================================================
+   Ærend Dugnad — consent gate ("Velkommen" / godkjenn vilkår)
+   First-visit overlay: accept kjøpsvilkår + personvernerklæring before
+   entering the shop. Built on the brand tokens in colors_and_type.css
+   and matched to the club-picker entry screen. Prefix: .wcg-
+   ===================================================================== */
+
+.wcg-overlay { position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center;
+  padding: 24px; overflow-y: auto; overflow-x: hidden; font-family: var(--ae-font); color: var(--ae-ink);
+  background: var(--ae-lavender); -webkit-font-smoothing: antialiased;
+  animation: wcg-fade .22s ease; }
+@keyframes wcg-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* brand atmosphere — same radial glows as the club-picker hero */
+.wcg-overlay::before { content: ""; position: absolute; top: -240px; right: -180px; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(127,95,196,0.20), transparent 65%); pointer-events: none; }
+.wcg-overlay::after { content: ""; position: absolute; bottom: -260px; left: -200px; width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(34,167,105,0.10), transparent 65%); pointer-events: none; }
+
+/* thin brand accent bar at the very top of the screen */
+.wcg-accent { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--ae-shiny-purple); z-index: 1000; }
+
+/* language toggle, top-right (mirrors .cp-lang) */
+.wcg-lang { position: absolute; top: 22px; right: 24px; z-index: 2; display: inline-flex; align-items: center; gap: 2px;
+  background: rgba(255,255,255,0.7); border-radius: 14px; padding: 4px; box-shadow: 0 1px 3px rgba(45,27,91,.08); }
+.wcg-lang button { appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 800;
+  letter-spacing: 0.02em; color: var(--ae-gray-500); background: transparent; padding: 7px 15px; border-radius: 10px;
+  transition: color .15s ease, background .15s ease; }
+.wcg-lang button[aria-selected="true"] { background: #fff; color: var(--ae-purple-700); box-shadow: 0 1px 3px rgba(45,27,91,.14); }
+
+/* ---- card ---- */
+.wcg-card { position: relative; z-index: 1; width: 100%; max-width: 452px; box-sizing: border-box; margin: auto; flex-shrink: 0;
+  background: #fff; border-radius: 26px; box-shadow: var(--ae-shadow-deep); padding: 38px 36px 28px;
+  text-align: center; display: flex; flex-direction: column; align-items: center;
+  animation: wcg-pop .28s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes wcg-pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* brand mark + wordmark */
+.wcg-brand { display: inline-flex; align-items: center; gap: 11px; }
+.wcg-brand img { width: 40px; height: 40px; border-radius: 12px; display: block; }
+.wcg-brand span { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ae-midnight); }
+
+.wcg-eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--ae-purple-600); white-space: nowrap;
+  background: var(--ae-purple-100); padding: 7px 13px; border-radius: 8px; margin-top: 24px; }
+
+.wcg-h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
+  color: var(--ae-midnight); margin: 16px 0 0; text-wrap: balance; }
+.wcg-lead { font-size: 15px; line-height: 1.55; font-weight: 500; color: var(--ae-gray-700);
+  margin: 11px 0 0; max-width: 38ch; text-wrap: pretty; }
+
+/* ---- the two documents, presented as a tidy linked list ---- */
+.wcg-docs { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
+.wcg-doc { display: flex; align-items: center; gap: 13px; text-align: left; text-decoration: none;
+  background: var(--ae-lavender); border: 1.5px solid transparent; border-radius: 15px; padding: 14px 16px;
+  cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.wcg-doc:hover { background: #fff; border-color: rgba(127,95,196,0.32); transform: translateY(-1px); }
+.wcg-doc .ic { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center;
+  background: var(--ae-purple-100); color: var(--ae-purple-700); }
+.wcg-doc .tx { flex: 1; min-width: 0; }
+.wcg-doc .tx b { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ae-midnight); }
+.wcg-doc .tx span { display: block; font-size: 12.5px; font-weight: 600; color: var(--ae-gray-500); margin-top: 1px; }
+.wcg-doc .chev { color: var(--ae-gray-300); flex-shrink: 0; transition: color .15s ease, transform .15s ease; }
+.wcg-doc:hover .chev { color: var(--ae-purple-600); transform: translateX(2px); }
+
+/* ---- consent checkbox ---- */
+.wcg-check { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+  margin-top: 22px; cursor: pointer; user-select: none; }
+.wcg-box { flex-shrink: 0; width: 24px; height: 24px; border-radius: 8px; margin-top: 1px;
+  border: 2px solid var(--ae-gray-300); background: #fff; display: grid; place-items: center; color: #fff;
+  transition: background .15s ease, border-color .15s ease, transform .12s ease; }
+.wcg-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.wcg-check input:checked + .wcg-box { background: var(--ae-purple-600); border-color: var(--ae-purple-600); }
+.wcg-check input:focus-visible + .wcg-box { box-shadow: 0 0 0 4px rgba(127,95,196,0.18); }
+.wcg-box svg { opacity: 0; transform: scale(.6); transition: opacity .14s ease, transform .14s ease; }
+.wcg-check input:checked + .wcg-box svg { opacity: 1; transform: none; }
+.wcg-check-tx { font-size: 13.5px; line-height: 1.5; font-weight: 500; color: var(--ae-gray-700); }
+.wcg-check-tx a { color: var(--ae-purple-700); font-weight: 800; text-decoration: none; }
+.wcg-check-tx a:hover { color: var(--ae-purple-600); text-decoration: underline; }
+
+/* ---- primary action ---- */
+.wcg-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 15.5px; font-weight: 800;
+  color: #fff; background: var(--ae-shiny-purple); padding: 16px 22px; border-radius: 15px; margin-top: 22px;
+  box-shadow: var(--ae-shadow-button); transition: transform .15s ease, box-shadow .2s ease, filter .15s ease; }
+.wcg-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.wcg-btn:active:not(:disabled) { transform: translateY(0); }
+.wcg-btn:disabled { cursor: not-allowed; background: var(--ae-purple-400); box-shadow: none; }
+
+.wcg-foot { font-size: 12px; font-weight: 500; color: var(--ae-gray-500); margin-top: 22px; white-space: nowrap; }
+.wcg-foot b { color: var(--ae-purple-700); font-weight: 800; }
+
+/* ---- responsive ---- */
+@media (max-width: 540px) {
+  .wcg-overlay { padding: 16px; align-items: end; }
+  .wcg-card { max-width: 480px; padding: 30px 22px 24px; border-radius: 24px; }
+  .wcg-lang { top: 16px; right: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wcg-overlay, .wcg-card { animation: none; }
+  .wcg-doc, .wcg-box, .wcg-btn, .wcg-doc .chev { transition: none; }
+}
+
+/* =====================================================================
+   Reen Dugnad — samtykkeporten ligger FØR klubbvalg, så den eier Reen-
+   paletten: korall på marineblå, hvit tekst, glassflater. Klubbens egne
+   farger overtar først etter at en klubb er valgt.
+   ===================================================================== */
+.wcg-overlay { background: linear-gradient(to bottom, #1B3A5C 0%, #16304F 55%, #12283F 100%); color: #fff; }
+/* De lilla/grønne glødene hører til lavendelflaten — på navy blir de lyse flekker */
+.wcg-overlay::before, .wcg-overlay::after { display: none; }
+.wcg-accent { background: linear-gradient(90deg, #F0866F, #E86657); }
+.wcg-lang { background: rgba(255,255,255,.10); box-shadow: none; }
+.wcg-lang button { color: rgba(255,255,255,.6); }
+.wcg-lang button[aria-selected="true"] { background: #fff; color: #1B3A5C; box-shadow: 0 1px 3px rgba(4,12,24,.3); }
+/* Kortet som glass, som klubbkortene på forsiden */
+.wcg-card { background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 2px 4px rgba(4,12,24,.35), 0 24px 48px -18px rgba(4,12,24,.7); }
+.wcg-brand { justify-content: center; }
+.wcg-brand img { width: auto; height: 34px; border-radius: 0; }
+.wcg-eyebrow { color: #F0866F; background: rgba(232,102,87,.14); }
+.wcg-h1 { color: #fff; }
+.wcg-lead { color: rgba(255,255,255,.78); }
+.wcg-doc { background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.12); }
+.wcg-doc:hover { background: rgba(255,255,255,.10); border-color: rgba(232,102,87,.45); }
+.wcg-doc .ic { background: rgba(232,102,87,.16); color: #F0866F; }
+.wcg-doc .tx b { color: #fff; }
+.wcg-doc .tx span { color: rgba(255,255,255,.6); }
+.wcg-doc .chev { color: rgba(255,255,255,.4); }
+.wcg-doc:hover .chev { color: #F0866F; }
+.wcg-box { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.08); }
+.wcg-check input:checked + .wcg-box { background: #E86657; border-color: #E86657; }
+.wcg-check input:focus-visible + .wcg-box { box-shadow: 0 0 0 4px rgba(232,102,87,.22); }
+.wcg-check-tx { color: rgba(255,255,255,.78); }
+.wcg-check-tx a { color: #F0866F; }
+.wcg-check-tx a:hover { color: #fff; }
+/* Knappen får samme relieff som de andre Reen-knappene: topplys innvendig,
+   kontaktskygge og en glød i knappens egen farge. */
+.wcg-btn { background: linear-gradient(180deg, #F0866F 0%, #E86657 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.32) inset, 0 -2px 6px rgba(0,0,0,.14) inset,
+              0 1px 2px rgba(4,12,24,.4), 0 10px 22px -8px rgba(232,102,87,.6); }
+.wcg-btn:disabled { background: rgba(255,255,255,.10); color: rgba(255,255,255,.42); box-shadow: none; }
+.wcg-foot { color: rgba(255,255,255,.5); }
+.wcg-foot b { color: rgba(255,255,255,.78); }

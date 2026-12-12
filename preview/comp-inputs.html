@@ -1,0 +1,24 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="stylesheet" href="_card.css" />
+<style>
+body{background:var(--ae-lavender)}
+.field{display:flex;flex-direction:column;gap:7px;flex:1;min-width:200px}
+.lbl{font-size:13px;font-weight:600;color:var(--ae-midnight)}
+.inp{height:52px;border-radius:14px;border:1.5px solid transparent;background:#fff;padding:0 16px;font-family:var(--ae-font);font-size:15px;color:var(--ae-ink);display:flex;align-items:center}
+.inp.ph{color:var(--ae-gray-500)}
+.inp.focus{border-color:var(--ae-purple-600);box-shadow:0 0 0 4px rgba(127,95,196,0.12)}
+.inp.err{border-color:var(--ae-error)}
+.help{font-size:11.5px}
+.help.e{color:var(--ae-error)}
+</style>
+</head><body>
+<div class="row">
+  <div class="field"><span class="lbl">Default</span><div class="inp ph">you@example.com</div></div>
+  <div class="field"><span class="lbl">Focused</span><div class="inp focus">didrik</div></div>
+  <div class="field"><span class="lbl">Error</span><div class="inp err">123</div><span class="help e">Code must be 4 digits.</span></div>
+</div>
+<p class="note">52–56px tall, 14px radius, white on lavender. Focus = purple border + 4px purple ring. Labels in sentence case above the field.</p>
+</body></html>

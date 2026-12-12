@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend Design System · Oversikt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--plum:#553E7C;--ink:#1E2A4A;--paper:#F8F6FC;--rule:rgba(30,42,74,.11);--muted:rgba(30,42,74,.72)}
+*{box-sizing:border-box}html{-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-weight:500}
+a{color:var(--plum);text-decoration:none}a:hover{color:var(--ink)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 40px}
+header{background:linear-gradient(to bottom,#5E4689,#553E7C 60%,#48336B);color:#fff;padding:64px 0 66px}
+header h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;margin:0}
+header p{font-size:15.5px;font-weight:600;color:rgba(255,255,255,.74);margin:14px 0 0;max-width:56ch;line-height:1.55}
+.sec{padding:52px 0;border-top:1px solid var(--rule)}
+h2{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.lead{font-size:14.5px;color:var(--muted);margin:0 0 26px;max-width:64ch;line-height:1.55;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
+.card{display:block;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:19px 21px;transition:transform .15s ease,box-shadow .18s ease,border-color .15s ease;box-shadow:0 1px 2px rgba(30,42,74,.05)}
+.card:hover{transform:translateY(-2px);border-color:rgba(85,62,124,.42);box-shadow:0 2px 4px rgba(30,42,74,.07),0 16px 30px -16px rgba(30,42,74,.4)}
+.card b{display:block;font-size:15px;font-weight:800;letter-spacing:-.015em;color:var(--ink);line-height:1.3}
+.card span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:7px;line-height:1.5}
+.mini{display:flex;flex-wrap:wrap;gap:8px}
+.mini a{display:inline-block;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--ink)}
+.mini a:hover{border-color:rgba(85,62,124,.45);color:var(--plum)}
+footer{padding:38px 0 56px;border-top:1px solid var(--rule);font-size:12.5px;font-weight:600;color:var(--muted)}
+@media(max-width:640px){.wrap{padding:0 22px}.sec{padding:38px 0}header{padding:44px 0 46px}}
+</style></head>
+<body>
+
+<header><div class="wrap">
+  <h1>Ærend Design System</h1>
+  <p>Alle prototyper, nettsider og designdokumenter på ett sted. Hver flate åpner i sin egen fane.</p>
+</div></header>
+
+<section class="sec"><div class="wrap">
+  <h2>Reen Dugnad</h2>
+  <p class="lead">Dugnadssiden. Reen-merket eier splash, klubbvelger og innlogging; klubbens egne farger overtar så snart laget er valgt.</p>
+  <div class="grid">
+    <a class="card" href="Custom Dugnad.html"><b>Custom Dugnad</b><span>Hovedprototypen — app fra splash til klubbhjem, kampanjer og kjøp</span></a>
+    <a class="card" href="Aerend-Nettside.html"><b>Nettside — desktop</b><span>Klubbvelger i navy, klubbsider i klubbens farger</span></a>
+    <a class="card" href="Aerend-Nettside-Mobil.html"><b>Nettside — mobil</b><span>Samme innhold i mobilbredde</span></a>
+    <a class="card" href="Velg-klubb.html"><b>Velg klubb</b><span>Frittstående klubbvelger</span></a>
+    <a class="card" href="Reen Markedsføringspakke.html"><b>Markedsføringspakke</b><span>Slagord, logovarianter, palett, ikoner og bruksregler</span></a>
+    <a class="card" href="Reen Logopakke.html"><b>Logopakke</b><span>Alle godkjente logovarianter</span></a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Kommersiell side</h2>
+  <p class="lead">Leveringstjenesten. Lilla/midnattsblå Ærend-palett, ingen kobling til dugnad eller medlemskap.</p>
+  <div class="grid">
+    <a class="card" href="Customer (commercial).html"><b>Customer</b><span>Forbrukerappen — bestille, hente, følge levering</span></a>
+    <a class="card" href="Partner (Commercial).html"><b>Partner</b><span>Utsalgsstedappen — opprette og administrere</span></a>
+    <a class="card" href="Driver (commercial).html"><b>Driver</b><span>Budappen — oppdrag og ruter</span></a>
+    <a class="card" href="Admin Panel.html"><b>Admin-panel</b><span>Ærends back-office</span></a>
+    <a class="card" href="Abonnement Prototype.html"><b>Abonnement</b><span>Abonnementsflyt</span></a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Dugnad — tidligere prototyper</h2>
+  <p class="lead">Ærend-brandet dugnad før Reen. Beholdt for referanse; disse er ikke oppdatert med Reen-paletten.</p>
+  <div class="mini">
+    <a href="Customer-Dugnad.html">Customer Dugnad</a>
+    <a href="Customer-Dugnad-Prototype.html">Customer Dugnad — prototype</a>
+    <a href="Partner-Dugnad.html">Partner Dugnad</a>
+    <a href="Partner-Dugnad-Prototype.html">Partner Dugnad — prototype</a>
+    <a href="Driver-Dugnad.html">Driver Dugnad</a>
+    <a href="Driver-Dugnad-Prototype.html">Driver Dugnad — prototype</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>E-post</h2>
+  <p class="lead">Ordrebekreftelser i Reen-brand, i begge bredder og for begge leveringsmåter.</p>
+  <div class="mini">
+    <a href="Order Confirmation Email - Desktop.html">Bekreftelse — desktop</a>
+    <a href="Order Confirmation Email - Mobile.html">Bekreftelse — mobil</a>
+    <a href="Order Confirmation Email (Henting) - Desktop.html">Henting — desktop</a>
+    <a href="Order Confirmation Email (Henting) - Mobile.html">Henting — mobil</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Utredninger</h2>
+  <p class="lead">Fargevalg som ble tatt underveis. Beholdt som dokumentasjon på hvorfor paletten ser ut som den gjør.</p>
+  <div class="mini">
+    <a href="Reen landing - fargevarianter.html">Landingsside — fargevarianter</a>
+    <a href="Palett - varm vs kald.html">Palett — varm vs kald</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Designsystemkort</h2>
+  <p class="lead">Tokens og komponenter slik de vises i designsystemfanen.</p>
+  <div class="mini">
+    <a href="preview/brand-logo.html">Logo</a>
+    <a href="preview/brand-iconography.html">Ikoner</a>
+    <a href="preview/color-brand.html">Merkefarger</a>
+    <a href="preview/color-neutrals.html">Nøytraler</a>
+    <a href="preview/color-semantic.html">Semantiske farger</a>
+    <a href="preview/type-families.html">Fontfamilier</a>
+    <a href="preview/type-headings.html">Overskrifter</a>
+    <a href="preview/type-body.html">Brødtekst</a>
+    <a href="preview/spacing-scale.html">Spacing</a>
+    <a href="preview/spacing-radii.html">Radier</a>
+    <a href="preview/spacing-elevation.html">Elevasjon</a>
+    <a href="preview/comp-buttons.html">Knapper</a>
+    <a href="preview/comp-cards.html">Kort</a>
+    <a href="preview/comp-inputs.html">Felt</a>
+    <a href="preview/comp-chips-tabs.html">Chips og faner</a>
+    <a href="preview/comp-badges.html">Merker</a>
+    <a href="preview/comp-bottomnav.html">Bunnavigasjon</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Ærend AS · Oversikt oppdatert 7. august 2026</div></footer>
+
+</body></html>

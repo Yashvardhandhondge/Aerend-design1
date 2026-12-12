@@ -1,0 +1,115 @@
+ÆREND
+Sporing: levende kart og «Ved døra» — masterprompter til Claude Design
+Versjon 1.0 · 24. november 2026 · hører til spec-dokumentet «Live Tracking: State Sync and the Moving Map v1.0»
+Slik bruker du dem
+[ListParagraph] Prompt A er for prototypen «Ærend Kunde Bergen». Den gjør kartet på «Sporing» levende og legger til «Ved døra». Dette er hovedprompten.
+[ListParagraph] Prompt B er for «Ærend Bud». Den er kort, og sørger for at et trykk på «Ankommet» alltid gir et synlig svar.
+[ListParagraph] Åpne riktig prototype, kopier alt mellom de to linjene, og lim det inn som én melding.
+[ListParagraph] Gå gjennom punktene under «Kontroll før du leverer» nederst i hver prompt når Claude Design er ferdig.
+Prototypen har ikke et ekte bud. Prompt A ber derfor Claude Design spille av en kjøretur, med posisjoner som kommer hvert femte sekund, slik at du ser nøyaktig den oppførselen utviklerne skal bygge.
+Prompt A · «Ærend Kunde Bergen»
+KOPIER FRA HER
+OPPDRAG
+Gjør kartet på skjermen «Sporing» i prototypen «Ærend Kunde Bergen» levende. Ægil skal bevege seg langs ruten hele veien, tiden og avstanden skal følge med, og skjermen skal skifte med én gang budet er framme. Utseendet beholdes. Dette handler om hvordan skjermen oppfører seg, ikke om nytt design.
+Finnes «Ærend Kunde Lys» i prosjektet, gjør det samme der.
+SLIK ER SKJERMEN I DAG
+«Sporing · På vei» har pillen «LIVE · På vei» øverst, tidsblokken «KOMMER 11:09» med «om 16 min» under, kartet med Ægil på sykkel, ruten i glød og hjemmenålen, budbrikken («Test Bud 1 · el-sykkel · BankID-verifisert») øverst til venstre i kartet, og boksen «ANKOMMER OM 16:45 · 6,4 km igjen» ved Ægil.
+Arket nederst har Ægils linje («Ægil · følger ærendet ditt»), stegene Bekreftet, Tilberedes, På vei og Levert, og knappene Sammendrag, Detaljer, Fjordfiske, melding og ring.
+I dag står Ægil stille på kartet, og skjermen har ingen tilstand for at budet er ved døra.
+HARDE GRENSER
+Behold utseendet: kartet slik det er tegnet, Ægil-figuren, ruten i glød, nålen, pillen, tidsblokken, budbrikken, arket og knappene. Samme farger, skrift, former og plassering.
+Endre bare «Sporing». Ingen andre skjermer.
+Ærend designsystem: fjord #1E4F5C, ull #F5F3EF, bark #23201D, mint #5CE0B8, glød #F26D3D (maks ett glød-element per flate), gull #F2C14E, Plus Jakarta Sans.
+Nord er alltid opp. Kartet roteres ikke.
+Ægil vendes aldri opp ned. Han ser mot venstre eller mot høyre.
+Ægil beveger seg bare når budet beveger seg. Han driver aldri fremover for å se travel ut.
+1. EN KJØRETUR SOM SPILLES AV
+Prototypen har ikke et ekte bud, så lag en kjøretur som spilles av. Ægil starter ved butikken og følger ruten til hjemmenålen på omtrent 90 sekunder ved normal fart.
+Turen har jevn fart på rette strekk og litt lavere fart i svingene, ett stopp på fire sekunder omtrent midtveis, og til slutt de siste 500 meterne.
+Posisjonen kommer i rykk hvert femte sekund, som fra et ekte bud. Mellom rykkene flytter du Ægil selv, jevnt langs ruten, i den farten han hadde.
+Ved hjemmenålen venter turen til «Budet er framme» slås på i tweaks.
+2. ÆGIL I BEVEGELSE
+Ægil følger rutelinjen nøyaktig, også gjennom svingene. Ingen hopp.
+Han ser den veien han kjører på skjermen. En liten kile under ham peker langs ruten.
+Fartsstrekene bak ham vises bare når han er i fart.
+Når budet står stille, bremser Ægil ned over ett sekund og setter foten ned. Han står i ro med en rolig bevegelse til budet kjører igjen.
+Ruten foran Ægil er som i dag. Ruten bak ham blir tynn og svak.
+3. TIDEN OG AVSTANDEN
+Skjermen viser én tid, på én måte: «KOMMER 11:09» og «om 16 min». Minuttene teller ned mens Ægil nærmer seg.
+Fjern nedtellingen i minutter og sekunder. «16:45» leses som et klokkeslett.
+Boksen ved Ægil viser avstanden stort og tiden lite: «6,4 km igjen» og «ca. 16 min».
+Over 1 km vises én desimal. Under 1 km vises meter, rundet til 50: «850 m igjen».
+Under 150 m står det «Rett rundt hjørnet». Under 40 m står det «Like utenfor».
+Under ett minutt står det «under 1 min».
+Klokkeslettet endres bare i hele minutter, og aldri frem og tilbake.
+Boksen ligger på den siden av Ægil som vender bort fra ruten videre. Den bytter side med en rolig overgang når den ellers ville dekket ruten eller gått ut av kartet.
+4. KAMERAET
+Kartet holder alltid Ægil og hjemmenålen i bildet, med luft rundt, og zoomer inn steg for steg mens han nærmer seg.
+Ingenting viktig ligger under tidsblokken, budbrikken eller arket nederst. Nålen og adressen ligger aldri under budbrikken.
+Kameraet flytter seg rolig, over omtrent 0,6 sekunder, og høyst hvert tredje sekund.
+Flytter eller zoomer kunden kartet selv, slutter kameraet å følge, og knappen «Sentrer» dukker opp nederst til høyre i kartet. Et trykk på den, eller 20 sekunder uten berøring, får kameraet til å følge igjen.
+Lag «Sentrer» i samme stil som de andre runde knappene på skjermen.
+5. LIKE VED
+Ved 500 meter eller to minutter igjen blir pillen «LIVE · Like ved», og kartet går til gatenivå.
+Ægils linje blir «Jeg er like ved.»
+6. VED DØRA
+Når budet er framme, skifter hele skjermen samtidig:
+Pillen blir «LIVE · Ved døra».
+Tidsblokken blir «BUDET ER HER». «om 16 min» forsvinner.
+Boksen ved Ægil forsvinner, og Ægil står ved nålen.
+Det tredje steget i rekken heter «Ved døra» i stedet for «På vei».
+Ægils linje blir «Jeg står utenfor Kong Oscars gate 5.»
+Kartet sentrerer på hjemmet, på gatenivå.
+Ingen tall fra «På vei» blir stående igjen noe sted.
+Variant: budet har meldt seg framme langt unna. Da står det «Budet melder at det er framme» i tidsblokken, og Ægil blir stående der han faktisk er på kartet.
+7. FØR HENTING
+På «Sporing · Bekreftet» og «Sporing · Tilberedes» viser kartet butikken og hjemmet, med ruten som en svak linje. Ægil er ikke på kartet ennå.
+Tidsblokken viser et tidsrom: «KOMMER 11:02–11:16», med «om ca. 25 min» under.
+Ægils linje forteller hva budet gjør: «Budet er på vei til Red Sun.» og «Budet er hos Red Sun og venter på maten.»
+Når maten er hentet, dukker Ægil opp ved butikken og kjører av gårde.
+8. NÅR POSISJONEN ER GAMMEL
+Kommer det ingen ny posisjon på 20 sekunder, står Ægil stille, blir svakere og mister fartsstrekene. Under pillen står «Sist oppdatert for 40 s siden», og tiden får «ca.» foran.
+Etter to minutter blir Ægils linje: «Vi har mistet kontakten med budet et øyeblikk. Ærendet er fortsatt på vei.»
+Når posisjonen kommer tilbake, kjører Ægil raskt og jevnt frem til riktig sted. Han hopper ikke.
+9. SMÅTING SOM RETTES
+Adressen skrives med stor bokstav: «Kong Oscars gate 5 · Hjem» på nålen, og «Kong Oscars gate 5» i Ægils linje.
+Har budet en levering før denne, vises brikken «Ett stopp før deg» ved pillen, og Ægils linje blir «Jeg leverer ett ærende på veien. 16 minutter til deg.»
+Leverer butikken selv, er det ingen Ægil på kartet, bare butikk, hjem og rute, og linjen «Butikken leverer selv. Du ser status her.»
+TWEAKS
+Kjøreturen (start, pause, på nytt), fart (×1, ×4), budet står stille (av/på), posisjonen er gammel (av/på), budet er framme (av/på), framme langt unna (av/på), ett stopp før deg (av/på), butikken leverer selv (av/på), kjøretøy (til fots, sykkel, el-sykkel, bil).
+KONTROLL FØR DU LEVERER
+Ægil beveger seg jevnt fra butikken til døra, uten hopp, og står ikke stille mellom posisjonene.
+Ægil stopper når budet står stille, og bare da.
+Skjermen viser én tid. Det finnes ingen nedtelling i sekunder.
+«Budet er framme» endrer pille, tidsblokk, steg, kart og Ægils linje samtidig, og ingen tall fra «På vei» står igjen.
+Nålen og adressen ligger aldri under budbrikken eller tidsblokken.
+«Sentrer» vises når kunden har flyttet kartet, og kameraet følger igjen etterpå.
+Utseendet er som før: samme kart, figur, farger, skrift og knapper.
+Ingen andre skjermer er endret.
+Avslutt med en kort liste over hva som ble endret.
+TIL HER
+Prompt B · «Ærend Bud»
+KOPIER FRA HER
+OPPDRAG
+Sørg for at et trykk på «Ankommet» aldri er stille i prototypen «Ærend Bud». Budet skal alltid se ett av fire utfall. Bygg på skjermen for et aktivt oppdrag slik den er.
+HARDE GRENSER
+Endre bare knappen «Ankommet» og det som skjer rett etter trykket. Samme utseende som resten av «Ærend Bud».
+Glød #F26D3D brukes på maks ett element per flate. Ægil brukes ikke i Bud.
+1. FRAMME
+Budet er innen 100 meter fra adressen: knappen viser et hakemerke med én gang, og steget skifter.
+Linjen som viser hva kunden ser, blir «Kunden ser: Ved døra».
+I ti sekunder vises «Angre» ved knappen.
+2. LANGT UNNA
+Budet er lenger unna: et ark med «Du ser ut til å være 6,4 km unna. Er du framme?»
+Tre grunner å velge mellom: «GPS-en viser feil», «Leverer et annet sted etter avtale» og «Annet». Under dem «Avbryt».
+Velger budet en grunn, skifter steget som i punkt 1. Med «Avbryt» skjer ingenting.
+3. UTEN NETT
+Steget vises som «Venter på nett», med et lite ikon. Når nettet er tilbake, blir det til hakemerket i punkt 1.
+4. AVVIST
+Steget går tilbake, og grunnen står i klartekst under knappen. Aldri en snurrende ring som ender i ingenting.
+TWEAKS
+Utfall (framme, langt unna, uten nett, avvist).
+KONTROLL FØR DU LEVERER
+Alle fire utfall kan vises med tweaks. Ingen andre skjermer er endret.
+Avslutt med en kort liste over hva som ble lagt til.
+TIL HER

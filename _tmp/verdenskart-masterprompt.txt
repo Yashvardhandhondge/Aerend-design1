@@ -1,0 +1,69 @@
+ÆREND
+Sporing: verdenskart og jordkloden — masterprompt til Claude Design
+Versjon 1.0 · 24. november 2026 · brukes etter «Sporing: Google-realistisk kart» · hører til spec-dokumentet «Live Tracking: State Sync and the Moving Map v1.1»
+Slik bruker du den
+[ListParagraph] Kjør den etter at det Google-realistiske kartet er på plass i «Ærend Kunde Bergen».
+[ListParagraph] Kopier alt mellom de to linjene under, og lim det inn som én melding.
+[ListParagraph] Prøv tweaken «Zoom» fra gate til klode når Claude Design er ferdig, og gå gjennom punktene under «Kontroll før du leverer».
+Verdenskartet er det Google Maps faktisk kan vise: en flat verden, med Ægil i samme størrelse som før. Jordkloden er Ærends egen tegning som legges over kartet. Derfor har den ingen grenser, navn eller kartlogo.
+KOPIER FRA HER
+OPPDRAG
+Legg til to morsomme ting på «Sporing» i prototypen «Ærend Kunde Bergen». Begge starter ved at kunden zoomer ut på kartet.
+Først: kartet kan zoomes helt ut til land og verden, og Ægil blir en kjempe som sykler over Nord-Europa.
+Så: zoomer kunden ut én gang til, toner kartet over i jordkloden sett fra verdensrommet, og Ægil sykler på toppen av den.
+Sporingen fortsetter hele tiden. Pillen, tidsblokken og arket står der de står, og er alltid oppdatert.
+Finnes «Ærend Kunde Lys» i prosjektet, gjør det samme der.
+HARDE GRENSER
+Dette bygger på det Google-realistiske kartet (tweaken «Kart» står på «Google-realistisk»).
+Verdenskartet er fortsatt et flatt Google-kart: flater, linjer og navn, i fjordstilen.
+Jordkloden er vår egen tegning, ikke et kart. Ingen landegrenser, ingen navn og ingen kartlogo på kloden.
+Ikke endre bevegelsen til Ægil, zoomingen mot døra, tilstandene eller tekstene som finnes.
+Leveringen går alltid foran. Blir budet «Like ved» eller «Ved døra», går skjermen tilbake til budet med én gang.
+Ingenting av dette starter av seg selv midt i en levering. Eneste unntak er åpningen i punkt 5.
+Ægil tråkker bare når budet er i fart. Det gjelder også på kloden.
+Ærend designsystem: fjord #1E4F5C, ull #F5F3EF, bark #23201D, mint #5CE0B8, glød #F26D3D (maks ett glød-element per flate), gull #F2C14E, Plus Jakarta Sans.
+1. ZOOM UT TIL VERDEN
+Kunden kan zoome ut forbi dagens grense, helt til verdenskartet.
+Kartet er flatt hele veien, slik Google Maps er: verden er en flate, ikke en klode. Tegn verdenskartet forenklet, i samme projeksjon som Google Maps bruker.
+Navnene følger zoomen: gater, så bydeler, så byer («Bergen», «Stavanger», «Oslo»), så land («Norge», «Sverige», «Danmark», «Storbritannia»).
+Ægil har samme størrelse på skjermen uansett zoom. Zoomet helt ut er han en kjempe som sykler over Nord-Europa. Slik oppfører en markør seg i Google Maps, og det er meningen.
+Boksen ved Ægil følger med og sier fortsatt sannheten: «1,3 km igjen · ca. 5 min».
+Ruten og hjemmenålen skjules når ruten er kortere enn 12 piksler på skjermen. De kommer tilbake når kunden zoomer inn.
+«Sentrer» vises så snart kunden har zoomet ut. Et trykk på den, eller 20 sekunder uten berøring, flyr kartet tilbake til budet.
+Første gang kunden når verdenskartet, blir Ægils linje: «Zoom ut en gang til, så ser du meg fra verdensrommet.»
+Plassholderen for kartlogoen synes på alle zoom-steg.
+2. JORDKLODEN
+Zoomer kunden ut én gang til når kartet er zoomet helt ut, toner kartet over i jordkloden på 0,4 sekunder.
+Kloden er sett fra verdensrommet og tegnet i Ærends stil: hav i fjord, land i dempede mint-toner, myke skyer, en tynn lys atmosfære langs kanten og stjerner bak. Norge vender mot kunden.
+Ægil sykler på toppen av kloden, mye større enn landene, omtrent der Norge er. Hjulene går rundt, og kloden ruller under ham.
+Står budet stille, setter Ægil foten ned, og kloden stopper. Er posisjonen gammel, er han svak.
+En liten hjemmenål står foran ham på kloden. Avstanden mellom dem følger hvor langt budet har igjen: en kvart runde ved 3 km eller mer, og helt inntil når budet er ved døra.
+Ægils linje i arket blir: «Jeg er her nede. 1,3 km igjen.»
+Trykker kunden på Ægil, ringer han med sykkelbjella og vinker.
+Om kvelden er det nordlys over Norge. I regn henger det en liten regnsky over Bergen.
+3. TILBAKE TIL BUDET
+Kloden lukkes når kunden zoomer inn, trykker på kloden utenfor Ægil, trykker «Sentrer», eller etter 8 sekunder uten berøring.
+Da zoomer kloden mot Norge, toner over i kartet, og kartet flyr ned til budet. Hele veien tar høyst 2,5 sekunder.
+Blir budet «Like ved» eller «Ved døra» mens kunden er på verdenskartet eller kloden, skjer det samme med én gang.
+4. DET SOM ALLTID STÅR
+Pillen, tidsblokken, «om 5 min» og arket nederst er synlige og riktige hele tiden, også over verdenskartet og kloden.
+Budbrikken og «Sentrer» er synlige på verdenskartet og på kloden.
+5. ÅPNINGEN
+Første gang kunden åpner «Sporing» for et nytt ærend, starter skjermen på kloden i et halvt sekund og flyr ned til budet. Høyst to sekunder til sammen.
+En berøring hopper over åpningen.
+Den vises ikke når kunden kommer fra et varsel om at budet er ved døra, og aldri to ganger for samme ærend.
+6. REDUSERT BEVEGELSE
+Med redusert bevegelse er det ingen flyving og ingen kule som dreier. Overgangene er rolige toninger, og åpningen i punkt 5 vises ikke.
+TWEAKS
+Behold de som finnes, og legg til: zoom (gate, by, land, verden, klode), åpningen (av/på), første gang på verdenskartet (av/på).
+KONTROLL FØR DU LEVERER
+Kunden kan zoome fra gatenivå til verdenskartet og videre til kloden, og tilbake igjen, uten hopp.
+Verdenskartet er flatt og i fjordstilen. Kloden har ingen grenser, navn eller kartlogo.
+Ægil har samme størrelse på alle zoom-steg på kartet.
+Ægil tråkker bare når budet er i fart, også på kloden.
+Pillen, tidsblokken og arket er synlige og riktige hele tiden.
+«Budet er framme» tar skjermen tilbake fra kloden med én gang.
+Veien tilbake til budet tar høyst 2,5 sekunder.
+Zoomingen mot døra og alt annet på «Sporing» er som før.
+Avslutt med en kort liste over hva som ble lagt til.
+TIL HER

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorbet · Prototype</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#F6E3D3;display:flex;justify-content:center;padding:34px 12px;min-height:100vh}
+.frame{position:relative;width:390px;height:844px;border-radius:40px;overflow:hidden;background:#FFF9F1;box-shadow:0 34px 80px -30px rgba(140,70,40,.5)}
+.scr{position:absolute;inset:0;visibility:hidden}
+.scr.on{visibility:visible}
+.scr iframe{width:100%;height:100%;border:0;display:block;background:#FFF9F1}
+.conf{position:absolute;inset:0;z-index:50;display:none;place-items:center;pointer-events:none}
+.conf.on{display:grid}
+.conf i{position:absolute;top:-24px;width:14px;height:14px;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;animation:fall 1.5s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(1100px) rotate(540deg);opacity:0}}
+.stamp{display:flex;align-items:center;gap:11px;background:#fff;border-radius:999px;padding:14px 24px 14px 16px;box-shadow:0 24px 50px -16px rgba(140,70,40,.55);transform:rotate(-3deg);animation:stampin .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes stampin{0%{transform:scale(2) rotate(-16deg);opacity:0}60%{transform:scale(.94) rotate(-1deg);opacity:1}100%{transform:scale(1) rotate(-3deg)}}
+.stamp .c{width:44px;height:44px;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;background:#3FA26B;color:#fff;display:grid;place-items:center}
+.stamp b{font-family:"Fredoka",system-ui,sans-serif;font-size:17px;font-weight:800;color:#4A2E22}
+</style>
+<style id="glass2026">body{background:#F3E2D4}.frame{border-radius:44px;background:#FFF5EC}.scr iframe{background:#FFF5EC}.stamp{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.8)}</style>
+<style id="gallery9a">body{background:#EBE9E6}.frame{background:#F2F1EF}.scr iframe{background:#F2F1EF}.stamp{background:rgba(255,255,255,.9)}</style>
+</head>
+<body>
+<div class="frame">
+  <div class="scr on" data-s="hjem"><iframe src="stil-a-sorbet.html#embed" title="Hjem"></iframe></div>
+  <div class="scr" data-s="sok"><iframe src="sorbet-skjerm-sok.html#embed" title="Søk"></iframe></div>
+  <div class="scr" data-s="butikk"><iframe src="sorbet-skjerm-butikk.html#embed" title="Butikk"></iframe></div>
+  <div class="scr" data-s="kasse"><iframe src="sorbet-skjerm-kasse.html#embed" title="Kasse"></iframe></div>
+  <div class="scr" data-s="levering"><iframe src="sorbet-skjerm-levering.html#embed" title="Levering"></iframe></div>
+  <div class="scr" data-s="feed"><iframe src="sorbet-skjerm-feed.html#embed" title="Feed"></iframe></div>
+  <div class="scr" data-s="profil"><iframe src="sorbet-skjerm-profil.html#embed" title="Profil"></iframe></div>
+  <div class="scr" data-s="pose"><iframe src="sorbet-skjerm-pose.html#embed" title="Pose"></iframe></div>
+  <div class="scr" data-s="alle"><iframe src="sorbet-skjerm-alle.html#embed" title="Se alle"></iframe></div>
+  <div class="conf" id="conf"></div>
+</div>
+<script>
+(function(){
+var cur='hjem',busy=false;
+function el(n){return document.querySelector('.scr[data-s="'+n+'"]')}
+function go(next,dir){
+  if(busy||next===cur)return;busy=true;dir=dir||1;
+  var a=el(cur),b=el(next);
+  var f=b.querySelector('iframe');f.src=f.src; // replay entry pops
+  b.classList.add('on');
+  b.animate([{transform:'translateX('+(dir*88)+'px)',filter:'blur(15px)',opacity:.35},{transform:'none',filter:'blur(0px)',opacity:1}],{duration:430,easing:'cubic-bezier(.22,1,.36,1)'});
+  a.animate([{transform:'none',filter:'blur(0px)',opacity:1},{transform:'translateX('+(dir*-56)+'px)',filter:'blur(11px)',opacity:0}],{duration:300,easing:'cubic-bezier(.4,0,.7,1)'}).onfinish=function(){a.classList.remove('on');cur=next;busy=false};
+}
+function betal(){
+  var c=document.getElementById('conf');c.innerHTML='';
+  var cols=['#F4602F','#FFC93D','#E75D93','#3FA26B','#8CD867','#FFA466'];
+  for(var i=0;i<26;i++){var s=document.createElement('i');s.style.left=(4+Math.random()*92)+'%';s.style.background=cols[i%6];s.style.animationDelay=(Math.random()*.5)+'s';s.style.width=s.style.height=(9+Math.random()*10)+'px';c.appendChild(s)}
+  var st=document.createElement('div');st.className='stamp';st.innerHTML='<span class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg></span><b>Bestilling bekreftet!</b>';
+  c.appendChild(st);c.classList.add('on');
+  setTimeout(function(){c.classList.remove('on');go('levering',1)},1700);
+}
+window.addEventListener('message',function(e){
+  var d=e.data||{};
+  if(d.nav==='betal'){betal();return}
+  if(d.nav==='alle'){var f=el('alle').querySelector('iframe');try{f.contentWindow.postMessage({cat:d.cat||0},'*')}catch(x){}go('alle',d.dir||1);return}
+  if(d.nav)go(d.nav,d.dir||1);
+});
+})();
+</script>
+</body>
+</html>

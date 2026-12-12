@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<template id="__bundler_thumbnail"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#1E4F5C"></rect><rect x="30" y="28" width="60" height="64" rx="7" fill="#F5F3EF"></rect><path d="M40 46 H80 M40 58 H80 M40 70 H66" stroke="#1E4F5C" stroke-width="5" stroke-linecap="round"></path><circle cx="80" cy="76" r="12" fill="#F26D3D"></circle></svg></template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF;}
+a{color:#1E4F5C;} a:hover{color:#B9441A;}
+</style>
+</helmet>
+<section style="padding:52px 60px 80px;font-family:Inter,sans-serif;color:#23201D;">
+  <div style="max-width:1180px;">
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:30px;letter-spacing:-0.02em;">Ærend Bud og Partner — funksjonsregister og systemark</div>
+    <div style="font-size:14px;color:#57534B;margin-top:6px;line-height:1.55;max-width:940px;">Leveranse 1 av briefen: registeret før design. Bud er revidert skjerm for skjerm mot <b>Aerend-driver@main</b> (220 Dart-filer i <code>lib/</code>), Partner mot <b>Aerend-store@main</b> (231 filer). Ingen kapasitet er slettet — det som ikke har ny plass er <b>flagget</b>. Siste gruppe i Partner-tabellen er de nye kapasitetene fra Partner-briefen.</div>
+    <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;">
+      <span style="display:inline-flex;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;">Kilde Bud: <code>lib/screens</code>, <code>lib/dialog</code>, <code>lib/services</code></span>
+      <span style="display:inline-flex;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;">Kilde Partner: <code>lib/screen</code>, <code>lib/screens/feed</code>, <code>order_status.dart</code></span>
+      <span style="display:inline-flex;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;">Prototyper: <code>ui_kits/driver</code>, <code>ui_kits/partner</code></span>
+      <span style="background:#FFFFFF;border:1px solid rgba(35,32,29,.12);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;">Antakelse: «ny plass» er skjermnavn i det nye designet, ikke ny kode</span>
+      <span style="background:#FFFFFF;border:1px solid rgba(35,32,29,.12);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;">Ingen farger valgt her — de kommer fra brandfilen ved rolle</span>
+    </div>
+  </div>
+
+  <sc-for list="{{ tabeller }}" as="t" hint-placeholder-count="2">
+  <div id="{{ t.id }}" style="margin-top:30px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);max-width:1180px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">{{ t.id }}</span><span style="font-size:14.5px;font-weight:800;">{{ t.tittel }}</span><span style="margin-left:auto;font-size:11px;font-weight:700;color:#6E6862;">{{ t.meta }}</span></div>
+    <div style="display:grid;grid-template-columns:220px 1fr 1fr 96px;gap:0;font-size:12px;">
+      <div style="font-size:10.5px;font-weight:800;color:#8C847C;padding:0 10px 8px;">Kapasitet</div>
+      <div style="font-size:10.5px;font-weight:800;color:#8C847C;padding:0 10px 8px;">Der den er i dag (repo)</div>
+      <div style="font-size:10.5px;font-weight:800;color:#8C847C;padding:0 10px 8px;">Ny plass i redesignet · begrunnelse</div>
+      <div style="font-size:10.5px;font-weight:800;color:#8C847C;padding:0 10px 8px;">Status</div>
+      <div style="grid-column:1 / -1;height:1px;background:rgba(35,32,29,.12);"></div>
+      <sc-for list="{{ t.rader }}" as="r" hint-placeholder-count="0">
+      <sc-if value="{{ r.erGruppe }}" hint-placeholder-val="{{ false }}"><div style="grid-column:1 / -1;padding:10px 10px 4px;font-size:11px;font-weight:800;color:#1E4F5C;background:rgba(220,233,236,.4);">{{ r.navn }}</div></sc-if>
+      <sc-if value="{{ r.erRad }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:9px 10px;font-weight:700;border-bottom:1px solid rgba(35,32,29,.07);">{{ r.navn }}</div>
+      <div style="padding:9px 10px;color:#57534B;border-bottom:1px solid rgba(35,32,29,.07);">{{ r.idag }}</div>
+      <div style="padding:9px 10px;color:#57534B;border-bottom:1px solid rgba(35,32,29,.07);"><b style="color:#23201D;">{{ r.plass }}</b> — {{ r.hvorfor }}</div>
+      <div style="padding:9px 10px;border-bottom:1px solid rgba(35,32,29,.07);"><span style="border-radius:999px;padding:2px 8px;background:{{ r.bg }};font-size:10px;font-weight:800;color:{{ r.c }};white-space:nowrap;">{{ r.status }}</span></div>
+      </sc-if>
+      </sc-for>
+    </div>
+    <div style="font-size:12px;color:#57534B;line-height:1.55;margin-top:12px;padding-top:12px;border-top:1px solid rgba(35,32,29,.1);">{{ t.fot }}</div>
+  </div>
+  </sc-for>
+
+  <div id="11c" style="margin-top:26px;background:#FFFFFF;border:1px solid rgba(35,32,29,.1);border-radius:22px;padding:18px;box-shadow:0 24px 44px -34px rgba(35,32,29,.3);max-width:1180px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;"><span style="background:#23201D;color:#F5F3EF;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;">11c</span><span style="font-size:14.5px;font-weight:800;">Systemark · felles for Bud og Partner</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="border-radius:18px;background:#F5F3EF;padding:14px 16px;">
+        <div style="font-size:12px;font-weight:800;">Tetthet · to nivåer</div>
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <div style="flex:1;border-radius:14px;background:#FFFFFF;padding:10px 12px;box-shadow:0 8px 16px -12px rgba(35,32,29,.4);"><div style="font-size:10.5px;font-weight:800;color:#1E4F5C;">Live</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.02em;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;">Vestre Strømkaien 7</div><div style="font-size:13px;font-weight:600;color:#57534B;">3. etasje · ring på hos Hansen</div><div style="margin-top:10px;height:56px;border-radius:14px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:15px;font-weight:800;">Jeg er framme</div><div style="font-size:10px;color:#8C847C;font-weight:700;margin-top:8px;">Én avgjørelse · 56 pt · 7:1 · handling i nedre tredel</div></div>
+          <div style="flex:1;border-radius:14px;background:#FFFFFF;padding:10px 12px;box-shadow:0 8px 16px -12px rgba(35,32,29,.4);"><div style="font-size:10.5px;font-weight:800;color:#1E4F5C;">Admin</div><div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(35,32,29,.08);font-size:12.5px;font-weight:700;">Tur AE-2210<span style="font-variant-numeric:tabular-nums;">98 kr</span></div><div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(35,32,29,.08);font-size:12.5px;font-weight:700;">Tur AE-2207<span style="font-variant-numeric:tabular-nums;">58 kr</span></div><div style="display:flex;justify-content:space-between;padding:7px 0;font-size:12.5px;font-weight:700;">Tur AE-2206<span style="font-variant-numeric:tabular-nums;">64 kr</span></div><div style="font-size:10px;color:#8C847C;font-weight:700;margin-top:8px;">Tettere rader · mer per skjerm · tabellsifre</div></div>
+        </div>
+      </div>
+      <div style="border-radius:18px;background:#F5F3EF;padding:14px 16px;">
+        <div style="font-size:12px;font-weight:800;">Statusspråk · samme ord i alle tre apper</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:10px;font-size:10.5px;font-weight:800;">
+          <div style="color:#8C847C;">Servertilstand</div><div style="color:#8C847C;">Kunde</div><div style="color:#8C847C;">Partner</div><div style="color:#8C847C;">Bud</div>
+          <sc-for list="{{ statuser }}" as="s" hint-placeholder-count="7">
+          <div style="padding:6px 0;border-top:1px solid rgba(35,32,29,.08);">{{ s.s }}</div><div style="padding:6px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ s.k }}</div><div style="padding:6px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ s.p }}</div><div style="padding:6px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ s.b }}</div>
+          </sc-for>
+        </div>
+        <div style="font-size:11px;color:#57534B;font-weight:600;margin-top:10px;line-height:1.45;">Fem roller fra brandfilen: <b>pågår</b>, <b>fullført</b>, <b>tidspress</b>, <b>blokkert</b>, <b>hvile</b>. Aldri farge alene. «Tilberedes» vises kunden først når sett-signalet er satt.</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+      <div style="border-radius:18px;background:#F5F3EF;padding:14px 16px;">
+        <div style="font-size:12px;font-weight:800;">Komponentinventar · 18 deler</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+          <sc-for list="{{ komponenter }}" as="k" hint-placeholder-count="18"><span style="border-radius:999px;padding:5px 11px;background:#FFFFFF;font-size:11px;font-weight:700;box-shadow:0 4px 10px -8px rgba(35,32,29,.5);">{{ k }}</span></sc-for>
+        </div>
+        <div style="margin-top:12px;border-radius:14px;background:#FFFFFF;padding:11px 13px;box-shadow:0 8px 16px -12px rgba(35,32,29,.4);">
+          <div style="font-size:10.5px;font-weight:800;color:#8C847C;">Bekreft med konsekvens</div>
+          <div style="font-size:13px;font-weight:800;margin-top:3px;">Gi fem minutter ekstra?</div>
+          <div style="font-size:12px;color:#57534B;font-weight:600;margin-top:2px;">Kunden får nytt vindu 18:17–18:27. Budet flyttes.</div>
+          <div style="display:flex;gap:8px;margin-top:10px;"><span style="flex:1;height:40px;border-radius:12px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:12.5px;font-weight:800;">+5 min</span><span style="flex:1;height:40px;border-radius:12px;background:rgba(35,32,29,.07);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;">Avbryt</span></div>
+        </div>
+      </div>
+      <div style="border-radius:18px;background:#F5F3EF;padding:14px 16px;">
+        <div style="font-size:12px;font-weight:800;">Merket · plassering og materiale</div>
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <div style="flex:1;border-radius:14px;background:#FFFFFF;padding:10px 12px;box-shadow:0 8px 16px -12px rgba(35,32,29,.4);"><div style="display:flex;align-items:center;justify-content:space-between;height:34px;border-bottom:1px solid rgba(35,32,29,.08);"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;letter-spacing:-0.04em;">Ærend Partner</span><span style="font-size:11px;font-weight:700;color:#2E7E4F;">Autodrift på</span></div><div style="font-size:10.5px;font-weight:700;color:#8C847C;margin-top:8px;line-height:1.45;">Den store Æ-en, flat nivå i topplinjen, mono under 24 pt. Ægil er operatør (stemme/chat), ikke pynt.</div></div>
+          <div style="flex:1;border-radius:14px;background:#17181C;padding:10px 12px;"><div style="display:flex;align-items:center;justify-content:space-between;height:34px;border-bottom:1px solid rgba(255,255,255,.12);"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;letter-spacing:-0.04em;color:#F5F3EF;">Ærend Bud</span><span style="font-size:11px;font-weight:700;color:#9BA3A8;">Natt</span></div><div style="font-size:10.5px;font-weight:700;color:#9BA3A8;margin-top:8px;line-height:1.45;">Nattmodus: samme struktur, mørkt glass, tunet for vindusfeste.</div></div>
+        </div>
+        <div style="font-size:11px;color:#57534B;font-weight:600;margin-top:12px;line-height:1.45;"><b>Materialbeslutning (med deg):</b> glass, dybde og Bergen-scene i begge appene — overstyrer briefens «ingen glass». Kjøkken- og Henting-visningene holdes med høy kontrast og 2-meters lesbarhet innenfor det. <b>Bevegelse:</b> under 200 ms, ingen feiring; eneste pulserende element er en usett ordre. <b>Etikk:</b> ingen streaks, topplister eller akseptrate som spill.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  S = {
+    B: ['Beholdt', 'rgba(63,143,95,.16)', '#2E6B47'], F: ['Flyttet', 'rgba(30,79,92,.12)', '#1E4F5C'], S: ['Splittet', 'rgba(30,79,92,.12)', '#1E4F5C'],
+    U: ['Utvidet', 'rgba(30,79,92,.12)', '#1E4F5C'], K: ['Kartlagt', 'rgba(30,79,92,.12)', '#1E4F5C'], M: ['Slått sammen', 'rgba(30,79,92,.12)', '#1E4F5C'],
+    N: ['Ny', 'rgba(242,193,78,.24)', '#8A6A18'], P: ['Slås på', 'rgba(63,143,95,.16)', '#2E6B47'],
+    X: ['Flagget', 'rgba(185,68,26,.14)', '#B9441A'], D: ['Delvis flagget', 'rgba(185,68,26,.14)', '#B9441A']
+  };
+  g(n) { return { erGruppe: true, erRad: false, navn: n }; }
+  r(n, i, p, h, s) { const t = this.S[s]; return { erGruppe: false, erRad: true, navn: n, idag: i, plass: p, hvorfor: h, status: t[0], bg: t[1], c: t[2] }; }
+  renderVals() {
+    const g = (n) => this.g(n), r = (n, i, p, h, s) => this.r(n, i, p, h, s);
+    const bud = [
+      g('Identitet og oppstart'),
+      r('Oppstart og sesjon', 'splashScreen/, splash_bloc', 'Oppstart', 'merket i flat nivå, ingen animasjon; ruter til gjeldende modus', 'B'),
+      r('Innlogging', 'loginScreen/, social_login, forgotPasswordDialog/', 'Logg inn', 'samme metoder; glemt passord som ark', 'B'),
+      r('Registrering', 'signUpScreen/', 'Onboarding steg 1', 'inn i nummerert flyt med lagret posisjon', 'F'),
+      r('Telefonverifisering (OTP)', 'otpScreen/, otp_verify_dl', 'Onboarding steg 2', 'uendret mekanikk', 'F'),
+      r('BankID-identitet', 'finnes ikke — dagens flyt er passord + SMS', 'Onboarding steg 3', 'nytt steg briefen krever; status synlig i profilen', 'N'),
+      r('Dokumenter', 'requireDocumentScreen/, document_item', 'Onboarding steg 4 + Profil › Dokumenter', 'utløpsdato synlig', 'B'),
+      r('Kjøretøy', 'manageVehicleScreen/ (16,7 kB)', 'Onboarding steg 5 + Profil › Kjøretøy', 'aktivt kjøretøy i På vakt-dokken', 'B'),
+      r('Bankkonto', 'bankDetailScreen/', 'Onboarding steg 6 + Inntjening › Utbetaling', 'der pengene faktisk brukes', 'F'),
+      r('Venter på godkjenning', 'pendingDriverScreen/', 'Onboarding · til godkjenning', 'sier hva som mangler og hvor lang tid det tar', 'B'),
+      g('Vakt og oppdrag'),
+      r('Hjem, kart og vaktbryter', 'homeScreen/ (55,6 kB skjerm + 40,7 kB bloc)', 'Av vakt + På vakt', 'splittet i to moduser — briefens modusregel; kart bare ved behov', 'S'),
+      r('Innkommende tilbud', 'newRequestScreen/ (36,6 kB) + count_down_timer', 'Tilbud', 'full betaling, avstand og tid før svar; nedtelling som rolig ring', 'B'),
+      r('Live oppdrag', 'runningRideScreen/ (32,7 kB + 38,8 kB bloc)', 'På oppdrag', 'én etappe per skjerm, neste-handling-bar, adressen størst', 'B'),
+      r('Navigasjon og rute', 'googleMap/, get_route_utils, background_location_service', 'Naviger', 'faste posisjoner i alle etapper; kart kun der det trengs', 'B'),
+      r('Leveringskode (OTP)', 'orderOTPVerifyDialog/', 'Bevis · kode', 'egen etappe, lesbar på armlengdes avstand', 'B'),
+      r('Leveringsbevis (foto/navn)', 'image_selection, ride_complete_dialog', 'Bevis', 'kravet oppgis før ankomst; kontaktløs med foto som eget valg', 'B'),
+      r('Oppdrags- og varedetaljer', 'rideDetailScreen/ (40,1 kB), orderDetailScreen/ (31,6 kB), product_dialog', 'Oppdrag › Detaljer', 'ark fra live-etappen; kundenotat aldri avkortet', 'B'),
+      r('Avvis / avbryt', 'rideCancelDialog/, runningRideCancelDialog/', 'Meld problem', 'én inngang fra hver etappe med konsekvens skrevet ut', 'M'),
+      r('Stablede oppdrag', 'driver_order_limits setter tak; ingen rutestripe i UI', 'På oppdrag · rutestripe', 'stoppene i rekkefølge øverst, én stopp i kroppen', 'N'),
+      g('Penger'),
+      r('Oppgjør per oppdrag', 'paymentSummaryScreen/ (44,6 kB — største skjerm)', 'Inntjening › Per oppdrag', 'betaling delt i deler, tips separat og umiddelbart', 'B'),
+      r('Historikk med filter', 'orderHistoryScreen/ + bottom_sheet_filter', 'Av vakt › Historikk', 'admin-tetthet, filter som ark', 'B'),
+      r('Lommebok', 'wallet/, addMoneyToWallet/, walletTransaction/', 'Inntjening › Lommebok', 'saldo og bevegelser; «pending» merket som pending', 'B'),
+      r('Overføring til bruker', 'walletTransfer/ + search_user', 'Flagget', 'bud-til-bud-overføring har ingen åpenbar plass i norsk drift', 'X'),
+      r('Kort (legg til / administrer)', 'addCard/, manageCard/, payment_screen_webview', 'Flagget', 'et bud mottar penger; kort trengs bare med lommebok-innskudd', 'X'),
+      r('Vaktoppsummering', 'finnes ikke — tall spredt i home_screen', 'Vakt slutt', 'turer, timer, inntjening — ingen ros', 'N'),
+      g('Rundt oppdraget'),
+      r('Chat (kunde og støtte)', 'liveChatScreen/chating/, chatHistory/', 'Kontakt', 'ett trykk fra live-etappen; historikk under Av vakt', 'B'),
+      r('Varsler', 'notifications/, push_notification_service (16 kB)', 'Av vakt › Varsler', 'lyd og haptikk eskalerende og konfigurerbare', 'B'),
+      r('Hjelp og vilkår', 'supportScreen/ + support_detail_screen', 'Av vakt › Hjelp', 'uendret liste, større radhøyde', 'B'),
+      r('Tilbakemeldinger fra kunder', 'customerFeedbackScreen/, reviewDialog/', 'Profil › Tilbakemeldinger', 'tall og tekst — aldri som press', 'B'),
+      r('Profil, passord, telefonnummer', 'profileScreen/ (21 kB), changePaswordScreen/, editNumberDialog/', 'Av vakt › Profil', 'samlet, med verifiseringsstatus', 'B'),
+      r('Språk og valuta', 'languageCurrencyScreen/; l10n har no, en, da, sv, es', 'Innstillinger › Språk', 'valuta låst til NOK — valutavelger flagges', 'D'),
+      r('Tillatelser (overlay, posisjon)', 'overlay_permission_dialog, get_location_utils', 'Onboarding · tillatelser', 'med begrunnelse; reparasjonsbanner i På vakt', 'B'),
+      r('Nattmodus', 'ScSaasTheme.dark() finnes, men main.dart låser ThemeMode.light', 'Standard etter mørkets frembrudd', 'kapasiteten finnes alt — den er bare slått av', 'P'),
+      r('Offline / kø', 'connectivity_plus ved oppstart; ingen synlig kø', 'Offline-banner + Ventende kø', 'hver handling får ventende-merke', 'N'),
+      r('Uværsmodus', 'finnes ikke; responsive_tokens gir grunnlaget', 'Innstillinger › Uværsmodus', 'større type, færre elementer i live', 'N'),
+      g('Fra Bud-briefen · nye kapasiteter (ingen eksisterende fjernes)'),
+      r('Autopilot-vakt med grenser', 'finnes ikke', 'På vakt › Autopilot', 'kjøretøy, maks avstand, minstebetaling, områder, stablet; banner alltid synlig; pause straffes aldri', 'N'),
+      r('Auto-akseptert kvittering med Slipp', 'finnes ikke', 'På oppdrag › topp', '«Tatt automatisk · 118 kr · innenfor grensene dine» — Slipp i 20 s', 'N'),
+      r('To-linjers kontekst', 'finnes ikke', 'Hver etappe', '«Butikken ser: Bud kommer 18:05» / «Kunden ser: På vei»', 'N'),
+      r('Skann ved henting (QR)', 'orderOTPVerifyDialog/ (kun kode)', 'Etappe Skann', 'kode og hylleplass størst; grønn bekreftelse; tastet kode og «Utlevert til bud» som fallback', 'U'),
+      r('Ventetid → ventetillegg', 'finnes ikke', 'Etappe Skann · ikke klar', '«Klar om 4 min» → «Ventetillegg påløper»; fanges av ankomst-tidsstempel', 'N'),
+      r('Geofence-forarming', 'background_location_service', 'Etappe Hent / Lever', 'knappen forarmes med lett haptikk — mennesket trykker', 'U'),
+      r('Dørintelligens', 'finnes ikke', 'Etappe Lever', 'dørlinje, inngangsfoto fra forrige levering, notat fra forrige bud; valgfri dørnotat etter levering', 'N'),
+      r('Tre bevistyper', 'image_selection', 'Etappe Bevis', 'Ved døren (foto) · Til person (fornavn) · Med kode — kravet oppgis før døren', 'U'),
+      r('Kunden svarer ikke-forløp', 'finnes ikke', 'Problem', 'relay-anrop → SMS → tidsteller → policyutfall med betaling', 'N'),
+      r('Fem problemflyter med konsekvens', 'rideCancelDialog/', 'Problem', 'stengt/ikke startet, feil ordre, svarer ikke, feil adresse, skade — lukkes av systemet, ikke chat', 'U'),
+      r('Inntjening per tur i deler', 'paymentSummaryScreen/', 'Inntjening', 'grunn, avstand, ventetillegg og tips — ventetillegg vises når terskelen krysses', 'U'),
+      r('Årseksport og lønnsslipp', 'finnes ikke', 'Inntjening › Eksport', 'skattemelding; håndterer både oppdrag og ansettelse', 'N'),
+      r('Ægil som operatør (stemme)', 'finnes ikke', 'Live-modus · mikrofon', 'leser etappen; «ankommet», «hentet» (etter skann), «levert» (etter bevis), «problem»', 'N'),
+      r('Offline skann', 'finnes ikke', 'Etappe Skann', 'signatur verifiseres lokalt; kode fra dispatch virker uten nett', 'N')
+    ];
+    const partner = [
+      g('Drift'),
+      r('Ordrekø', 'home_screen.dart — TabController(length: 3): Ny · Behandles · Utsendelse, antall fra orderCountSubject; acceptedOrder er kommentert ut', 'Drift', 'fanene blir kø-seksjoner så en ny ordre ikke er skjult bak en fane; antall beholdes (HomeOrderCounts)', 'U'),
+      r('Ny ordre med lyd', 'push_notification_service (16,3 kB), new_orders (16,8 kB)', 'Drift › Ny ordre-ark', 'nedtelling, demping, klargjøringstid (+10/15/20/30) i samme ark', 'B'),
+      r('Godta / avvis', 'order_item (20,1 kB); rejectDialog/', 'Drift › kortet', 'avvisning krever grunn og viser konsekvensen for kunden', 'U'),
+      r('Ordredetalj', 'orderDetailScreen (65,4 kB i én fil)', 'Drift › Detaljer-ark', 'varer, notat i full lengde, handlinger per stadium', 'S'),
+      r('Utsendelse / hentekode', 'dispatch_orders.dart: eneste handling er «fullfør» når userTakenType == 2; ingen kode, skann eller bud-ETA i UI eller OrdersItems', 'Drift › Klar for henting', 'hentekode/skann og budets ETA — krever nye felt', 'N'),
+      r('Statuskoder', 'utils/order_status.dart — 10 koder', 'Delt statusspråk', '7 og 8 → «Hentet», som i dag', 'K'),
+      r('Butikk åpen/stengt', 'setting_dl: is_auto_accept_order, StoreTimings', 'Drift › Travelt', 'pause 15/30/60 min eller forleng alle tider — ett trykk, umulig å treffe ved uhell', 'U'),
+      r('Automatisk godta', 'setting_dl: is_auto_accept_order', 'Autodrift › Nivå', 'blir Manuell / Assistert / Auto', 'U'),
+      g('Butikk'),
+      r('Varer og tilgjengelighet', 'productsScreen/, product_dl', 'Butikk › Meny og varer', 'utsolgt i ett trykk fra søkefeltet, tilbake i morgen', 'B'),
+      r('Tilbud på varer', 'offerScreen/, offer_dl (prosent / fast / ingen)', 'Butikk › Varer › %', 'merke og førpris i kundeappen umiddelbart', 'B'),
+      r('Historikk', 'ordersHistoryScreen/', 'Butikk › Historikk', 'admin-tetthet', 'B'),
+      r('Feed: innlegg og historier', 'screens/feed/: komponist, forvaltning, story-viser, kommentarer, Cloudinary, egen JWT-tjeneste', 'Butikk › Feed', 'alt utbygget — «post på under 60 s» er omlegging, ikke nybygg', 'B'),
+      r('Butikkprofil i feed', 'store_feed_profile_screen (19 kB)', 'Butikk › Feed › Profil', 'følgere, innlegg, rekkevidde', 'B'),
+      r('Innsikt', 'ingen egen skjerm; home_dl gir bare ordrelister + HomeOrderCounts', 'Butikk › Innsikt', 'akseptrate, faktisk mot lovet tid, bestselgere — krever nye API-felt', 'N'),
+      r('Bilder, åpningstider, tilgang', 'finnes ikke i appen', 'Butikk', 'tre nye flater fra briefen', 'N'),
+      g('Konto'),
+      r('Butikkbytte', 'home_bloc.openSelectStoreDialog, ProviderStoreResponse', 'Mer › Butikker', 'uendret', 'B'),
+      r('Profil og passord', 'myProfileScreen/, changePasswordScreen/', 'Mer › Profil', 'samlet', 'B'),
+      r('Bankkonto', 'bankDetailScreen/', 'Mer › Bankkonto', 'uendret', 'B'),
+      r('Lommebok og transaksjoner', 'wallet/, walletTransaction/', 'Mer › Lommebok', 'inn og ut; pending merkes', 'B'),
+      r('Oppgjør', 'ingen egen skjerm', 'Mer › Oppgjør', 'provisjon og gebyrer i klare tall, per ordre', 'N'),
+      r('Kort / innskudd', 'manageCard/, addCard/', 'Flagget', 'butikken mottar penger', 'X'),
+      r('Overføring til bruker', 'walletTransfer/', 'Flagget', 'ingen åpenbar plass i norsk drift', 'X'),
+      r('Språk og valuta', 'selectLanguageAndCurrency/', 'Mer › Preferanser', 'valuta låst til NOK — velger flagges', 'D'),
+      r('Chat med admin, live chat, support', 'liveChatScreen/, supportScreen/', 'Mer › Support', 'hurtigsvar', 'B'),
+      r('Innstillinger og varsler', 'settingScreen/ (29,2 kB), setting_dl', 'Mer › Preferanser', 'lyd, vibrasjon, standardtid', 'B'),
+      r('Onboarding', 'signUp, otp, pending', 'Onboarding · 7 steg', 'BankID + avtale, meny på minutter, bilder, tider, kapasitet og enheter, Autodrift-nivå, første ordre', 'U'),
+      g('Fra Partner-briefen · nye kapasiteter (ingen eksisterende fjernes)'),
+      r('Autodrift-panel', 'finnes ikke', 'Butikk › Autodrift', 'Nivå, Puls, Tider (tre lag), Kapasitet, Lyd — i klartekst', 'N'),
+      r('Sett-signal og eskaleringsstige', 'finnes ikke', 'Drift › kortet + Kjøkken', '0–60 s lyd, 2 min push/Ægil, 4 min autopause; kunden ser «Tilberedes» først etter sett', 'N'),
+      r('Kundeblikk-linje', 'finnes ikke', 'Drift › hvert kort', '«Kunden ser: Tilberedes · 18:12–18:22»', 'N'),
+      r('+5 / +10 / +15 på kortet', 'egen dialog for klargjøringstid', 'Drift › kortet', 'fast plass; konsekvens vist før den sendes', 'U'),
+      r('Trenger deg-liste', 'finnes ikke', 'Drift › topp', 'usett ordre, budproblem, allergen, utsolgt-forslag, lavt batteri/dempet', 'N'),
+      r('Forklaringskort etter autopause', 'finnes ikke', 'Drift › ved retur', '«Dere ble pauset 18:04 fordi …» med ett trykk for å fortsette', 'N'),
+      r('Enhetsroller Kasse / Kjøkken / Henting', 'én visning', 'Tweak: enhetsrolle', 'samme servertilstand, tre visninger; Henting trenger aldri berøring', 'N'),
+      r('QR, hylleplass, samle-QR, grønn bekreftelse', 'finnes ikke', 'Henting-visningen', 'skann fra 40 cm; tokens roterer hvert 60 s (usynlig)', 'N'),
+      r('Ægil som operatør (stemme og chat)', 'finnes ikke', 'Drift/Kjøkken (mikrofon) + Butikk (chat)', '«Æ-42 klar», «ikke mer laks»; alltid bekreftelse med angre', 'N'),
+      r('Meny på minutter og skann hyllen', 'manuell varelegging', 'Onboarding steg 2', 'import fra PDF/nettside/annen plattform; EAN mot produktdatabase', 'N'),
+      r('Regnskapseksport (Fiken, Tripletex, PowerOffice)', 'finnes ikke', 'Mer › Oppgjør', 'ingenting rundes annerledes enn det som betales', 'N'),
+      r('Ærend Direkte-lenke', 'finnes ikke', 'Butikk › Din bestillingslenke', 'ordrer merket som direkte i Oppgjør', 'N')
+    ];
+    return {
+      tabeller: [
+        { id: '11a', tittel: 'Funksjonsregister · Ærend Bud', meta: '34 kapasiteter fra dagens app + 14 nye fra briefen · 3 flagget', rader: bud,
+          fot: 'Tre flagg til forretningsavklaring (ingenting slettes før dere har svart): overføring bud-til-bud, kort/innskudd i lommeboken, valutavelgeren. Funn i koden: nattmodus er allerede bygget men slått av i main.dart; homeScreen er 96 kB kode i én skjerm — hovedgrunnen til at modusene skilles.' },
+        { id: '11b', tittel: 'Funksjonsregister · Ærend Partner', meta: '231 Dart-filer · 29 kapasiteter fra dagens app + 12 nye fra briefen · 3 flagget', rader: partner,
+          fot: 'Samme tre flagg som i Bud, så de kan avklares én gang. Lesedybde: plassering fra fullstendig fil-listing av lib/; oppførsel lest i home_screen.dart, home_dl.dart, dispatch_orders.dart, order_status.dart, setting_dl.dart, offer_dl.dart. Beslutninger tatt med deg: glass, dybde og Bergen-scene (overstyrer briefens «ingen glass»); Kasse på telefon først; Autodrift åpner i Auto, med Manuell og Assistert som tweaks. Antakelse: Kjøkken og Henting bygges som enhetsroller i samme prototype, ikke separate apper.' }
+      ],
+      statuser: [
+        { s: 'accepted', k: 'Bekreftet · sendt til kjøkkenet', p: 'Ny', b: '—' },
+        { s: 'seen', k: 'Tilberedes', p: 'Sett', b: '—' },
+        { s: 'preparing (timet)', k: 'Tilberedes · Kommer 18:12–18:22', p: 'Tilberedes', b: 'Tilberedes' },
+        { s: 'ready', k: 'Tilberedes', p: 'Klar for henting', b: 'Klar for henting' },
+        { s: 'picked_up', k: 'På vei', p: 'Hentet · av Kari 18:04', b: 'På vei' },
+        { s: 'delivered', k: 'Levert', p: 'Levert', b: 'Levert' },
+        { s: 'paused', k: 'Åpner igjen snart', p: 'Butikken er pauset', b: '—' }
+      ],
+      komponenter: ['Statuspille', 'Ordrekort', 'Neste-handling-bar', 'Etappestepper', 'Beløpsrad', 'Antallskontroll', 'Bryterrad', 'Tidschip', 'Offline-banner', 'Køteller', 'Ark', 'Bekreft med konsekvens', 'Tomtilstand', 'Rutestripe', 'Kundeblikk-linje', 'Trenger deg-liste', 'Forklaringskort', 'QR-flis']
+    };
+  }
+}
+</script>
+</body>
+</html>

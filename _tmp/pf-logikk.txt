@@ -1,0 +1,312 @@
+  // ---- Planlegging og tilbud i «Nytt innlegg» (spec «Feed Posts: Scheduled Publishing and Posts from Offers v1.0», pf*) ----
+  // Egen klokke: tirsdag 24. november 2026 kl. 13:40, som i spec-eksemplene. Farger settes her (pfBg/pfC/pfBd/pfSh), utenom __lys/__sky.
+  pfNaa() { return new Date(2026, 10, 24, 13, 40); }
+  pfF() {
+    if (this._pfF) return this._pfF;
+    const DK = ['søn', 'man', 'tir', 'ons', 'tor', 'fre', 'lør'], DL = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'], MK = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'], ML = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+    const to = (n) => String(n).padStart(2, '0');
+    const F = { DK, DL, MK, ML, to, stor: (s) => s.charAt(0).toUpperCase() + s.slice(1),
+      kl: (d) => to(d.getHours()) + ':' + to(d.getMinutes()),
+      dag: (d) => DK[d.getDay()] + ' ' + d.getDate() + '. ' + MK[d.getMonth()],
+      dagKl: (d) => F.dag(d) + ' kl. ' + F.kl(d),
+      lang: (d) => DL[d.getDay()] + ' ' + d.getDate() + '. ' + ML[d.getMonth()] + ' kl. ' + F.kl(d),
+      nr: (d) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5),
+      om: (d) => { const n = F.nr(d) - F.nr(this.pfNaa()); return n === 0 ? 'i dag' : n === 1 ? 'i morgen' : n > 1 ? 'om ' + n + ' dager' : n === -1 ? 'i går' : 'for ' + (-n) + ' dager siden'; },
+      periode: (a, b) => a.getMonth() === b.getMonth() ? a.getDate() + '.–' + b.getDate() + '. ' + MK[b.getMonth()] : a.getDate() + '. ' + MK[a.getMonth()] + '–' + b.getDate() + '. ' + MK[b.getMonth()] };
+    return (this._pfF = F);
+  }
+  pfD() {
+    if (this._pfD) return this._pfD;
+    const dt = (d, h, mi) => new Date(2026, 10, d, h || 0, mi || 0);
+    // produkter: [vare-id, tilbudspris, førpris (laveste pris siste 30 dager før start, null = ingen)]
+    return (this._pfD = { maksDag: 3, maksVent: 10,
+      tilbud: [
+        { id: 't1', tittel: 'Skrei-filet til lunsj', type: 'pris', tilstand: 'aktiv', start: dt(23, 11), slutt: dt(29, 22), produkter: [['v1', 149, 189]], tekst: 'Skinn- og benfri filet fra dagens fangst. Nok til to.' },
+        { id: 't2', tittel: 'Favorittuke', type: 'prosent', tilstand: 'aktiv', start: dt(23, 10), slutt: dt(29, 22), produkter: [['bk1', 119, 149], ['v12', 119, 149], ['v7', 143, 179], ['v2', 119, null], ['v15', 127, 159], ['v8', 159, 199]], tekst: 'Seks favoritter fra menyen, til lavere pris hele uken.' },
+        { id: 't3', tittel: 'Kveite fredag', type: 'pris', tilstand: 'kommende', start: dt(27, 11), slutt: dt(29, 22), produkter: [['v4', 199, 249]], tekst: 'Hvit, fast og mild. Kuttet i porsjonsstykker til helgen.' },
+        { id: 't4', tittel: 'Nyhet: Sjøkreps', type: 'pris', tilstand: 'aktiv', start: dt(21, 10), slutt: dt(30, 22), produkter: [['v10', 179, null]], tekst: 'Fire sjøkreps, nytt i disken denne uken.' },
+        { id: 't5', tittel: 'Burgerkveld', type: 'pris', tilstand: 'aktiv', start: dt(22, 16), slutt: dt(28, 22), produkter: [['bk2', 99, 129]], tekst: 'Crispy chicken til kveldspris hele uken.' },
+        { id: 't6', tittel: 'Fri levering over 300 kr', type: 'annet', tilstand: 'aktiv', start: dt(1, 10), slutt: dt(30, 22), produkter: [] },
+        { id: 't7', tittel: 'Mandagssuppe', type: 'pris', tilstand: 'pause', start: dt(23, 11), slutt: dt(30, 22), produkter: [['v17', 99, 129]] },
+        { id: 't8', tittel: 'Lunsjtilbud i dag', type: 'pris', tilstand: 'aktiv', start: dt(24, 11), slutt: dt(24, 14), produkter: [['v16', 89, 119]] }
+      ],
+      poster: [
+        { id: 'pl1', status: 'missed', grunn: 'produktet var utsolgt', kilde: 'produkt', vare: 'v12', tittel: 'Fiskesuppe til regnværet', tekst: 'Kraft kokt på skall i seks timer. Varm og klar på 18 minutter.', tid: dt(23, 16, 30).getTime() },
+        { id: 'pl2', status: 'needs_change', grunn: 'Prisen står allerede i innlegget. Ta den ut av teksten.', kilde: 'produkt', vare: 'v7', tittel: 'Spar 30 kr på reker', tekst: 'Kokt om bord i natt. Hentes eller leveres i kveld.', tid: dt(26, 11, 0).getTime() },
+        { id: 'pl3', status: 'scheduled', kilde: 'produkt', vare: 'bk2', tittel: 'Crispy chicken på fredag', tekst: 'Sprø kyllingfilet, isbergsalat og majones. Stekt når du bestiller.', tid: dt(27, 16, 30).getTime() },
+        { id: 'pl4', status: 'scheduled', kilde: 'produkt', vare: 'v3', tittel: 'Røkelaks til helgen', tekst: 'Kaldrøkt på bøk i eget røykeri. Skåret tynt.', tid: dt(28, 11, 0).getTime() }
+      ],
+      publisert: [
+        { id: 'pfp1', type: 'bilde', kilde: 'tilbud', tilbud: 't5', vare: 'bk2', tittel: 'Burgerkveld', tekst: 'Crispy chicken til kveldspris hele uken.', dato: 'søn 22.11', rekkevidde: 1180, ordrer: 11, kr: 1089, gj: { status: 'published', reasons: [] } },
+        { id: 'pfp2', type: 'bilde', kilde: 'tilbud', tilbud: 'x1', avsluttet: true, vare: 'v13', tittel: 'Fiskekake-tirsdag', tekst: 'Fire nystekte fiskekaker med remulade.', dato: 'tir 17.11', rekkevidde: 890, ordrer: 7, kr: 553, gj: { status: 'published', reasons: [] } }
+      ],
+      kalPub: { 20: 1, 22: 1, 23: 2, 24: 1 },
+      forslag: [[24, 16, 30], [25, 11, 0], [27, 16, 30]] });
+  }
+  pfPoster(st) { return (st || this.state).pfPoster || this.pfD().poster; }
+  pfHarPris(s) { return /(\d\s*(kr\b|kroner|,-))|(\bfør\s+\d)|(\bspar\b)|(\brabatt)|([-−–]\s?\d+\s?%)|(\d\s?%\s*(på\b|av\b|avslag|billigere))|(\bhalv pris\b)/i.test(String(s || '')); }
+  pfStengt(d) { if ((this.props || {}).pfStengt) return true; const m = d.getHours() * 60 + d.getMinutes(), s = d.getDay() === 0; return m < (s ? 720 : 600) || m >= (s ? 1200 : 1320); }
+  pfDagTall(d, st) {
+    const D = this.pfD(), F = this.pfF(), nr = F.nr(d);
+    let plan = this.pfPoster(st).filter(p => p.tid != null && (p.status === 'scheduled' || p.status === 'held' || p.status === 'needs_change') && F.nr(new Date(p.tid)) === nr).length;
+    const pub = d.getMonth() === 10 ? (D.kalPub[d.getDate()] || 0) : 0;
+    if ((this.props || {}).pfDagFull && d.getMonth() === 10 && d.getDate() === 26) plan = Math.max(plan, D.maksDag);
+    return { plan, pub, full: plan + pub >= D.maksDag };
+  }
+  pfTidFeil(t, T) {
+    const F = this.pfF(), naa = this.pfNaa().getTime(), tidl = naa + 6e5, sen = naa + 30 * 864e5, d = new Date(t);
+    if (t < tidl) return F.nr(d) === F.nr(new Date(naa)) ? 'Tidligst ti minutter frem · kl. ' + F.kl(new Date(tidl)) : 'Tidspunktet har passert';
+    if (t > sen) return 'Senest 30 dager frem · ' + F.dag(new Date(sen));
+    if (T) { if (t < T.o.start.getTime()) return 'Tilbudet starter ' + F.dagKl(T.o.start); if (t > T.o.slutt.getTime() - 36e5) return 'Senest én time før tilbudet er over · ' + F.dagKl(new Date(T.o.slutt.getTime() - 36e5)); }
+    return '';
+  }
+  // Tilbudene slik feeden ser dem: tilbud laget i prototypen (bmTilbudListe) først, så eksempeltilbudene.
+  pfTilbudAlle(st) {
+    st = st || this.state; if ((this.props || {}).pfTomTilbud) return [];
+    const naa = this.pfNaa();
+    const egne = this.tbListe(st).map(b => { const v = this.vare(b.vare), hm = String(b.til || '22:00').split(':').map(Number), e = b.egen; let start, slutt;
+      if (b.naa) { start = new Date(naa.getTime() - 36e5); slutt = new Date(2026, 10, 24, hm[0] || 22, hm[1] || 0); if (slutt.getTime() <= naa.getTime()) slutt = new Date(2026, 10, 24, 22, 0); }
+      else if (e) { const dag = 24 + Math.max(0, e.eDag || 0); start = new Date(2026, 10, dag, Math.floor(e.eFra), Math.round((e.eFra % 1) * 60)); slutt = new Date(2026, 10, dag, Math.floor(e.eTil), Math.round((e.eTil % 1) * 60)); if (start.getTime() <= naa.getTime()) { start = new Date(start.getTime() + 864e5); slutt = new Date(slutt.getTime() + 864e5); } }
+      else { start = new Date(2026, 11, 1, 16, 0); slutt = new Date(2026, 11, 1, hm[0] || 18, hm[1] || 0); }
+      return { id: 'tb-' + b.id, egen: true, tittel: v.navn, type: 'pris', tilstand: b.naa ? 'aktiv' : 'kommende', start, slutt, produkter: [[b.vare, b.pris, b.visFoer ? v.pris : null]], tekst: v.beskrivelse || '' }; });
+    return egne.concat(this.pfD().tilbud);
+  }
+  pfT(o, st) {
+    st = st || this.state; const F = this.pfF(), naa = this.pfNaa();
+    const P = o.produkter.map(p => ({ id: p[0], pris: p[1], foer: p[2] && p[2] > p[1] ? p[2] : null, v: this.vare(p[0]) })).filter(p => p.v && p.v.navn);
+    const lav = P.reduce((a, b) => (!a || b.pris < a.pris ? b : a), null), flere = P.length > 1, vist = P.slice(0, 4);
+    const foer = !lav ? null : (flere ? (vist.every(x => x.foer) ? lav.foer : null) : lav.foer), pst = foer ? Math.floor((foer - lav.pris) / foer * 100) : 0;
+    const harPost = this.pfPoster(st).some(p => p.tilbud === o.id) || (st.innlegg || []).some(i => i.tilbud === o.id && !i.avsluttet && !i.arkivert);
+    const utsolgt = P.length > 0 && P.every(x => !x.v.paa), kommende = o.tilstand === 'kommende';
+    const grunn = o.type === 'annet' ? 'annet' : o.tilstand === 'pause' ? 'pause' : harPost ? 'innlegg' : (o.tilstand === 'aktiv' && (o.slutt.getTime() - naa.getTime()) / 6e4 < 60 ? 'snart' : '');
+    const ANNET = { b0: false, b1: false, bx: true, bxBg: 'linear-gradient(160deg,#DCE9EC,#9FB6C2)', bxC: 'rgba(35,32,29,.55)', bxIkon: 'M3.5 12.5V4h8.5l8.5 8.5-8 8z M8 8.5v.01' };
+    return { o, P, lav, flere, foer, pst, harPost, grunn, utsolgt, kommende, kunPlan: kommende || utsolgt,
+      prisTx: lav ? lav.pris + ' kr' : '', foerTx: foer ? foer + ' kr' : '', pstTx: pst ? '−' + pst + ' %' : '', tilTx: 'til ' + F.dag(o.slutt),
+      gjelderTx: kommende ? 'Gjelder ' + F.periode(o.start, o.slutt) : (F.nr(o.slutt) === F.nr(naa) ? 'Slutter i kveld ' + F.kl(o.slutt) : 'Gjelder til ' + F.dag(o.slutt)),
+      bilder: vist.length ? vist.map(x => { const B = this.bmBilde(x.id); return { b0: B.b0, b1: B.b1, bx: B.bx, bxBg: B.bxBg, bxC: B.bxC, bxIkon: B.bxIkon }; }) : [ANNET] };
+  }
+  pfForslagFor(T, st) {
+    const D = this.pfD(), F = this.pfF(), naa = this.pfNaa(), tidl = naa.getTime() + 6e5, ut = [];
+    if (T && T.kommende) ut.push({ id: 'start', navn: 'Når tilbudet starter', tid: T.o.start.getTime() });
+    D.forslag.forEach((f, i) => { const d = new Date(2026, 10, f[0], f[1], f[2]), t = d.getTime(), n = F.nr(d) - F.nr(naa);
+      if (t < tidl || this.pfDagTall(d, st).full) return; if (T && (t < T.o.start.getTime() || t > T.o.slutt.getTime() - 36e5)) return;
+      ut.push({ id: 'f' + i, navn: (n === 0 ? 'I dag' : n === 1 ? 'I morgen' : F.stor(F.DL[d.getDay()])) + ' ' + F.kl(d), tid: t }); });
+    return ut.slice(0, 3);
+  }
+  // Verdiene til «Nytt innlegg»-arket. Legges oppå de gamle (Object.assign i bmVals).
+  pfArkVals(A, settA, ark, chip) {
+    const st = this.state, F = this.pfF(), M = (d, l) => (window.__aeLys ? l : d), MINT = 'linear-gradient(180deg,#A6F7DD,#5CE0B8)';
+    const red = !!A.redigerId, kilde = red ? 'produkt' : (A.kilde || 'produkt'), erT = kilde === 'tilbud';
+    const TV = this.pfTilbudAlle(st).map(o => this.pfT(o, st)), T = erT && A.tilbud ? (TV.find(x => x.o.id === A.tilbud) || null) : null;
+    const vv = A.vare ? this.vare(A.vare) : null, utsolgt = !T && !!vv && !vv.paa, kunPlan = !red && ((!!T && T.kunPlan) || utsolgt);
+    const pub = red ? 'naa' : (kunPlan ? 'plan' : (A.pub || 'naa')), plan = pub === 'plan', FS = plan ? this.pfForslagFor(T, st) : [];
+    const tid = !plan ? null : (A.tid != null ? A.tid : (FS[0] ? FS[0].tid : null)), tidK = A.tid != null ? (A.tidKilde || 'egen') : (FS[0] ? FS[0].id : null), tidFeil = tid != null ? this.pfTidFeil(tid, T) : '';
+    const seg = (on, av) => ({ pfBg: on ? MINT : 'rgba(255,255,255,0)', pfC: on ? '#0F2A33' : M('#F5F3EF', '#03313C'), pfSh: on ? 'inset 0 1.5px 0 rgba(255,255,255,.55),0 2px 0 #2FA886,0 8px 14px -8px rgba(4,18,26,.7)' : 'none', pfOp: av ? .45 : 1, cur: av ? 'default' : 'pointer' });
+    const brikke = (on) => ({ pfBg: on ? MINT : M('rgba(255,255,255,.08)', 'rgba(30,79,92,0.06)'), pfC: on ? '#0F2A33' : M('#F5F3EF', '#03313C'), pfBd: on ? 'rgba(92,224,184,.9)' : M('rgba(255,255,255,.16)', 'rgba(30,79,92,0.14)') });
+    const tomX = !String(A.tekst || '').trim(), tomT = !String(A.tittel || '').trim(), feil = !!A.tekstFeil && (tomX || tomT);
+    // Steg 1 · tilbudslisten
+    const tKat = A.tKat || 'aktive', sok = String(A.sok || '').trim().toLowerCase();
+    const iKat = (x) => tKat === 'alle' || (tKat === 'aktive' ? x.o.tilstand === 'aktiv' : x.o.tilstand === 'kommende');
+    const treff = TV.filter(x => iKat(x) && (!sok || x.o.tittel.toLowerCase().indexOf(sok) >= 0 || x.P.some(p => p.v.navn.toLowerCase().indexOf(sok) >= 0)));
+    const velgT = (x) => settA({ kilde: 'tilbud', tilbud: x.o.id, vare: x.P[0] ? x.P[0].id : null, steg: 2, tittel: x.o.tittel, tekst: A.tilbud === x.o.id ? A.tekst : '', aiTittel: x.o.tittel, aiTekst: '', pub: x.kunPlan ? 'plan' : (A.pub || 'naa'), tid: null, tidKilde: null, bildeIdx: 0, bildeVelg: false, bildeVare: null, tekstFeil: false });
+    const RAD = { innlegg: 'Har allerede et innlegg', snart: 'Tilbudet er snart over', pause: 'Satt på pause · kan ikke brukes nå', annet: 'Kan ikke brukes i innlegg ennå' };
+    const rader = !erT ? [] : treff.map(x => { const kan = !x.grunn, valgt = A.tilbud === x.o.id, n = Math.min(3, x.bilder.length), rolig = !x.grunn && !x.kommende && !x.utsolgt;
+      return { navn: x.o.tittel, aria: (kan ? 'Velg ' : '') + x.o.tittel + (x.grunn ? ' · ' + RAD[x.grunn] : ''), kan, av: !kan, cur: kan ? 'pointer' : 'default', pfOp: kan ? 1 : .5,
+        pfBg: valgt ? 'rgba(92,224,184,.16)' : M('rgba(255,255,255,.06)', 'rgba(30,79,92,0.04)'), pfBd: valgt ? 'rgba(92,224,184,.65)' : M('rgba(255,255,255,.12)', 'rgba(30,79,92,0.1)'),
+        pfC: x.grunn || x.utsolgt ? M('#F2C14E', '#7A4F08') : x.kommende ? M('#7FF0CB', '#046850') : M('#B9CDD4', '#4B5E64'),
+        p1: x.grunn ? RAD[x.grunn] : x.kommende ? 'Starter ' + F.dag(x.o.start) : x.utsolgt ? 'Utsolgt nå · kan planlegges' : (x.flere ? 'fra ' : '') + x.prisTx,
+        p2: !rolig ? '' : (x.flere ? ' · ' + x.P.length + ' produkter' : '') + ' · ' + x.tilTx, harFoer: rolig && !x.flere && !!x.foer, foer: x.foerTx,
+        bW: (n > 1 ? 50 : 56) + (n - 1) * 10, bilder: x.bilder.slice(0, n).map((b, i) => ({ ...b, x: i * 10, y: n > 1 ? i * 3 : 0, s: n > 1 ? 50 : 56, z: n - i })),
+        harLenke: x.grunn === 'innlegg', lenkeFn: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.pfSeInnlegg(x.o.id); },
+        velgTx: valgt ? 'Valgt' : 'Velg', velgIkon: valgt ? 'M5 12.5l4.5 4.5L19 7.5' : 'M9 6l6 6-6 6', fn: () => { if (kan) velgT(x); } }; });
+    const tKatL = [['aktive', 'Aktive', TV.filter(x => x.o.tilstand === 'aktiv').length], ['kommende', 'Kommende', TV.filter(x => x.o.tilstand === 'kommende').length], ['alle', 'Alle', TV.length]];
+    // Steg 2 · forhåndsvisning av tilbud
+    const bi = T ? Math.max(0, Math.min(T.bilder.length - 1, A.bildeIdx || 0)) : 0, adr = (this.S.butikk.adresse || '').split(',')[0];
+    const pfT = T ? { bilder: T.bilder, flereBilder: T.bilder.length > 1, teller: (bi + 1) + '/' + T.bilder.length, prikker: T.bilder.map((b, i) => ({ w: i === bi ? 16 : 6, pfBg: i === bi ? '#1E4F5C' : 'rgba(35,32,29,.22)' })),
+      under: adr + ' · ' + (plan && tid != null ? F.dag(new Date(tid)) : 'nå'), tekst: tomX ? 'Skriv et par ord om tilbudet.' : A.tekst,
+      fra: T.flere, pris: T.prisTx, harFoer: !!T.foer, foer: T.foerTx, pst: T.pstTx, gjelder: T.gjelderTx, b: T.bilder[0],
+      radNavn: T.flere ? T.P.length + ' produkter på tilbud' : (T.lav ? T.lav.v.navn : ''), radUnder: (T.flere ? 'fra ' : '') + T.prisTx, radFoer: !T.flere && !!T.foer, cta: T.flere ? 'Se tilbudene' : 'Legg i kurven' }
+      : { bilder: [], prikker: [], b: { b0: false, b1: false, bx: false }, flereBilder: false, harFoer: false, radFoer: false, fra: false };
+    // Steg 3 · svaret fra sjekken
+    const lukk = () => this.setState({ bmArk: null }), HAKE = 'M5 12.5l4.5 4.5L19 7.5', sT = A.sendtTid != null ? new Date(A.sendtTid) : null;
+    const TONE = { m: { pfBg: 'rgba(92,224,184,.16)', pfBd: 'rgba(92,224,184,.55)', pfC: M('#7FF0CB', '#046850') }, g: { pfBg: 'rgba(242,193,78,.14)', pfBd: 'rgba(242,193,78,.5)', pfC: M('#F2C14E', '#8A5A12') }, n: { pfBg: M('rgba(255,255,255,.06)', 'rgba(30,79,92,0.05)'), pfBd: M('rgba(255,255,255,.16)', 'rgba(30,79,92,0.14)'), pfC: M('#DCE9EC', '#2C464E') } };
+    const SV = A.steg !== 3 ? null : !A.svar ? { tone: 'n', venter: true, tittel: 'Sjekkes', under: 'Ærend AI ser over innlegget. Det tar noen sekunder.', ikon: 'M12 3l7 3v5.5c0 4.5-3 7.6-7 9.5-4-1.9-7-5-7-9.5V6z M9 12l2.2 2.2L15.2 10' }
+      : A.svar === 'planlagt' ? { tone: 'm', tittel: 'Planlagt · ' + F.dagKl(sT), under: 'Innlegget er sjekket og klart. Det går ut av seg selv ' + F.om(sT) + '.', ikon: HAKE, knapp: 'Se planlagte innlegg', fn: () => this.setState({ bmArk: null, bSkjerm: 'feed', mpFane: 'innlegg', pfDel: 'planlagt', pfMeny: null }), lukkTx: 'Ferdig', lukk }
+      : A.svar === 'publisert' ? { tone: 'm', tittel: 'Publisert', under: 'Kundene ser innlegget i Utforsk nå.', ikon: HAKE, knapp: 'Ferdig', fn: lukk }
+      : A.svar === 'endring' ? { tone: 'g', tittel: 'Trenger endring', under: 'Innlegget er ikke sendt ut. Rett det som står under, og send på nytt.', grunn: A.svarGrunn || '', ikon: 'M12 9v4.5 M12 17v.01 M12 3.5l9 16.5H3z', knapp: 'Endre og send på nytt', fn: () => settA({ steg: 2, svar: null }), lukkTx: 'Lukk', lukk }
+      : { tone: 'g', tittel: 'Til gjennomgang · vi svarer innen 2 timer', under: sT ? 'En person hos Ærend ser over innlegget. Tidspunktet beholdes: ' + F.dagKl(sT) + '.' : 'En person hos Ærend ser over innlegget. Det publiseres når det er godkjent.', ikon: 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', knapp: 'Ferdig', fn: lukk };
+    const ut = {
+      bmISteg1: A.steg !== 2 && A.steg !== 3, bmISteg2: A.steg === 2, pfSteg3: A.steg === 3, bmArkCtaVis: A.steg === 2,
+      bmArkTittel: A.planId ? 'Endre planlagt innlegg' : ark.bmArkTittel,
+      bmArkUnder: A.steg === 3 ? '' : red ? ark.bmArkUnder : A.steg !== 2 ? 'Velg produktet eller tilbudet innlegget skal handle om. Bilde og pris følger med.' : A.planId ? 'Teksten sjekkes på nytt når du lagrer. Tidspunktet beholdes.' : T ? 'Overskriften er navnet på tilbudet. Skriv teksten selv, og velg når det skal ut.' : ark.bmArkUnder,
+      bmArkCta: red ? ark.bmArkCta : A.planId && plan ? 'Lagre og sjekk på nytt' : plan ? 'Planlegg innlegg' : 'Publiser',
+      bmArkCtaFn: () => { const a = this.state.bmArk || A; if (!String(a.tekst || '').trim() || !String(a.tittel || '').trim()) { settA({ tekstFeil: true }); return; } if (red) { this.bmPubliserInnlegg(a); return; }
+        if (plan && (tid == null || tidFeil)) { this.si(tidFeil || 'Velg når innlegget skal publiseres'); return; } this.pfSend({ ...a, kilde, tilbud: T ? T.o.id : null, pub, tid }); },
+      pfBryterVis: !red && !A.planId, pfBryter: [['produkt', 'Produkt', 'M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8'], ['tilbud', 'Tilbud', 'M3.5 12.5V4h8.5l8.5 8.5-8 8z M8 8.5v.01']].map(k => ({ navn: k[1], ikon: k[2], on: kilde === k[0], ...seg(kilde === k[0]), fn: () => settA({ kilde: k[0], sok: '' }) })),
+      pfStegNavn: erT ? 'Velg tilbud' : 'Velg produkt', pfSokPh: erT ? 'Søk i tilbudene' : 'Søk i produktkatalogen', pfFolgerTx: erT ? 'Bilde og pris følger tilbudet' : 'Bildet følger produktet', pfByttTx: T ? 'Bytt tilbud' : 'Bytt produkt',
+      pfTilbudRader: rader, pfTilbudTom: erT && !rader.length, pfTilbudTomKnapp: !TV.length, pfTilbudTomTx: !TV.length ? 'Du har ingen tilbud ennå' : sok ? 'Ingen tilbud heter «' + (A.sok || '') + '»' : tKat === 'kommende' ? 'Ingen kommende tilbud' : 'Ingen aktive tilbud',
+      pfLagTilbud: () => this.setState({ bmArk: null, bSkjerm: 'tilbud' }),
+      pfForhProd: !T, pfForhTilbud: !!T, pfT,
+      pfKarRull: (ev) => { const el = ev.currentTarget, i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)), a = this.state.bmArk; if (a && i !== (a.bildeIdx || 0)) settA({ bildeIdx: i }); },
+      pfPrisVarselT: !red && this.pfHarPris(A.tittel), pfPrisVarselX: !red && this.pfHarPris(A.tekst), pfTekstPh: T ? 'Skriv et par ord om tilbudet' : '',
+      pfNarVis: !red, pfPlanVis: plan, pfNaaSperret: kunPlan, pfNaaSperretTx: utsolgt ? 'Produktet er utsolgt nå. Innlegget kan planlegges.' : T && T.kommende ? 'Tilbudet har ikke startet. Innlegget kan planlegges.' : 'Alt i tilbudet er utsolgt nå. Innlegget kan planlegges.',
+      pfNar: [['naa', 'Nå', 'M13 3L5 13.5h6L10 21l8-10.5h-6z'], ['plan', 'Planlegg', 'M4 6.5h16v13.5H4z M4 10.5h16 M8 4v4 M16 4v4']].map(k => { const on = pub === k[0], av = k[0] === 'naa' && kunPlan; return { navn: k[1], ikon: k[2], on, av, ...seg(on, av), fn: () => { if (!av) settA({ pub: k[0] }); } }; }),
+      pfForslag: FS.map(f => { const on = tidK === f.id && tid === f.tid; return { navn: f.navn, on, ...brikke(on), fn: () => settA({ pub: 'plan', tid: f.tid, tidKilde: f.id }) }; }), pfHarForslag: FS.length > 0,
+      pfForslagTx: FS.some(f => f.id !== 'start') ? 'Forslag ut fra når kundene dine bestiller' : (T ? 'Tilbudet starter ' + F.dagKl(T.o.start) : ''),
+      pfEgen: { har: plan && tid != null && tidK === 'egen', tx: tid != null ? F.stor(F.dagKl(new Date(tid))) : '', pfBg: plan && tid != null && tidK === 'egen' ? 'rgba(92,224,184,.16)' : M('rgba(255,255,255,.06)', 'rgba(30,79,92,0.04)'), pfBd: plan && tid != null && tidK === 'egen' ? 'rgba(92,224,184,.65)' : M('rgba(255,255,255,.14)', 'rgba(30,79,92,0.12)') },
+      pfVelgApne: () => this.pfVelgApne('ark'), pfOppsum: tid == null ? 'Velg et tidspunkt' : (tidFeil || 'Publiseres ' + F.lang(new Date(tid))), pfStengtVis: plan && tid != null && !tidFeil && this.pfStengt(new Date(tid)),
+      pfInfoTx: plan ? 'Ærend AI sjekker innlegget med én gang, så du vet at det er klart. Det går ut av seg selv på tidspunktet du har valgt.' : (T ? '' : 'Bildet hentes fra produktet i katalogen. ') + 'Ærend AI sjekker innlegget før det publiseres. Det publiseres normalt innen ett minutt.',
+      pfSvar: SV ? { ...TONE[SV.tone], venter: !!SV.venter, tittel: SV.tittel, under: SV.under, ikon: SV.ikon, harGrunn: !!SV.grunn, grunn: SV.grunn || '', harKnapp: !!SV.knapp, knapp: SV.knapp || '', fn: SV.fn || (() => {}), harLukk: !!SV.lukkTx, lukkTx: SV.lukkTx || '', lukk: SV.lukk || (() => {}) } : { harGrunn: false, harKnapp: false, harLukk: false, venter: false }
+    };
+    if (erT) Object.assign(ut, { bmIKat: tKatL.map(k => ({ navn: k[1], n: k[2], ...chip(tKat === k[0]), fn: () => settA({ tKat: k[0] }) })), bmIListeLbl: sok ? rader.length + ' TREFF' : 'DINE TILBUD', bmIProdukter: [], bmIIngen: false });
+    if (T && !feil) Object.assign(ut, { bmIStatus: 'Overskriften er navnet på tilbudet. Teksten skriver du selv.', bmIStatusC: '#B9CDD4', bmITekstLbl: 'OVERSKRIFT OG TEKST', bmINyttTx: 'Forslag fra Ærend AI', bmIRedigert: false,
+      bmINytt: () => settA({ tekst: T.o.tekst || ((T.lav && T.lav.v.beskrivelse) || 'Bestill i appen, så står det klart.'), tekstFeil: false }) });
+    else if (A.planId && !feil && A.tittel === A.aiTittel && A.tekst === A.aiTekst) Object.assign(ut, { bmIStatus: 'Teksten din. Endringer sjekkes på nytt.', bmITekstLbl: 'TEKST' });
+    return ut;
+  }
+  // Velgeren for dato og tid (eget ark oppå «Nytt innlegg», eller fra et planlagt kort).
+  pfVelgApne(hvem) {
+    const st = this.state, A = st.bmArk, naa = this.pfNaa(), post = hvem === 'ark' ? null : this.pfPoster(st).find(p => p.id === hvem);
+    const tId = post ? post.tilbud : (A && A.kilde === 'tilbud' && !A.redigerId ? A.tilbud : null), o = tId ? this.pfTilbudAlle(st).find(x => x.id === tId) : null, T = o ? this.pfT(o, st) : null;
+    let t = post ? post.tid : (A && A.tid != null ? A.tid : null);
+    if (t == null || this.pfTidFeil(t, T)) { const FS = this.pfForslagFor(T, st); t = FS[0] ? FS[0].tid : Math.ceil((naa.getTime() + 6e5) / 3e5) * 3e5; if (T && t < T.o.start.getTime()) t = T.o.start.getTime(); }
+    const d = new Date(t);
+    this.setState({ pfMeny: null, pfVelger: { hvem, tilbud: tId || null, mo: d.getMonth(), d: d.getDate(), h: d.getHours(), mi: (Math.round(d.getMinutes() / 5) * 5) % 60, vis: d.getMonth(), apnet: Date.now(), melding: '' } });
+  }
+  pfVelgBruk(t) {
+    const V = this.state.pfVelger, F = this.pfF(); if (!V) return;
+    if (V.hvem === 'ark') { this.setState(s => ({ pfVelger: null, bmArk: s.bmArk ? { ...s.bmArk, pub: 'plan', tid: t, tidKilde: 'egen' } : s.bmArk })); return; }
+    const p = this.pfPoster().find(x => x.id === V.hvem); if (!p) { this.setState({ pfVelger: null }); return; }
+    this.setState(s => ({ pfVelger: null, pfPoster: this.pfPoster(s).map(x => x.id === V.hvem ? { ...x, tid: t, status: x.status === 'missed' ? 'scheduled' : x.status, grunn: x.status === 'missed' ? null : x.grunn } : x) }));
+    this.bmLogg('Du flyttet «' + p.tittel + '» til ' + F.dagKl(new Date(t)), 'handling'); this.si('Ny tid: ' + F.dagKl(new Date(t)) + ' · ingen ny sjekk');
+  }
+  pfVelgerVals(st) {
+    const V = st.pfVelger; if (!V) return { pfVelgerVis: false, pfVelgLukk: () => {}, pfV: { ukedager: [], dager: [], timer: [], minutter: [], harPeriode: false, harMelding: false, harTidFeil: false, stengt: false } };
+    const F = this.pfF(), M = (d, l) => (window.__aeLys ? l : d), naa = this.pfNaa(), tidl = naa.getTime() + 6e5, sen = naa.getTime() + 30 * 864e5;
+    const o = V.tilbud ? this.pfTilbudAlle(st).find(x => x.id === V.tilbud) : null, T = o ? this.pfT(o, st) : null;
+    const valgt = new Date(2026, V.mo, V.d, V.h, V.mi), feil = this.pfTidFeil(valgt.getTime(), T);
+    const sett = (q) => this.setState(s => (s.pfVelger ? { pfVelger: { ...s.pfVelger, ...q } } : null));
+    const blank = (new Date(2026, V.vis, 1).getDay() + 6) % 7, nDager = new Date(2026, V.vis + 1, 0).getDate(), dager = [];
+    for (let i = 0; i < blank; i++) dager.push({ n: '', on: false, aria: '', cur: 'default', pfOp: 0, pfBg: 'rgba(255,255,255,0)', pfBd: 'rgba(255,255,255,0)', pfC: 'inherit', prikker: [], fn: () => {} });
+    for (let n = 1; n <= nDager; n++) { const d0 = new Date(2026, V.vis, n), tall = this.pfDagTall(d0, st), on = V.mo === V.vis && V.d === n, idag = F.nr(d0) === F.nr(naa);
+      const ute = new Date(2026, V.vis, n, 23, 59).getTime() < tidl || d0.getTime() > sen || (!!T && (F.nr(d0) < F.nr(T.o.start) || F.nr(d0) > F.nr(T.o.slutt))), nP = Math.min(3, tall.plan), nU = Math.min(3 - nP, tall.pub);
+      dager.push({ n: String(n), on, aria: F.dag(d0) + (tall.full ? ' · dagen er full' : ute ? ' · kan ikke velges' : ''), cur: ute ? 'default' : 'pointer', pfOp: ute || tall.full ? .32 : 1,
+        pfBg: on ? 'linear-gradient(180deg,#A6F7DD,#5CE0B8)' : 'rgba(255,255,255,0)', pfBd: on ? 'rgba(92,224,184,.9)' : idag ? M('rgba(255,255,255,.5)', 'rgba(30,79,92,.45)') : 'rgba(255,255,255,0)', pfC: on ? '#0F2A33' : M('#F5F3EF', '#03313C'),
+        prikker: Array(nP).fill(0).map(() => ({ pfBg: M('#5CE0B8', '#0A8466') })).concat(Array(nU).fill(0).map(() => ({ pfBg: M('rgba(255,255,255,.62)', 'rgba(30,79,92,.45)') }))),
+        fn: () => { if (ute) return; if (tall.full) { sett({ melding: 'Denne dagen er full. Velg en annen dag.' }); return; } sett({ mo: V.vis, d: n, melding: '' }); } }); }
+    const hjul = (hva, n, steg, cur) => Array(n).fill(0).map((_, i) => { const on = i * steg === cur; return { tx: F.to(i * steg), on, pfC: on ? M('#FFFFFF', '#03313C') : M('#9FB6C2', '#627276'), fs: on ? 26 : 19,
+      fn: () => { const el = (this._pfHjul || {})[hva]; if (el && el.scrollTo) el.scrollTo({ top: i * 44, behavior: 'smooth' }); sett(hva === 'h' ? { h: i, melding: '' } : { mi: i * steg, melding: '' }); } }; });
+    const ref = (hva) => (el) => { if (!el) return; (this._pfHjul || (this._pfHjul = {}))[hva] = el; if (el.__pfApnet !== V.apnet) { el.__pfApnet = V.apnet; el.scrollTop = (hva === 'h' ? V.h : V.mi / 5) * 44; } };
+    const rull = (hva) => (ev) => { const el = ev.currentTarget; this._pfHT = this._pfHT || {}; clearTimeout(this._pfHT[hva]); this._pfHT[hva] = setTimeout(() => { const V2 = this.state.pfVelger; if (!V2) return; const i = Math.round(el.scrollTop / 44);
+      if (hva === 'h') { const h = Math.max(0, Math.min(23, i)); if (h !== V2.h) sett({ h, melding: '' }); } else { const mi = Math.max(0, Math.min(11, i)) * 5; if (mi !== V2.mi) sett({ mi, melding: '' }); } }, 90); };
+    return { pfVelgerVis: true, pfVelgLukk: () => this.setState({ pfVelger: null }),
+      pfV: { under: T ? 'Tidligst ti minutter frem. Bare dagene i tilbudsperioden kan velges.' : 'Tidligst ti minutter frem og senest 30 dager frem.',
+        harPeriode: !!T, periode: T ? 'Tilbudet gjelder ' + F.periode(T.o.start, T.o.slutt) : '',
+        mndNavn: F.stor(F.ML[V.vis]) + ' 2026', forrige: () => { if (V.vis > 10) sett({ vis: 10, melding: '' }); }, neste: () => { if (V.vis < 11) sett({ vis: 11, melding: '' }); }, forrigeOp: V.vis > 10 ? 1 : .35, nesteOp: V.vis < 11 ? 1 : .35,
+        ukedager: ['MAN', 'TIR', 'ONS', 'TOR', 'FRE', 'LØR', 'SØN'].map(tx => ({ tx })), dager, prikkPlan: M('#5CE0B8', '#0A8466'), prikkPub: M('rgba(255,255,255,.62)', 'rgba(30,79,92,.45)'),
+        harMelding: !!V.melding, melding: V.melding || '',
+        timer: hjul('h', 24, 1, V.h), minutter: hjul('m', 12, 5, V.mi), hRef: ref('h'), mRef: ref('m'), hRull: rull('h'), mRull: rull('m'),
+        harTidFeil: !!feil, tidFeil: feil, stengt: !feil && this.pfStengt(valgt),
+        oppsum: feil ? 'Velg et annet tidspunkt' : 'Publiseres ' + F.lang(valgt), brukAv: !!feil, brukOp: feil ? .45 : 1, bruk: () => { if (!feil) this.pfVelgBruk(valgt.getTime()); } } };
+  }
+  // Innsending: «Sjekkes» i arket, så svaret. Tweaken pfSvar styrer svaret; pris i teksten gir alltid «Trenger endring».
+  pfSend(a) {
+    const plan = a.pub === 'plan', prisFeil = this.pfHarPris(a.tittel) || this.pfHarPris(a.tekst);
+    this.setState(s => ({ bmArk: s.bmArk ? { ...s.bmArk, steg: 3, svar: null, sendtTid: plan ? a.tid : null } : s.bmArk }));
+    clearTimeout(this._pfST); this._pfST = setTimeout(() => {
+      const valg = (this.props || {}).pfSvar || 'Planlagt';
+      const svar = prisFeil || valg === 'Trenger endring' ? 'endring' : valg === 'Til gjennomgang' ? 'gjennomgang' : (plan ? 'planlagt' : 'publisert');
+      this.pfFerdig(a, svar, prisFeil ? 'Prisen står allerede i innlegget. Ta den ut av teksten.' : 'Teksten nevner noe som ikke er med i innlegget. Skriv hva kunden får.');
+    }, 2200);
+  }
+  pfFerdig(a, svar, grunn) {
+    const st = this.state, SM = this.S.selgMer, plan = a.pub === 'plan', tittel = String(a.tittel || '').trim(), F = this.pfF();
+    const apent = (s) => !!(s.bmArk && s.bmArk.type === 'innlegg' && s.bmArk.steg === 3), arkMed = (s, q) => (apent(s) ? { ...s.bmArk, ...q } : s.bmArk);
+    const base = { kilde: a.kilde === 'tilbud' ? 'tilbud' : 'produkt', tilbud: a.kilde === 'tilbud' ? a.tilbud : null, vare: a.vare, bildeVare: a.bildeVare || null, tittel, tekst: a.tekst };
+    const utenUtkast = (s) => s.utkastListe.filter(u => u.id !== a.fraUtkast);
+    if (svar === 'endring' && apent(st)) { this.setState(s => ({ bmArk: arkMed(s, { svar, svarGrunn: grunn }) })); return; }
+    if (plan || svar !== 'publisert') {
+      const id = a.planId || 'pl' + Date.now(), ny = { id, ...base, status: svar === 'endring' ? 'needs_change' : svar === 'gjennomgang' ? 'held' : 'scheduled', grunn: svar === 'endring' ? grunn : null, tid: plan ? a.tid : null };
+      this.setState(s => ({ bmArk: arkMed(s, { svar }), pfPoster: a.planId && this.pfPoster(s).some(p => p.id === id) ? this.pfPoster(s).map(p => (p.id === id ? ny : p)) : [ny].concat(this.pfPoster(s)), utkastListe: utenUtkast(s) }));
+      this.bmLogg(svar === 'gjennomgang' ? '«' + tittel + '» er til gjennomgang hos Ærend' : svar === 'endring' ? '«' + tittel + '» trenger endring' : 'Du planla «' + tittel + '» til ' + F.dagKl(new Date(a.tid)), svar === 'planlagt' ? 'handling' : 'resultat', st.bmMin || 0);
+      return;
+    }
+    const id = 'fb' + Date.now(), min = st.bmMin || 0, k2 = this.bmKlFor(min);
+    const ny = { id, type: 'bilde', ...base, rekkevidde: 0, ordrer: 0, kr: 0, dato: 'i dag ' + k2, gj: { status: 'published', reasons: [] } };
+    this.setState(s => ({ bmArk: arkMed(s, { svar }), innlegg: [ny].concat(s.innlegg), utkastListe: utenUtkast(s), pfPoster: a.planId ? this.pfPoster(s).filter(p => p.id !== a.planId) : s.pfPoster, bmInnlegg: { id, tittel, status: 'publisert', ordrer: 0, kr: 0, min }, bmRes: { ...(s.bmRes || {}), innlegg: null } }));
+    this.bmRes('innlegg', 'Publisert ' + k2); this.bmLogg('«' + tittel + '» er publisert', 'resultat', min);
+    SM.hendelser.innlegg.filter(h => !h.status).forEach(h => this.bmTid(h.ms, () => { const b = this.state.bmInnlegg; if (!b || b.id !== id) return; const mm = Math.max(this.state.bmMin || 0, b.min + h.min);
+      this.setState(s => ({ bmMin: mm, bmSalgKr: (s.bmSalgKr || 0) + (h.kr - (s.bmInnlegg.kr || 0)), bmInnlegg: { ...s.bmInnlegg, ordrer: h.ordrer, kr: h.kr }, innlegg: s.innlegg.map(x => (x.id === id ? { ...x, ordrer: h.ordrer, kr: h.kr } : x)) }));
+      this.bmRes('innlegg', h.ordrer + ' bestillinger · ' + this.bmKr(h.kr)); this.bmLogg('«' + tittel + '» ga ' + h.ordrer + ' bestillinger · ' + this.bmKr(h.kr), 'resultat', mm); }));
+  }
+  // Handlinger på et planlagt innlegg (spec §3.5)
+  pfEndreTekst(id) {
+    const p = this.pfPoster().find(x => x.id === id); if (!p) return;
+    this.setState({ pfMeny: null, bmArk: { type: 'innlegg', steg: 2, vare: p.vare, sok: '', kat: 'alle', aiIdx: 0, aiBrukt: true, tittel: p.tittel, tekst: p.tekst, aiTittel: p.tittel, aiTekst: p.tekst, kilde: p.kilde, tilbud: p.tilbud || null, pub: p.tid != null ? 'plan' : 'naa', tid: p.tid, tidKilde: 'egen', planId: p.id, bildeVare: p.bildeVare || null } });
+  }
+  pfPubliserNaa(id) {
+    const st = this.state, p = this.pfPoster(st).find(x => x.id === id); if (!p) return;
+    const v = p.vare ? this.vare(p.vare) : null, o = p.tilbud ? this.pfTilbudAlle(st).find(x => x.id === p.tilbud) : null;
+    if (v && !v.paa) { this.si(v.navn + ' er utsolgt nå · innlegget kan ikke publiseres'); return; }
+    if (p.tilbud && (!o || o.tilstand !== 'aktiv')) { this.si(o && o.tilstand === 'kommende' ? 'Tilbudet har ikke startet · innlegget kan ikke publiseres ennå' : 'Tilbudet er ikke aktivt · innlegget kan ikke publiseres'); return; }
+    const min = st.bmMin || 0, k2 = this.bmKlFor(min), ny = { id: 'fb' + Date.now(), type: 'bilde', kilde: p.kilde, tilbud: p.tilbud || null, vare: p.vare, bildeVare: p.bildeVare || null, tittel: p.tittel, tekst: p.tekst, rekkevidde: 0, ordrer: 0, kr: 0, dato: 'i dag ' + k2, gj: { status: 'published', reasons: [] } };
+    this.setState(s => ({ pfMeny: null, pfDel: 'publisert', pfPoster: this.pfPoster(s).filter(x => x.id !== id), innlegg: [ny].concat(s.innlegg) }));
+    this.bmLogg('«' + p.tittel + '» er publisert', 'resultat', min); this.si('«' + p.tittel + '» er publisert · ingen ny sjekk');
+  }
+  pfAvbryt(id) {
+    const p = this.pfPoster().find(x => x.id === id), F = this.pfF(); if (!p) return;
+    const u = { id: 'u' + Date.now(), kilde: 'plan', tittel: p.tittel, tekst: p.tekst, vare: p.vare, tilbud: p.tilbud || null, linje: p.tid != null ? 'Var planlagt ' + F.dagKl(new Date(p.tid)) : 'Utkast' };
+    this.setState(s => ({ pfMeny: null, pfPoster: this.pfPoster(s).filter(x => x.id !== id), utkastListe: [u].concat(s.utkastListe) }));
+    this.bmLogg('Du avbrøt planleggingen av «' + p.tittel + '»', 'handling');
+    this.si('Planleggingen er avbrutt · innlegget ligger i Utkast', () => { this.setState(s => ({ pfPoster: [p].concat(this.pfPoster(s)), utkastListe: s.utkastListe.filter(x => x.id !== u.id) })); this.si('Angret · innlegget er planlagt igjen'); });
+  }
+  pfSeInnlegg(tId) {
+    const st = this.state, i = (st.innlegg || []).find(x => x.tilbud === tId && !x.avsluttet && !x.arkivert);
+    if (i) { this.setState({ bmArk: null, bSkjerm: 'feed', mpFane: 'innlegg', pfDel: 'publisert', mpPost: i.id, mpSlett: false }); return; }
+    this.setState({ bmArk: null, bSkjerm: 'feed', mpFane: 'innlegg', pfDel: 'planlagt', pfMeny: null });
+  }
+  pfApneTilbud(tId, ekstra) {
+    const st = this.state, o = this.pfTilbudAlle(st).find(x => x.id === tId); if (!o) return false; const T = this.pfT(o, st);
+    if (T.grunn) { this.si(T.grunn === 'innlegg' ? 'Tilbudet har allerede et innlegg' : 'Tilbudet kan ikke brukes i et innlegg nå'); return false; }
+    this.bmApne('innlegg', { vare: T.P[0] ? T.P[0].id : null, tittel: o.tittel, pf: { steg: 2, kilde: 'tilbud', tilbud: o.id, tittel: o.tittel, tekst: '', aiTittel: o.tittel, aiTekst: '', pub: T.kunPlan ? 'plan' : 'naa', tid: null, tidKilde: null, bildeIdx: 0, ...(ekstra || {}) } });
+    return true;
+  }
+  pfTilbudSlutt(tId) {
+    this.setState(s => ({ innlegg: (s.innlegg || []).map(i => (i.tilbud === tId && !i.avsluttet ? { ...i, avsluttet: true } : i)), pfPoster: this.pfPoster(s).some(p => p.tilbud === tId) ? this.pfPoster(s).map(p => (p.tilbud === tId && (p.status === 'scheduled' || p.status === 'held') ? { ...p, status: 'missed', grunn: 'tilbudet er over' } : p)) : s.pfPoster }));
+  }
+  pfTbKort(b, ferdig) {
+    if (ferdig) return { innleggTx: '', innleggIkon: '', innleggFn: () => {} };
+    const id = 'tb-' + b.id, st = this.state, har = this.pfPoster(st).some(p => p.tilbud === id) || (st.innlegg || []).some(i => i.tilbud === id && !i.avsluttet && !i.arkivert);
+    return { innleggTx: har ? 'Se innlegget' : 'Lag innlegg', innleggIkon: har ? 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' : 'M4 5h16v14H4z M4 15l4.5-4.5 4 4 3-3L20 16 M15.5 9.5v.01', innleggFn: () => (har ? this.pfSeInnlegg(id) : this.pfApneTilbud(id)) };
+  }
+  // Min Ærend: «Planlagt · Publisert · Utkast» (c = { pub, utk, fane } fra mpVals)
+  pfMpVals(st, c) {
+    const F = this.pfF(), M = (d, l) => (window.__aeLys ? l : d), del = st.pfDel || 'publisert', L = this.pfPoster(st), alle = this.pfTilbudAlle(st);
+    const RANG = { missed: 0, needs_change: 1, held: 2, scheduled: 3 }, sort = L.slice().sort((a, b) => (RANG[a.status] - RANG[b.status]) || ((a.tid || 0) - (b.tid || 0)));
+    const TONE = { m: ['rgba(92,224,184,.16)', 'rgba(92,224,184,.5)', M('#7FF0CB', '#046850')], g: ['rgba(242,193,78,.14)', 'rgba(242,193,78,.5)', M('#FFD98A', '#7A4F08')] };
+    const kort = (p) => { const v = p.vare ? this.vare(p.vare) : null, d = p.tid != null ? new Date(p.tid) : null, S = p.status, apen = st.pfMeny === p.id, t = TONE[S === 'scheduled' ? 'm' : 'g'];
+      const o = p.tilbud ? alle.find(x => x.id === p.tilbud) : null, utenfor = !!(o && d && (p.tid < o.start.getTime() || p.tid > o.slutt.getTime()));
+      const varsel = S === 'needs_change' ? (p.grunn || '') : S !== 'scheduled' ? '' : (v && !v.paa) ? 'Produktet er utsolgt nå. Innlegget blir ikke publisert hvis det fortsatt er utsolgt.' : utenfor ? 'Tidspunktet er utenfor tilbudsperioden. Innlegget blir ikke publisert.' : '';
+      const meny = S === 'scheduled' || S === 'held', knapper = S === 'missed' || S === 'needs_change';
+      const MV = [['Endre tid', 'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', () => this.pfVelgApne(p.id)], ['Endre tekst', 'M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4', () => this.pfEndreTekst(p.id)]].concat(S === 'scheduled' ? [['Publiser nå', 'M13 3L5 13.5h6L10 21l8-10.5h-6z', () => this.pfPubliserNaa(p.id)]] : [], [['Avbryt planlegging', 'M6 6l12 12M18 6L6 18', () => this.pfAvbryt(p.id)]]);
+      return { ...this.mpBildeFor(p), tittel: p.tittel, tilbud: p.kilde === 'tilbud', pfBg: t[0], pfBd: t[1], pfC: t[2],
+        status: S === 'missed' ? 'Ikke publisert · ' + (p.grunn || 'tidspunktet har passert') : S === 'needs_change' ? 'Trenger endring' : S === 'held' ? 'Til gjennomgang · vi svarer innen 2 timer' : 'Planlagt',
+        tid: !d ? 'Publiseres når det er godkjent' : S === 'missed' ? 'Skulle ut ' + F.dagKl(d) : F.stor(F.dagKl(d)) + ' · ' + F.om(d), harVarsel: !!varsel, varsel,
+        harMeny: meny, menyApen: meny && apen, menyFn: () => this.setState({ pfMeny: apen ? null : p.id }), meny: MV.map(m => ({ navn: m[0], ikon: m[1], pfBd: M('rgba(255,255,255,.1)', 'rgba(30,79,92,0.1)'), fn: () => { this.setState({ pfMeny: null }); m[2](); } })),
+        harKnapper: knapper, primTx: S === 'missed' ? 'Publiser nå' : 'Endre og send på nytt', primFn: () => (S === 'missed' ? this.pfPubliserNaa(p.id) : this.pfEndreTekst(p.id)), sekTx: S === 'missed' ? 'Velg ny tid' : 'Avbryt planlegging', sekFn: () => (S === 'missed' ? this.pfVelgApne(p.id) : this.pfAvbryt(p.id)) }; };
+    const trenger = L.some(p => p.status === 'missed' || p.status === 'needs_change'), vis = c.fane === 'innlegg';
+    return { mpDelVis: vis, mpDeler: [['planlagt', 'Planlagt', L.length], ['publisert', 'Publisert', c.pub.length], ['utkast', 'Utkast', c.utk.length]].map(k => { const on = del === k[0]; return { navn: k[1], n: k[2], on, varsel: k[0] === 'planlagt' && trenger && !on,
+        pfBg: on ? 'linear-gradient(180deg,#A6F7DD,#5CE0B8)' : 'rgba(255,255,255,0)', pfC: on ? '#0F2A33' : M('#F5F3EF', '#03313C'), pfSh: on ? 'inset 0 1.5px 0 rgba(255,255,255,.55),0 2px 0 #2FA886,0 8px 14px -8px rgba(4,18,26,.7)' : 'none', fn: () => this.setState({ pfDel: k[0], pfMeny: null }) }; }),
+      mpPlanVis: vis && del === 'planlagt', mpPlan: sort.map(kort), mpPlanTom: !L.length,
+      mpUtkVis: vis && del === 'utkast', mpUtkTom: !c.utk.length, mpUtkRader: c.utk.map(u => ({ ...this.mpBildeFor(u), tittel: u.tittel, aria: 'Utkast: ' + u.tittel, linje: u.linje || 'Utkast', fn: () => this.bmApne('innlegg', { vare: u.vare, tittel: u.tittel, tekst: u.tekst, fraUtkast: u.id, pf: u.tilbud ? { kilde: 'tilbud', tilbud: u.tilbud, aiTittel: u.tittel, aiTekst: '' } : null }) })) };
+  }
+  // Tweaks (seksjon «Nytt innlegg»): kilde, publisering og tilbud åpner arket i riktig tilstand. Resten leses mens arket er åpent.
+  pfTweak() {
+    const P = this.props || {}, k = [P.pfKilde, P.pfPublisering, P.pfTilbud, P.pfTomTilbud].join('|');
+    if (this._pfTw === undefined) { this._pfTw = k; return; } if (k === this._pfTw) return; this._pfTw = k;
+    if (!this.state.klar || !this.S || !this.S.selgMer) return;
+    const plan = P.pfPublisering === 'Planlegg'; this.setState({ modus: 'butikk', pfVelger: null, pfMeny: null });
+    if (P.pfTomTilbud) { this.bmApne('innlegg', { pf: { steg: 1, kilde: 'tilbud' } }); return; }
+    if (P.pfKilde === 'Tilbud') { const id = { 'Ett produkt': 't1', 'Flere produkter': 't2', 'Kommende': 't3', 'Uten førpris': 't4' }[P.pfTilbud] || 't1'; this.pfApneTilbud(id, { pub: plan || id === 't3' ? 'plan' : 'naa' }); return; }
+    if (plan) this.bmApne('innlegg', { vare: 'bk2', pf: { pub: 'plan' } }); else this.bmApne('innlegg');
+  }

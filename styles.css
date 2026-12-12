@@ -1,0 +1,35 @@
+/* =====================================================================
+   Ærend Design System — single entry point.
+   Consumers link THIS file; it pulls in the whole CSS layer in order:
+   foundation (tokens + type + fonts) → shared kit → app surfaces.
+   ===================================================================== */
+
+/* 1 — Foundation: design tokens, type scale, @font-face */
+@import url("colors_and_type.css");
+
+/* 2 — Shared kit primitives (phone frame, stage, buttons, fields) */
+@import url("ui_kits/kit-shared.css");
+@import url("ui_kits/splash.css");
+
+/* 3 — Customer app surfaces */
+@import url("ui_kits/customer/app.css");
+@import url("ui_kits/customer/catalog.css");
+@import url("ui_kits/customer/feed.css");
+@import url("ui_kits/customer/sheets.css");
+@import url("ui_kits/customer/social.css");
+@import url("ui_kits/customer/track.css");
+
+/* 4 — Driver app surfaces */
+@import url("ui_kits/driver/_driver.css");
+@import url("ui_kits/driver/app.css");
+
+/* 5 — Partner app surfaces */
+@import url("ui_kits/partner/_driver.css");
+@import url("ui_kits/partner/_partner.css");
+@import url("ui_kits/partner/app.css");
+
+/* 6 — Dugnad additive component layer */
+@import url("dugnad/dugnad.css");
+
+/* 7 — Marketing website */
+@import url("website/website.css");

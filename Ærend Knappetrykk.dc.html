@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#D9D5CD;font-family:'Plus Jakarta Sans',sans-serif;color:#23201D;-webkit-font-smoothing:antialiased;}
+a{color:#1E4F5C;} a:hover{color:#173E48;}
+</style>
+</helmet>
+<sc-for list="{{ runder }}" as="R" hint-placeholder-count="2">
+<section data-screen-label="{{ R.label }}" style="padding:56px 64px 40px;border-bottom:1px solid rgba(35,32,29,.12);">
+  <div style="margin-bottom:30px;max-width:900px;">
+    <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:{{ R.farge }};">{{ R.over }}</div>
+    <div style="font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-top:6px;">{{ R.tittel }}</div>
+    <div style="font-size:15px;font-weight:600;color:#57534B;margin-top:10px;line-height:1.5;text-wrap:pretty;">{{ R.tx }}</div>
+  </div>
+  <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;">
+    <sc-for list="{{ R.v }}" as="v" hint-placeholder-count="5">
+    <div id="{{ v.id }}" style="width:340px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-direction:column;gap:6px;min-height:96px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="border-radius:10px;padding:4px 10px;background:{{ R.farge }};color:#FFFFFF;font-size:13px;font-weight:800;">{{ v.id }}</span><span style="font-size:22px;font-weight:800;letter-spacing:-0.02em;">{{ v.navn }}</span></div>
+        <div style="font-size:13.5px;font-weight:600;color:#57534B;line-height:1.5;text-wrap:pretty;">{{ v.tx }}</div>
+      </div>
+      <div data-var="{{ v.key }}" style="position:relative;border-radius:34px;overflow:hidden;padding:26px 20px 20px;background:radial-gradient(80% 50% at 14% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),linear-gradient(180deg,#2A6272 0%,#1E4F5C 42%,#173E48 100%);box-shadow:0 30px 60px -30px rgba(15,31,43,.7);display:flex;flex-direction:column;gap:18px;user-select:none;-webkit-user-select:none;touch-action:manipulation;perspective:700px;">
+        <div style="display:flex;justify-content:center;">
+          <div data-fx="cta" style="position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:18px;background:linear-gradient(180deg,#F9A273,#F26D3D 56%,#DD5A25);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 3px 0 #C4491A,0 4px 0 rgba(120,45,15,.45),0 14px 20px -10px rgba(200,70,25,.85);color:#FFFFFF;font-size:16px;font-weight:800;letter-spacing:-0.01em;will-change:transform;"><span data-lag="1" style="position:relative;z-index:2;display:flex;align-items:center;gap:10px;">Bla gjennom Bergen<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:center;">
+          <div data-fx="glass" style="position:relative;overflow:hidden;cursor:pointer;height:46px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 10px 18px -12px rgba(4,18,26,.9);display:flex;align-items:center;color:#FFFFFF;font-size:13.5px;font-weight:800;will-change:transform;"><span data-lag="1" style="position:relative;z-index:2;display:flex;align-items:center;gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7FF0CB" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4-4"></path></svg>Søk i butikken</span></div>
+          <div data-fx="rund" style="position:relative;overflow:hidden;cursor:pointer;width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#F9A273,#F26D3D 56%,#DD5A25);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 2px 0 #C4491A,0 3px 0 rgba(120,45,15,.42),0 11px 16px -9px rgba(200,70,25,.8);display:flex;align-items:center;justify-content:center;will-change:transform;"><span data-lag="1" style="position:relative;z-index:2;display:flex;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></div>
+        </div>
+        <div data-fx="modul" style="position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;gap:13px;padding:14px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),0 18px 30px -18px rgba(4,18,26,.9);will-change:transform;transform-origin:50% 0%;">
+          <span data-lag="2" style="position:relative;z-index:2;flex:none;width:58px;height:58px;border-radius:16px;background:url(assets/butikk/bk-whopper.png) 50% 55%/cover no-repeat,#FBF7EE;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 8px 12px -8px rgba(0,0,0,.7);"></span>
+          <div data-lag="1" style="position:relative;z-index:2;flex:1;min-width:0;"><div style="font-size:15px;font-weight:800;letter-spacing:-0.02em;color:#FFFFFF;">Whopper-meny</div><div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.66);margin-top:2px;">Burger King · Bryggen · 25 min</div></div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="position:relative;z-index:2;"><path d="M9 6l6 6-6 6"></path></svg>
+        </div>
+        <div style="position:relative;height:62px;border-radius:24px;background:linear-gradient(160deg,rgba(42,98,114,.96),rgba(23,62,72,.96));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 16px 26px -16px rgba(4,18,26,.8);display:grid;grid-template-columns:repeat(4,1fr);padding:0 5px;">
+          <div data-pille="1" style="position:absolute;left:5px;top:6px;bottom:6px;width:calc((100% - 10px) / 4);border-radius:18px;background:linear-gradient(180deg,#F58A55,#E95C2C);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 2.5px 0 rgba(150,60,15,.85);transition:transform .5s cubic-bezier(.32,1.28,.42,1);will-change:transform;"></div>
+          <sc-for list="{{ faner }}" as="f" hint-placeholder-count="4">
+            <div data-fx="fane" data-i="{{ f.i }}" style="position:relative;z-index:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#FFFFFF;font-size:10px;font-weight:800;will-change:transform;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ f.d }}"></path></svg>{{ f.navn }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-for>
+  </div>
+</section>
+</sc-for>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  R2 = [
+    { id: '2a', key: 'lava', navn: 'Flytende fyll', tx: 'Mens du holder, fyller en glødende væske knappen fra fingeren og ut. Slipper du, skvulper den ut som en bølge.' },
+    { id: '2b', key: 'gnist', navn: 'Gnister', tx: 'Ved slipp spruter mint og oransje gnister ut fra fingeren i en bue, og knappen gjør et lite hopp. Belønning på hvert trykk.' },
+    { id: '2c', key: 'origami', navn: 'Origami', tx: 'Modulen bretter seg ned fra toppkanten som en side, og klapper opp igjen med et mykt smell. Knapper vipper som lokk.' },
+    { id: '2d', key: 'klister', navn: 'Klister', tx: 'Knappen følger fingeren som seigt gummi mens du holder, og smeller elastisk tilbake. Gummiaktig, taktil og morsom.' },
+    { id: '2e', key: 'lag', navn: 'Dybdelag', tx: 'Innholdet løfter seg ut av knappen i 3D mens bunnen synker, og lagene legger seg tilbake ett etter ett.' },
+    { id: '2f', key: 'stempel', navn: 'Æ-stempel', tx: 'Knappen stemples ned og etterlater et Æ-avtrykk i mint som toner bort. Merkevaren i hvert trykk.' },
+    { id: '2g', key: 'dons', navn: 'Dønning', tx: 'Trykket sender en dønning gjennom hele skjermen: naboelementene løfter seg etter tur, som båter når en bølge passerer.' },
+    { id: '2h', key: 'aurora', navn: 'Nordlys', tx: 'En nordlysstripe i mint og fiolett sveiper gjennom knappen idet du slipper, og kanten gløder kort. Kveld i Bergen.' }
+  ];
+  R1 = [
+    { id: '1a', key: 'fjaer', navn: 'Fjær', tx: 'Knappen synker ned i sin egen sokkel og fjærer tilbake med et lite overskudd.' },
+    { id: '1b', key: 'gele', navn: 'Gelé', tx: 'Klemmes bredere og lavere, og vugger seg på plass som en dråpe.' },
+    { id: '1c', key: 'glans', navn: 'Glans', tx: 'Synker, og et lys tennes der fingeren traff og glir over ved slipp.' },
+    { id: '1d', key: 'vann', navn: 'Vann', tx: 'En mint ring brer seg fra fingeren som på Vågen.' },
+    { id: '1e', key: 'magnet', navn: 'Magnet', tx: 'Vipper i 3D mot der du trykker, og retter seg opp med fjær.' }
+  ];
+  FANER = [{ i: 0, navn: 'Hjem', d: 'M4 10.5L12 4l8 6.5M6 9.5V20h12V9.5' }, { i: 1, navn: 'Utforsk', d: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z' }, { i: 2, navn: 'Kurv', d: 'M5 7h14l-1.3 11H6.3zM9 7V5.5a3 3 0 0 1 6 0V7' }, { i: 3, navn: 'Meg', d: 'M12 4.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2zM5.5 20c1.3-3.3 3.6-5 6.5-5s5.2 1.7 6.5 5' }];
+  componentDidMount() { this._n = (e) => this.ned(e); document.addEventListener('pointerdown', this._n); }
+  componentWillUnmount() { document.removeEventListener('pointerdown', this._n); }
+  a(el, k, ms, e, o) { return el.animate(k, Object.assign({ duration: ms, easing: e || 'cubic-bezier(.2,0,.2,1)', fill: 'forwards' }, o || {})); }
+  sh(el) { return el._sh || (el._sh = getComputedStyle(el).boxShadow); }
+  trykket(el) { const s = this.sh(el); return s === 'none' ? s : s.replace(/0px (\d+(?:\.\d+)?)px 0px/g, (m, n) => '0px ' + Math.max(0, n * .25).toFixed(1) + 'px 0px'); }
+  lag(el, x, y, st, sz) { const r = el.getBoundingClientRect(), d = document.createElement('span'); Object.assign(d.style, { position: 'absolute', left: (x - r.left - sz / 2) + 'px', top: (y - r.top - sz / 2) + 'px', width: sz + 'px', height: sz + 'px', borderRadius: '50%', pointerEvents: 'none', zIndex: 1 }, st); el.appendChild(d); return d; }
+  ned(e) {
+    const el = e.target.closest && e.target.closest('[data-fx]'); if (!el) return; const s = el.closest('[data-var]'); if (!s) return;
+    const v = s.dataset.var, fx = el.dataset.fx, r = el.getBoundingClientRect(), liten = r.height < 50 && r.width < 120, stor = r.height > 70;
+    const dyp = stor ? .975 : (liten ? .9 : .95), o = 1 - dyp, x0 = e.clientX, y0 = e.clientY; el.getAnimations().forEach(x => x.cancel());
+    const baseSh = this.sh(el), sokkel = /0px \d/.test(baseSh) && fx !== 'modul' && fx !== 'glass' && fx !== 'fane';
+    const synk = (y, sc) => this.a(el, [{ transform: 'none', boxShadow: baseSh }, { transform: 'translateY(' + (sokkel ? y : 1) + 'px) scale(' + sc + ')', boxShadow: sokkel ? this.trykket(el) : baseSh }], 120);
+    let inn, ekstra = {}, holdRaf = 0;
+    const lagEl = Array.from(el.querySelectorAll('[data-lag]'));
+    if (v === 'fjaer') inn = synk(3, dyp);
+    else if (v === 'gele') inn = this.a(el, [{ transform: 'scale(1,1)' }, { transform: 'scale(' + (1 + o * .9).toFixed(3) + ',' + (dyp - .02).toFixed(3) + ')' }], 150, 'cubic-bezier(.3,0,.3,1)');
+    else if (v === 'glans') { inn = synk(2, dyp + .015); const sz = Math.max(r.width, r.height) * 1.4; ekstra.l = this.lag(el, x0, y0, { background: 'radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,0) 60%)' }, sz); this.a(ekstra.l, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], 200, 'ease-out'); }
+    else if (v === 'vann') { inn = synk(2, dyp + .02); const sz = Math.max(r.width, r.height) * 2.6, l = this.lag(el, x0, y0, { background: 'radial-gradient(circle,rgba(92,224,184,0) 42%,rgba(127,240,203,.55) 48%,rgba(92,224,184,.18) 56%,rgba(92,224,184,0) 64%)' }, sz); this.a(l, [{ transform: 'scale(.05)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], 720, 'cubic-bezier(.1,.7,.2,1)', { fill: 'both' }).onfinish = () => l.remove(); }
+    else if (v === 'magnet') { const px = (x0 - r.left) / r.width - .5, py = (y0 - r.top) / r.height - .5, k = stor ? 7 : 12; el._mag = [px, py, k]; inn = this.a(el, [{ transform: 'perspective(420px)', boxShadow: baseSh }, { transform: 'perspective(420px) rotateX(' + (-py * k).toFixed(1) + 'deg) rotateY(' + (px * k).toFixed(1) + 'deg) translateZ(-6px) scale(' + (dyp + .01) + ')', boxShadow: sokkel ? this.trykket(el) : baseSh }], 130); }
+    // ---- Runde 2 ----
+    else if (v === 'lava') {
+      inn = synk(2, dyp + .02); const sz = Math.hypot(r.width, r.height) * 2.1;
+      ekstra.l = this.lag(el, x0, y0, { background: fx === 'glass' || fx === 'modul' || fx === 'fane' ? 'radial-gradient(circle,rgba(92,224,184,.55),rgba(47,184,147,.35) 55%,rgba(47,184,147,0) 70%)' : 'radial-gradient(circle,rgba(255,214,150,.75),rgba(255,160,90,.55) 45%,rgba(233,92,44,0) 70%)' }, sz);
+      ekstra.fyll = this.a(ekstra.l, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 650, 'cubic-bezier(.2,.6,.3,1)');
+    }
+    else if (v === 'gnist') inn = synk(2.5, dyp);
+    else if (v === 'origami') inn = this.a(el, [{ transform: 'perspective(500px) rotateX(0)', boxShadow: baseSh, transformOrigin: '50% 0%' }, { transform: 'perspective(500px) rotateX(' + (stor ? 14 : 24) + 'deg) scale(' + (dyp + .02) + ')', boxShadow: sokkel ? this.trykket(el) : baseSh, transformOrigin: '50% 0%' }], 170, 'cubic-bezier(.3,0,.2,1)');
+    else if (v === 'klister') {
+      // Hele holdfasen drives av løkken (inline transform); ingen fylt WAAPI som overstyrer den
+      inn = { cancel() {} };
+      ekstra.p = [x0, y0];
+      const flyt = (ev) => { ekstra.p = [ev.clientX, ev.clientY]; };
+      window.addEventListener('pointermove', flyt); ekstra.av = () => window.removeEventListener('pointermove', flyt);
+      const loop = () => { const dx = ekstra.p[0] - x0, dy = ekstra.p[1] - y0, d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 120), tx = dx / d * m * 14, ty = dy / d * m * 10, stre = 1 + m * .12; el.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + (Math.atan2(dy, dx) * 57.3).toFixed(1) + 'deg) scale(' + (stre * dyp).toFixed(3) + ',' + ((1 / stre) * dyp).toFixed(3) + ') rotate(' + (-Math.atan2(dy, dx) * 57.3).toFixed(1) + 'deg)'; holdRaf = requestAnimationFrame(loop); };
+      holdRaf = requestAnimationFrame(loop);
+    }
+    else if (v === 'lag') {
+      inn = this.a(el, [{ transform: 'perspective(500px) translateZ(0)', boxShadow: baseSh }, { transform: 'perspective(500px) translateZ(-14px) translateY(' + (sokkel ? 3 : 1) + 'px)', boxShadow: sokkel ? this.trykket(el) : baseSh }], 160);
+      // overflow:hidden flater ut 3D; åpne elementet under trykket så lagene kan løfte seg ut
+      el._ovf = el.style.overflow; el.style.overflow = 'visible'; el.style.transformStyle = 'preserve-3d';
+      lagEl.forEach((l, i) => this.a(l, [{ transform: 'translateZ(0)' }, { transform: 'translate3d(0,' + (-3 - i * 2) + 'px,' + (26 + i * 16) + 'px) scale(' + (1.03 + i * .02) + ')' }], 200, 'cubic-bezier(.2,.8,.3,1)'));
+    }
+    else if (v === 'stempel') inn = this.a(el, [{ transform: 'scale(1) rotate(0)', boxShadow: baseSh }, { transform: 'translateY(' + (sokkel ? 3.5 : 1.5) + 'px) scale(' + (dyp - .02) + ') rotate(-1.5deg)', boxShadow: sokkel ? this.trykket(el) : baseSh }], 90, 'cubic-bezier(.5,0,.8,.4)');
+    else if (v === 'dons') inn = synk(2, dyp + .01);
+    else if (v === 'aurora') inn = synk(2, dyp + .015);
+    let flyttet = false;
+    const flytt = (ev) => { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 12) flyttet = true; };
+    const opp = (ev) => {
+      window.removeEventListener('pointermove', flytt); window.removeEventListener('pointerup', opp); window.removeEventListener('pointercancel', opp);
+      cancelAnimationFrame(holdRaf); if (ekstra.av) ekstra.av();
+      const r2 = el.getBoundingClientRect(), naer = ev.clientX > r2.left - 8 && ev.clientX < r2.right + 8 && ev.clientY > r2.top - 8 && ev.clientY < r2.bottom + 8;
+      const treff = ev.type === 'pointerup' && (v === 'klister' ? true : (!flyttet && naer));
+      const fra = getComputedStyle(el).transform, fraSh = getComputedStyle(el).boxShadow;
+      inn.cancel(); el.style.transform = '';
+      const U = (k, ms, e) => this.a(el, k, ms, e || 'cubic-bezier(.3,0,.25,1)', { fill: 'none' });
+      const tilbake = () => U([{ transform: fra, boxShadow: fraSh }, { transform: 'none', boxShadow: baseSh }], 240, 'ease-out');
+      const pop = (ms, sc) => U([{ transform: fra, boxShadow: fraSh }, { transform: 'translateY(-1.5px) scale(' + (1 + o * (sc || .35)).toFixed(3) + ')', boxShadow: baseSh, offset: .45 }, { transform: 'none', boxShadow: baseSh }], ms || 440);
+      lagEl.forEach(l => l.getAnimations().forEach(x => x.cancel()));
+      if (!treff) { tilbake(); if (v === 'lag') { el.style.overflow = el._ovf || ''; el.style.transformStyle = ''; } if (ekstra.l) { ekstra.l.getAnimations().forEach(x => x.pause()); this.a(ekstra.l, [{ opacity: 1 }, { opacity: 0 }], 200).onfinish = () => ekstra.l.remove(); } return; }
+      if (v === 'fjaer') pop();
+      else if (v === 'gele') U([{ transform: fra }, { transform: 'scale(' + (1 - o * .6).toFixed(3) + ',' + (1 + o * .9).toFixed(3) + ')', offset: .3 }, { transform: 'scale(' + (1 + o * .3).toFixed(3) + ',' + (1 - o * .35).toFixed(3) + ')', offset: .58 }, { transform: 'scale(' + (1 - o * .1).toFixed(3) + ',' + (1 + o * .12).toFixed(3) + ')', offset: .8 }, { transform: 'none' }], 620, 'ease-out');
+      else if (v === 'glans') { pop(420, .3); const w = el.offsetWidth; this.a(ekstra.l, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (w * .6) + 'px) scale(1.3)' }], 480, 'cubic-bezier(.2,.7,.3,1)').onfinish = () => ekstra.l.remove(); }
+      else if (v === 'vann') pop(420, .3);
+      else if (v === 'magnet') U([{ transform: fra, boxShadow: fraSh }, { transform: 'perspective(420px) rotateX(' + (el._mag[1] * el._mag[2] * .35).toFixed(1) + 'deg) rotateY(' + (-el._mag[0] * el._mag[2] * .35).toFixed(1) + 'deg) scale(1.01)', boxShadow: baseSh, offset: .45 }, { transform: 'none', boxShadow: baseSh }], 520);
+      else if (v === 'lava') { pop(460, .3); const l = ekstra.l; ekstra.fyll.pause(); const nå = getComputedStyle(l).transform; ekstra.fyll.cancel(); this.a(l, [{ transform: nå, opacity: 1 }, { transform: 'scale(1.15)', opacity: .9, offset: .35 }, { transform: 'scale(1.35)', opacity: 0 }], 520, 'cubic-bezier(.3,.6,.3,1)').onfinish = () => l.remove(); }
+      else if (v === 'gnist') {
+        U([{ transform: fra, boxShadow: fraSh }, { transform: 'translateY(-4px) scale(' + (1 + o * .6).toFixed(3) + ')', boxShadow: baseSh, offset: .35 }, { transform: 'translateY(0) scale(' + (1 - o * .15).toFixed(3) + ')', offset: .7 }, { transform: 'none', boxShadow: baseSh }], 520);
+        const S = s.getBoundingClientRect();
+        for (let i = 0; i < 12; i++) { const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3, dist = 40 + Math.random() * 46, sz = 3 + Math.random() * 5, fg = ['#7FF0CB', '#F9A273', '#FFDD86', '#FFFFFF'][i % 4]; const d = document.createElement('span'); Object.assign(d.style, { position: 'absolute', left: (x0 - S.left - sz / 2) + 'px', top: (y0 - S.top - sz / 2) + 'px', width: sz + 'px', height: sz + 'px', borderRadius: i % 3 ? '50%' : '2px', background: fg, boxShadow: '0 0 8px ' + fg, pointerEvents: 'none', zIndex: 9 }); s.appendChild(d); const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist; this.a(d, [{ transform: 'translate(0,0) scale(.3)', opacity: 1 }, { transform: 'translate(' + dx * .7 + 'px,' + dy * .7 + 'px) scale(1) rotate(' + (i * 40) + 'deg)', opacity: 1, offset: .45 }, { transform: 'translate(' + dx + 'px,' + (dy + 26) + 'px) scale(.2) rotate(' + (i * 90) + 'deg)', opacity: 0 }], 620 + Math.random() * 200, 'cubic-bezier(.2,.7,.3,1)', { fill: 'both' }).onfinish = () => d.remove(); }
+      }
+      else if (v === 'origami') U([{ transform: fra, boxShadow: fraSh, transformOrigin: '50% 0%' }, { transform: 'perspective(500px) rotateX(-7deg) scale(1.01)', boxShadow: baseSh, offset: .4, transformOrigin: '50% 0%' }, { transform: 'perspective(500px) rotateX(2.5deg)', offset: .7, transformOrigin: '50% 0%' }, { transform: 'perspective(500px) rotateX(0)', boxShadow: baseSh, transformOrigin: '50% 0%' }], 560);
+      else if (v === 'klister') U([{ transform: fra }, { transform: 'scale(' + (1 + o * .7).toFixed(3) + ',' + (1 - o * .5).toFixed(3) + ')', offset: .28 }, { transform: 'scale(' + (1 - o * .35).toFixed(3) + ',' + (1 + o * .4).toFixed(3) + ')', offset: .52 }, { transform: 'scale(' + (1 + o * .12).toFixed(3) + ',' + (1 - o * .1).toFixed(3) + ')', offset: .76 }, { transform: 'none' }], 640, 'ease-out');
+      else if (v === 'lag') { U([{ transform: fra, boxShadow: fraSh }, { transform: 'perspective(500px) translateZ(4px)', boxShadow: baseSh, offset: .5 }, { transform: 'none', boxShadow: baseSh }], 460); let n = lagEl.length; lagEl.forEach((l, i) => { this.a(l, [{ transform: 'translate3d(0,' + (-3 - i * 2) + 'px,' + (26 + i * 16) + 'px) scale(' + (1.03 + i * .02) + ')' }, { transform: 'translate3d(0,1px,-3px) scale(.99)', offset: .6 }, { transform: 'none' }], 480, 'cubic-bezier(.3,0,.3,1)', { fill: 'none', delay: i * 70 }).onfinish = () => { if (--n <= 0) { el.style.overflow = el._ovf || ''; el.style.transformStyle = ''; } }; }); if (!n) { el.style.overflow = el._ovf || ''; } }
+      else if (v === 'stempel') {
+        U([{ transform: fra, boxShadow: fraSh }, { transform: 'translateY(-2px) scale(' + (1 + o * .25).toFixed(3) + ') rotate(.6deg)', boxShadow: baseSh, offset: .4 }, { transform: 'none', boxShadow: baseSh }], 420);
+        const sz = Math.min(r.width, r.height) * 1.1, l = this.lag(el, x0, y0, { border: '2.5px solid rgba(127,240,203,.85)', boxShadow: 'inset 0 0 0 5px rgba(127,240,203,.18)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '800 ' + Math.round(sz * .42) + 'px "Plus Jakarta Sans",sans-serif', color: 'rgba(127,240,203,.9)' }, sz); l.textContent = 'Æ';
+        this.a(l, [{ transform: 'scale(1.5) rotate(-14deg)', opacity: 0 }, { transform: 'scale(.92) rotate(-8deg)', opacity: 1, offset: .22 }, { transform: 'scale(1) rotate(-8deg)', opacity: .9, offset: .5 }, { transform: 'scale(1.06) rotate(-8deg)', opacity: 0 }], 900, 'cubic-bezier(.2,.8,.3,1)', { fill: 'both' }).onfinish = () => l.remove();
+      }
+      else if (v === 'dons') {
+        pop(420, .3);
+        Array.from(s.querySelectorAll('[data-fx]')).forEach(n => { if (n === el) return; const b = n.getBoundingClientRect(), dx = b.left + b.width / 2 - x0, dy = b.top + b.height / 2 - y0, d = Math.hypot(dx, dy); n.animate([{ transform: 'none' }, { transform: 'translateY(-7px) rotate(' + (dx > 0 ? 1.5 : -1.5) + 'deg)', offset: .35 }, { transform: 'translateY(2px)', offset: .7 }, { transform: 'none' }], { duration: 680, delay: d * 1.6, easing: 'cubic-bezier(.3,.7,.3,1)' }); });
+        const S = s.getBoundingClientRect(), ring = document.createElement('span'); Object.assign(ring.style, { position: 'absolute', left: (x0 - S.left - 30) + 'px', top: (y0 - S.top - 12) + 'px', width: '60px', height: '24px', borderRadius: '50%', border: '2px solid rgba(127,240,203,.7)', pointerEvents: 'none', zIndex: 9 }); s.appendChild(ring); this.a(ring, [{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(9)', opacity: 0 }], 1100, 'cubic-bezier(.1,.6,.2,1)', { fill: 'both' }).onfinish = () => ring.remove();
+      }
+      else if (v === 'aurora') {
+        pop(440, .3);
+        const w = el.offsetWidth, h = el.offsetHeight, d = document.createElement('span'); Object.assign(d.style, { position: 'absolute', top: '-40%', bottom: '-40%', left: '0', width: Math.max(60, w * .55) + 'px', background: 'linear-gradient(100deg,rgba(127,240,203,0),rgba(127,240,203,.55) 35%,rgba(180,150,255,.5) 60%,rgba(180,150,255,0))', pointerEvents: 'none', zIndex: 1, mixBlendMode: 'screen' }); el.appendChild(d);
+        this.a(d, [{ transform: 'translateX(-120%) skewX(-18deg)' }, { transform: 'translateX(' + (w / Math.max(60, w * .55) * 100 + 40) + '%) skewX(-18deg)' }], 620, 'cubic-bezier(.4,0,.2,1)', { fill: 'both' }).onfinish = () => d.remove();
+        el.animate([{ outline: '0px solid rgba(127,240,203,0)', outlineOffset: '0px' }, { outline: '2px solid rgba(127,240,203,.7)', outlineOffset: '3px', offset: .3 }, { outline: '2px solid rgba(127,240,203,0)', outlineOffset: '8px' }], { duration: 700, easing: 'ease-out' });
+      }
+      if (fx === 'fane') { const P = s.querySelector('[data-pille]'), i = Number(el.dataset.i); if (P) { P.style.transform = 'translateX(' + (i * 100) + '%)'; P.animate([{ scale: '1 1' }, { scale: '1.2 .88', offset: .35 }, { scale: '.96 1.04', offset: .7 }, { scale: '1 1' }], { duration: 520, easing: 'cubic-bezier(.3,.7,.3,1)' }); } }
+      if (liten || fx === 'fane') { const ik = el.querySelector('svg'); if (ik) ik.animate([{ transform: 'none' }, { transform: 'translateY(-3px) scale(1.14)', offset: .4 }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,1.3,.5,1)' }); }
+    };
+    window.addEventListener('pointermove', flytt); window.addEventListener('pointerup', opp); window.addEventListener('pointercancel', opp);
+  }
+  renderVals() {
+    return { faner: this.FANER, runder: [
+      { label: 'Runde 2 · Kreative trykk', over: 'RUNDE 2 · MER LEVENDE', farge: '#E95C2C', tittel: 'Kreative trykk på knapper og moduler', tx: 'Åtte nye retninger. Trykk, hold og slipp. Prøv også å dra fingeren av før du slipper — da går alt rolig tilbake. Si fra hvilken (eller hvilken miks) som skal bli felles for hele appen.', v: this.R2 },
+      { label: 'Runde 1 · Trykkanimasjoner', over: 'RUNDE 1 · ÆREND KUNDE BERGEN', farge: '#1E4F5C', tittel: 'Trykk på knapper og moduler', tx: 'De fem første variantene, samme sett.', v: this.R1 }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

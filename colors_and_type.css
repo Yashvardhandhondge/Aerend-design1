@@ -1,0 +1,163 @@
+/* =====================================================================
+   Ærend — Colors & Type foundation
+   The single source of truth for color + typography tokens.
+   Brand: a Norwegian on-demand delivery marketplace (food, fashion,
+   goods) spanning a Consumer app, a Partner/Store app and a Driver app.
+   Fonts are served from Google Fonts (see @import). If you need offline
+   files, drop them in fonts/ and swap the @import for @font-face.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---------------------------------------------------------------
+     BRAND — purple ramp.
+     Primary action = --ae-purple-600 (the deeper hue). The lighter
+     500 is for icons / secondary surfaces, NEVER for primary buttons
+     (at full opacity it reads as "disabled").
+     --------------------------------------------------------------- */
+  --ae-purple-700: rgb(107, 79, 168);   /* hover / pressed / links / subtitles */
+  --ae-purple-600: rgb(127, 95, 196);   /* PRIMARY action */
+  --ae-purple-500: rgb(155, 127, 212);  /* secondary / icon bg */
+  --ae-purple-400: rgb(184, 162, 226);  /* disabled */
+  --ae-purple-100: rgb(232, 222, 245);  /* surface tint / chips */
+  --ae-lavender:   rgb(244, 240, 251);  /* app background */
+  --ae-midnight:   rgb(45, 27, 91);     /* headings / dark buttons */
+  --ae-ink:        rgb(15, 22, 32);     /* body text on light */
+
+  /* ---------------------------------------------------------------
+     NEUTRALS
+     --------------------------------------------------------------- */
+  --ae-white:    #ffffff;
+  --ae-gray-50:  rgb(248, 249, 250);
+  --ae-gray-100: rgb(239, 241, 244);    /* hairlines / dividers / track */
+  --ae-gray-300: rgb(207, 209, 215);    /* disabled borders / off states */
+  --ae-gray-400: rgb(152, 144, 168);    /* muted counts / tertiary labels */
+  --ae-gray-600: rgb(100, 91, 125);     /* body copy on tinted surfaces */
+  --ae-gray-500: rgb(143, 143, 143);    /* secondary / placeholder text */
+  --ae-gray-700: rgb(85, 86, 96);       /* field labels on dark surfaces */
+
+  /* ---------------------------------------------------------------
+     SEMANTIC — status colors
+     --------------------------------------------------------------- */
+  --ae-success: rgb(34, 167, 105);      /* open / accepted / paid */
+  --ae-error:   rgb(220, 64, 64);       /* reject / closed / destructive */
+  --ae-warning: rgb(201, 138, 26);      /* on-hold / pending */
+
+  /* Accent: acid-green is used sparingly inside the consumer hero
+     (e.g. the "Ærend Swipe" pill) — not a core brand color. */
+  --ae-acid: rgb(108, 201, 133);
+
+  /* ---------------------------------------------------------------
+     FONT FAMILIES
+     --------------------------------------------------------------- */
+  --ae-font:      "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ae-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ---------------------------------------------------------------
+     SEMANTIC TYPE SCALE (mobile-first; the apps live at 375px wide)
+     Each token bundles size / weight / line-height / tracking.
+     --------------------------------------------------------------- */
+  --ae-display-size:   30px; /* @kind font */  --ae-display-weight:  800; /* @kind font */  --ae-display-lh: 1.05; /* @kind font */ --ae-display-track: -0.02em; /* @kind font */
+  --ae-h1-size:        26px; /* @kind font */  --ae-h1-weight:       800; /* @kind font */  --ae-h1-lh:      1.15; /* @kind font */ --ae-h1-track:      -0.02em; /* @kind font */
+  --ae-h2-size:        22px; /* @kind font */  --ae-h2-weight:       800; /* @kind font */  --ae-h2-lh:      1.2; /* @kind font */  --ae-h2-track:      -0.015em; /* @kind font */
+  --ae-h3-size:        17px; /* @kind font */  --ae-h3-weight:       800; /* @kind font */  --ae-h3-lh:      1.2; /* @kind font */  --ae-h3-track:      -0.01em; /* @kind font */
+  --ae-title-size:     15px; /* @kind font */  --ae-title-weight:    700; /* @kind font */  --ae-title-lh:   1.25; /* @kind font */ --ae-title-track:   -0.005em; /* @kind font */
+  --ae-body-size:      15px; /* @kind font */  --ae-body-weight:     500; /* @kind font */  --ae-body-lh:    1.45; /* @kind font */ --ae-body-track:    0; /* @kind font */
+  --ae-label-size:     14px; /* @kind font */  --ae-label-weight:    600; /* @kind font */  --ae-label-lh:   1.3; /* @kind font */  --ae-label-track:   -0.005em; /* @kind font */
+  --ae-caption-size:   12px; /* @kind font */  --ae-caption-weight:  500; /* @kind font */  --ae-caption-lh:  1.4; /* @kind font */ --ae-caption-track:  0; /* @kind font */
+  --ae-overline-size:  10.5px; /* @kind font */--ae-overline-weight: 800; /* @kind font */  --ae-overline-lh: 1.2; /* @kind font */ --ae-overline-track: 0.08em; /* @kind font */
+
+  /* ---------------------------------------------------------------
+     SPACING SCALE
+     --------------------------------------------------------------- */
+  --ae-s-4: 4px;  --ae-s-8: 8px;   --ae-s-12: 12px; --ae-s-16: 16px;
+  --ae-s-20: 20px; --ae-s-24: 24px; --ae-s-32: 32px; --ae-s-40: 40px; --ae-s-56: 56px;
+
+  /* ---------------------------------------------------------------
+     RADII
+     --------------------------------------------------------------- */
+  --ae-r-sm: 8px;  --ae-r-md: 14px; --ae-r-lg: 18px; --ae-r-xl: 24px; --ae-r-pill: 999px;
+
+  /* ---------------------------------------------------------------
+     SHADOWS — all tinted with the midnight/purple brand hue, never
+     neutral black. Cards float softly; buttons get a purple glow.
+     --------------------------------------------------------------- */
+  --ae-shadow-card:   0 0 0 1px rgba(45, 27, 91, 0.05), 0 2px 5px rgba(45, 27, 91, 0.06), 0 10px 22px -8px rgba(45, 27, 91, 0.12);
+  --ae-shadow-button: 0 1px 2px rgba(45, 27, 91, 0.08), 0 6px 18px -8px rgba(127, 95, 196, 0.40);
+  --ae-shadow-deep:   0 24px 64px -16px rgba(45, 27, 91, 0.20);
+
+  /* ---------------------------------------------------------------
+     "SHINY 3D" SURFACE SYSTEM — the home-screen look, reusable app-wide.
+     White→lavender gradient + top inner highlight + soft purple inner
+     glow + a deep brand-tinted drop shadow, so circles/pills appear to
+     lift off the surface. Use --ae-shiny on neutral chips/icons and
+     --ae-shiny-purple on accent (AI / primary) circles.
+     --------------------------------------------------------------- */
+  --ae-shiny: linear-gradient(155deg, #ffffff 0%, #f1ebfb 60%, #e7ddf7 100%); /* @kind color */
+  --ae-shiny-purple: linear-gradient(150deg, #a98fe0 0%, #7f5fc4 55%, #6b4fa8 100%); /* @kind color */
+  --ae-shiny-shadow: 0 2px 2px rgba(255,255,255,.9) inset, 0 -3px 8px rgba(127,95,196,.14) inset, 0 10px 20px -6px rgba(45,27,91,.42);
+  --ae-shiny-shadow-sm: 0 1px 1px rgba(255,255,255,.9) inset, 0 -2px 6px rgba(127,95,196,.12) inset, 0 6px 14px -5px rgba(45,27,91,.34);
+  --ae-shiny-shadow-purple: 0 1px 1px rgba(255,255,255,.45) inset, 0 2px 6px rgba(45,27,91,.4);
+}
+
+/* Reusable shiny surfaces */
+.ae-shiny { background: var(--ae-shiny); box-shadow: var(--ae-shiny-shadow); }
+.ae-shiny-sm { background: var(--ae-shiny); box-shadow: var(--ae-shiny-shadow-sm); }
+.ae-shiny-purple { background: var(--ae-shiny-purple); color: #fff; box-shadow: var(--ae-shiny-shadow-purple); }
+
+/* =====================================================================
+   SEMANTIC ELEMENT DEFAULTS
+   Apply the tokens to real tags so plain markup looks on-brand.
+   Scope under .ae-type if you don't want global resets.
+   ===================================================================== */
+.ae-type, .ae-type * { font-family: var(--ae-font); }
+
+.ae-display {
+  font-size: var(--ae-display-size); font-weight: var(--ae-display-weight);
+  line-height: var(--ae-display-lh); letter-spacing: var(--ae-display-track);
+  color: var(--ae-midnight); margin: 0;
+}
+.ae-h1, h1.ae {
+  font-size: var(--ae-h1-size); font-weight: var(--ae-h1-weight);
+  line-height: var(--ae-h1-lh); letter-spacing: var(--ae-h1-track);
+  color: var(--ae-midnight); margin: 0;
+}
+.ae-h2, h2.ae {
+  font-size: var(--ae-h2-size); font-weight: var(--ae-h2-weight);
+  line-height: var(--ae-h2-lh); letter-spacing: var(--ae-h2-track);
+  color: var(--ae-midnight); margin: 0;
+}
+.ae-h3, h3.ae {
+  font-size: var(--ae-h3-size); font-weight: var(--ae-h3-weight);
+  line-height: var(--ae-h3-lh); letter-spacing: var(--ae-h3-track);
+  color: var(--ae-midnight); margin: 0;
+}
+.ae-title {
+  font-size: var(--ae-title-size); font-weight: var(--ae-title-weight);
+  line-height: var(--ae-title-lh); letter-spacing: var(--ae-title-track);
+  color: var(--ae-midnight); margin: 0;
+}
+.ae-body, p.ae {
+  font-size: var(--ae-body-size); font-weight: var(--ae-body-weight);
+  line-height: var(--ae-body-lh); color: var(--ae-ink); margin: 0;
+}
+.ae-label {
+  font-size: var(--ae-label-size); font-weight: var(--ae-label-weight);
+  line-height: var(--ae-label-lh); letter-spacing: var(--ae-label-track);
+  color: var(--ae-midnight);
+}
+.ae-caption {
+  font-size: var(--ae-caption-size); font-weight: var(--ae-caption-weight);
+  line-height: var(--ae-caption-lh); color: var(--ae-gray-500);
+}
+.ae-overline {
+  font-size: var(--ae-overline-size); font-weight: var(--ae-overline-weight);
+  line-height: var(--ae-overline-lh); letter-spacing: var(--ae-overline-track);
+  text-transform: uppercase; color: var(--ae-gray-500);
+}
+.ae-mono {
+  font-family: var(--ae-font-mono); font-weight: 500;
+  letter-spacing: -0.01em; color: var(--ae-midnight);
+}
+.ae-link { color: var(--ae-purple-700); font-weight: 700; text-decoration: none; }

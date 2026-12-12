@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Driver app</title>
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="stylesheet" href="../kit-shared.css" />
+<script src="../../lib/button-press.js" defer></script>
+<link rel="stylesheet" href="_driver.css" />
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="courier.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="../splash.css" />
+<link rel="stylesheet" href="../../dugnad/dugnad.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+<div class="ae-stage">
+  <div id="root"></div>
+</div>
+<script type="text/babel" src="../icons.jsx"></script>
+<script type="text/babel" src="../../dugnad/i18n.jsx"></script>
+<script src="../../lib/courier-chat.js"></script>
+<script src="../../lib/prep-sync.js"></script>
+<script type="text/babel" src="../SharedSplash.jsx"></script>
+<script type="text/babel" src="Drawer.jsx"></script>
+<script type="text/babel" src="Screens.jsx"></script>
+<script type="text/babel" src="Onboarding.jsx"></script>
+<script type="text/babel" src="Earnings.jsx"></script>
+<script type="text/babel" src="Support.jsx"></script>
+<script type="text/babel" src="Home.jsx"></script>
+<script type="text/babel" src="Flow.jsx"></script>
+<script type="text/babel" src="Navigation.jsx"></script>
+<script type="text/babel" src="Confirm.jsx"></script>
+<script type="text/babel" src="../../dugnad/auth.jsx"></script>
+<script type="text/babel">
+function App() {
+  // splash | auth | onboarding | home | offer | navPickup | confirmPickup |
+  // navDropoff | confirmDropoff | otp | payout | sub
+  const [screen, setScreen] = React.useState("splash");
+  const [drawer, setDrawer] = React.useState(false);
+  const [sub, setSub] = React.useState(null);
+  const [modeSheet, setModeSheet] = React.useState(false);
+  const [declined, setDeclined] = React.useState(false);
+  const [chat, setChat] = React.useState(null);
+  const [toast, setToast] = React.useState(null);
+  const [order, setOrder] = React.useState(null);
+  const [stopIdx, setStopIdx] = React.useState(0);
+  const offerN = React.useRef(0);
+  const showToast = (m) => { setToast(m); clearTimeout(window.__dt); window.__dt = setTimeout(() => setToast(null), 1600); };
+  const prevPrep = React.useRef(window.AePrep && window.AePrep.latest() ? window.AePrep.latest().min : null);
+  React.useEffect(() => {
+    if (!window.AePrep) return;
+    return window.AePrep.subscribe((p) => {
+      if (p && p.min != null && prevPrep.current != null && p.min !== prevPrep.current) {
+        showToast(p.min > prevPrep.current ? "Butikken bruker mer tid — klar om " + p.min + " min" : "Butikken er raskere — klar om " + p.min + " min");
+      }
+      if (p) prevPrep.current = p.min;
+    });
+  }, []);
+  const navDrawer = (key) => { setDrawer(false); setSub(key); setScreen("sub"); };
+  const SUB_WHITE = { profile: 1, history: 1, wallet: 1, bank: 1, vehicle: 1, pref: 1 };
+  // Alternate the incoming offer: multi-stop first (to showcase), then single, …
+  const openOffer = () => {
+    const multi = (offerN.current++ % 2) === 0;
+    setOrder(multi ? window.DR_ORDER_MULTI : window.DR_ORDER_SINGLE);
+    setStopIdx(0); setDeclined(false); setScreen("offer");
+  };
+  // After a delivery: go to the next stop, or finish the whole job.
+  const advanceStop = () => {
+    const stops = (order && order.stops) || [];
+    if (stopIdx < stops.length - 1) { setStopIdx(stopIdx + 1); setScreen("navDropoff"); }
+    else setScreen("payout");
+  };
+
+  let body, overlay = null;
+  if (screen === "splash") {
+    body = <AeSplash onDone={() => setScreen("auth")} word="ærend bud" tag="Kjør · lever · tjen" />;
+  } else if (screen === "auth") {
+    body = <DugnadAuth role="driver" onEnter={() => setScreen("onboarding")} />;
+  } else if (screen === "onboarding") {
+    body = <DriverOnboarding onDone={() => setScreen("home")} />;
+  } else if (screen === "home" || screen === "offer") {
+    body = <DriverHome declined={declined} onMenu={() => setDrawer(true)} onOrder={openOffer} onMode={() => setModeSheet(true)} onNav={navDrawer} />;
+    if (screen === "offer") overlay = <DriverOrderSheet order={order} onAccept={() => { setStopIdx(0); setScreen("navPickup"); }} onDecline={() => { setDeclined(true); setScreen("home"); }} onClose={() => { setDeclined(true); setScreen("home"); }} />;
+  } else if (screen === "navPickup") {
+    body = <DriverNav phase="pickup" order={order} onAdvance={() => setScreen("confirmPickup")} onMenu={() => setDrawer(true)} toast={showToast} onChat={setChat} />;
+  } else if (screen === "confirmPickup") {
+    body = <DriverPickupConfirm order={order} onBack={() => setScreen("navPickup")} onConfirm={() => { setStopIdx(0); setScreen("navDropoff"); }} toast={showToast} />;
+  } else if (screen === "navDropoff") {
+    body = <DriverNav phase="dropoff" order={order} stopIdx={stopIdx} onAdvance={() => setScreen("confirmDropoff")} onMenu={() => setDrawer(true)} toast={showToast} onChat={setChat} />;
+  } else if (screen === "confirmDropoff") {
+    body = <DriverDropoffConfirm order={order} stopIdx={stopIdx} onBack={() => setScreen("navDropoff")} onComplete={advanceStop} onOtp={() => setScreen("otp")} toast={showToast} />;
+  } else if (screen === "otp") {
+    body = <DriverOTP order={order} stopIdx={stopIdx} onConfirm={advanceStop} onBack={() => setScreen("confirmDropoff")} />;
+  } else if (screen === "payout") {
+    body = <DriverPayout order={order} onDone={() => { setDeclined(false); setScreen("home"); }} />;
+  } else if (screen === "sub") {
+    if (sub === "earnings") body = <DriverEarnings onBack={() => setScreen("home")} toast={showToast} />;
+    else if (sub === "support" || sub === "chat") body = <DriverSupport onBack={() => setScreen("home")} toast={showToast} />;
+    else body = <DriverSub kind={sub} onBack={() => setScreen("home")} toast={showToast} />;
+  }
+
+  const white = screen === "payout" || screen === "otp" || (screen === "sub" && SUB_WHITE[sub]);
+  return (
+    <div className={"ae-screen" + (white ? " ae-screen--white" : "")}>
+      {body}
+      {overlay}
+      <DriverDrawer open={drawer} onClose={() => setDrawer(false)} onNav={navDrawer} />
+      <ModeSheet open={modeSheet} onClose={() => setModeSheet(false)} toast={showToast} mode="dugnad" />
+      {chat && <DriverChat who={chat} onClose={() => setChat(null)} toast={showToast} />}
+      {toast && <div className="ae-toast">{toast}</div>}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

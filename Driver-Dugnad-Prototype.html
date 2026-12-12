@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Driver-Dugnad-Prototype" subtitle="Clickable driver dugnad prototype" viewport="440x880" -->
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Bud-dugnad (prototype)</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="ui_kits/kit-shared.css" />
+<link rel="stylesheet" href="ui_kits/driver/_driver.css" />
+<link rel="stylesheet" href="ui_kits/driver/app.css" />
+<link rel="stylesheet" href="dugnad/dugnad.css" />
+<style>
+  html, body { margin: 0; height: 100%; }
+  .dg-fade { animation: dgfade .26s ease both; }
+  @keyframes dgfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .dg-fade { animation: none; } }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg"><rect width="176" height="176" rx="40" fill="#7F5FC4"/><path d="M52 132L88 44l36 88M66 96h60M104 44h22M104 132h22" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+<div class="ae-stage">
+  <div id="root"></div>
+</div>
+<script type="text/babel" src="dugnad/i18n.jsx"></script>
+<script type="text/babel" src="ui_kits/icons.jsx"></script>
+<script type="text/babel" src="dugnad/auth.jsx"></script>
+<script type="text/babel" src="dugnad/driver-screens.jsx"></script>
+<script type="text/babel">
+    const NAV = { home: 1, earnings: 1, active: 1, sessions: 1, history: 1, wallet: 1, pref: 1, support: 1 };
+
+  /* Swipe-to-accept slider — drag the knob to the end to accept the order. */
+  function SwipeToAccept({ onComplete, label = "Sveip for å akseptere" }) {
+    const KNOB = 48, PAD = 5;
+    const trackRef = React.useRef(null);
+    const startRef = React.useRef(0);
+    const [x, setX] = React.useState(0);
+    const [maxX, setMaxX] = React.useState(0);
+    const [dragging, setDragging] = React.useState(false);
+    const [done, setDone] = React.useState(false);
+
+    const measure = () => { if (trackRef.current) setMaxX(Math.max(0, trackRef.current.clientWidth - KNOB - PAD * 2)); };
+    React.useEffect(() => { measure(); window.addEventListener("resize", measure); return () => window.removeEventListener("resize", measure); }, []);
+
+    const finish = () => { setDone(true); setX(maxX); setTimeout(() => onComplete && onComplete(), 360); };
+    const onDown = (e) => {
+      if (done) return;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      startRef.current = cx - x;
+      setDragging(true);
+    };
+    React.useEffect(() => {
+      if (!dragging) return;
+      const move = (e) => {
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        if (e.cancelable && e.touches) e.preventDefault();
+        setX(Math.max(0, Math.min(maxX, cx - startRef.current)));
+      };
+      const up = () => { setDragging(false); setX((cur) => { if (cur >= maxX * 0.85) { finish(); return maxX; } return 0; }); };
+      window.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", up);
+      window.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", up);
+      return () => {
+        window.removeEventListener("mousemove", move);
+        window.removeEventListener("mouseup", up);
+        window.removeEventListener("touchmove", move);
+        window.removeEventListener("touchend", up);
+      };
+    }, [dragging, maxX]);
+
+    const pct = maxX ? x / maxX : 0;
+    const idle = !dragging && !done && x === 0;
+    return (
+      <div ref={trackRef} className={"dg-swipe" + (dragging ? " dragging" : "") + (done ? " done" : "") + (idle ? " idle" : "")}>
+        <div className="dg-swipe-trail" style={{ width: x + KNOB + PAD * 2 }}></div>
+        <div className="dg-swipe-label" style={{ opacity: done ? 0 : Math.max(0, 1 - pct * 1.5) }}>
+          <span className="dg-swipe-chevs"><i></i><i></i><i></i></span>{label}
+        </div>
+        <div className="dg-swipe-done" style={{ opacity: done ? 1 : 0 }}><Icon name="check" size={18} strokeWidth={3} />Akseptert</div>
+        <div className="dg-swipe-knob" style={{ transform: `translateX(${x}px)` }} onMouseDown={onDown} onTouchStart={onDown}>
+          <Icon name={done ? "check" : "chevRight"} size={22} strokeWidth={2.6} />
+        </div>
+      </div>
+    );
+  }
+
+  /* Incoming-order sheet shown when "Ny ordre" is tapped on Home. */
+  function OrderSheet({ onAccept, onDecline, onClose }) {
+    return (
+      <div className="dr-sheet-overlay">
+        <div className="dr-sheet">
+          <div className="dr-sheet-grab"></div>
+          <div className="dr-sheet-head">
+            <h2>Ny ordre</h2>
+            <button className="dr-sheet-icon" onClick={onClose}><Icon name="x" size={18} /></button>
+          </div>
+          <div className="dr-pickup-card" style={{ marginBottom: 12 }}>
+            <div className="store"><div className="ph"><Icon name="fork" size={25} /></div><div className="nm">Pizzabakeren</div></div>
+            <div className="info">
+              <div className="lbl">Hent hos · sponsor</div>
+              <div className="addr">Pizzabakeren · Nesttunvegen 94</div>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginTop: 6, fontSize: 10, fontWeight: 800, color: "var(--ae-success)", background: "rgba(34,167,105,0.12)", padding: "3px 8px", borderRadius: 999, whiteSpace: "nowrap" }}><Icon name="heart" size={10} fill />Sponsor av Fana Fotball</span>
+            </div>
+          </div>
+          <div className="dr-pickup-card" style={{ marginBottom: 12 }}>
+            <div className="store"><div className="ph" style={{ background: "var(--ae-shiny)" }}><Icon name="pin" size={24} /></div><div className="nm">Lever til</div></div>
+            <div className="info"><div className="lbl">Leveringssted · 2,1 km</div><div className="addr">Didrik H. · Fanavegen 12, 5244 Fana</div></div>
+          </div>
+          <div className="dg-split" style={{ marginBottom: 14 }}>
+            <div className="cell you"><div className="k"><span className="dot"></span>Til deg</div><div className="v">45 kr</div></div>
+            <div className="cell club"><div className="k"><span className="dot"></span>Til Fana Fotball</div><div className="v">20 kr</div></div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <button className="dr-btn dr-btn--ghost" onClick={onDecline} style={{ color: "var(--ae-error)", boxShadow: "inset 0 0 0 1.5px rgba(220,64,64,0.35)" }}><Icon name="x" size={17} />Avslå</button>
+            <SwipeToAccept onComplete={onAccept} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function ChatSheet({ who, onClose }) {
+    const isStore = who === "Pizzabakeren";
+    const [text, setText] = React.useState("");
+    const [msgs, setMsgs] = React.useState(isStore
+      ? [{ me: false, t: "Hei! Bestillingen er straks klar 🙂" }, { me: true, t: "Flott, jeg er 3 min unna." }]
+      : [{ me: false, t: "Hei! Er du snart her?" }, { me: true, t: "Ja, jeg er på vei nå — 8 min 🚲" }]);
+    const send = () => { if (!text.trim()) return; setMsgs((m) => [...m, { me: true, t: text }]); setText(""); };
+    return (
+      <div className="dg-chat">
+        <div className="dg-chat-head">
+          <button className="ae-back" onClick={onClose}><Icon name="chevLeft" size={18} /></button>
+          <div className="who"><div className="av"><Icon name={isStore ? "store" : "user"} size={18} /></div><div><div className="n">{who}</div><div className="s">{isStore ? "Butikk" : "Kunde"} · ordre #AE-2207</div></div></div>
+          <button className="call" onClick={() => { setMsgs((m) => m); }}><Icon name="phone" size={17} /></button>
+        </div>
+        <div className="dg-chat-body">
+          {msgs.map((m, i) => <div key={i} className={"dg-bub" + (m.me ? " me" : "")}>{m.t}</div>)}
+        </div>
+        <div className="dg-chat-input">
+          <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder="Skriv melding…" />
+          <button onClick={send} aria-label="Send"><Icon name="navigation" size={18} /></button>
+        </div>
+      </div>
+    );
+  }
+
+  function App() {
+    const [entered, setEntered] = React.useState(false);
+    const [onboarded, setOnboarded] = React.useState(false);
+    const [screen, setScreen] = React.useState("home");
+    const [drawer, setDrawer] = React.useState(false);
+    const [sheet, setSheet] = React.useState(false);
+    const [declined, setDeclined] = React.useState(false);
+    const [modeSheet, setModeSheet] = React.useState(false);
+    const [chat, setChat] = React.useState(null);
+    const [toast, setToast] = React.useState(null);
+    const showToast = (m) => { setToast(m); clearTimeout(window.__dt); window.__dt = setTimeout(() => setToast(null), 1600); };
+    const go = (s) => { setSheet(false); setScreen(s); };
+    const onNav = (key) => { setDrawer(false); if (NAV[key]) go(key); else showToast("Kommer snart"); };
+
+    let body;
+    if (screen === "home") body = <DDrHome declined={declined} onMenu={() => setDrawer(true)} onOrder={() => { setDeclined(false); setSheet(true); }} onMode={() => setModeSheet(true)} />;
+    else if (screen === "earnings") body = <DDrEarnings onBack={() => go("home")} />;
+    else if (screen === "active") body = <DDrActive onBack={() => go("home")} onDone={() => go("otp")} toast={showToast} onChat={setChat} />;
+    else if (screen === "otp") body = <DDrOtp onConfirm={() => go("payout")} onBack={() => go("active")} />;
+    else if (screen === "payout") body = <DDrPayout onDone={() => { go("home"); showToast("Levering fullført 🎉"); }} />;
+    else if (screen === "sessions") body = <DDrSessions onBack={() => go("home")} toast={showToast} />;
+    else if (screen === "history" || screen === "wallet" || screen === "pref" || screen === "support") body = <DDrSub kind={screen} onBack={() => go("home")} toast={showToast} />;
+
+    return (
+      <div className="ae-screen">
+        {!entered
+          ? <DugnadAuth role="driver" onEnter={() => setEntered(true)} />
+          : !onboarded
+            ? <DriverOnboarding onDone={() => { setOnboarded(true); setScreen("home"); }} />
+            : <React.Fragment>
+              <div className="dg-fade" key={screen} style={{ display: "contents" }}>{body}</div>
+              {sheet && <OrderSheet onAccept={() => go("active")} onDecline={() => { setSheet(false); setDeclined(true); }} onClose={() => setSheet(false)} />}
+              <DugnadDriverDrawer open={drawer} onClose={() => setDrawer(false)} onNav={onNav} />
+            </React.Fragment>}
+        <ModeSheet open={modeSheet} onClose={() => setModeSheet(false)} toast={showToast} />
+        {chat && <ChatSheet who={chat} onClose={() => setChat(null)} />}
+        {toast && <div className="ae-toast">{toast}</div>}
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

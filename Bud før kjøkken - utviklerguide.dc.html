@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./doc-page.js"></script>
+<style>
+doc-page:not(:defined){visibility:hidden}
+body{margin:0;font-family:Inter,sans-serif;color:#23201D;-webkit-font-smoothing:antialiased;}
+a{color:#1E4F5C;text-decoration:underline;text-underline-offset:2px;}
+a:hover{color:#E95C2C;}
+</style>
+</helmet>
+<doc-page size="a4" margin="0.75in">
+<div style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.62;color:#23201D;">
+
+<h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin:0;color:#1E4F5C;">Bud før kjøkken – utviklerguide</h1>
+<p style="font-size:16px;line-height:1.55;color:#3E4A4E;margin:12px 0 0;">Slik bygger dere «Bud før kjøkken» i Ærend-kundeappen: tilstander, regler, tekster og testtilstander. Guiden beskriver prototypen <b>Ærend Kunde Bergen</b> slik den er etter rettelsene i desember 2026.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;padding:12px 0;border-top:1px solid #DCD8CF;border-bottom:1px solid #DCD8CF;font-size:12.5px;color:#57534B;">
+<span><b style="color:#23201D;">Spesifikasjon:</b> Dispatch and Stacking Engine v2.2</span>
+<span><b style="color:#23201D;">Masterprompt:</b> 1 av 3, v1.5 + sju rettelser</span>
+<span><b style="color:#23201D;">Status:</b> Del A ferdig · Del B gjenstår</span>
+<span><b style="color:#23201D;">Fargemodus:</b> Mørk og Lys</span>
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">1. Prinsippet</h2>
+<p style="margin:0 0 10px;">Butikken får aldri en bestilling før et bud har sagt ja. Kunden betaler, pengene <b>reserveres</b>, og appen finner et bud. Først når et bud har takket ja, går bestillingen til kjøkkenet. Pengene <b>trekkes</b> når maten hentes.</p>
+<p style="margin:0 0 10px;">Regelen gjelder bare én type bestilling. Alt annet går som før:</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Bestilling</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Finner bud før kjøkken?</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Merknad</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Levering med Ærend-bud, «Så fort som mulig»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Ja</b></td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Hele flyten i denne guiden.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Levering med Ærend-bud, «18:30» eller «19:30»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Nei</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Budet bookes senere. Bestillingen avlyses aldri fordi et bud mangler. Se punkt 9.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Henting</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Nei</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bare «Reservert» og ordrestatus gjelder (punkt 6).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Butikken leverer»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Nei</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bare «Reservert» og ordrestatus gjelder (punkt 6).</td></tr>
+</tbody></table>
+<div style="break-inside:avoid;background:#EDF3F3;border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:13.5px;">
+<b>Én funksjon avgjør det.</b> Lag én felles sjekk, for eksempel <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">finnerBudFoerKjokken(ordre)</code> = levering med Ærend-bud <i>og</i> «Så fort som mulig». Alle stedene i guiden spør den, så reglene ikke sprer seg. I prototypen heter den <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">bfkPaa(st)</code> (pluss <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">levTid === 0</code>).
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">2. Tilstandsmodell</h2>
+<p style="margin:0 0 10px;">Oppå de fire vanlige stegene (Bekreftet, Tilberedes, På vei, Levert) får ordren en <b>budfase</b>. Fasen gjelder bare før Bekreftet. Når et bud har sagt ja, er fasen tom, og ordren følger stegene som før.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Budfase</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Betyr</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Butikken</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Går videre til</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;"><b>finner</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Betalt (reservert), appen leter etter bud.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Har ikke fått bestillingen</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bud funnet → <i>tom</i> (Bekreftet), eller <b>holdes</b> ved «Senere». Ikke funnet → <b>ikke</b>.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;"><b>holdes</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Budet er booket, men er opptatt en stund. Kjøkkenet venter så maten er fersk.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Begynner 18:10</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><i>tom</i> (Bekreftet), «MOTTATT»-skiltet klistres på.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;"><b>ikke</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Fant ikke bud. Bestillingen er avlyst, kunden er ikke belastet.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Fikk den aldri</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Kassen, med kurven som den var («Hent selv» eller «Prøv igjen»).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;"><i>tom</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Et bud har sagt ja.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Har bestillingen</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Vanlige steg: Bekreftet → Tilberedes → På vei → Levert.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;font-size:13px;color:#57534B;">Tider i prototypen: «finner» → Bekreftet etter 3 s, «finner» → «ikke» etter 4 s, «holdes» i 4 s, stegene bytter hvert 9. sekund, og «Maten er klar» etter 9 s i Tilberedes. I produksjon styres alt av hendelser fra fordelingsmotoren (punkt 12).</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">3. Kassen</h2>
+<p style="margin:0 0 10px;">Kassen viser samme tidsvindu på tidsraden, i arket «Når vil du ha det?» og på Sporing. Vinduet kommer fra leveringstilstanden:</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Levering</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Tidsraden</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">I tillegg</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Åpen</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hos deg 18:12–18:22»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">–</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Senere</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Hos deg 18:20–18:36»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Linjen «Mange bestiller nå. Leveringen tar litt lenger tid enn vanlig.» under tidsraden og i tidsarket.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Stengt</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Ingen ledige bud akkurat nå»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Raden «Så fort som mulig» finnes ikke i tidsarket (undertekst «Ingen ledige bud akkurat nå.»). Betalingssporet viser «Ingen ledige bud akkurat nå», er dempet og kan ikke dras, så lenge «Så fort som mulig» er valgt. Kunden kan velge en senere tid eller henting.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">Betalingsraden sier alltid «Reserveres nå · trekkes når maten hentes».</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">4. I det kunden betaler</h2>
+<p style="margin:0 0 10px;">Serveren spør fordelingsmotoren en gang til når kunden slipper «Dra for å betale». To svar gir et ark i stedet for Sporing. Arkene åpnes bare for «Så fort som mulig». Betalingen er ikke gjennomført mens arket står.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Svar</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Arket</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Knappene</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Budet ble opptatt</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Ingen ledige bud akkurat nå</b><br>«Det siste ledige budet ble opptatt. Du er ikke belastet.»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Lukk</b>: levering blir Stengt, kunden står i kassen.<br><b>Hent selv</b>: bytter til henting i kassen.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Tiden er flyttet</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Tiden er oppdatert</b><br>«Hos deg 18:20–18:36»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Avbryt</b>: levering blir Senere, kunden står i kassen.<br><b>Bekreft</b>: levering blir Senere, betalingen går videre til Sporing.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">Når betalingen går gjennom, spilles overgangen med teksten <b>«Reservert · 112 kr»</b> og linjen «Ægil gjør seg klar». Beløpet er kurvens sum.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">5. Sporing</h2>
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:18px 0 6px;">Før et bud har sagt ja</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Fase</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Pillen</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Stegviser</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Innhold</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>finner</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Finner bud</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ingen steg nådd</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ægil: «Vi finner et bud før Burger King begynner på maten. Det tar som regel noen sekunder.» Hint «Neste: Bekreftet · +8 poeng». Ingen «MOTTATT»-skilt. Lenken <b>«Avbryt bestillingen»</b>.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>holdes</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bekreftet</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bekreftet</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ægil: «Budet er booket. Burger King begynner på maten 18:10, så den er fersk når budet kommer.» Ingen «MOTTATT»-skilt ennå. Lenken «Avbryt bestillingen».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>ikke</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Avlyst</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ingen steg nådd</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ingen tidsblokk, minutter eller hint. Ægil: «Vi fant ikke bud. Du er ikke belastet.» Kortet <b>«Vi fant ikke bud»</b> / «Bestillingen er avlyst, og du er ikke belastet.» med <b>Hent selv</b> og <b>Prøv igjen</b>.</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;"><b>Avbryt bestillingen</b>, <b>Hent selv</b> og <b>Prøv igjen</b> tar kunden tilbake til kassen med kurven som den var. Ingenting er trukket: saldoen settes tilbake, og kjøpssekvensen stanses. «Hent selv» velger henting i kassen. «Avbryt» viser «Bestillingen er avbrutt. Du er ikke belastet.»</p>
+<p style="margin:10px 0 0;">Med «Senere» viser tidsblokken 18:20–18:36 og brikken «om ca. 24 min» (Bekreftet) eller «om ca. 21 min» (Tilberedes).</p>
+
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:22px 0 6px;">Tilberedes: Ægil sier aldri at budet er på vei før det er på vei</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Budet</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Ægils linje</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Klart til å hente</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Burger King lager maten. Et bud er klart til å hente den.» Etter 5 s: «Budet er på vei til Burger King.»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">På vei til butikken</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Budet er på vei til Burger King.»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Venter i butikken</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Budet er hos Burger King og venter på maten.»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;white-space:nowrap;">Falt fra</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Burger King lager maten. Vi finner et nytt bud.» Når maten er klar: «Maten er klar. Vi finner et nytt bud.» Bestillingen holdes i Tilberedes til et nytt bud har tatt turen.</td></tr>
+</tbody></table>
+
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:22px 0 6px;">Ingen bud ennå</h3>
+<p style="margin:0 0 10px;">Hvis ingen bud har tatt turen i Tilberedes, får kunden ny tid <b>18:24–18:34</b> og brikken <b>«Ny tid»</b> ved tidsblokken. Ægil: «Vi har ikke funnet et bud ennå. Jeg sier fra med en gang et bud har tatt turen.» Kjøkkenboblen: «Maten lages. Vi leter fortsatt etter et bud.», og når maten er klar: «Maten er klar. Nå venter vi bare på et bud.» Komfyrbrikken går fra «På komfyren · 6 min igjen» til <b>«Maten er klar»</b>.</p>
+<p style="margin:0 0 10px;">Kortet <b>«Vi har ikke funnet et bud ennå»</b> / «Ny tid: 18:24–18:34. Beklager at det tar tid.» har knappene <b>Jeg henter selv</b> og <b>Greit</b>, og lenken «Kontakt kundeservice». «Greit» lukker kortet. Tidsblokken og brikken blir stående. Bestillingen holdes i Tilberedes til et bud har tatt turen.</p>
+<p style="margin:0;">Låseskjermen viser da varselet «Vi har ikke funnet et bud ennå. Ny tid: 18:24–18:34.»</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">6. Reservert, Betalt og Ikke belastet</h2>
+<p style="margin:0 0 10px;">Gjelder alle bestillinger, også henting og «Butikken leverer». Én regel styrer tre steder: merket i «Bestillingsdetaljer», og overskriften og merket i «Ordresammendrag».</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Tilstand</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Merket</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Overskrift i «Ordresammendrag»</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Merke i «Ordresammendrag»</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Levering: Bekreftet, Tilberedes<br>Henting: Bekreftet, Tilberedes, Klar</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Reservert</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Reservert med Vipps</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Reservert 18:04</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Levering: På vei, Levert<br>Henting: Hentet</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Betalt</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Betalt med Vipps</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Betalt 18:04</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Avlyst (fant ikke bud)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ikke belastet</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Vipps</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ikke belastet</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;"><b>Ordrestatus</b> i «Bestillingsdetaljer» viser alltid det samme som pillen øverst på Sporing: «Finner bud», «Avlyst», ellers stegets navn. Klokkeslettet (18:04) er betalingstidspunktet.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">7. Låseskjermen og live-knappen</h2>
+<p style="margin:0 0 10px;">Live-aktiviteten på låseskjermen og live-knappen nede til venstre i appen viser budfasen fra første sekund. Ingen av dem sier «Bekreftet» før et bud har sagt ja.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Fase</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Live-aktivitet</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Varsel</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Live-knappen</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>finner</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Tittel «Finner bud», undertekst «Vi finner et bud til bestillingen». Ingen av de fire punktene er nådd, fremdriften står på 0.</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Vises ikke</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Navn «Finner bud», merke «0/4»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>holdes</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Tittel «Bestilling bekreftet», undertekst «Burger King begynner på maten 18:10».</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Takk, Didrik! Bestilling Æ-42K er bekreftet.»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bekreftet», «1/4»</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>ikke</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Vises ikke</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Alene: «Vi fant ikke bud. Bestillingen er avlyst, og du er ikke belastet.»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Forsvinner (ordren er avsluttet)</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><i>tom</i></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Som før: «Bestilling bekreftet» / «Burger King har fått bestillingen».</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Takk, Didrik! …» i steget Bekreftet</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Som før</td></tr>
+</tbody></table>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">8. «Bare henting nå» der leveringstiden står</h2>
+<p style="margin:0 0 10px;"><b>Regelen:</b> Så lenge levering er stengt, står «Bare henting nå» overalt der appen viser leveringstiden til en butikk. Leveringsprisen ved siden av skjules. Det skal aldri stå «39 kr · Bare henting nå» eller «Gratis · Bare henting nå».</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Sted</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Før</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Med levering stengt</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Hjem, adresseknappen</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Leverer til hjem · 25–35 min</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bare henting nå (adressen under står)</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Hjem, «Butikker i Bergen»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">25–35 min · 39 kr</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bare henting nå</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Utforsk, innleggene</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Åpen · 25–35 min</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Åpen · Bare henting nå</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Butikksiden, «Seilasen din»</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Levering 25–35 min</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bare henting nå</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Butikksiden, hode og hero</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Åpent til 22:30 · 25–35 min · Levering 39 kr</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Åpent til 22:30 · Bare henting nå</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Produktsiden</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Casa Maria · 25–35 min</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Casa Maria · Bare henting nå</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Kategorilister, søk, favoritter, gavebutikker, kortene fra Ægil</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">30–40 min · Levering 45 kr</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bare henting nå</td></tr>
+</tbody></table>
+<p style="margin:10px 0 10px;"><b>Endres ikke:</b> kassen, Sporing, adressearket, åpningstider, og tekst i innlegg og i Ægils meldinger (for eksempel «Klar på 12 minutter fra Bryggen.»).</p>
+<div style="break-inside:avoid;background:#EDF3F3;border-radius:10px;padding:12px 14px;margin:6px 0 0;font-size:13.5px;">
+<b>Anbefalt bygging.</b> Ikke bytt tekst på hvert sted. Lag én komponent for leveringslinjen til en butikk, for eksempel <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">&lt;LeveringLinje butikk tid pris /&gt;</code>, som leser leveringstilstanden og selv viser «Bare henting nå» og skjuler prisen. Da kan ingen nye skjermer glemme regelen. Prototypen gjør det samme etterpå: den bytter hvert ledd som bare er «NN–NN min» i alle verdiene som tegnes, unntatt kassen, Sporing, adressearket og låseskjermen.
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">9. Planlagte bestillinger</h2>
+<p style="margin:0 0 10px;">«Finner bud» gjelder bare «Så fort som mulig». Har kunden valgt «18:30» eller «19:30», bookes budet senere, og bestillingen avlyses aldri fordi et bud mangler.</p>
+<ul style="margin:0;padding-left:20px;">
+<li>Sporing starter rett i Bekreftet, slik den gjør ved henting. Ingen «Finner bud», ingen «Avbryt bestillingen», ikke noe kort om at budet mangler.</li>
+<li>Arkene «Ingen ledige bud akkurat nå» og «Tiden er oppdatert» åpnes ikke. Betalingen går gjennom.</li>
+<li>Låseskjermen og live-knappen viser Bekreftet fra start.</li>
+</ul>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">10. «Jeg henter selv»</h2>
+<p style="margin:0 0 10px;">Kunden kan bytte til henting fra kortet «Vi har ikke funnet et bud ennå». Mat som er klar, blir ikke uferdig igjen:</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Brikken viser</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Henting starter i</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Maten er klar»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Klar</b> («Klar for henting»)</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«På komfyren · 6 min igjen»</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Tilberedes</b>. Ægil: «Du henter selv hos Burger King. Du betaler ikke for levering.»</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">Leveringsprisen faller bort. Pengene er fortsatt reservert til maten er hentet.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">11. Tiden går aldri bakover</h2>
+<p style="margin:0 0 10px;">I steget På vei regnes klokkeslettet ut fra kjøreturen, og Levert viser når maten kom. Har kunden fått et senere vindu, flyttes <i>alle</i> klokkeslett i de to stegene like mye. Brikken «om … min» og resten av stegene står som før.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Vinduet kunden fikk</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Forskyvning</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">På vei starter på</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Levert</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:12–18:22 (vanlig)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">0 min</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">KOMMER 18:15</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:11</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:20–18:36 (Senere, eller «Bekreft» i «Tiden er oppdatert»)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">+8 min</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">KOMMER 18:23</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:19</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:24–18:34 (ny tid fordi bud mangler)</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">+12 min</td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">KOMMER 18:27</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">18:23</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">Når et bud tar turen etter at kunden har fått ny tid, skal tidsblokken bli stående på 18:24–18:34, og brikken «Ny tid» skal bli stående. Kortet lukkes, og Ægils linje følger budet. Viste brikken «Maten er klar», blir den stående.</p>
+<div style="break-inside:avoid;background:#EDF3F3;border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:13.5px;">
+<b>Regel for produksjon.</b> Lagre det siste vinduet kunden har sett på ordren. Hver ny ETA som vises, klemmes slik at den aldri blir tidligere enn starten på det vinduet, og aldri tidligere enn det sist viste klokkeslettet. Prototypen gjør det siste i <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">lkRest</code> («aldri tidligere enn sist vist»).
+</div>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">12. Hendelser fra fordelingsmotoren (forslag)</h2>
+<p style="margin:0 0 10px;">Prototypen bruker tidtakere. Dette er et <b>forslag</b> til hvilke hendelser appen trenger for å vise det samme på ekte. Navnene må avstemmes med backend.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Hendelse</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Appen gjør</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">checkout.courier_taken</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Arket «Ingen ledige bud akkurat nå» (punkt 4).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">checkout.window_moved</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Arket «Tiden er oppdatert» med nytt vindu.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.finding_courier</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Budfase «finner».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.courier_assigned</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Budfase tom, Bekreftet. Butikken får bestillingen.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.kitchen_hold { start }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Budfase «holdes», med klokkeslettet kjøkkenet begynner.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.cancelled_no_courier</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Budfase «ikke», reservasjonen frigis, «Ikke belastet».</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">courier.status { klar | til_butikk | venter | falt_fra }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ægils linje i Tilberedes (punkt 5).</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">order.no_courier_yet { nytt_vindu }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Ny tid», kortet «Vi har ikke funnet et bud ennå», forskyvning +12 min.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">kitchen.food_ready</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Brikken «Maten er klar». Styrer også hvor «Jeg henter selv» starter.</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;font-size:12px;">delivery.availability { open | later | closed }</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Kassens vindu (punkt 3) og «Bare henting nå» (punkt 8).</td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;">Live-aktiviteten på låseskjermen må oppdateres fra de samme hendelsene, også når appen ikke er åpen.</p>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;break-before:page;">13. Testtilstander i prototypen</h2>
+<p style="margin:0 0 10px;">Alle tilstandene kan settes i prototypen under Tweaks, seksjonen <b>«Bud før kjøkken»</b>. Første valg er vanlig flyt.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Tweak</th><th style="text-align:left;font-weight:700;padding:7px 12px 7px 0;border-bottom:1.5px solid #1E4F5C;">Valg</th><th style="text-align:left;font-weight:700;padding:7px 0;border-bottom:1.5px solid #1E4F5C;">Viser</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Levering</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Åpen / Senere / Stengt</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Kassens vindu, «Bare henting nå», +8 min</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Ved betaling</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Går gjennom / Budet ble opptatt / Tiden er oppdatert</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Arkene i punkt 4</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Etter betaling</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Bud funnet / Finner bud / Fant ikke bud</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Budfasene, låseskjerm, live-knapp</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Budet</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Klart til å hente / På vei til butikken / Venter i butikken / Falt fra</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ægils linje i Tilberedes</td></tr>
+<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;"><b>Ingen bud ennå</b></td><td style="padding:7px 12px 7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Av / Kortet / Kortet lukket / Henter selv</td><td style="padding:7px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Ny tid, kortet, +12 min, «Jeg henter selv»</td></tr>
+</tbody></table>
+
+<h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:22px 0 6px;">Akseptansekriterier</h3>
+<ol style="margin:0;padding-left:22px;">
+<li>Alle tweaks på første valg: overgangen viser «Reservert · 112 kr». Sporing starter i «Finner bud», og etter 3 s står Bekreftet.</li>
+<li>«Ordresammendrag» viser «Reservert med Vipps» og «Reservert 18:04» i Bekreftet og Tilberedes, og «Betalt» i På vei.</li>
+<li>Etter betaling = Finner bud: ordrestatus «Finner bud». Låseskjermen viser «Finner bud» uten «Takk, Didrik! …». Live-knappen viser «Finner bud» og «0/4».</li>
+<li>Etter betaling = Fant ikke bud: ordrestatus «Avlyst», begge arkene «Ikke belastet», låseskjermen viser bare varselet.</li>
+<li>Levering = Stengt: ingen leveringstid på Hjem, Utforsk, butikksiden, produktsiden eller i kategorilistene. Ingen leveringspris ved siden av «Bare henting nå».</li>
+<li>«18:30» valgt: Sporing starter i Bekreftet, også med Fant ikke bud og Budet ble opptatt.</li>
+<li>Levering = Senere: 18:20–18:36 → KOMMER 18:23 → 18:19.</li>
+<li>Ingen bud ennå = Kortet og Budet = På vei til butikken: tidsblokken står på 18:24–18:34 med «Ny tid».</li>
+<li>«Jeg henter selv» mens brikken viser «Maten er klar»: henting starter i Klar.</li>
+<li>Henting eller «Butikken leverer»: bare punkt 6 (Reservert/Betalt, ordrestatus) gjelder.</li>
+<li>Alt over fungerer i Mørk og Lys.</li>
+</ol>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">14. Hvor det ligger i prototypen</h2>
+<p style="margin:0 0 10px;">For dere som leser koden i <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">Ærend Kunde Bergen.dc.html</code>. Alle metodene heter <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">bfk*</code> og står rett før <code style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;">startSporing</code>.</p>
+<table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45;margin:6px 0 4px;">
+<thead><tr><th style="text-align:left;font-weight:700;padding:6px 12px 6px 0;border-bottom:1.5px solid #1E4F5C;">Navn</th><th style="text-align:left;font-weight:700;padding:6px 0;border-bottom:1.5px solid #1E4F5C;">Gjør</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkPaa(st)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Levering med Ærend-bud (ikke henting, ikke butikken leverer).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkLev / bfkVindu / bfkSenere / bfkStengt</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Leveringstilstand, tidsvindu, og om kassen er stengt.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkVedBetaling()</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Åpner arkene ved betaling (bare levTid 0).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">startSporing / bfkFunnet / bfkIkke</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Setter og avslutter budfasen (state.bfkFase).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkTilKasse / bfkAvbryt</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Tilbake til kassen med kurven, saldo tilbake.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkHold()</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Holder bestillingen i Tilberedes når budet mangler.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkHentSelv(ib) / bfkMatKlar</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Jeg henter selv», starter i Klar når maten er klar.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkSkift(st)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">0, 8 eller 12 minutter (punkt 11).</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkSpVals(st, v)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Alt som vises på Sporing: pillen, tidsblokken, Ægil, kortene, Reservert/Betalt.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">lsVals / liveData</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Låseskjermen og live-knappen.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">bfkBareHent / bfkEtaUt(v)</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">«Bare henting nå». I malen: <span style="font-family:ui-monospace,Menlo,monospace;">bfkLevApen</span> / <span style="font-family:ui-monospace,Menlo,monospace;">bfkBareHent</span>.</td></tr>
+<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;">sjekkBfk()</td><td style="padding:6px 0;border-bottom:1px solid #DCD8CF;vertical-align:top;">Reagerer når testtweakene endres.</td></tr>
+</tbody></table>
+
+<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.015em;margin:34px 0 8px;color:#1E4F5C;">15. Ikke med ennå (Del B)</h2>
+<p style="margin:0 0 10px;">Disse delene av spesifikasjonen er ikke bygget i prototypen, og skal ikke implementeres fra denne guiden:</p>
+<ul style="margin:0;padding-left:20px;">
+<li>Fleks (rimeligere levering med lengre vindu), og Ægils tips om den.</li>
+<li>Møt budet.</li>
+<li>Lever alltid til døren.</li>
+<li>Planlagt levering utover dagens tidsvalg.</li>
+<li>Tweak-seksjonen «Neste nivå».</li>
+</ul>
+
+<p style="margin:36px 0 0;padding-top:12px;border-top:1px solid #DCD8CF;font-size:12px;color:#57534B;">Ærend · Bud før kjøkken · utviklerguide · desember 2026. Gjelder prototypen «Ærend Kunde Bergen».</p>
+</div>
+</doc-page>
+</x-dc>
+</body>
+</html>

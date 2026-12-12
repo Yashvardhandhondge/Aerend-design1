@@ -1,0 +1,93 @@
+<!-- @dsCard group="Brand" name="Reen landing — fargevarianter" subtitle="Den ekte innloggingsskjermen i fem paletter" viewport="1700x920" -->
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Reen landing — fargevarianter</title><meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--ae-font);background:#e8e6ea;width:1700px;height:960px;position:relative;-webkit-font-smoothing:antialiased}
+a{color:var(--ae-purple-600)}a:hover{color:var(--ae-purple-700)}
+.col{position:absolute;top:56px;width:280px}
+.ovl{font-size:var(--ae-overline-size);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a8590;margin-bottom:8px}
+h2{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#1a1720;margin-bottom:6px}
+.col>p{font-size:12.5px;font-weight:500;line-height:1.45;color:#615c69;text-wrap:pretty;min-height:54px;margin-bottom:12px}
+.sw{display:flex;gap:6px;margin-bottom:16px}
+.sw i{flex:1;height:30px;border-radius:7px;box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.05)}
+.ph{width:280px;height:596px;border-radius:32px;overflow:hidden;box-shadow:0 22px 56px -16px rgba(45,27,91,.3),0 0 0 1px rgba(0,0,0,.06);background:#fff}
+.ph iframe{width:400px;height:851px;border:0;transform:scale(.7);transform-origin:0 0;display:block}
+.note{font-size:12px;font-weight:500;line-height:1.45;color:#615c69;margin-top:14px;text-wrap:pretty}
+.note b{font-weight:700;color:#33303a}
+</style></head><body>
+
+<div class="col" style="left:60px">
+  <div class="ovl">A · Dagens</div><h2>Varm sandrosa</h2>
+  <p>Flaten er #FBF3F1. Korall brukes både til knapper og til småtekst som «Vervet av» og «Se deg rundt først».</p>
+  <div class="sw"><i style="background:#FBF3F1"></i><i style="background:#FCE4E0"></i><i style="background:#E86657"></i><i style="background:#213D61"></i></div>
+  <div class="ph"><iframe data-pal="base" src="Custom Dugnad.html" title="Dagens"></iframe></div>
+  <div class="note"><b>Mest varme.</b> Men korall på småtekst leser som varsel, og flaten kolliderer med Vipps-oransje.</div>
+</div>
+
+<div class="col" style="left:380px">
+  <div class="ovl">B</div><h2>Nøytral sand</h2>
+  <p>Samme varme, mindre rosa. Flaten trekkes mot beige så korallknappen får stå alene som det varme elementet.</p>
+  <div class="sw"><i style="background:#FAF6F1"></i><i style="background:#F2E7DF"></i><i style="background:#E86657"></i><i style="background:#213D61"></i></div>
+  <div class="ph"><iframe data-pal="sand" src="Custom Dugnad.html" title="Nøytral sand"></iframe></div>
+  <div class="note"><b>Roligere.</b> Beholder dugnad-varmen uten at hele skjermen er rosa.</div>
+</div>
+
+<div class="col" style="left:700px">
+  <div class="ovl">C</div><h2>Hvit med korall</h2>
+  <p>Helt hvit flate. Korall kun på handling, marineblå på tekst. Høyest kontrast av alternativene.</p>
+  <div class="sw"><i style="background:#FFFFFF"></i><i style="background:#FCE4E0"></i><i style="background:#E86657"></i><i style="background:#213D61"></i></div>
+  <div class="ph"><iframe data-pal="white" src="Custom Dugnad.html" title="Hvit med korall"></iframe></div>
+  <div class="note"><b>Reneste.</b> Tåler Vipps-oransje best, men gir minst merkevarefølelse på flaten.</div>
+</div>
+
+<div class="col" style="left:1020px">
+  <div class="ovl">D</div><h2>Marineblå-ledet</h2>
+  <p>Marineblå overtar knapper og lenker. Korall forsvinner fra grensesnittet og finnes bare i logoen.</p>
+  <div class="sw"><i style="background:#F2F5F9"></i><i style="background:#DFE7F0"></i><i style="background:#213D61"></i><i style="background:#14273F"></i></div>
+  <div class="ph"><iframe data-pal="navy" src="Custom Dugnad.html" title="Marineblå-ledet"></iframe></div>
+  <div class="note"><b>Mest formell.</b> Ingen farge konkurrerer med Vipps, men dugnad-varmen er borte.</div>
+</div>
+
+<div class="col" style="left:1340px">
+  <div class="ovl">E</div><h2>Dyp marineblå</h2>
+  <p>Mørk flate med hvit tekst og korall som eneste farge. Sterkest merkevareinntrykk på åpningsskjermen.</p>
+  <div class="sw"><i style="background:#16293F"></i><i style="background:#F3E7E3"></i><i style="background:#E86657"></i><i style="background:#FFFFFF"></i></div>
+  <div class="ph"><iframe data-pal="deep" src="Custom Dugnad.html" title="Dyp marineblå"></iframe></div>
+  <div class="note"><b>Boldest.</b> Kortene holdes lyse mot den mørke flaten. Merk at overskrifter og mørke knapper deler samme token i dag — en ekte mørk modus krever at de skilles.</div>
+</div>
+
+<script>
+/* Overstyrer .reen-pre-tokenene i hver iframe — samme flate som appen selv temaer. */
+var PALS = {
+  base: null,
+  sand:  { "--ae-lavender":"#FAF6F1","--ae-purple-100":"#F2E7DF","--ae-purple-600":"#E86657","--ae-purple-700":"#C94F41","--ae-midnight":"#213D61","--ae-ink":"#14273F" },
+  white: { "--ae-lavender":"#FFFFFF","--ae-purple-100":"#FCE4E0","--ae-purple-600":"#E86657","--ae-purple-700":"#C94F41","--ae-midnight":"#213D61","--ae-ink":"#14273F" },
+  navy:  { "--ae-lavender":"#F2F5F9","--ae-purple-100":"#DFE7F0","--ae-purple-600":"#213D61","--ae-purple-700":"#1A3250","--ae-midnight":"#14273F","--ae-ink":"#131F2E" },
+  deep:  { "--ae-lavender":"#16293F","--ae-purple-100":"#F3E7E3","--ae-purple-600":"#E86657","--ae-purple-700":"#C94F41","--ae-midnight":"#0E1C2C","--ae-ink":"#E8EEF5" }
+};
+var SUBCOL = { sand:"#5A6B7D", white:"#5A6B7D", navy:"#5A6B7D", deep:"#A6B8CB" };
+document.querySelectorAll('.ph iframe').forEach(function (f) {
+  var key = f.dataset.pal, pal = PALS[key];
+  f.addEventListener('load', function () {
+    var d = f.contentDocument; if (!d || !pal) return;
+    var vars = Object.keys(pal).map(function (k) { return k + ':' + pal[k] + ' !important'; }).join(';');
+    var css = '.reen-pre{' + vars + '}'
+      + '.reen-pre .auth-head p,.reen-pre .dg-auth-head p,.reen-pre .dg-info p{color:' + SUBCOL[key] + ' !important}'
+      + (key === 'deep' ? '.reen-pre .sp{background:linear-gradient(165deg,#16293F 0%,#0E1C2C 100%) !important}'
+          /* --ae-midnight er både overskriftsfarge OG bakgrunn for mørke knapper.
+             På mørk flate må de skilles: tokenet blir dypt, overskriftene hvite.
+             Kortflatene (--ae-purple-100) holdes lyse, så all --ae-midnight-tekst
+             som ligger på dem beholder kontrasten sin. */
+          + '.reen-pre .auth-head h1,.reen-pre .dg-auth-head h1{color:#fff !important}'
+          /* Ærend-krediteringen ligger nå på mørk flate også på innlogging. */
+          + '.reen-pre .auth-by{color:rgba(255,255,255,.6) !important}'
+          + '.reen-pre .auth-by strong{color:rgba(255,255,255,.86) !important}' : '');
+    var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s);
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,153 @@
+  // ---------- Bud før kjøkken (spec «Dispatch and Stacking Engine v2.2», prompt 2 av 3). Butikken får aldri en bestilling før et bud har sagt ja.
+  // Budet får derfor tilbudet før butikken har begynt på maten. Et slikt tilbud er en bestilt tur: ett klokkeslett for henting og ett for når budet må dra.
+  // Ingenting teller eller straffer et nei, eller at budet gir tilbake en tur. Appen viser aldri andre bud.
+  bfkMin(kl, min) { const b = String(kl).split(':').map(Number), m = (((b[0] || 0) * 60 + (b[1] || 0) + (min || 0)) % 1440 + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  // Flytter alle klokkeslett i en tekst like mange minutter. Turen etter «Dra senere» er 10 minutter senere, neste tur 30 minutter senere.
+  bfkKl(tx, min) { return min ? String(tx == null ? '' : tx).replace(/\b([01]\d|2[0-3]):([0-5]\d)\b/g, (m) => this.bfkMin(m, min)) : tx; }
+  // Redningsbonus: 15 kr når et bud måtte gi fra seg turen, 30 kr på tilbudet fra Ærend AI. Bare vist, ikke regnet ut her.
+  bfkRedning(st) { st = st || this.state; if (st.turOvAktiv) return 0; if (st.modus === 'tilbud' && st.tilbudType === 'enkelt' && st.aiTilbud && !st.aiTilbudBorte) return 30; return st.redning || 0; }
+  // Det enkle tilbudet og Autopilot-tilbudet er bestilte turer. Det stablede, øvingstilbudet og tilbud med redningsbonus er det ikke.
+  bfkErBestilt(st) { st = st || this.state; if (st.turOvAktiv) return false; return st.tilbudType === 'autopilot' || (st.tilbudType === 'enkelt' && !(st.aiTilbud && !st.aiTilbudBorte) && !this.bfkRedning(st)); }
+  // Minutter tilbudet er flyttet: Autopilot-tilbudet alltid, det enkle når tweaken «Bestilt tur» står på «Dra senere».
+  bfkTilbudSk(st) { st = st || this.state; if (!this.bfkErBestilt(st)) return 0; return (st.tilbudType === 'autopilot' || (this.props || {}).bfkBestilt === 'Dra senere') ? 10 : 0; }
+  // Nedtellingen starter på 30 s for en bestilt tur, ellers 40 s.
+  bfkNed0(type, ai, rb, ov) { return !ov && (type === 'autopilot' || (type === 'enkelt' && !ai && !rb)) ? 30 : 40; }
+  bfkHentKl(st) { st = st || this.state; return this.bfkMin(this.S.tur.klarKl, st.turOvAktiv ? 0 : (st.bfkSkift || 0)); }
+  bfkKodeTilbake() { if (this.S && this.O && this.O.ORDRE) this.S.tur.kode = this.O.ORDRE.id; }
+  bfkNull() { this.bfkKodeTilbake(); this._bfkNtVist = false; clearTimeout(this._bfkFaT); return { bfkVent: false, bfkFa: null, bfkSkift: 0, bfkSkift0: 0, bfkErNeste: false, bfkNeste: null, bfkSpor: null, redning: 0 }; }
+  // Tekstene som vises (tilbudene og svarene fra serveren) lappes når appen starter. Server-mocken i aerend-ordre.js er ikke bygget om.
+  bfkSeed(S, O) {
+    const R = O.ORDRE, A = O.AVVIK;
+    // Før budet har sagt ja, viser tilbudet bare strøket, aldri gateadressen.
+    S.tilbud.enkelt.lev = [R.kunde.strok, R.kunde.bydel];
+    Object.assign(S.tilbud.stablet, { drop: 'Møhlenpris og Sentrum', lev: ['Møhlenpris og Sentrum', '2 stopp · 900 m mellom'] });
+    Object.assign(S.tilbud.autopilot, { drop: 'Bergenhus · Sentrum', lev: ['Sentrum', 'Bergenhus'], henting: R.tid.klarKl, vindu: R.tid.vindu });
+    // Et tilbud går til ett bud om gangen, og kunden kan ikke avbestille etter at butikken har fått bestillingen.
+    Object.assign(A.OFFER_ALREADY_TAKEN, { http: 409, visKode: 'OFFER_GONE', budTittel: 'Turen er ikke lenger ledig', budTekst: 'Tilbudet gikk ut før svaret ditt kom fram. Påvirker ikke tilbudene dine.' });
+    Object.assign(A.ORDER_CANCELLED_BY_CUSTOMER, { visKode: 'ORDER_CANCELLED', budTittel: 'Bestillingen er avlyst', budTekst: 'Bestillingen ble avlyst før henting. Den fjernes fra listen din — du får betalt for kjørt distanse.', kunde: 'Avlyst', kundeLinje: 'Bestillingen er avlyst, og du er ikke belastet.' });
+    Object.assign(A.ORDER_ALREADY_CANCELLED, { budTittel: 'Bestillingen er avlyst', budTekst: 'Bestillingen ble avlyst før du svarte. Det er ingenting du trenger å gjøre.', kunde: 'Avlyst', kundeLinje: 'Bestillingen er avlyst, og du er ikke belastet.' });
+    Object.assign(A.COURIER_ABORTED_BEFORE_PICKUP, { http: 200, visKode: 'HAND_BACK', budTittel: 'Turen er gitt tilbake', budTekst: 'Turen går videre til et annet bud. Påvirker ikke tilbudene dine.', kundeLinje: 'Burger King lager maten. Vi finner et nytt bud.' });
+    Object.assign(A.NO_COURIER_FOUND, { kundeLinje: 'Maten er klar. Vi finner et nytt bud.' });
+    const ps = S.problemer.find(p => p.id === 'stengt'); if (ps) ps.utfall = 'Butikken svarte ikke · bestillingen er avlyst · kunden er ikke belastet';
+  }
+  // Utviklervisningen følger den nye rekkefølgen: «Finner bud» til et bud har sagt ja.
+  bfkKunde(st, navn, linje, avv) {
+    if ((avv && avv.kunde) || st.turOvAktiv) return [navn, linje];
+    const foer = st.vakt !== 'oppdrag' && st.modus !== 'summary';
+    if (foer && st.aiTilbud && !st.aiTilbudBorte) return ['Tilberedes', 'Maten er klar. Vi finner et nytt bud.'];
+    if (foer && (st.bfkGitt || st.redning === 15)) return ['Tilberedes', 'Burger King lager maten. Vi finner et nytt bud.'];
+    if (foer) return ['Finner bud', 'Vi finner et bud før Burger King begynner på maten.'];
+    if (st.modus === 'live' && st.stage === 0 && st.bfkVent) return ['Tilberedes', 'Burger King lager maten. Et bud er klart til å hente den.'];
+    return [navn, linje];
+  }
+  bfkBetaltTx(st, navn) { if (navn === 'Avlyst' || navn === 'Kansellert') return 'Ikke belastet'; return (st.modus === 'summary' || (st.vakt === 'oppdrag' && st.stage >= 3)) ? 'Betalt' : 'Reservert'; }
+  // Tweaken «Før avreise»: det som kan skje mens budet venter på å dra.
+  bfkFaSett(v, fraTweak) {
+    const st = this.state;
+    if (st.modus !== 'live' || st.stage !== 0 || !st.bfkVent || st.turOvAktiv) { if (fraTweak && v !== 'Venter') this.si('Krever en bestilt tur der budet ikke har dratt'); return; }
+    const sk0 = st.bfkSkift0 || 10;
+    if (v === 'Ny tid') { this.setState({ bfkFa: 'nytid', bfkSkift: sk0 + 3, bfkSpor: null }); this.si('Ny tid: Dra ' + this.bfkMin(this.S.tur.klarKl, sk0 + 3 - 7)); }
+    else if (v === 'Tid for å dra') { this.setState({ bfkFa: 'dra', bfkSpor: null }); this.si('Dra nå · ' + this.S.tur.butikk); }
+    else if (v === 'Er du på vei?') this.setState({ bfkFa: 'dra', bfkSpor: { type: 'paavei' }, bfkPaaVeiSek: 60, ark: null, problem: null, mic: null, demo: false });
+    else if (v === 'Ikke svart') this.bfkIkkeSvart();
+    else this.setState({ bfkFa: 'venter', bfkSkift: sk0, bfkSpor: null });
+  }
+  // Budet svarte ikke: turen er gitt videre, og vakten er på pause til budet trykker «Fortsett». Ingen straff.
+  bfkIkkeSvart() {
+    if (this.O) this.O.server.reset();
+    this.setState({ ...this.bfkNull(), modus: 'paa', vakt: 'paa', stage: 0, stopp: 0, plukk: {}, nav: false, ark: null, problem: null, mic: null, avvik: null, demo: false, ordreStatus: this.O ? this.O.server.status() : null, bfkPause: true });
+  }
+  // Budet er på vei når det trykker «Start navigasjon» eller «Naviger».
+  bfkDra() { if (this.state.bfkVent) this.setState({ bfkVent: false, bfkFa: null, bfkSpor: null }); }
+  // Gi tilbake turen: helt til posen er hentet (Hent, Ankommet · henting og Skann).
+  bfkGiApne() { const st = this.state; if (st.modus !== 'live' || st.stage > 2) { this.si('Turen kan gis tilbake til posen er hentet'); return; } this.setState({ ark: null, demo: false, bfkSpor: { type: 'gi' } }); }
+  bfkGiTilbake() {
+    const st = this.state; if (st.modus !== 'live' || st.stage > 2) { this.setState({ bfkSpor: null }); return; }
+    if (this.erFelles() && this.O) { this.O.server.hendelse('COURIER_ABORTED_BEFORE_PICKUP'); this.setState({ ordreStatus: this.O.server.status() }); }
+    this.setState({ bfkSpor: null, ark: null, nav: false, bfkVent: false, bfkFa: null, bfkGitt: true });
+    this.avvikVis('COURIER_ABORTED_BEFORE_PICKUP');
+  }
+  // En vakt kan ikke avsluttes mens budet har en tur det ikke har hentet.
+  bfkVaktslutt() { const st = this.state; if (st.modus !== 'live' || st.stage > 2) return false; this.setState({ demo: false, ark: null, bfkSpor: { type: 'vaktslutt' } }); return true; }
+  // Neste tur mens budet leverer: et lite kort med én stor knapp, ikke sveip.
+  bfkNtApne() {
+    const st = this.state; if (st.modus !== 'live' || st.stage !== 3 || st.turOvAktiv || st.bfkErNeste) { this.si('Krever etappen Lever'); return; }
+    this._bfkNtVist = true; this.setState({ bfkNeste: 'tilbud', bfkNesteSek: st.autopilot ? 20 : 30 }); this.si('Nytt tilbud · lyd og vibrasjon');
+  }
+  bfkNtSett(v) {
+    const st = this.state;
+    if (v === 'Tilbud') { this.bfkNtApne(); return; }
+    if (v === 'Godtatt') { if ((st.modus === 'live' || st.modus === 'summary') && !st.turOvAktiv && !st.bfkErNeste) { this._bfkNtVist = true; this.setState({ bfkNeste: 'godtatt' }); } return; }
+    this.setState({ bfkNeste: null });
+  }
+  bfkNtJa() { this.setState({ bfkNeste: 'godtatt' }); this.si('Tur tatt · dra 18:19'); }
+  bfkNtNei() { const auto = !!this.state.autopilot; this.setState({ bfkNeste: null }); this.si(auto ? 'Turen er sluppet · ingen konsekvens for deg' : 'Avslått · påvirker ikke tilbudene dine'); }
+  // «Klar for neste tur» åpner den neste turen i etappen Hent: Æ-45N, 112 kr, alle klokkeslett 30 minutter senere.
+  bfkNesteStart() {
+    const S = this.S; if (this.O) this.O.server.reset(); S.tur.kode = 'Æ-45N';
+    const r = this.O ? this.O.server.handle('courier_accept') : { status: null };
+    this._bfkNtVist = true; clearTimeout(this._bfkFaT);
+    this.setState({ tilbudType: 'enkelt', aiTilbud: false, aiTilbudBorte: false, ordreStatus: r.status, avvik: null, modus: 'live', vakt: 'oppdrag', stage: 0, stopp: 0, armed: false, matKlar: false, ventMin: 0, venteTillegg: 0, skann: 'venter', kodeInn: '', bekreftVenter: false, bevisSteg: 'start', navnInn: '', pin: '', pinFeil: 0, bildeTatt: 0, problem: null, tilbudVises: false, plukk: {}, sisteTur: null, dorNotat: null, ank: null, nav: false, redning: 0, bfkErNeste: true, bfkSkift: 30, bfkSkift0: 30, bfkVent: false, bfkFa: null, bfkNeste: null, bfkSpor: null, bfkGitt: false });
+    this.si('Tur tatt · kjør til ' + S.tur.butikk);
+  }
+  bfkTikk() {
+    const s = this.state;
+    if (s.bfkNeste === 'tilbud') { if (s.bfkNesteSek > 1) this.setState({ bfkNesteSek: s.bfkNesteSek - 1 }); else this.setState({ bfkNeste: s.autopilot ? 'godtatt' : null, bfkNesteSek: 0 }); }
+    if (s.bfkSpor && s.bfkSpor.type === 'paavei') { if (s.bfkPaaVeiSek > 1) this.setState({ bfkPaaVeiSek: s.bfkPaaVeiSek - 1 }); else this.bfkIkkeSvart(); }
+  }
+  // Tweakene «Før avreise» og «Neste tur» (seksjonen «Bud før kjøkken»). «Bestilt tur» leses direkte når tilbudet tegnes.
+  sjekkBfk() {
+    const P = this.props || {}, fa = P.bfkForAvreise || 'Venter', nt = P.bfkNesteTur || 'Av', st = this.state;
+    if (!st.klar || !this.S) return;
+    if (!this._bfkP) { this._bfkP = { fa, nt }; return; }
+    const f = this._bfkP;
+    if (f.fa !== fa) { this._bfkP = { fa, nt: f.nt }; this.bfkFaSett(fa, true); return; }
+    if (f.nt !== nt) { this._bfkP = { fa, nt }; this._bfkNtVist = false; this.bfkNtSett(nt); return; }
+    if (st.turOvAktiv || st.bfkErNeste || st.bfkNeste || this._bfkNtVist || st.modus !== 'live') return;
+    if (nt === 'Tilbud' && st.stage === 3) this.bfkNtApne();
+    else if (nt === 'Godtatt') { this._bfkNtVist = true; this.setState({ bfkNeste: 'godtatt' }); }
+  }
+  bfkVals(v) {
+    const st = this.state, S = this.S; if (!st.klar || !S) return {};
+    const m = st.modus, e = st.stage, ov = !!st.turOvAktiv, live = m === 'live', navn = S.bud.navn, t = this.tilbudObj(), nav0 = v.naviger;
+    const tsk = m === 'tilbud' ? this.bfkTilbudSk(st) : 0, best = this.bfkErBestilt(st), rb = m === 'tilbud' ? this.bfkRedning(st) : 0, hent = this.bfkMin(t.henting, tsk);
+    const ut = {
+      // TILBUD
+      bfkBestiltMerke: m === 'tilbud' && best, tilbud: Object.assign({}, t, { henting: hent, vindu: this.bfkKl(t.vindu, tsk) }),
+      tilbudHentTx: best ? 'Hent ' + hent + ' · ' + (tsk ? 'Dra ' + this.bfkMin(hent, -7) : 'Dra nå') : 'Hent kl. ' + hent,
+      bfkGulVis: m === 'tilbud' && rb > 0, bfkGulTx: rb === 30 ? 'Ingen bud har tatt turen på 8 min. Redningsbonus +30 kr.' : 'Et bud måtte gi fra seg turen. Redningsbonus +15 kr.',
+      ringOff: 94 - Math.round(94 * (st.ned / (st.ned0 || 30))),
+      bfkMerkeMaks: m === 'tilbud' && best && st.tilbudType === 'autopilot' ? 'calc(100% - 24px)' : '70%',
+      // VAKT · pause
+      bfkPause: !!st.bfkPause && m === 'paa', bfkIkkePause: !(st.bfkPause && m === 'paa'), bfkFortsett: () => this.setState({ bfkPause: false }),
+      // TUREN
+      bfkRadVis: false, bfkRadTx: '', bfkLinjeVis: false, bfkLinjeTx: '', bfkLenkeVis: false, bfkArmedVis: true, bfkGiApne: () => this.bfkGiApne(),
+      naviger: () => { this.bfkDra(); if (nav0) nav0(); }
+    };
+    if (t.lev) { ut.kartKundeAdr = t.lev[0]; ut.kartKundeStrok = t.lev[1]; }
+    if (m === 'tilbud' && tsk && typeof v.kundeVindu === 'string') ut.kundeVindu = this.bfkKl(v.kundeVindu, tsk);
+    if (st.bfkPause && st.vakt === 'paa') Object.assign(ut, { modusTx: 'På pause', modusDot: this.AE.gra3, modusGlod: 'none', visAiTilbud: false });
+    if (live && !ov) {
+      const sk = st.bfkSkift || 0, vent = !!st.bfkVent && e === 0, fa = st.bfkFa || 'venter', dra = fa === 'dra';
+      // Butikken får bestillingen i det budet sier ja, med fornavnet til budet.
+      if (e === 0) ut.butikkSer = vent ? navn + ' · henter ' + S.tur.klarKl : navn + ' · 5 min unna';
+      else if (e <= 2 && st.ventMin < S.tur.ventegrense) ut.butikkSer = navn + ' · er her';
+      if (ut.butikkSer) ut.harButikkSer = true;
+      if (vent) { ut.kundenSer = 'Tilberedes · Et bud er klart til å hente maten'; ut.speilKortTx = 'Tilberedes'; }
+      if (e === 0 && !st.matKlar && !st.ventMin && sk > 0 && sk < 30) ut.ventTx = 'Klar om ' + (vent && !dra ? sk + 5 : 7) + ' min · forutsagt ' + S.tur.klarKl;
+      Object.assign(ut, { bfkRadVis: vent, bfkRadTx: dra ? 'Dra nå' : (fa === 'nytid' ? 'Ny tid: ' : '') + 'Dra ' + this.bfkMin(S.tur.klarKl, sk - 7), bfkLinjeVis: vent && !dra, bfkLinjeTx: S.tur.butikk + ' lager maten. Du trenger ikke dra ennå.', bfkLenkeVis: vent, bfkArmedVis: !(vent && !dra) });
+      // Klokkeslettene henger sammen: alt i turen flyttes like mye, i alle etapper.
+      if (sk) ['ventTx', 'butikkSer', 'kundenSer', 'speilKortTx', 'kundeStatusLinje', 'kundeVindu', 'avvikTekst', 'navAnkomst'].forEach(k => { const x = k in ut ? ut[k] : v[k]; if (typeof x === 'string') ut[k] = this.bfkKl(x, sk); });
+    }
+    // Neste tur: brikken «Neste: Burger King 18:35» og kortet over «Ankommet» i etappen Lever
+    const nt = !ov && !st.bfkErNeste ? st.bfkNeste : null, auto = !!st.autopilot, sek = st.bfkNesteSek || 0;
+    if (nt === 'godtatt' && (live || m === 'summary')) { const b = { tx: 'Neste: ' + S.tur.butikk + ' 18:35', bg: v.flate, bd: v.kant, c: v.tekst2 }; Object.assign(ut, { visRute: true, rute: (v.rute || []).concat([b]), bfkNesteBrikkeVis: m === 'summary', bfkNesteBrikke: [b] }); }
+    else Object.assign(ut, { bfkNesteBrikkeVis: false, bfkNesteBrikke: [] });
+    Object.assign(ut, { bfkNtVis: nt === 'tilbud' && live && e === 3, bfkNtTittel: auto ? 'Autopilot tok neste tur' : 'Neste tur · 112 kr',
+      bfkNtTx: auto ? S.tur.butikk + ' · Hent 18:35 · Dra 18:19. Slipp innen ' + sek + ' s hvis du ikke vil — ingen konsekvens.' : S.tur.butikk + ' · Bryggen til Sentrum · Hent 18:35 · Dra 18:19 · svar innen ' + sek + ' s',
+      bfkNtNeiTx: auto ? 'Slipp' : 'Avslå', bfkNtJaTx: auto ? 'OK' : 'Ta turen', bfkNtJaFlex: auto ? 1 : 2, bfkNtNei: () => this.bfkNtNei(), bfkNtJa: () => this.bfkNtJa() });
+    // Utviklervisningen: «Reservert» til posen er hentet, «Betalt» etter det, «Ikke belastet» når bestillingen er avlyst
+    ut.kundeBetaltTx = this.bfkBetaltTx(st, v.kundeStatusNavn);
+    if (st.bfkErNeste && !ov && (live || m === 'summary')) ut.kundeOrdreId = S.tur.kode;
+    return ut;
+  }

@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Custom Dugnad" subtitle="App med klubbtema (Sædalen / Fana) — bytt klubb øverst" viewport="440x880" -->
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Kunde-dugnad (prototype)</title>
+<link rel="icon" type="image/svg+xml" href="website/assets/reen/mark-coral-navy.svg" /><link rel="icon" type="image/png" sizes="32x32" href="website/assets/reen/favicon-coralnavy-32.png" /><link rel="apple-touch-icon" href="website/assets/reen/apple-touch-icon-coralnavy.png" />
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="ui_kits/kit-shared.css" />
+<link rel="stylesheet" href="ui_kits/customer/app.css" />
+<link rel="stylesheet" href="ui_kits/customer/catalog.css" />
+<link rel="stylesheet" href="ui_kits/customer/track.css" />
+<link rel="stylesheet" href="dugnad/dugnad.css" />
+<link rel="stylesheet" href="dugnad/gamify.css?v=19" />
+<link rel="stylesheet" href="dugnad/gamify-plus.css" />
+<link rel="stylesheet" href="dugnad/share-links.css" />
+<script>window.__aeLoaderMark = "website/assets/reen-mark.svg";</script>
+<style>
+  html, body { margin: 0; height: 100%; }
+
+  /* ---- Reen pre-klubb-palett (korall på marineblå) ------------------------
+     Gjelder KUN splash, innlogging, modusvalg og klubb-onboarding i denne
+     prototypen. Så snart en klubb er valgt fjernes klassen og club-theme.js
+     overtar med klubbens egne farger — det er kjernen i Reen-konseptet.
+     Scoped her, ikke i dugnad.css, som deles med de andre prototypene. */
+  .reen-pre {
+    --ae-purple-700: #F6A796; --ae-purple-600: #E86657; --ae-purple-500: #F08D80;
+    --ae-purple-400: #F5B8AF; --ae-purple-100: rgba(255,255,255,.085); --ae-lavender: #16304F;
+    --ae-midnight: #FFFFFF; --ae-ink: #FFFFFF;
+    --ae-gray-500: rgba(255,255,255,.62); --ae-gray-600: rgba(255,255,255,.7);
+    --ae-gray-700: rgba(255,255,255,.8); --ae-gray-400: rgba(255,255,255,.5);
+    --ae-gray-300: rgba(255,255,255,.26); --ae-gray-100: rgba(255,255,255,.14);
+    --ae-gray-50: rgba(255,255,255,.06); --ae-shadow-card: 0 1px 2px rgba(0,0,0,.18);
+    --ae-shadow-deep: 0 18px 40px -18px rgba(0,0,0,.55);
+    --ae-shiny-purple: linear-gradient(150deg, #F08D80 0%, #E86657 55%, #C94F41 100%);
+    --ae-shadow-button: 0 1px 2px rgba(94,42,34,.10), 0 6px 18px -8px rgba(232,102,87,.5);
+    --ae-shiny-shadow-purple: 0 1px 1px rgba(255,255,255,.45) inset, 0 2px 6px rgba(94,42,34,.4);
+    --mk-banner: linear-gradient(150deg, var(--ae-purple-600), var(--ae-purple-700));
+    /* Den opphøyde "shiny"-flaten (tilbakeknapp m.m.) er lavendel i Ærend —
+       her varmes den til sand med marineblå slagskygge. */
+    --ae-shiny: linear-gradient(155deg, #ffffff 0%, #FBF5F0 60%, #F2E7DF 100%);
+    --ae-shiny-shadow: 0 2px 2px rgba(255,255,255,.9) inset, 0 -3px 8px rgba(232,102,87,.16) inset, 0 10px 20px -6px rgba(33,61,97,.34);
+    --ae-shiny-shadow-sm: 0 1px 1px rgba(255,255,255,.9) inset, 0 -2px 6px rgba(232,102,87,.14) inset, 0 6px 14px -5px rgba(33,61,97,.28);
+  }
+  /* Splashen snur til marineblå flate med hvitt Reen-ordmerke og korall-prikker. */
+  .reen-pre .sp { background: transparent !important; }
+  /* Slagordet er merkets stemme og settes i logoens vekt — ikke som den dempede
+     undertittelen kittet bruker. Korall på «klubbkasse», som i markedsføringspakken. */
+  .reen-pre .sp-word:has(.sp-by) .tag {
+    font-size: 18px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em;
+    /* Kittets .tag er en versal undertittel — begge må nullstilles her, ellers
+       settes slagordet i caps og brytes over fire linjer i stedet for to. */
+    text-transform: none; color: #fff; text-align: center; max-width: 232px;
+  }
+  /* Slagordet skrives inn linje for linje: hver linje avdekkes fra venstre med
+     clip-path, som leser som skriving uten å flytte teksten. Linjene er
+     fit-content og sentrert, så avdekkingen følger bokstavene og ikke boksen. */
+  .reen-pre .sp-word:has(.sp-by) .tag .ln {
+    display: block; width: fit-content; margin: 0 auto;
+    clip-path: inset(0 100% 0 0);
+    animation: reen-type .42s cubic-bezier(.33,1,.68,1) both;
+  }
+  /* Kittets .sp-word er gjennomsiktig til 0,72s — avdekkingen må ligge etter det,
+     ellers spilles den ferdig før teksten er synlig. */
+  .reen-pre .sp-word:has(.sp-by) .tag .ln:nth-child(1) { animation-delay: .64s; }
+  .reen-pre .sp-word:has(.sp-by) .tag .ln:nth-child(2) { animation-delay: .92s; }
+
+  /* Splashen er retimet til nettsidens kurve, som er den vi går for.
+     Tre forskjeller lå bak at appen føltes tregere:
+     1. .sp-stage glir 30px oppover over 720ms MENS teksten avdekkes — to
+        bevegelser samtidig leser som drift. Nettsiden står stille.
+     2. Ordmerket reiste seg 620ms fra 0,72s; nettsiden 540ms fra 0,58s.
+     3. Krediteringen kom på 1,5s, lenge etter at resten hadde landet. */
+  /* :not(.out) — ikke !important. Med !important vant regelen også under avgangen
+     og slo ut reen-merge-fade, slik at hvit tekst ble stående på den lyse
+     innloggingsflaten mens panelet krympet. */
+  /* .sp-word ligger absolutt (top:100%) og teller ikke i layouten, så place-items:
+     center sentrerer BARE merket — slagordet og krediteringen henger 162px under.
+     Settle-glidningen kompenserte delvis for det; her erstattes den av et statisk
+     løft på halve den hengende høyden, slik at hele blokken står optisk sentrert. */
+  /* Løftet står i sin egen regel UTEN :not(.out), så det holder gjennom avgangen —
+     reen-merge-fade animerer bare opasitet. Bundlet med animasjonsavlysningen falt
+     transformen bort i det .out ble satt, og gruppen snappet 80px ned. */
+  .reen-pre .sp-stage { transform: translateY(-80px); }
+  .reen-pre .sp:not(.out) .sp-stage { animation: none; }
+  .reen-pre .sp-word { animation: sp-word-rise 540ms cubic-bezier(.22,1,.36,1) .58s both; }
+  .reen-pre .sp-by { animation: sp-rise 500ms cubic-bezier(.22,1,.36,1) .92s both; }
+  .reen-pre .sp-dots { animation: sp-rise 400ms ease 1.25s both; }
+  /* Glansen som sveiper over ordmerket når det har landet — nettsidens .shine.
+     Båndet flyttes med background-position, ikke transform, så det holder seg
+     inne i merkets boks uten å klippe bort logoens skygge. */
+  .reen-pre .sp-mark--wide::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(100deg, transparent 42%, rgba(255,255,255,.72) 50%, transparent 58%);
+    background-size: 320% 100%; background-repeat: no-repeat;
+    animation: reen-sp-shine 1150ms cubic-bezier(.4,0,.2,1) .52s both;
+  }
+  @keyframes reen-sp-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .reen-pre .sp-word, .reen-pre .sp-by, .reen-pre .sp-dots { animation: none !important; opacity: 1 !important; }
+    .reen-pre .sp-mark--wide::after { animation: none !important; opacity: 0 !important; }
+  }
+  @keyframes reen-type { to { clip-path: inset(0 -2px 0 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .reen-pre .sp-word:has(.sp-by) .tag .ln { animation: none; clip-path: none; }
+  }
+  .reen-pre .sp-word:has(.sp-by) .tag em { font-style: normal; color: #F0866F; }
+  .reen-pre .sp-dots span { background: #E86657; }
+  .reen-pre .sp-mark:has(.sp-mark-img) .pulse { border-color: rgba(232,102,87,.5); }
+  /* Ærend-krediteringen blir stående — kun lysnet der den ligger på splashens
+     mørke flate. På innlogging (.auth-by, lys flate) beholder den sin egen farge. */
+  .reen-pre .sp-by, .reen-pre .auth-by { color: rgba(255,255,255,.6); }
+  .reen-pre .sp-by strong, .reen-pre .auth-by strong, .reen-pre .auth-by b { color: rgba(255,255,255,.86); }
+  /* Æ-flisen ved siden av krediteringen er Ærends eget merke og beholder sin
+     lilla — den lysnes bare nok til å avtegne seg mot navy. */
+  .reen-pre .auth-by svg, .reen-pre .auth-by img { filter: brightness(1.28) saturate(1.1); }
+
+  /* Overgang splash → innlogging: den marineblå flaten KRYMPER inn i logoens
+     boks og løser seg opp i selve merket. Ingen egen logo som flyr — det er
+     bakgrunnsfargen som blir logoen, så de to flatene smelter sammen.
+     Boksen følger av CSS-en: logoen er 68px (18,13 % av 375) med sentrum på
+     14,29 % av 812 — altså inset 10,10 % topp, 81,52 % bunn, 40,93 % i sidene. */
+  .reen-pre .sp::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(165deg, #213D61 0%, #14273F 100%);
+    clip-path: inset(0% 0% 0% 0% round 0px);
+  }
+  .reen-pre .sp-stage, .reen-pre .sp-dots { z-index: 1; }
+  /* Merket ligger i sluttposisjon fra første bilde — kun opasiteten animeres, så
+     kryssfaden skjer mellom to marineblå former på nøyaktig samme sted.
+     Selve SVG-en brukes som bakgrunn (ikke maske), så merket rendres helt likt
+     innloggingens <img> — samme fil, samme contain-skalering, samme skygge. */
+  .reen-pre .sp::after {
+    content: ""; position: absolute; left: 50%; top: 14.29%; width: 18.13%; aspect-ratio: 1; z-index: 2;
+    transform: translate(-50%,-50%); opacity: 0; pointer-events: none;
+    background: url("website/assets/reen-mark-coral.svg") center/contain no-repeat;
+    filter: drop-shadow(0 10px 20px rgba(45,27,91,.22));
+  }
+  .reen-pre .sp.out { animation: none !important; opacity: 1 !important; visibility: visible !important; }
+  .reen-pre .sp.out::before { animation: reen-merge-panel .4s cubic-bezier(.5,0,.2,1) forwards; }
+  .reen-pre .sp.out .sp-stage, .reen-pre .sp.out .sp-dots { animation: reen-merge-fade .13s ease forwards; }
+  .reen-pre .sp.out::after { animation: reen-merge-mark .4s linear forwards; }
+  /* Mot samtykkeporten: ingen kollaps og ingen fade av flaten — porten har samme
+     marineblå bakgrunn, så panelet kan bare stå. Ordmerket forsvinner idet
+     portens eget merke tar over posisjonen (se dgc-mark-flip). */
+  .reen-to-consent .sp.out::before { animation: none; opacity: 1; }
+  .reen-to-consent .sp.out::after { animation: none; opacity: 0; }
+  /* Scenen HOLDES ugjennomsiktig: den er forelder til ordmerket, og en fade her
+     skjuler merket uansett hva barnet gjør. Uten holdet står skjermen tom i
+     290 ms mellom at splashen tømmes (130 ms) og at porten monteres (420 ms) —
+     merket forsvant og kom tilbake på samme sted. Nå ligger det på skjermen i det
+     portens merke tar over, så overgangen er merke-til-merke uten glipe. */
+  .reen-to-consent .sp.out .sp-stage { animation: none !important; opacity: 1 !important; }
+  .reen-to-consent .sp.out .sp-dots { animation: reen-merge-fade .16s ease forwards; }
+  /* Bare teksten under merket faller bort — den finnes ikke på porten. */
+  .reen-to-consent .sp.out .sp-word, .reen-to-consent .sp.out .sp-by { animation: reen-merge-fade .18s ease forwards !important; }
+  @keyframes reen-merge-fade { to { opacity: 0; } }
+  @keyframes reen-merge-panel {
+    0%   { clip-path: inset(0% 0% 0% 0% round 0px); opacity: 1; }
+    68%  { clip-path: inset(10.10% 40.93% 81.52% 40.93% round 15px); opacity: 1; }
+    100% { clip-path: inset(10.10% 40.93% 81.52% 40.93% round 15px); opacity: 0; }
+  }
+  @keyframes reen-merge-mark {
+    0%, 55% { opacity: 0; }
+    82%     { opacity: 1; }
+    100%    { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* dugnad.css tvinger .sp-stage/.sp-word/.sp-dots til opacity 1 !important under
+       redusert bevegelse. Nå som flaten ligger på ::before ville det latt hvit
+       tekst bli stående på sandflaten — så hele splashen skjules i stedet. */
+    .reen-pre .sp.out { opacity: 0 !important; visibility: hidden !important; }
+    .reen-pre .sp.out::after, .reen-pre .sp.out::before { animation: none !important; opacity: 0 !important; }
+  }
+  /* Merket lander i ro der innloggingslogoen står. Uten dette starter logoen sin
+     egen entré (au-logo: opacity 0, 14px høyere, scale 1.5) i det splashen
+     forsvinner. Pusten (au-logo-breathe) er også slått av — den satte i gang
+     600 ms etter landing og leste som et blink på slutten av overgangen. */
+  .reen-pre .auth-logo.auth-logo-img { animation: none !important; }
+  /* Fra samtykkeporten: flaten er den samme marineblå, så bare innholdet byttes.
+     Merket kommer fram der portens ordmerke sto (FLIP i JS), og resten legges
+     fram i trinn bak det — samme mønster som porten selv brukte. */
+  .reen-from-consent .auth-logo.auth-logo-img { animation: dgc-markin .44s cubic-bezier(.24,.9,.3,1) both !important; }
+  .reen-from-consent .auth-logo-halo { animation: dgc-rise .5s cubic-bezier(.22,.85,.3,1) .1s both; }
+  .reen-from-consent .auth-head h1 { animation: dgc-rise .52s cubic-bezier(.22,.85,.3,1) .14s both; }
+  .reen-from-consent .auth-head p { animation: dgc-rise .52s cubic-bezier(.22,.85,.3,1) .2s both; }
+  .reen-from-consent .auth-methods > * { animation: dgc-rise .52s cubic-bezier(.22,.85,.3,1) both; }
+  .reen-from-consent .auth-methods > *:nth-child(1) { animation-delay: .26s; }
+  .reen-from-consent .auth-methods > *:nth-child(2) { animation-delay: .31s; }
+  .reen-from-consent .auth-methods > *:nth-child(3) { animation-delay: .36s; }
+  .reen-from-consent .auth-methods > *:nth-child(n+4) { animation-delay: .41s; }
+  .reen-from-consent .auth-guest { animation: dgc-rise .52s cubic-bezier(.22,.85,.3,1) .46s both; }
+  /* Merket skalerer opp fra portens ordmerkehøyde i stedet for å poppe: de to er
+     ulike former, så en ren kryssfade ville lest som et bytte. */
+  @keyframes dgc-markin { from { opacity: .4; transform: scale(.62); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .reen-from-consent .auth-logo.auth-logo-img, .reen-from-consent .auth-logo-halo,
+    .reen-from-consent .auth-head h1, .reen-from-consent .auth-head p,
+    .reen-from-consent .auth-methods > *, .reen-from-consent .auth-guest { animation: none !important; }
+  }
+  /* Undertitler bæres av marineblå, ikke korall — korall er forbeholdt handling.
+     .auth-head = innlogging, .dg-auth-head = modusvalg/registrering/OTP,
+     .dg-info = merknaden under moduskortene. */
+  .reen-pre .auth-head p,
+  .reen-pre .dg-auth-head p { color: rgba(255,255,255,.72); }
+  .reen-pre .dg-info p { color: rgba(255,255,255,.82); }
+
+  /* ---- Marineblå flate på pre-klubb-skjermene ---------------------------
+     Samme behandling som nettsiden: navy bakgrunn, hvit tekst, korall på
+     handling. Kort og felt blir glassflater i stedet for hvite plater. */
+  /* Én gradient, på selve skjermen. Tidligere lå den på .reen-pre .ae-screen, men
+     .reen-pre SITTER på .ae-screen — så skjermen fikk aldri gradienten, bare den flate
+     --ae-lavender, og statuslinjefeltet over .ae-body ble et mørkere bånd. */
+  .reen-pre.ae-screen, .reen-pre .ae-screen {
+    background: linear-gradient(to bottom, #1B3A5C 0%, #16304F 55%, #12283F 100%);
+  }
+  .reen-pre .ae-body, .reen-pre .dg-auth, .reen-pre .dg-onb-footbar { background: transparent; }
+  /* Reen-merket er marineblått — det inverteres til hvitt på den mørke flaten. */
+  .reen-pre .auth-logo-img, .reen-pre .dg-auth-logo, .reen-pre img[src*="reen"] { filter: brightness(0) invert(1) drop-shadow(0 12px 24px rgba(0,0,0,.35)); }
+  /* Valgt klubb i onboardingen beholder kittets hvite kort — teksten må da
+     tilbake til mørk, ellers arver den den hvite teksten fra flaten rundt. */
+  /* Valgt klubb får samme relieff som klubbkortene. */
+  .reen-pre .dg-onb-picked {
+    color: #fff; border: 1px solid rgba(255,255,255,.16);
+    background: linear-gradient(180deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+    box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 2px 3px rgba(8,20,36,.35), 0 14px 26px -10px rgba(8,20,36,.6);
+    transition: transform .15s ease, box-shadow .2s ease, border-color .15s ease, background .18s ease;
+  }
+  .reen-pre .dg-onb-picked:hover {
+    transform: translateY(-2px); border-color: rgba(232,102,87,.5);
+    background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.06));
+    box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 3px 4px rgba(8,20,36,.35),
+                0 20px 34px -12px rgba(8,20,36,.65), 0 8px 30px -6px rgba(232,102,87,.35);
+  }
+  .reen-pre .dg-onb-picked:active { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 2px 4px rgba(8,20,36,.4); }
+  .reen-pre .dg-onb-picked .nm { color: #fff; }
+  .reen-pre .dg-onb-picked .s { color: rgba(255,255,255,.6); }
+  .reen-pre .dg-onb-picked .chg { color: #F0866F; }
+  /* Hovedknappens glød er hardkodet Ærend-lilla i kittet, uansett tema — den
+     leser rent under korall, men grumsete under klubbenes blå og røde. Her
+     hentes den fra knappens egen farge, så alle temaer får samme behandling. */
+  .ae-btn--primary, .dr-dock .order-btn, .dr-ss-accept, .dr-nav-foot .btn.primary, .dr-pay-foot .btn {
+    box-shadow: 0 1px 1px rgba(255,255,255,.4) inset,
+                0 8px 20px -6px color-mix(in oklab, var(--ae-purple-600) 62%, transparent) !important;
+  }
+  /* Innloggingsmetodene får samme behandling som hovedknappen: en svak gradient
+     av sin egen farge, hvitt topplys innvendig og en glød i flatens egen kulør. */
+  /* Vipps beholder sin bakgrunn — ordmerket ligger der som background-image.
+     Sheen og dybde legges derfor som innvendige skygger i stedet for gradient. */
+  .reen-pre .auth-methods .ae-btn--vipps {
+    background: url("dugnad/assets/vipps-wordmark-white.png") center/auto 34% no-repeat, linear-gradient(180deg, #FF7A4D 0%, #FF5B24 52%, #E64A15 100%) !important;
+    box-shadow: 0 1px 1px rgba(255,255,255,.45) inset, 0 -8px 14px -8px rgba(0,0,0,.35) inset,
+                0 8px 20px -6px rgba(255,91,36,.55) !important;
+    border: 1px solid rgba(255,255,255,.16) !important;
+  }
+  .reen-pre .auth-methods .ae-btn--secondary {
+    background-image: linear-gradient(150deg, #ffffff 0%, #f6f8fa 55%, #e9edf2 100%) !important;
+    box-shadow: 0 1px 1px rgba(255,255,255,.9) inset, 0 -8px 14px -8px rgba(8,22,38,.16) inset,
+                0 8px 20px -6px rgba(8,22,38,.5) !important;
+    border: 1px solid rgba(8,22,38,.12) !important;
+  }
+  .reen-pre .auth-methods .ae-btn--dark {
+    background-image: linear-gradient(150deg, #ffffff 0%, #f6f8fa 55%, #e9edf2 100%) !important;
+    box-shadow: 0 1px 1px rgba(255,255,255,.9) inset, 0 -8px 14px -8px rgba(8,22,38,.16) inset,
+                0 8px 20px -6px rgba(8,22,38,.5) !important;
+    border: 1px solid rgba(8,22,38,.12) !important;
+  }
+  /* Aktivt språk på den mørke flaten: korall på den hvite pillen. */
+  .reen-pre .ae-lang .on, .reen-pre .auth-lang .on { color: #E86657; }
+  /* Merket på innloggingen er allerede korall — det skal ikke inverteres.
+     Filtre tvinger nettleseren til å rasterisere SVG-en i en egen buffer, og
+     kanten blir myk. Merket får derfor ingen filter i det hele tatt; skyggen
+     tegnes som en uskarp kopi av samme SVG i halo-laget bak. */
+  .reen-pre .auth-logo-img[src*="coral"] { filter: none; }
+  .reen-pre .auth-logo-wrap { isolation: isolate; }
+  .reen-pre .auth-logo-wrap .auth-logo-halo { display: block !important; position: absolute; left: 50%; top: 50%; width: 68px; height: 68px;
+    transform: translate(-50%,-50%) !important; background: none; border-radius: 0; box-shadow: none; opacity: 1; animation: none !important; }
+  .reen-pre .auth-logo-wrap .auth-logo-halo::before { content: ""; position: absolute; inset: 0;
+    background: url("website/assets/reen-mark-coral.svg") center/contain no-repeat; }
+  .reen-pre .auth-logo-wrap .auth-logo-halo::before { filter: brightness(0) blur(9px); opacity: .62; transform: translateY(11px) scale(1.02); }
+  .reen-pre .auth-logo-wrap .auth-logo-halo::after { display: none; }
+  /* Kittets egen korall-glød bak merket (dugnad.css: .auth-logo-wrap:has(.auth-logo-img)::before) */
+  .reen-pre .auth-logo-wrap:has(.auth-logo-img)::before { display: none; }
+  /* Glassflater der kittet bruker hvite kort/felt. */
+  .reen-pre .ae-input, .reen-pre .ae-card, .reen-pre .dg-card, .reen-pre .cs-search,
+  .reen-pre .dg-searchrow, .reen-pre .ae-seg {
+    background: rgba(255,255,255,.075); border-color: rgba(255,255,255,.16); color: #fff;
+  }
+  .reen-pre .ae-input::placeholder { color: rgba(255,255,255,.5); }
+  /* E-postpanelet: fokus, fanevelger og flate. */
+  .reen-pre .ae-input:focus, .reen-pre .ae-input:focus-visible {
+    outline: none;
+    background: rgba(255,255,255,.13);
+    border-color: rgba(232,102,87,.6);
+    box-shadow: 0 0 0 4px rgba(232,102,87,.18);
+  }
+  .reen-pre .ae-input:hover:not(:focus) { background: rgba(255,255,255,.105); border-color: rgba(255,255,255,.24); }
+  .reen-pre .ae-field label, .reen-pre .auth-email-form label { color: rgba(255,255,255,.72); }
+  /* Fanevelgeren: senket spor, hevet aktiv pille — samme relieff som de andre
+     segmentkontrollene i porten. Den inaktive fanen får dempet hvitt, ikke
+     korall, så bare den valgte leser som valgt. */
+  .reen-pre .auth-emailtabs {
+    background: rgba(0,0,0,.22); border: 1px solid rgba(0,0,0,.26); border-radius: 14px; padding: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.26) inset;
+  }
+  .reen-pre .auth-emailtabs button { color: rgba(255,255,255,.58); background: none; box-shadow: none; border-radius: 10px; }
+  .reen-pre .auth-emailtabs button:hover { color: rgba(255,255,255,.85); }
+  .reen-pre .auth-emailtabs button.on {
+    background-image: linear-gradient(180deg, #ffffff 0%, #f3f6fa 100%);
+    color: #16304F;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(4,12,24,.32), 0 6px 14px -6px rgba(4,12,24,.5);
+  }
+  /* Selve panelet: glass med kant, så det leser som en gruppe og ikke som løse
+     felt på skjermflaten. */
+  .reen-pre .auth-email-form {
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px; padding: 16px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 2px 4px rgba(4,12,24,.28), 0 18px 38px -20px rgba(4,12,24,.6);
+  }
+  .reen-pre .auth-forgot { color: #F0866F; }
+  .reen-pre .auth-forgot:hover { color: #fff; }
+  /* Fanevelgeren: pillen GLIR mellom fanene i stedet for å hoppe. Den ligger som
+     ::before på sporet og flyttes med :has() — en bakgrunn som bytter element
+     kan ikke animeres, siden det er to ulike bokser. */
+  .reen-pre .auth-emailtabs { position: relative; }
+  .reen-pre .auth-emailtabs::before {
+    content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+    border-radius: 10px; pointer-events: none;
+    background-image: linear-gradient(180deg, #ffffff 0%, #f3f6fa 100%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(4,12,24,.32), 0 6px 14px -6px rgba(4,12,24,.5);
+    transition: transform .34s cubic-bezier(.22,.9,.28,1);
+  }
+  .reen-pre .auth-emailtabs:has(button:nth-child(2).on)::before { transform: translateX(100%); }
+  .reen-pre .auth-emailtabs button { position: relative; z-index: 1; transition: color .22s ease; }
+  /* Pillen tegnes nå av sporet, så knappen selv skal ikke ha flate. */
+  .reen-pre .auth-emailtabs button.on { background-image: none; box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { .reen-pre .auth-emailtabs::before { transition: none; } }
+
+  /* «Opprett konto» kommer inn i trinn, som samtykkeporten — ikke med
+     skjermbyttets harde flip. Feltene legges fram ovenfra og ned. */
+  .reen-pre .dg-auth .dg-auth-head { animation: dgc-rise .56s cubic-bezier(.22,.85,.3,1) both; }
+  .reen-pre .dg-auth .ae-field, .reen-pre .dg-auth .dg-auth-row { animation: dgc-rise .52s cubic-bezier(.22,.85,.3,1) both; }
+  .reen-pre .dg-auth .ae-field:nth-of-type(1) { animation-delay: .07s; }
+  .reen-pre .dg-auth .ae-field:nth-of-type(2) { animation-delay: .13s; }
+  .reen-pre .dg-auth .ae-field:nth-of-type(3) { animation-delay: .19s; }
+  .reen-pre .dg-auth .ae-field:nth-of-type(n+4) { animation-delay: .25s; }
+  .reen-pre .dg-auth .ae-check, .reen-pre .dg-auth .auth-terms { animation: dgc-rise .52s cubic-bezier(.22,.85,.3,1) .3s both; }
+  .reen-pre .dg-auth .ae-btn--primary { animation: dgc-rise .52s cubic-bezier(.22,.85,.3,1) .36s both; }
+  .reen-pre .dg-auth .auth-alt, .reen-pre .dg-auth .auth-switch { animation: dgc-rise .52s cubic-bezier(.22,.85,.3,1) .42s both; }
+  @media (prefers-reduced-motion: reduce) {
+    .reen-pre .dg-auth .dg-auth-head, .reen-pre .dg-auth .ae-field, .reen-pre .dg-auth .dg-auth-row,
+    .reen-pre .dg-auth .ae-check, .reen-pre .dg-auth .auth-terms, .reen-pre .dg-auth .ae-btn--primary,
+    .reen-pre .dg-auth .auth-alt, .reen-pre .dg-auth .auth-switch { animation: none; }
+  }
+  .reen-pre .ae-seg .on, .reen-pre .ae-seg [aria-selected="true"] { background: rgba(255,255,255,.14); color: #fff; }
+  /* Demovelgeren (.reg-demo) kommer fra kittets Login.jsx og har sin egen hvite
+     glidende pille — den legges om til glass som resten av segmentkontrollene. */
+  .reen-pre .reg-demo { background: rgba(0,0,0,.22); border-color: rgba(255,255,255,.10); box-shadow: 0 1px 2px rgba(0,0,0,.30) inset, 0 1px 0 rgba(255,255,255,.06); }
+  .reen-pre .reg-demo::before { background: linear-gradient(180deg, #F5907A 0%, #E86657 55%, #D9503F 100%); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 2px 6px -1px rgba(0,0,0,.40), 0 4px 12px -4px rgba(232,102,87,.60); }
+  .reen-pre .reg-demo button { color: rgba(255,255,255,.55); }
+  .reen-pre .reg-demo button.on, .reen-pre .reg-demo button[aria-selected="true"] { color: #fff; }
+  /* Invitasjonsbanneret (.reg-invite) — glass med korall-kant, klubbmerket på hvit skive. */
+  .reen-pre .reg-invite { background: rgba(232,102,87,.10); border-color: rgba(232,102,87,.34); }
+  .reen-pre .reg-invite .crest { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.28); }
+  .reen-pre .reg-invite .t { color: #fff; }
+  .reen-pre .reg-invite .by { color: rgba(255,255,255,.72); }
+  .reen-pre .reg-invite .by .ok { background: var(--reen-coral, #E86657); }
+  .reen-pre .reg-applied { background: rgba(232,102,87,.10); border-color: rgba(232,102,87,.34); color: #fff; }
+  .reen-pre .reg-codetoggle { background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 11px 15px; color: #fff; font-size: 14px; gap: 9px; transition: background .16s ease, border-color .16s ease; }
+  .reen-pre .reg-codetoggle svg { color: var(--reen-coral, #E86657); }
+  .reen-pre .reg-codetoggle:hover { background: rgba(255,255,255,.12); border-color: rgba(232,102,87,.4); }
+  .reen-pre .reg-hint { color: rgba(255,255,255,.6); }
+  .reen-pre .reg-code { background: none; border: 0; box-shadow: none; }
+  .reen-pre .reg-code input { background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.18); color: #fff; caret-color: #F0866F; }
+  .reen-pre .reg-code input::placeholder { color: rgba(255,255,255,.5); }
+  .reen-pre .reg-code input:focus { outline: none; border-color: rgba(232,102,87,.6); box-shadow: 0 0 0 4px rgba(232,102,87,.18); }
+  .reen-pre .dgo-pin {
+    background: rgba(255,255,255,.075) !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+    color: #fff !important;
+    caret-color: #F0866F;
+    box-shadow: none !important;
+  }
+  .reen-pre .dgo-pin.on { background: rgba(232,102,87,.16) !important; border-color: rgba(232,102,87,.5) !important; }
+  .reen-pre .dgo-pin:focus { outline: none; border-color: rgba(232,102,87,.7) !important; box-shadow: 0 0 0 4px rgba(232,102,87,.18) !important; }
+  .reen-pre .dgo-hint { background: rgba(255,255,255,.07); color: rgba(255,255,255,.72); }
+  .reen-pre .dgo-hint b { color: #F0866F; }
+  .reen-pre .dgo-resend { color: rgba(255,255,255,.6); }
+  .reen-pre .dgo-resend:not(:disabled) { color: #F0866F; }
+  /* Sekundær handling, ikke en hvit plate: den konkurrerte med «Bekreft». */
+  .reen-pre .dgo-change {
+    background: none !important; box-shadow: none !important; border: 0 !important;
+    color: rgba(255,255,255,.7) !important;
+  }
+  .reen-pre .dgo-change:hover { color: #fff !important; }
+  .reen-pre .dgo-change svg { color: #F0866F; }
+  .reen-pre .dga-phone .cc {
+    background: rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 14px;
+    color: #fff;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0 16px; align-self: stretch;
+  }
+  .reen-pre .ae-flabel { color: rgba(255,255,255,.7); }
+  /* Google-knappen beholder sin hvite flate — den er merkevarefestet. */
+  .reen-pre .auth-methods .ae-btn--secondary { background: #fff; color: #14273F; border-color: rgba(8,22,38,.12); }
+  /* Apple-knappen henter flaten fra --ae-midnight, som nå er hvit. Den settes
+     tilbake til mørk, med en lys kant så den avtegner seg mot marineblått. */
+  .reen-pre .auth-methods .ae-btn--dark { background: #fff; color: #14273F; border: 1px solid rgba(8,22,38,.12); }
+  .reen-pre .auth-methods .ae-btn--dark svg, .reen-pre .auth-methods .ae-btn--dark path { fill: #000; }
+  /* Apple-glyfen er smalere og har mer luft i tegningen enn Google-merket,
+     så den må skaleres opp for å lese som like stor. */
+  .reen-pre .auth-methods .ae-btn--dark .sso-logo svg { width: 21px; height: 23px; margin-top: -1px; }
+  /* Den opphøyde flaten (tilbakeknapp) blir mørkt glass i stedet for sand. */
+  .reen-pre { --ae-shiny: linear-gradient(155deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.09) 100%);
+    --ae-shiny-shadow: 0 1px 1px rgba(255,255,255,.18) inset, 0 10px 20px -8px rgba(0,0,0,.5);
+    --ae-shiny-shadow-sm: 0 1px 1px rgba(255,255,255,.16) inset, 0 6px 14px -6px rgba(0,0,0,.45); }
+  .reen-pre .ae-back.ae-back, .reen-pre .dg-onb-back.dg-onb-back, .reen-pre .sd-icon-btn.sd-icon-btn {
+    background-image: linear-gradient(180deg, #ffffff 0%, #f4f7fa 100%) !important;
+    background-color: #fff !important;
+    color: #16304F !important;
+    border-color: rgba(8,22,38,.1) !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(4,12,24,.35),
+                0 8px 18px -6px rgba(4,12,24,.55) !important;
+  }
+  .reen-pre .ae-back.ae-back:hover, .reen-pre .dg-onb-back.dg-onb-back:hover, .reen-pre .sd-icon-btn.sd-icon-btn:hover {
+    background-image: linear-gradient(180deg, #ffffff 0%, #eef3f8 100%) !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 3px rgba(4,12,24,.35),
+                0 12px 24px -8px rgba(4,12,24,.6) !important;
+  }
+  .reen-pre .ae-back.ae-back:active, .reen-pre .dg-onb-back.dg-onb-back:active, .reen-pre .sd-icon-btn.sd-icon-btn:active {
+    box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 1px 2px rgba(4,12,24,.4) !important;
+  }
+  .reen-pre .dg-onb-choose {
+    color: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.14);
+    background: linear-gradient(180deg, rgba(8,20,36,.34), rgba(8,20,36,.16));
+    box-shadow: 0 2px 5px rgba(8,20,36,.4) inset, 0 -1px 0 rgba(255,255,255,.09) inset;
+  }
+  .reen-pre .dg-onb-choose .ic {
+    background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.05));
+    box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 3px 7px -3px rgba(8,20,36,.55);
+  }
+  .reen-pre .dg-onb-choose .ic, .reen-pre .dg-onb-choose svg { color: rgba(255,255,255,.55); }
+  /* Klubbarket: kortene er hvite i kittet — her blir de glass, slik at den hvite
+     teksten holder seg lesbar mot den marineblå flaten. */
+  /* Klubbkortene får samme relieff som på nettsiden: hard topplinje, gradient,
+     tett kontaktskygge, løft og korall glød ved berøring. */
+  .reen-pre .dg-clubrow {
+    color: #fff; border-color: rgba(255,255,255,.16); border-radius: 16px; padding: 12px 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+    box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 2px 3px rgba(8,20,36,.35), 0 14px 26px -10px rgba(8,20,36,.6);
+  }
+  .reen-pre .dg-clubrow:hover, .reen-pre .dg-clubrow.on {
+    transform: translateY(-2px); border-color: rgba(232,102,87,.5);
+    background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.06));
+    box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 3px 4px rgba(8,20,36,.35),
+                0 20px 34px -12px rgba(8,20,36,.65), 0 8px 30px -6px rgba(232,102,87,.35);
+  }
+  .reen-pre .dg-clubrow:active { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 2px 4px rgba(8,20,36,.4); }
+  .reen-pre .dg-clubrow .nm { color: #fff; }
+  .reen-pre .dg-clubrow .meta { color: rgba(255,255,255,.6); }
+  /* Chevron som opphøyd sirkel, som på nettsiden */
+  .reen-pre .dg-clubrow .go {
+    box-sizing: content-box; width: 18px; height: 18px; padding: 8px; border-radius: 50%; color: #fff;
+    background: linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
+    box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 3px 7px -3px rgba(8,20,36,.55);
+    transition: background .18s ease, box-shadow .18s ease;
+  }
+  .reen-pre .dg-clubrow:hover .go {
+    background: linear-gradient(180deg, #F0866F, #E86657);
+    box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 4px 10px -3px rgba(8,20,36,.55), 0 4px 16px -4px rgba(232,102,87,.7);
+  }
+  .reen-pre .dg-clubrow .chk {
+    background: linear-gradient(180deg, #F0866F, #E86657);
+    box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 4px 10px -3px rgba(8,20,36,.55), 0 4px 16px -4px rgba(232,102,87,.7);
+  }
+  /* Søkefeltet er senket, ikke opphøyd — samme som nettsiden */
+  .reen-pre .dg-csheet-search {
+    color: #fff; border: 1px solid rgba(255,255,255,.14);
+    background: linear-gradient(180deg, rgba(8,20,36,.34), rgba(8,20,36,.16));
+    box-shadow: 0 2px 5px rgba(8,20,36,.4) inset, 0 -1px 0 rgba(255,255,255,.09) inset;
+  }
+  .reen-pre .dg-csheet-search input { color: #fff; }
+  .reen-pre .dg-csheet-search input::placeholder { color: rgba(255,255,255,.5); }
+  .reen-pre .dg-csheet-search:focus-within {
+    border-color: #E86657;
+    box-shadow: 0 2px 5px rgba(8,20,36,.4) inset, 0 0 0 4px rgba(232,102,87,.2), 0 6px 20px -6px rgba(232,102,87,.4);
+  }
+  .reen-pre .dg-msheet, .reen-pre .dg-csheet { background: #16304F; color: #fff; }
+  .reen-pre .dg-csheet-current {
+    background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.035));
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 2px 4px rgba(4,12,24,.3);
+  }
+  .reen-pre .dg-csheet-current .nm, .reen-pre .dg-csheet-current .tx > div:first-child { color: #fff; }
+  .reen-pre .dg-csheet-current .s, .reen-pre .dg-csheet-current .tx > div:last-child { color: rgba(255,255,255,.62); }
+  .reen-pre .dg-csheet-current .tag { color: #F0866F; background: rgba(232,102,87,.16); }
+  .reen-pre .dg-msheet .x, .reen-pre .dg-csheet .x { background: rgba(255,255,255,.12); color: #fff; }
+  .reen-pre .dg-msheet-grab { background: rgba(255,255,255,.28); }
+  .reen-pre .ae-statusbar, .reen-pre .ae-home-indicator { color: #fff; }
+  .reen-pre .ae-home-indicator::after, .reen-pre .ae-home-indicator > i { background: rgba(255,255,255,.9); }
+  /* SSO-knappene sto uten skygge, og Google-knappens kalde gr\u00e5 kantlinje forsvant
+     i sandflaten. Hele settet f\u00e5r samme marinebl\u00e5-tonede l\u00f8ft, og den hvite
+     knappen en varm kant som faktisk avtegner seg mot #FAF6F1. */
+  .reen-pre .auth-methods .ae-btn { box-shadow: 0 1px 2px rgba(33,61,97,.07), 0 8px 18px -10px rgba(33,61,97,.34); }
+  .reen-pre .auth-methods .ae-btn--secondary { border-color: #E4D5CB; }
+  /* Metodeknappene har egne skygger over kittets, så trykket må komprimere
+     nettopp dem — ellers står løftet stille mens flaten går ned. */
+  .reen-pre .auth-methods .ae-btn:active { transform: translateY(1.5px) scale(.978); box-shadow: 0 1px 2px rgba(33,61,97,.1), 0 3px 8px -6px rgba(33,61,97,.4); }
+  .reen-pre .auth-methods .ae-btn--primary:active { box-shadow: 0 1px 1px rgba(255,255,255,.28) inset, 0 -2px 6px rgba(0,0,0,.16) inset, 0 1px 2px rgba(4,12,24,.4), 0 4px 10px -5px rgba(232,102,87,.55); }
+  .reen-pre .auth-email-link { color: #fff; }
+  /* Samtykkeporten. Rotårsaken til den usynlige teksten: .reen-pre setter
+     --ae-midnight til hvitt for den mørke flaten, mens dokumentradene og
+     dokumentkortet sto på hvit bakgrunn — hvitt på hvitt. Radene blir derfor
+     glass som resten av pre-klubb-flatene, og dokumentkortet beholder hvit
+     flate men får sine egne mørke tekstfarger. */
+  .reen-pre .dgc-doc-row {
+    background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.03));
+    border-color: rgba(255,255,255,.15);
+    box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 2px 4px rgba(4,12,24,.3), 0 14px 28px -14px rgba(4,12,24,.55);
+  }
+  .reen-pre .dgc-doc-row:active { border-color: rgba(232,102,87,.45); }
+  .reen-pre .dgc-doc-row .ic { background: rgba(232,102,87,.16); color: #F0866F; }
+  .reen-pre .dgc-doc-row .tx b { color: #fff; }
+  .reen-pre .dgc-doc-row .tx span { color: rgba(255,255,255,.62); }
+  .reen-pre .dgc-doc-row .chev { color: rgba(255,255,255,.42); }
+  .reen-pre .dgc-check .box { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.35); }
+  .reen-pre .dgc-check input:checked + .box { background: #E86657; border-color: #E86657; }
+  .reen-pre .dgc-check .tx { color: rgba(255,255,255,.8); }
+  .reen-pre .dgc-check .lnk { color: #F0866F; }
+  .reen-pre .dgc p { color: rgba(255,255,255,.78); }
+  .reen-pre .dgc-foot .ae-btn--secondary {
+    background-image: linear-gradient(180deg, rgba(255,255,255,.115), rgba(255,255,255,.045)) !important;
+    background-color: transparent !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 1px 2px rgba(4,12,24,.32),
+                0 10px 22px -10px rgba(4,12,24,.55) !important;
+  }
+  .reen-pre .dgc-foot .ae-btn--secondary:hover {
+    background-image: linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.07)) !important;
+    border-color: rgba(232,102,87,.45) !important;
+  }
+  .reen-pre .dgc-link { color: rgba(255,255,255,.6); }
+  .reen-pre .dgc-link:hover { color: #fff; }
+  .reen-pre .dgc-ic { background: rgba(232,102,87,.16); color: #F0866F; box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 2px 4px rgba(4,12,24,.32), 0 14px 28px -12px rgba(4,12,24,.55); }
+  .reen-pre .dgc-note { background: rgba(255,255,255,.07); }
+  .reen-pre .dgc-note .ic { color: #F0866F; }
+  .reen-pre .dgc-note .tx { color: rgba(255,255,255,.72); }
+  /* Dokumentkortet er lyst for lesbarhet — lange vilkårstekster leses ikke på
+     mørk flate — så tekstfargene settes eksplisitt i stedet for å arve. */
+  .reen-pre .dgc-doccard .upd { color: #7c8899; }
+  .reen-pre .dgc-doccard h2 { color: #16304F; }
+  .reen-pre .dgc-doccard p, .reen-pre .dgc-doccard li { color: #22364d; }
+  .reen-pre .dgc-doccard li::before { background: #E86657; }
+  .reen-pre .dgc-doc .tk-head h1 { color: #fff; }
+  /* Språkvelgeren manglet relieffet resten av kontrollene har: sporet senkes,
+     og den valgte pillen får samme løft og topplys som knappene. */
+  .reen-pre .ae-lang { background: rgba(0,0,0,.22); border: 1px solid rgba(0,0,0,.28);
+    box-shadow: 0 2px 4px rgba(0,0,0,.28) inset, 0 1px 0 rgba(255,255,255,.10); }
+  .reen-pre .ae-lang button { color: rgba(255,255,255,.55); }
+  .reen-pre .ae-lang .on, .reen-pre .ae-lang [aria-selected="true"] {
+    background-image: linear-gradient(150deg, #ffffff 0%, #f6f8fa 55%, #e9edf2 100%);
+    color: #E86657;
+    box-shadow: 0 1px 1px rgba(255,255,255,.9) inset, 0 -6px 10px -7px rgba(8,22,38,.2) inset,
+      0 1px 2px rgba(0,0,0,.3), 0 5px 12px -5px rgba(0,0,0,.4); }
+  /* Lastetilstanden bærer Reen: merket byttes i loader.jsx via __aeLoaderMark.
+     Flaten er den samme marineblå som splash og innlogging, så lastingen ikke
+     leser som en tredje skjerm. Kittets halo og pulsring er slått av — de var
+     bygget for lilla merke på lavendel og ble en grumsete flekk på navy.
+     Bevegelsen ligger i stedet i merkets pust og en korall fremdriftsstrek. */
+  .reen-pre .ae-loader-screen { background: linear-gradient(to bottom, #1B3A5C 0%, #16304F 55%, #12283F 100%); }
+  .ae-loader { gap: 22px; }
+  .ae-loader-halo { display: none; }
+  .ae-loader-mark::after { display: none; }
+  /* drop-shadow tegner SVG-en i en egen filterbuffer som ikke alltid
+     rasteriseres i full oppløsning — uten den står merket skarpt. */
+  .ae-loader-mark--img img { filter: none; animation: reen-ld-settle 2.6s cubic-bezier(.32,.72,.28,1) infinite; }
+  .ae-loader-mark { animation: none; }
+  .ae-loader-label { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; animation: none; }
+  .reen-pre .ae-loader-label { color: rgba(255,255,255,.62); }
+  /* Fremdriftsstrek: en korall bit som løper gjennom et senket spor. Sier
+     «det skjer noe» tydeligere enn en pulserende glød, og holder seg rolig. */
+  .ae-loader::after { content: ""; width: 96px; height: 3px; border-radius: 99px; margin-top: -8px;
+    background-color: rgba(8,20,36,.10); box-shadow: 0 1px 2px rgba(8,20,36,.18) inset;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    background-image: linear-gradient(90deg, transparent 0%, #E86657 42%, #F0866F 50%, #E86657 58%, transparent 100%);
+    background-size: 55% 100%; background-repeat: no-repeat; animation: reen-ld-sweep 1.7s linear infinite; }
+  .reen-pre .ae-loader::after { background-color: rgba(255,255,255,.10); box-shadow: 0 1px 2px rgba(8,20,36,.4) inset; }
+  /* Inne i klubben eier klubbtemaet flaten: klubbens egen bakgrunn, klubbfarget
+     tekst og fremdriftsstrek. Bare Reen-merket står igjen som avsender. */
+  .ae-screen:not(.reen-pre) .ae-loader-label { color: var(--ae-purple-700); }
+  .ae-screen:not(.reen-pre) .ae-loader::after {
+    background-image: linear-gradient(90deg, transparent 0%, var(--ae-purple-600) 42%, var(--ae-purple-500) 50%, var(--ae-purple-600) 58%, transparent 100%); }
+  @keyframes reen-ld-settle {
+    0%   { transform: rotate(-3.5deg) scale(.985); }
+    38%  { transform: rotate(2.5deg) scale(1.005); }
+    70%  { transform: rotate(-1.2deg) scale(.997); }
+    100% { transform: rotate(-3.5deg) scale(.985); }
+  }
+  @keyframes reen-ld-sweep { 0% { background-position: -110% 0; } 100% { background-position: 210% 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ae-loader-mark--img img { animation: none; }
+    .ae-loader::after { animation: none; background-position: 22% 0; }
+  }
+  /* Skjelettvarianten står på samme navy flate — lyse blokker i stedet for mørke. */
+  .reen-pre .ae-skel--card { background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.10); }
+  .reen-pre .ae-skel--card::before { background: radial-gradient(38% 42% at 30% 35%, rgba(255,255,255,.06), transparent 70%), radial-gradient(34% 38% at 72% 68%, rgba(232,102,87,.07), transparent 70%); }
+  .reen-pre .ae-skel-line { background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.06)); box-shadow: 0 1px 0 rgba(255,255,255,.09) inset; }
+  .dr-map-bg { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(127,95,196,0.05), transparent 60%), #eef0ee; overflow: hidden; }
+  .dr-map-bg::before { content: ""; position: absolute; inset: -20%;
+    background-image: linear-gradient(rgba(120,130,140,0.10) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(120,130,140,0.10) 1.5px, transparent 1.5px), linear-gradient(38deg, rgba(120,130,140,0.14) 2px, transparent 2px);
+    background-size: 46px 46px, 46px 46px, 120px 120px; }
+  .dr-map-bg .water { position: absolute; border-radius: 40% 50% 45% 55%; background: rgba(150,196,214,0.35); }
+  .dr-map-bg .park { position: absolute; border-radius: 38px; background: rgba(150,196,150,0.30); }
+  .dr-map-bg .road { position: absolute; height: 7px; border-radius: 7px; background: rgba(255,255,255,0.85); box-shadow: 0 0 0 1px rgba(120,130,140,0.12); }
+  .dg-fade { animation: dgfade .26s ease both; }
+  @keyframes dgfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  /* Order-placed celebration */
+  .dg-placed { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 32px; background: var(--ae-lavender); }
+  .dg-placed .burst { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--ae-shiny-purple); box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 14px 30px -8px rgba(127,95,196,.6); animation: dgpop .4s cubic-bezier(.2,1.3,.4,1) both; }
+  @keyframes dgpop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .dg-placed h2 { font-size: 23px; font-weight: 800; color: var(--ae-midnight); letter-spacing: -0.02em; margin: 22px 0 8px; }
+  .dg-placed p { font-size: 14px; color: var(--ae-gray-500); margin: 0 0 6px; line-height: 1.4; }
+  @media (prefers-reduced-motion: reduce) { .dg-fade, .dg-placed .burst { animation: none; } }
+  /* First-open referral slide-up notification — gull / shiny */
+  .dg-refnudge { position: absolute; left: 12px; right: 12px; bottom: 98px; z-index: 46;
+    color: #5b4410; border-radius: 24px; padding: 15px 16px 16px;
+    background: linear-gradient(158deg, #fff0c2 0%, #f8d779 46%, #ecbd4e 100%);
+    border: 1.5px solid rgba(214,158,40,.6);
+    box-shadow: 0 2px 0 rgba(255,255,255,.55) inset, 0 -16px 28px rgba(190,135,30,.14) inset,
+      0 4px 14px -4px rgba(120,80,12,.3), 0 28px 56px -14px rgba(120,80,12,.62);
+    overflow: hidden; animation: dg-refnudge-in .5s cubic-bezier(.2,1,.32,1) both; }
+  .dg-refnudge::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(220px 150px at 86% -30%, rgba(255,255,255,.5), transparent 68%); }
+  .dg-refnudge-sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 42%; z-index: 1; pointer-events: none;
+    background: linear-gradient(100deg, transparent 22%, rgba(255,255,255,.7) 50%, transparent 78%);
+    transform: translateX(-160%) skewX(-16deg); animation: lb-sheen 14s ease-in-out infinite; animation-delay: .5s; }
+  .dg-refnudge.is-closing { animation: dg-refnudge-out .3s ease both; }
+  @keyframes dg-refnudge-in { from { opacity: 0; transform: translateY(130%); } to { opacity: 1; transform: none; } }
+  @keyframes dg-refnudge-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(130%); } }
+  .dg-refnudge-top { position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 12px; }
+  .dg-refnudge-ic { position: relative; overflow: hidden; flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+    color: #fff; background: linear-gradient(150deg, #ffe49a, #e7b542 60%, #cf971f);
+    box-shadow: 0 1px 1px rgba(255,255,255,.7) inset, 0 8px 16px -6px rgba(190,135,30,.8); }
+  .dg-refnudge-ic::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%;
+    background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.85) 50%, transparent 75%);
+    transform: translateX(-180%) skewX(-16deg); animation: lb-sheen 14s ease-in-out infinite; }
+  .dg-refnudge-tx { flex: 1; min-width: 0; }
+  .dg-refnudge-eyebrow { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 11px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #936410; }
+  .dg-refnudge-tx h3 { margin: 4px 0 0; font-size: 17px; font-weight: 900; letter-spacing: -.015em; line-height: 1.15; color: #3f2c07; }
+  .dg-refnudge-x { flex: none; appearance: none; border: 0; cursor: pointer; width: 28px; height: 28px; margin: -1px -2px 0 0;
+    border-radius: 9px; display: grid; place-items: center; color: #6a4a10; background: rgba(120,80,12,.13); }
+  .dg-refnudge-x:active { transform: scale(.94); }
+  .dg-refnudge-earn { position: relative; z-index: 2; display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 9px 12px;
+    border-radius: 14px; background: rgba(255,255,255,.52); border: 1px solid rgba(214,158,40,.45); }
+  .dg-refnudge-earn .coin { position: relative; overflow: hidden; flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+    color: #fff; background: linear-gradient(150deg, #f7d979, #e0a93a); box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 5px 11px -5px rgba(216,160,40,.8); }
+  .dg-refnudge-earn .coin::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%;
+    background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.8) 50%, transparent 75%);
+    transform: translateX(-180%) skewX(-16deg); animation: lb-sheen 14s ease-in-out infinite; animation-delay: .25s; }
+  .dg-refnudge-earn .et { font-size: 13px; font-weight: 700; color: #7a5410; line-height: 1.3; text-wrap: pretty; }
+  .dg-refnudge-earn .et b { font-size: 15.5px; font-weight: 900; color: #3f2c07; letter-spacing: -.01em; }
+  .dg-refnudge-link { position: relative; z-index: 2; display: flex; align-items: center; gap: 7px; margin-top: 10px; padding: 9px 12px;
+    border-radius: 13px; background: rgba(255,255,255,.45); border: 1px solid rgba(214,158,40,.35); color: #6a4a10; font-size: 12.5px; font-weight: 700; }
+  .dg-refnudge-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dg-refnudge-copy { position: relative; z-index: 2; overflow: hidden; width: 100%; margin-top: 9px; appearance: none; border: 0; cursor: pointer; font: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #4a3408, #6a4a0e); color: #ffe9a8; font-size: 15px; font-weight: 900; letter-spacing: -.01em;
+    box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 18px -8px rgba(74,52,8,.75); }
+  .dg-refnudge-copy::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+    background: linear-gradient(100deg, transparent 28%, rgba(255,233,168,.45) 50%, transparent 72%);
+    transform: translateX(-170%) skewX(-16deg); animation: lb-sheen 14s ease-in-out infinite; animation-delay: .9s; }
+  .dg-refnudge-copy:active { transform: scale(.985); }
+  .dg-refnudge-copy.done { background: linear-gradient(135deg, #1f8a5b, #15724a); color: #eafff4; }
+  .dg-refnudge-copy.done::after { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .dg-refnudge, .dg-refnudge.is-closing { animation: none; }
+    .dg-refnudge-sheen, .dg-refnudge-ic::after, .dg-refnudge-earn .coin::after, .dg-refnudge-copy::after { animation: none; opacity: 0; } }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg"><rect width="176" height="176" rx="40" fill="#7F5FC4"/><path d="M52 132L88 44l36 88M66 96h60M104 44h22M104 132h22" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+<div class="ae-stage">
+  <div id="root"></div>
+</div>
+<script type="text/babel" src="ui_kits/icons.jsx"></script>
+<script src="lib/prizes.js"></script>
+<script src="lib/campaign-purchases.js?v=2"></script>
+<script src="lib/share-links.js"></script>
+<script src="lib/button-press.js"></script>
+<script src="dugnad/image-slot.js"></script>
+<script src="dugnad/club-theme.js"></script>
+<script type="text/babel" src="dugnad/swipe.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/Splash.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/Login.jsx"></script>
+<script type="text/babel" src="ui_kits/customer/ProductModal.jsx"></script>
+<script type="text/babel" src="dugnad/auth.jsx"></script>
+<script type="text/babel" src="dugnad/customer-screens.jsx"></script>
+<script type="text/babel" src="dugnad/matkasse.jsx"></script>
+<script type="text/babel" src="dugnad/share-links.jsx"></script>
+<script type="text/babel" src="dugnad/celebrate-pops.jsx"></script>
+<script type="text/babel" src="dugnad/campaign-purchases.jsx"></script>
+<script type="text/babel" src="dugnad/order-history.jsx"></script>
+<script type="text/babel" src="dugnad/club-select.jsx"></script>
+<script type="text/babel" src="dugnad/offers.jsx"></script>
+<script type="text/babel" src="dugnad/leaderboard.jsx"></script>
+<script type="text/babel" src="dugnad/donate.jsx"></script>
+<script type="text/babel" src="dugnad/gamify.jsx"></script>
+<script type="text/babel" src="dugnad/gamify-form.jsx"></script>
+<script type="text/babel" src="dugnad/player-card.jsx"></script>
+<script type="text/babel" src="dugnad/gamify-cards.jsx"></script>
+<script type="text/babel" src="dugnad/visibility.jsx"></script>
+<script type="text/babel" src="dugnad/account.jsx"></script>
+<script type="text/babel" src="dugnad/i18n.jsx"></script>
+<script type="text/babel" src="dugnad/tour.jsx"></script>
+<script type="text/babel" src="dugnad/loader.jsx"></script>
+<script type="text/babel" src="dugnad/dialogs.jsx"></script>
+<script type="text/babel" src="dugnad/auth-screens.jsx"></script>
+<script type="text/babel" src="dugnad/consent-gate.jsx"></script>
+<script type="text/babel" src="dugnad/address-order.jsx"></script>
+<script type="text/babel" src="dugnad/legal-support.jsx"></script>
+<script type="text/babel" src="dugnad/settings-screens.jsx"></script>
+<script type="text/babel" src="dugnad/checkout-screens.jsx"></script>
+<script src="dugnad/sheet-exit.js"></script>
+<script type="text/babel">
+  function Placed({ onTrack, team }) {
+    const club = team || TEAMS[0];
+    return (
+      <div className="dg-placed">
+        <div className="burst"><Icon name="check" size={44} strokeWidth={2.6} /></div>
+        <h2>Bestilling bekreftet!</h2>
+        <p>Butikken har mottatt bestillingen din.</p>
+        <div className="dg-ctx-pill" style={{ marginTop: 14 }}><Icon name="heart" size={12} fill />28 kr går til {club.name}</div>
+        <button className="ae-btn ae-btn--primary" style={{ marginTop: 32, whiteSpace: "nowrap" }} onClick={onTrack}>
+          <Icon name="navigation" size={18} />Spor bestillingen
+        </button>
+      </div>
+    );
+  }
+
+  function ReferNudge({ club, onClose, onCopy }) {
+    const c = club || TEAMS[0];
+    const slug = (c.short || c.name).toLowerCase().replace(/\s/g, "");
+    const link = "aerend.no/k/" + slug + "?v=didrik";
+    const [closing, setClosing] = React.useState(false);
+    const [copied, setCopied] = React.useState(false);
+    const close = () => { setClosing(true); setTimeout(onClose, 280); };
+    const copy = () => {
+      try { navigator.clipboard && navigator.clipboard.writeText("https://" + link); } catch (e) {}
+      setCopied(true);
+      onCopy && onCopy();
+    };
+    return (
+      <div className={"dg-refnudge" + (closing ? " is-closing" : "")} role="dialog" aria-label="Verv venner og tjen poeng">
+        <span className="dg-refnudge-sheen" aria-hidden="true"></span>
+        <div className="dg-refnudge-top">
+          <div className="dg-refnudge-ic"><Icon name="coins" size={23} /></div>
+          <div className="dg-refnudge-tx">
+            <span className="dg-refnudge-eyebrow"><Icon name="sparkle" size={11} fill />Tjen poeng nå</span>
+            <h3>Verv venner til Ærend</h3>
+          </div>
+          <button className="dg-refnudge-x" onClick={close} aria-label="Lukk"><Icon name="x" size={16} /></button>
+        </div>
+        <div className="dg-refnudge-earn">
+          <span className="coin"><Icon name="coins" size={17} /></span>
+          <span className="et"><b>+100 poeng</b> for hver venn som blir med — med en gang.</span>
+        </div>
+        <div className="dg-refnudge-link"><Icon name="link" size={13} /><span>{link}</span></div>
+        <button className={"dg-refnudge-copy" + (copied ? " done" : "")} onClick={copy}>
+          <Icon name={copied ? "check" : "copy"} size={17} strokeWidth={copied ? 2.6 : 2} />
+          {copied ? "Lenke kopiert!" : "Kopier vervelenke"}
+        </button>
+      </div>
+    );
+  }
+
+  function TrackChat({ onClose }) {
+    const [text, setText] = React.useState("");
+    const [msgs, setMsgs] = React.useState([
+      { me: false, t: "Hei! Jeg er på vei med bestillingen din 🚲" },
+      { me: false, t: "Er ca. 10 minutter unna." },
+    ]);
+    const send = () => { if (!text.trim()) return; setMsgs((m) => [...m, { me: true, t: text }]); setText(""); };
+    return (
+      <div className="dg-chat">
+        <div className="dg-chat-head">
+          <button className="ae-back" onClick={onClose}><Icon name="chevLeft" size={18} /></button>
+          <div className="who"><div className="av"><Icon name="user" size={18} /></div><div><div className="n">Mayank C.</div><div className="s">Ditt bud · ordre #AE-2207</div></div></div>
+          <button className="call" onClick={onClose} aria-label="Ring"><Icon name="phone" size={17} /></button>
+        </div>
+        <div className="dg-chat-body">
+          {msgs.map((m, i) => <div key={i} className={"dg-bub" + (m.me ? " me" : "")}>{m.t}</div>)}
+        </div>
+        <div className="dg-chat-input">
+          <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder="Skriv melding…" />
+          <button onClick={send} aria-label="Send"><Icon name="navigation" size={18} /></button>
+        </div>
+      </div>
+    );
+  }
+
+  /* Reen-tekster for pre-klubb-flatene. AE_STRINGS deles med Ærend-prototypene,
+     så de overstyres lokalt her — samme mønster som title-propen på innlogging. */
+  if (window.AE_STRINGS) {
+    Object.assign(window.AE_STRINGS.no, {
+      "mode.sub": "Hvordan vil du bruke Reen Dugnad?",
+      "mode.note": "Kommersiell modus lanseres senere. Inntil da bruker dere Reen Dugnad i dugnad-modus.",
+      "otp.doneSub": "Du er klar — velkommen til Reen Dugnad.",
+    });
+    Object.assign(window.AE_STRINGS.en, {
+      "mode.sub": "How would you like to use Reen Dugnad?",
+      "mode.note": "Commercial mode launches later. Until then you'll use Reen Dugnad in fundraising mode.",
+      "otp.doneSub": "You're all set — welcome to Reen Dugnad.",
+    });
+  }
+
+  /* Kriteriene som vises under merkenavnet i pop-upen. */
+  const DG_BADGE_SUB = {
+    "Ildsjel": "Du har vervet tre venner til klubben",
+    "Sesongambassadør": "Aktiv hver måned gjennom sesongen",
+    "Lokalhelt": "Ti kjøp hos klubbens lokale partnere",
+    "Trofast støtte": "Fast støtte i seks måneder",
+  };
+  /* «Begge» spilles i rekkefølge, ikke som én kombinert pop: to mål nådd er to
+     ting brukeren skal se, og køen i DgCelebratePops holder dem fra å overlappe. */
+  function dgPlayGoal(kind) {
+    if (!window.dgGoalReached) return;
+    const weekly = { type: "weekly", title: "Logg inn 5 dager", sub: "Du var innom hver dag denne uken", points: 30 };
+    const season = { type: "season", title: "Ti kampanjekjøp", sub: "Sesongmålet er nådd — takk for løftet", points: 150, badge: "Sesongambassadør" };
+    if (kind === "ukeskamp") window.dgGoalReached(weekly);
+    else if (kind === "sesongmål") window.dgGoalReached(season);
+    else { window.dgGoalReached(weekly); window.dgGoalReached(season); }
+  }
+
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "startFrom": "app",
+    "tour": true,
+    "animPoints": true,
+    "animPointsAmt": 55,
+    "animBadge": true,
+    "animBadgeName": "Lokalhelt",
+    "animGoal": true,
+    "animGoalKind": "sesongmål",
+    "animForm": true,
+    "animRating": true,
+    "animRatingFrom": 50,
+    "animRatingTo": 56,
+    "animFormState": "ute av form",
+    "animThrone": true,
+    "animThroneKind": "toppscorer",
+    "animSeason": true,
+    "animSeasonKind": "sesongSTØ",
+    "animTeam": true,
+    "animWelcome": true,
+    "showLoader": false,
+    "loaderStyle": "ring",
+    "loaderSize": 78,
+    "loaderLabel": "Laster …",
+    "loaderSpeed": 2.2,
+    "animCampaign": true,
+    "shareSource": "reendugnad.no",
+    "notifDot": "med varsel",
+    "seasonFinale": true
+  }/*EDITMODE-END*/;
+
+  function App() {
+    const __p = new URLSearchParams(location.search);
+    const __embed = __p.get("embed"); // 'home' | 'campaign' | 'saedalen' (campaign list) for website mockups
+    const __embedClub = (__embed === "saedalen" && window.ALL_CLUBS) ? (window.ALL_CLUBS.find((c) => c.id === "saedalen") || null) : null;
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    const __start = t.startFrom;
+    const [entered, setEntered] = React.useState(__start === "app" || !!__embed);
+    const [authStep, setAuthStep] = React.useState(__embed ? "login" : (__start === "splash" || __start === "consent") ? __start : "login"); // splash | consent | login | signup | otp
+    const [screen, setScreen] = React.useState("clubhome");
+    const navHist = React.useRef(["clubhome"]);
+    const [navDir, setNavDir] = React.useState("fwd");
+    const swipeRef = React.useRef({ on: false, x0: 0, y0: 0, dx: 0, el: null, lock: 0 });
+    const [modeSheet, setModeSheet] = React.useState(false);
+    const [club, setClub] = React.useState(() => {
+      if (__embedClub) return __embedClub;
+      /* Bare startpunkt «app» hopper rett inn i klubb-appen; splash/consent/login
+         går gjennom onboardingen, der klubben velges. */
+      if (__start !== "app") return null;
+      return (window.ALL_CLUBS && window.ALL_CLUBS.find((c) => c.id === "saedalen")) || null;
+    }); // valgt klubb, eller null (= ingen klubb / bla rundt)
+    const [memberNo, setMemberNo] = React.useState("");
+    /* Har brukeren en konto? «Se deg rundt først» og «Fortsett uten å opprette
+       konto» gir nei; innlogging og OTP gir ja. Startpunktet «app» og innbygde
+       visninger antar en innlogget bruker. */
+    const [hasAccount, setHasAccount] = React.useState(() => __start === "app" || !!__embed);
+    const goCreateAccount = () => {
+      const stage = stageRef.current;
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!stage || reduce) { setEntered(false); setAuthStep("login"); return; }
+      let veil = stage.querySelector(":scope > .dg-navyveil");
+      if (!veil) {
+        veil = document.createElement("span");
+        veil.className = "dg-navyveil";
+        veil.setAttribute("aria-hidden", "true");
+        stage.appendChild(veil);
+      }
+      veil.classList.remove("out");
+      void veil.offsetWidth;
+      veil.classList.add("in");
+      setTimeout(() => {
+        setEntered(false);
+        setAuthStep("login");
+        /* Dekket ligger dekkende når skjermen byttes, og tones så bort mot
+           innloggingens egen marineblå — samme farge, så overgangen er usynlig. */
+        requestAnimationFrame(() => { veil.classList.remove("in"); veil.classList.add("out"); });
+      }, 200);
+    };
+    const [clubSheet, setClubSheet] = React.useState(false);
+    /* Kampanjekjøp: verten eier bare metodebytte-arket og en re-render-teller —
+       livssyklusen bor i lib/campaign-purchases.js. */
+    const [cpChange, setCpChange] = React.useState(null);
+    const [, cpBump] = React.useReducer((n) => n + 1, 0);
+    /* Hvilken fane topplista åpnes på — trone-poppene peker på toppscorer,
+       assistkonge og STØ-rangeringen, ikke bare tabellen. */
+    const [lbTab, setLbTab] = React.useState("tabell");
+    const [purchFrom, setPurchFrom] = React.useState("clubhome");
+    /* Teller ved siden av fanenavnet: to like utløsninger etter hverandre skal
+       også bytte fane, og da holder det ikke å se på navnet alene. */
+    const [lbTabN, setLbTabN] = React.useState(0);
+    const [memberSheet, setMemberSheet] = React.useState(false);
+    const [profile, setProfile] = React.useState({ name: "Didrik Eide", email: "didrik@gmail.com", phone: "+47 412 88 301", address: "Vestre Str\u00f8mkaien 7, 5012 Bergen" });
+    const [profileSheet, setProfileSheet] = React.useState(false);
+    const [editField, setEditField] = React.useState(null);
+    const [delSheet, setDelSheet] = React.useState(false);
+    const [logoutSheet, setLogoutSheet] = React.useState(false);
+    const [cancelSheet, setCancelSheet] = React.useState(null);
+    const [promoSheet, setPromoSheet] = React.useState(false);
+    const [reviewSheet, setReviewSheet] = React.useState(null);
+    const [tipsSheet, setTipsSheet] = React.useState(false);
+    const [forgotSheet, setForgotSheet] = React.useState(false);
+    const [pwSheet, setPwSheet] = React.useState(false);
+    const [addrs, setAddrs] = React.useState([
+      { id: "a1", type: "hjem", line: "Vestre Str\u00f8mkaien 7, 5012 Bergen", flat: "7B", mark: "" },
+      { id: "a2", type: "jobb", line: "Lars Hilles gate 30, 5008 Bergen", flat: "4. etasje", mark: "Ved Grieghallen" },
+    ]);
+    const [addrSel, setAddrSel] = React.useState("a1");
+    const [addrEdit, setAddrEdit] = React.useState(null);
+    const [orderDetail, setOrderDetail] = React.useState(null);
+    const [legalDoc, setLegalDoc] = React.useState("terms");
+    const [cards, setCards] = React.useState([{ id: "c1", brand: "visa", last4: "4242", exp: "09/28" }]);
+    const [payMethod, setPayMethod] = React.useState({ id: "vipps", nm: "Vipps", s: "\u2022\u2022\u2022\u2022 4421", kind: "vipps" });
+    const [emergency, setEmergency] = React.useState(null);
+    const [cardReturn, setCardReturn] = React.useState("cards");
+    const [myTeam, setMyTeam] = React.useState(null); // user's lag in the org (lagkonkurranse)
+    const [subs, setSubs] = React.useState([]); // up to 3 donation subscriptions: { id, kind, team, amount, status, next }
+    const [confirmSub, setConfirmSub] = React.useState(null); // the sub shown on the confirmation screen
+    const [subDraft, setSubDraft] = React.useState(null);
+    const [whyFee, setWhyFee] = React.useState(false);
+    const [celebration, setCelebration] = React.useState(null);
+    const [referNudge, setReferNudge] = React.useState(false);
+    const [cardScorer, setCardScorer] = React.useState(null); // contributor whose player-card is open (from toppscorer/assistkonge)
+    const [sheetScorer, setSheetScorer] = React.useState(null); // contributor shown in the slide-up STØ-kort sheet
+    const [cardBack, setCardBack] = React.useState("mypoints"); // where the player-card returns to
+    const [teamDetailId, setTeamDetailId] = React.useState(null); // team shown on the lag-detalj page
+    const [vis, setVis] = React.useState(DG_VIS_DEFAULT); // synlighet/personvern for offentlige flater
+    /* Reen som «klubb» før klubbvalg: id-en treffer temaet i club-theme.js, så
+       flatene blir marineblå med korall handling i stedet for Ærend-lilla. */
+    const REEN_CLUB = { id: "reen", name: "Reen Dugnad", short: "Reen", init: "R", logo: "website/assets/reen-mark-coral.svg" };
+    /* Fallback til Reen og IKKE TEAMS[0]: med Sædalen som fallback navnga alle
+       skjermer en klubb brukeren aldri hadde valgt. */
+    const activeClub = club || REEN_CLUB;
+    const stageRef = React.useRef(null);
+    /* Pre-club screens (splash / login / mode select / club onboarding) stay on the
+       neutral Ærend palette — the club theme applies only once a club is chosen. */
+    const __preClub = !entered || screen === "onboard";
+    /* Splashens avgang avhenger av hvor den lander: innloggingen har lys flate og
+       et kvadratisk merke, så panelet kollapser dit. Samtykkeporten har SAMME
+       marineblå flate og det samme vannrette ordmerket — der ville en kollaps
+       være en overgang mellom to identiske flater, altså synlig støy. */
+    const [__splashToConsent] = React.useState(() => !(window.dgcHasAccepted && window.dgcHasAccepted()));
+    const [fromConsent, setFromConsent] = React.useState(false);
+    /* Kjøres etter commit, garantert — derfor useLayoutEffect og ikke rAF. */
+    React.useLayoutEffect(() => {
+      if (fromConsent && authStep === "login" && window.dgcEnterLoginFromConsent) window.dgcEnterLoginFromConsent();
+    }, [fromConsent, authStep]);
+    /* Gjennomgang — foreslås når brukeren kommer inn i appen etter klubbvalg. */
+    const [tourStep, setTourStep] = React.useState(-1);
+    const [tourAsked, setTourAsked] = React.useState(false);
+    /* Vervekode-varselet må vente til gjennomgangen er avklart — ellers glir det opp
+       i mellomrommet før forslaget rekker å vises. */
+    const [tourResolved, setTourResolved] = React.useState(false);
+    const [tourDone, setTourDone] = React.useState(false); // har fullført før → ingen ny belønning
+    /* Gjennomgangen gir +50 poeng «rett inn i STØ-ratingen» — den er dermed
+       kontobundet, som feiringen og verv-varselet. Uten konto tilbys den ikke. */
+    const tourAvailable = t.tour && hasAccount;
+    const tourPending = tourAvailable && !tourResolved;
+    const tourOn = tourAvailable && entered && screen === "clubhome" && !__preClub && !celebration;
+    React.useEffect(() => {
+      if (!tourAvailable) { setTourAsked(false); setTourStep(-1); return; }
+      if (tourOn && !tourAsked && tourStep < 0) { const id = setTimeout(() => setTourAsked(true), 900); return () => clearTimeout(id); }
+    }, [tourOn, tourAvailable]);
+    const tourGo = (i) => {
+      const s = DG_TOUR_STEPS[i];
+      if (!s) { setTourStep(-1); return; }
+      if (s.go && s.go !== screen) setScreen(s.go);
+      setTourStep(i);
+    };
+    /* Ett sted for hvilke feiringer som er slått på. Alternativet er fire propper
+       tredd gjennom hver skjerm som kan utløse dem. */
+    React.useEffect(() => {
+      /* Aktiv klubb på window: sekvensene leser den herfra i stedet for at den
+         tres gjennom skjermene og helt ut i tweak-panelet. */
+      window.__dgClub = activeClub;
+      /* Laget kåringene skal vise på STØ-kortet. */
+      window.__dgTeamObj = (myTeam && typeof lbTeam === "function") ? lbTeam(myTeam) : null;
+      window.DG_ANIM = { campaign: t.animCampaign !== false, points: t.animPoints !== false, badge: t.animBadge !== false, goal: t.animGoal !== false, form: t.animForm !== false, rating: t.animRating !== false,
+        throne: t.animThrone !== false, season: t.animSeason !== false, team: t.animTeam !== false, welcome: t.animWelcome !== false };
+    }, [activeClub, myTeam, t.animPoints, t.animBadge, t.animGoal, t.animForm, t.animRating, t.animThrone, t.animSeason, t.animTeam, t.animWelcome]);
+    React.useEffect(() => { if (window.dgApplyClubTheme) window.dgApplyClubTheme(stageRef.current, __preClub ? null : activeClub); }, [activeClub, __preClub]);
+    const hasSub = subs.length > 0;
+    const takenKeys = subs.map((s) => s.kind === "org" ? "org" : s.team);
+    const [mkCampaign, setMkCampaign] = React.useState(__embed === "campaign" ? MK_CAMPAIGNS[0] : null);
+    const [mkProduct, setMkProduct] = React.useState(null);
+    const [cart, setCart] = React.useState([]); // [{ key, campaign, box, qty }]
+    const [toast, setToast] = React.useState(null);
+    const cartQty = (k) => { const it = cart.find((x) => x.key === k); return it ? it.qty : 0; };
+    const cartTotal = cart.reduce((s, it) => s + it.box.price * it.qty, 0);
+    const addToCart = (c, b, q = 1) => { const k = c.id + "-" + b.id; setCart((cur) => { const ex = cur.find((x) => x.key === k); return ex ? cur.map((x) => x.key === k ? { ...x, qty: x.qty + q } : x) : [...cur, { key: k, campaign: c, box: b, qty: q }]; }); };
+    const setCartQty = (k, q) => setCart((cur) => q <= 0 ? cur.filter((x) => x.key !== k) : cur.map((x) => x.key === k ? { ...x, qty: q } : x));
+    const clearCart = () => setCart([]);
+    const [foodCart, setFoodCart] = React.useState([]);
+    const [pmProduct, setPmProduct] = React.useState(null);
+    const [chat, setChat] = React.useState(false);
+    const addFood = (p) => setFoodCart((c) => { const ex = c.find((x) => x.nm === p.nm); return ex ? c.map((x) => x.nm === p.nm ? { ...x, qty: x.qty + 1 } : x) : [...c, { nm: p.nm, price: p.price, qty: 1, ph: p.ph || "img-pizza" }]; });
+    const setFoodQty = (nm, q) => setFoodCart((c) => q <= 0 ? c.filter((x) => x.nm !== nm) : c.map((x) => x.nm === nm ? { ...x, qty: q } : x));
+    const mkCart = { cart, cartTotal, cartQty, addToCart, setCartQty, clearCart, onCheckout: () => go("mkcheckout") };
+    const showToast = (m) => { setToast(m); clearTimeout(window.__ct); window.__ct = setTimeout(() => setToast(null), 1600); };
+    const go = (s) => {
+      const h = navHist.current;
+      if (s !== h[h.length - 1]) {
+        const idx = h.lastIndexOf(s);
+        if (idx >= 0) { navHist.current = h.slice(0, idx + 1); setNavDir("back"); }
+        else { navHist.current = [...h, s]; setNavDir("fwd"); }
+      }
+      setScreen(s);
+    };
+    const goBack = () => { const h = navHist.current; if (h.length > 1) go(h[h.length - 2]); };
+    const goHome = () => go(club ? "clubhome" : "home");
+    const pickClub = (c) => {
+      setClubSheet(false);
+      setClub(c);
+      /* Velkomsten spilles FØR skjermbyttet, så klubbens farger allerede er satt
+         når sekvensen tegnes — temaet følger club-staten. */
+      if (window.dgClubWelcome) window.dgClubWelcome(c, () => go("clubhome"));
+      else go("clubhome");
+    };
+    const cartCount = foodCart.reduce((s, i) => s + i.qty, 0);
+    const nav = { onHome: goHome, onTilbud: () => showToast("Tilbud kommer snart 🔜"), onKampanje: () => go("matkasser"), onCart: () => go("cart"), onLeaderboard: () => go("leaderboard"), onProfile: () => go("profile"), cartCount };
+    const logout = () => { setFoodCart([]); setHasAccount(false); setClub(null); setMemberNo(""); setMyTeam(null); setSubs([]); setConfirmSub(null); setSubDraft(null); setScreen("home"); setAuthStep("login"); setEntered(false); window.__dgWelcomed = false; window.__dgLevelUp = false; window.__dgReferNudged = false; setReferNudge(false); setCelebration(null); };
+
+    // Velkomst-feiring — én gang når brukeren først kommer til hovedsiden etter onboarding.
+    React.useEffect(() => {
+      if (!entered || __embed || window.__dgWelcomed) return;
+      /* Krever både klubb og konto: bonusen må ha en klubb å tilhøre og en konto
+         å lagres på. Uten kontosjekken gratulerte appen en gjest som «ny bruker»
+         mens modulene under ba om registrering — og overlegget dekket selve
+         registreringsskjemaet. */
+      if (!club || !hasAccount) return;
+      if (screen === "clubhome") {
+        window.__dgWelcomed = true;
+        var _rookie = (typeof DG_CARRYOVER !== "undefined" && DG_CARRYOVER.rookieBoost) || 50;
+        setCelebration({ title: aeT("welcome.title"), message: aeT("welcome.msg"), icon: "heart", doneLabel: aeT("welcome.cta"),
+          carry: { points: _rookie, label: aeT("welcome.bonus"), note: aeT("welcome.note") } });
+      }
+    }, [entered, screen, club, hasAccount]);
+    // Verv-varsel — sklir opp første gang brukeren lander på hovedsiden (etter velkomst-feiringen).
+    React.useEffect(() => {
+      if (!entered || __embed || window.__dgReferNudged || celebration || tourPending) return;
+      if (screen !== "clubhome" || !club || !hasAccount) return;
+      const t = setTimeout(() => { window.__dgReferNudged = true; setReferNudge(true); }, 650);
+      return () => clearTimeout(t);
+    }, [entered, screen, celebration, tourPending, club, hasAccount]);
+    // Level-opp — markeres første gang Dine poeng åpnes i økten.
+    React.useEffect(() => {
+      if (screen === "mypoints" && !window.__dgLevelUp) {
+        window.__dgLevelUp = true;
+        var _pfx = (window.clubPrefix ? window.clubPrefix(activeClub) : ((activeClub && activeClub.short) || "Fana"));
+        // Les nivåene dynamisk fra design-systemets nivåstige + STØ-rating (samme kilde som stigen).
+        var _LV = window.LB_LEVELS || [];
+        var _STO = window.DG_STO_RATING || { bronse: 74, solv: 84, gull: 93, platina: 99 };
+        var _pts = (typeof window.DG_USER_PTS === "number") ? window.DG_USER_PTS : 320;
+        var _lbl = function (l) { return l ? (window.levelLabel ? window.levelLabel(activeClub, l.id) : (_pfx + "-" + l.id)) : (_pfx + "-helt"); };
+        var _idx = _LV.length ? _LV.reduce(function (a, l, i) { return _pts >= l.min ? i : a; }, 0) : -1;
+        var _cur = _idx >= 0 ? _LV[_idx] : null, _prev = _idx > 0 ? _LV[_idx - 1] : null, _up = _idx >= 0 ? _LV[_idx + 1] : null;
+        var _curName = _cur ? _lbl(_cur) : (_pfx + "-helt");
+        setCelebration({
+          title: "Level opp \u2014 du er n\u00e5 " + _curName + "! \uD83D\uDC9C",
+          message: _up ? ("Takk for alt du bidrar med. Neste niv\u00e5: " + _lbl(_up) + ".") : "Takk for alt du bidrar med \u2014 du er p\u00e5 topp! \uD83C\uDFC6",
+          icon: "star", metal: _cur ? _cur.metal : "solv", doneLabel: "Heia!", team: activeClub,
+          levelUp: (_cur && _prev) ? { from: { metal: _prev.metal, rating: _STO[_prev.metal] || 74, lvlId: _prev.id }, to: { metal: _cur.metal, rating: _STO[_cur.metal] || 84, lvlId: _cur.id } } : undefined,
+          shareMsg: "Jeg er n\u00e5 " + _curName + " p\u00e5 \u00c6rend \uD83D\uDC9C",
+        });
+      }
+    }, [screen]);
+
+    const onTeam = (t) => { if (t && t.id !== "fana") showToast("Demo: " + t.name + " kommer snart — viser Fana Fotball"); go("team"); };
+    const onStore = (s) => {
+      if (s && s.screen === "sportstore") return go("sportstore");
+      if (s && s.screen === "store") return go("store");
+      showToast((s ? s.nm : "Butikken") + " åpner snart");
+    };
+
+    /* Reen Dugnad har bare én modus, så modusvalget er tatt ut av denne
+       prototypen — innlogging går rett til klubb-onboarding. ModeSelect står
+       urørt i kittet og brukes fortsatt av Ærend-kundeprototypene. */
+    /* Varsler åpnes både fra profilen og fra klokka på klubbhjemmet — husk hvor,
+       så tilbakeknappen fører dit brukeren faktisk kom fra. */
+    const [notifsFrom, setNotifsFrom] = React.useState("profile");
+    const [notifs, setNotifs] = React.useState(() => [...(typeof dgShareNotifs === "function" ? dgShareNotifs() : []), ...(window.DG_NOTIFS || [])]);
+    /* Delelenker: hendelser (kampanje live, kjøp via lenke) legger seg øverst i
+       den eksisterende feeden — samme kategorier og av/på-innstillinger. */
+    React.useEffect(() => {
+      const onN = (e) => { const n = e.detail; if (!n) return; setNotifs((l) => l.some((x) => x.id === n.id) ? l : [n, ...l]); };
+      window.addEventListener("dg:notif", onN);
+      return () => window.removeEventListener("dg:notif", onN);
+    }, []);
+    const [shareCamp, setShareCamp] = React.useState(null);
+    /* T16 vises aldri under betaling, onboarding eller gjennomgangen. */
+    React.useEffect(() => {
+      const hold = !entered || __preClub || !hasAccount || tourStep >= 0 || !!celebration || tourPending || ["checkout", "mkcheckout", "selectpay", "vippsok", "vippsfail", "addcard", "onboard"].includes(screen);
+      if (window.__dgPopHold !== hold) { window.__dgPopHold = hold; window.dispatchEvent(new CustomEvent("dg:popgate")); }
+    });
+    const [popActive, setPopActive] = React.useState(false);
+    React.useEffect(() => { const f = (e) => setPopActive(!!e.detail); window.addEventListener("dg:popactive", f); return () => window.removeEventListener("dg:popactive", f); }, []);
+    const openCampaign = (c) => { if (!c) return; setMkCampaign(c); go("campaign"); };
+    /* Avslåtte kategorier skjules i feeden OG telles ikke som uleste — ellers
+       ville klokka lyse rødt for noe brukeren ikke får se. */
+    const [notifPrefs, setNotifPrefs] = React.useState(() => ({ ...(window.DG_NOTIF_PREFS || {}) }));
+    const [nsFrom, setNsFrom] = React.useState("notifs");
+    const __notifCountRaw = notifs.filter((n) => n.unread && notifPrefs[n.cat] !== false).length;
+    /* Uten konto er feeden tom, så telleren må også være 0 — ellers viser
+       navigasjonen et merke for beskjeder som ikke tilhører brukeren. */
+    const notifCount = hasAccount ? __notifCountRaw : 0;
+    /* Prikken slås av visuelt, ikke ved å nulle telleren — så «2 uleste» i
+       innstillingene forblir sant selv når merket er skjult. */
+    React.useEffect(() => {
+      document.body.classList.toggle("dg-no-belldot", t.notifDot === "uten varsel");
+    }, [t.notifDot]);
+
+    /* Sesongslutt: styrer både sesonginnspurt-kortet og åpent overgangsvindu
+       som én enhet — de hører til samme fase av sesongen. */
+    window.__dgSeasonFinale = t.seasonFinale !== false;
+
+    const enterApp = () => {
+      window.__dgWheelSpun = false;
+      /* Har brukeren alt en klubb, er onboardingen unnagjort: gå rett til
+       klubbhjemmet i stedet for å be om klubben en gang til. */
+      setScreen(club ? "clubhome" : "onboard");
+      setEntered(true);
+    };
+
+    let body, key = screen;
+    if (screen === "home") body = <DGClubHome reenMode noAccount={!hasAccount} onCreateAccount={goCreateAccount} club={REEN_CLUB} memberNo={memberNo} onSwitch={() => setClubSheet(true)} onStore={onStore} onMatkasse={() => go("matkasser")} onCampaign={(c) => { setMkCampaign(c); go("campaign"); }} onUnlock={() => setMemberSheet(true)} onNotifs={() => { setNotifsFrom("clubhome"); go("notifs"); }} notifCount={notifCount} onSveip={() => go("sveip")} onLeaderboard={() => go("leaderboard")} onDonate={() => go(hasSub ? "donatestatus" : "donate")} onRefer={() => go("referral")} onClubGoal={() => { var p = (activeClub && activeClub.short) || "Fana"; setCelebration({ title: "Nytt klubbm\u00e5l n\u00e5dd! \uD83C\uDF89", message: p + " har passert 250 000 kr i \u00e5r \u2014 neste m\u00e5l er 300 000 kr. Heia laget!", icon: "flag", gold: true, doneLabel: "Heia " + p + "!", team: activeClub, shareMsg: p + " har samlet 250 000 kr i \u00e5r \uD83D\uDC9C" }); }} onPlayerCard={() => go("playercard")} onPickTeam={() => go("teampicker")} onMissions={() => go("missions")} onTransfer={() => go("transfer")} subs={subs} myTeam={myTeam} nav={nav} />;
+    else if (screen === "onboard") body = <ClubOnboarding onComplete={(c, m) => { setClub(c); setMemberNo(m); if (window.dgClubWelcome) window.dgClubWelcome(c, () => go("clubhome")); else go("clubhome"); }} onBrowse={() => { window.__dgWheelSpun = false; go("home"); }} onBack={() => { setEntered(false); setAuthStep("login"); }} />;
+    else if (screen === "clubhome") body = <DGClubHome noAccount={!hasAccount} onCreateAccount={goCreateAccount} club={activeClub} memberNo={memberNo} onSwitch={() => setClubSheet(true)} onStore={onStore} onMatkasse={() => go("matkasser")} onCampaign={(c) => { setMkCampaign(c); go("campaign"); }} onUnlock={() => setMemberSheet(true)} onNotifs={() => { setNotifsFrom("clubhome"); go("notifs"); }} notifCount={notifCount} onSveip={() => go("sveip")} onLeaderboard={() => go("leaderboard")} onDonate={() => go(hasSub ? "donatestatus" : "donate")} onRefer={() => go("referral")} onClubGoal={() => { var p = (activeClub && activeClub.short) || "Fana"; setCelebration({ title: "Nytt klubbm\u00e5l n\u00e5dd! \uD83C\uDF89", message: p + " har passert 250 000 kr i \u00e5r \u2014 neste m\u00e5l er 300 000 kr. Heia laget!", icon: "flag", gold: true, doneLabel: "Heia " + p + "!", team: activeClub, shareMsg: p + " har samlet 250 000 kr i \u00e5r \uD83D\uDC9C" }); }} onPlayerCard={() => go("playercard")} onPickTeam={() => go("teampicker")} onMissions={() => go("missions")} onTransfer={() => go("transfer")} subs={subs} myTeam={myTeam} nav={nav} />;
+    else if (screen === "leaderboard") body = <LeaderboardScreen initialTab={lbTab} tabNonce={lbTabN} noClub={!club} noAccount={!hasAccount} onCreateAccount={goCreateAccount} onSwitch={() => setClubSheet(true)} myTeamId={myTeam} club={activeClub} onBack={goHome} onPickTeam={() => go("teampicker")} onYourTeam={() => go("myteam")} onYourPoints={() => go("mypoints")} onOpenScorer={(s, rank) => { dgHaptic && dgHaptic("light"); setSheetScorer({ ...s, rank }); }} onOpenTeam={(id) => { setTeamDetailId(id); go("teamdetail"); }} vis={vis} nav={nav} />;
+    else if (screen === "teamdetail") body = <TeamDetailScreen teamId={teamDetailId} club={activeClub} myTeamId={myTeam} subs={subs} vis={vis} onBack={() => go("leaderboard")} onDonateTeam={(id) => { setSubDraft({ kind: "team", team: id }); go("donate"); }} onManage={() => go("donatestatus")} onOpenCampaign={(c) => { setMkCampaign(c); go("campaign"); }} onOpenMatkasser={() => go("matkasser")} onOpenScorer={(s, rank) => { dgHaptic && dgHaptic("light"); setSheetScorer({ ...s, rank }); }} nav={nav} />;
+    else if (screen === "loaderdemo") body = <DgRingLoaderScreen label="Laster kampanjer …" />;
+    else if (screen === "visibility") body = <VisibilityScreen vis={vis} onChange={setVis} club={activeClub} name={profile.name} onBack={() => go("profile")} nav={nav} />;
+    else if (screen === "teampicker") body = <TeamPickerScreen myTeamId={myTeam} club={activeClub} onPick={(id) => { setMyTeam(id); const _t = (typeof lbTeam === "function" && lbTeam(id)) || null; if (window.dgTeamPicked) window.dgTeamPicked(_t ? _t.name : null, () => go("leaderboard"), { teamObj: _t }); else go("leaderboard"); }} onBack={() => go("leaderboard")} />;
+    else if (screen === "myteam") body = <YourTeamScreen myTeamId={myTeam} club={activeClub} subs={subs} onBack={() => go("leaderboard")} onBytt={() => go("teampicker")} onYourPoints={() => go("mypoints")} onDonate={() => go(hasSub ? "donatestatus" : "donate")} nav={nav} />;
+    else if (screen === "mypoints") body = <YourPointsScreen myTeamId={myTeam} club={activeClub} hasSub={hasSub} onBack={() => go("leaderboard")} onRefer={() => showToast("Verv venner — deling kommer snart")} onPickTeam={() => go("teampicker")} onPlayerCard={() => go("playercard")} onForm={() => go("form")} onMissions={() => go("missions")} onCelebrate={(c) => setCelebration(c)} nav={nav} />;
+    else if (screen === "playercard") body = <PlayerCardScreen club={activeClub} myTeamId={myTeam} scorer={cardScorer} isMember={hasSub} onRefer={() => go("referral")} onMatkasse={() => go("matkasser")} onDonate={() => go(hasSub ? "donatestatus" : "donate")} onForm={() => go("form")} onBack={() => { const back = cardScorer ? cardBack : "mypoints"; setCardScorer(null); go(back); }} toast={showToast} nav={nav} />;
+    else if (screen === "form") body = <FormScreen club={activeClub} isMember={hasSub} onBack={() => go("mypoints")} onMissions={() => go("missions")} nav={nav} />;
+    else if (screen === "missions") body = <MissionsScreen club={activeClub} onBack={goHome} onForm={() => go("form")} onCelebrate={(c) => setCelebration(c)} onCard={() => { setCelebration(null); go("playercard"); }} toast={showToast} nav={nav} />;
+    else if (screen === "transfer") body = <TransferScreen club={activeClub} myTeam={myTeam} onBack={goHome} onCelebrate={(c) => setCelebration(c)} onCareer={() => go("career")} onCommit={(id) => { if (id) setMyTeam(id); }} toast={showToast} nav={nav} />;
+    else if (screen === "teamswitch") body = <SwitchScreen club={activeClub} myTeam={myTeam} onBack={() => go("profile")} onCelebrate={(c) => setCelebration(c)} onCommit={(id) => { if (id) setMyTeam(id); }} toast={showToast} nav={nav} />;
+    else if (screen === "career") body = <CareerScreen club={activeClub} onBack={() => go("profile")} onTransfer={() => go("transfer")} onShare={() => showToast("Deler karrieren din …")} nav={nav} />;
+    else if (screen === "purchases") body = <CampaignPurchasesScreen club={activeClub} onBack={() => go(purchFrom)} onChange={setCpChange} onHistory={() => go("orders")} nav={nav} />;
+    else if (screen === "recap") body = <SeasonRecapScreen club={activeClub} myTeamId={myTeam} onBack={goHome} onPlayerCard={() => go("playercard")} onShare={() => showToast("Deler sesongen din …")} toast={showToast} nav={nav} />;
+    else if (screen === "orders") body = <DgOrderHistoryScreen club={activeClub} onBack={() => go("profile")} onOpen={(o) => { setOrderDetail(o); go("orderdetail"); }} nav={nav} />;
+    else if (screen === "ordersOld") body = <OrderHistoryScreen onBack={() => go("profile")} onOpen={(o) => { setOrderDetail(o); go("orderdetail"); }} onCancel={(id) => setCancelSheet(id)} onReview={(w) => setReviewSheet(w)} toast={showToast} nav={nav} />;
+    else if (screen === "orderdetail") body = <DgOrderDetailScreen order={orderDetail} onBack={() => go("orders")} toast={showToast} nav={nav} />;
+    else if (screen === "orderdetailOld") body = <OrderDetailScreen order={orderDetail} onBack={() => go("orders")} onCancel={(id) => setCancelSheet(id)} onReview={(w) => setReviewSheet(w)} onTrack={() => go("track")} toast={showToast} nav={nav} />;
+    else if (screen === "addaddress") body = <AddAddressScreen address={addrEdit} onBack={() => { setAddrEdit(null); go("address"); }} toast={showToast} onSave={(a) => {
+      setAddrs((list) => a.id ? list.map((x) => x.id === a.id ? { ...x, ...a } : x) : [...list, { ...a, id: "a" + (list.length + 1) }]);
+      showToast({ kind: "success", msg: a.id ? "Adressen er oppdatert" : "Adressen er lagret" });
+      setAddrEdit(null); go("address");
+    }} />;
+    else if (screen === "address") body = <AddressScreen addresses={addrs} selected={addrSel} onSelect={(id) => { setAddrSel(id); showToast({ kind: "success", msg: "Standardadresse endret" }); }} onAdd={() => { setAddrEdit(null); go("addaddress"); }} onEdit={(a) => { setAddrEdit(a); go("addaddress"); }} onDelete={(id) => { setAddrs((l) => l.filter((x) => x.id !== id)); showToast({ kind: "info", msg: "Adressen er slettet" }); }} onBack={() => go("profile")} toast={showToast} nav={nav} />;
+    else if (screen === "donate") body = <DonateSetup club={activeClub} myTeam={myTeam} initial={subDraft} taken={takenKeys} onBack={() => go(hasSub ? "donatestatus" : (myTeam ? "myteam" : "clubhome"))} onWhyFee={() => setWhyFee(true)} onMatkasse={() => go("matkasser")} onConfirm={(p) => { const norm = (s) => ({ id: s.id, kind: p.kind, team: p.kind === "team" ? p.team : "org", amount: p.amount, status: s.status, next: s.next }); if (p.id) { setSubs((prev) => prev.map((s) => s.id === p.id ? norm(s) : s)); setConfirmSub({ kind: p.kind, team: p.kind === "team" ? p.team : "org", amount: p.amount }); } else { const rec = { id: "s" + Date.now(), kind: p.kind, team: p.kind === "team" ? p.team : "org", amount: p.amount, status: "active", next: "14. juli" }; setSubs((prev) => prev.length >= 3 ? prev : [...prev, rec]); setConfirmSub(rec); } setSubDraft(null); go("donateconfirm"); }} toast={showToast} />;
+    else if (screen === "donatestatus") body = <DonateStatusScreen subs={subs} club={activeClub} onBack={goHome} onAdd={() => { setSubDraft(null); go("donate"); }} onEditSub={(s) => { setSubDraft({ id: s.id, kind: s.kind, amount: s.amount, team: s.team }); go("donate"); }} onPause={(id) => { setSubs((prev) => prev.map((s) => s.id === id ? { ...s, status: "paused" } : s)); showToast("Fast støtte satt på pause"); }} onResume={(id) => { setSubs((prev) => prev.map((s) => s.id === id ? { ...s, status: "active" } : s)); showToast("Fast støtte gjenopptatt"); }} onCancel={(id) => { const nx = subs.filter((s) => s.id !== id); setSubs(nx); showToast("Fast støtte avsluttet"); if (nx.length === 0) goHome(); }} nav={nav} />;
+    else if (screen === "donateconfirm") body = <DonateConfirm sub={confirmSub} club={activeClub} onDone={goHome} onStatus={() => go("donatestatus")} onEgon={() => go("matkasser")} />;
+    else if (screen === "sveip") body = <SveipDeals team={activeClub} onAdd={addFood} onStore={onStore} onClose={goHome} onCart={() => go("cart")} />;
+    else if (screen === "tilbud") body = <TilbudScreen club={activeClub} memberNo={memberNo} onStore={onStore} onEditMember={() => setMemberSheet(true)} onSetMember={(v) => { setMemberNo(v); showToast("Medlemsnummer lagt til — tilbud låst opp!"); }} nav={nav} />;
+    else if (screen === "cart") body = <CartScreen foodCart={foodCart} setFoodQty={setFoodQty} team={activeClub} onCheckout={() => go("checkout")} onTilbud={() => go("matkasser")} onPromo={() => setPromoSheet(true)} onTips={() => setTipsSheet(true)} nav={nav} />;
+    else if (screen === "profile") body = <ProfileScreen onPurchases={() => { setPurchFrom("profile"); go("purchases"); }} noAccount={!hasAccount} onCreateAccount={goCreateAccount} notifCount={notifCount} onNotifSettings={() => { setNsFrom("profile"); go("notifsettings"); }} onTour={() => { setTourResolved(false); tourGo(0); }} noClub={!club} club={activeClub} memberNo={memberNo} onEditMember={() => setMemberSheet(true)} onSwitch={() => setClubSheet(true)} onLeaderboard={() => go("leaderboard")} onDonate={() => go(hasSub ? "donatestatus" : "donate")} onYourPoints={() => go("mypoints")} onRefer={() => go("referral")} onPickTeam={() => go("teampicker")} onEditProfile={() => go("minkonto")} name={profile.name} email={profile.email} onMatkasse={() => go("matkasser")} onRecap={() => go("recap")} onPlayerCard={() => go("playercard")} onOrders={() => go("orders")} onAddress={() => go("address")} onVisibility={() => go("visibility")} onNotifs={() => go("notifs")} onAppearance={() => go("appearance")} onLanguage={() => go("language")} onCity={() => go("city")} onHelp={() => go("help")} onWallet={() => go("wallet")} onCards={() => go("cards")} onCredit={() => go("credit")} onEmergency={() => go("emergency")} onRefCode={() => go("refcode")} onTransfer={() => go("transfer")} onCareer={() => go("career")} onTeamClubSwitch={() => go("teamswitch")} onShares={() => go("delinger")} onOpenCampaign={openCampaign} points={320} subs={subs} myTeamName={myTeam ? lbTeam(myTeam).name : null} myTeamRank={myTeam ? lbRank(myTeam) : null} onLogout={() => setLogoutSheet(true)} toast={showToast} nav={nav} />;
+    else if (screen === "minkonto") body = <MinKontoScreen profile={profile} onBack={() => go("profile")} onEditField={(f) => setEditField(f)} onEditPhoto={() => showToast({ kind: "info", msg: "Bildevelger kommer snart" })} onDelete={() => setDelSheet(true)} onChangePassword={() => setPwSheet(true)} onLegal={(r) => { setLegalDoc(r.id); go("legal"); }} toast={showToast} nav={nav} />;
+    else if (screen === "legal") body = <LegalDocScreen doc={legalDoc} onBack={() => go("minkonto")} nav={nav} />;
+    else if (screen === "delinger") body = <DgSharesScreen onBack={() => go("profile")} onCampaign={openCampaign} onShare={(c) => setShareCamp(c)} nav={nav} />;
+    else if (screen === "notifs") body = <NotificationsScreen onBack={() => go(notifsFrom)} items={hasAccount ? notifs : []} onChange={setNotifs} prefs={notifPrefs} onSettings={() => { setNsFrom("notifs"); go("notifsettings"); }} onOpen={(n) => { const c = n.campId && (window.MK_CAMPAIGNS || []).find((x) => x.id === n.campId); if (c) openCampaign(c); else go(n.go); }} toast={showToast} nav={nav} />;
+    else if (screen === "notifsettings") body = <NotifSettingsScreen onBack={() => go(nsFrom)} prefs={notifPrefs} onChange={setNotifPrefs} toast={showToast} nav={nav} />;
+    else if (screen === "help") body = <HelpSupportScreen onBack={() => go("profile")} onChat={() => go("chats")} toast={showToast} nav={nav} />;
+    else if (screen === "chats") body = <ChatHistoryScreen onBack={() => go("help")} onOpen={() => setChat(true)} toast={showToast} nav={nav} />;
+    else if (screen === "wallet") body = <WalletScreen onBack={() => go("profile")} onTopUp={() => showToast({ kind: "info", msg: "\u00c5pner Vipps for p\u00e5fylling \u2026" })} onTransfer={() => go("wallettransfer")} toast={showToast} nav={nav} />;
+    else if (screen === "wallettransfer") body = <WalletTransferScreen onBack={() => go("wallet")} onSend={(nm, n) => { showToast({ kind: "success", msg: n + " kr sendt til " + nm }); go("wallet"); }} toast={showToast} nav={nav} />;
+    else if (screen === "cards") body = <PaymentCardsScreen cards={cards} onBack={() => go("profile")} onAdd={() => { setCardReturn("cards"); go("addcard"); }} onRemove={(id) => { setCards((l) => l.filter((c) => c.id !== id)); showToast({ kind: "info", msg: "Kortet er fjernet" }); }} onDefault={() => showToast({ kind: "success", msg: "Standard betalingsm\u00e5te endret" })} toast={showToast} nav={nav} />;
+    else if (screen === "addcard") body = <AddCardScreen onBack={() => go(cardReturn)} toast={showToast} onSave={(c) => { setCards((l) => [...l, { ...c, id: "c" + (l.length + 2) }]); showToast({ kind: "success", msg: "Kortet er lagret" }); go(cardReturn); }} />;
+    else if (screen === "language") body = <LanguageScreen onBack={() => go("profile")} onSave={() => { showToast({ kind: "success", msg: "Spr\u00e5k og valuta er lagret" }); go("profile"); }} toast={showToast} nav={nav} />;
+    else if (screen === "appearance") body = <AppearanceScreen onBack={() => go("profile")} toast={showToast} nav={nav} />;
+    else if (screen === "refcode") body = <ReferralCodeScreen club={activeClub} onBack={() => go("profile")} onShare={() => showToast({ kind: "heart", msg: "Deler vervelenken \u2026" })} toast={showToast} nav={nav} />;
+    else if (screen === "city") body = <ExploreCityScreen onBack={() => go("profile")} onPick={(c) => { showToast({ kind: "success", msg: "Leverer n\u00e5 til " + c.nm }); go("profile"); }} toast={showToast} nav={nav} />;
+    else if (screen === "vippsok") body = <VippsReturnScreen state="ok" onDone={() => go("placed")} />;
+    else if (screen === "vippsfail") body = <VippsReturnScreen state="fail" onDone={() => go("cart")} onRetry={() => go("checkout")} />;
+    else if (screen === "selectpay") body = <SelectPaymentScreen total={foodCart.reduce((s, i) => s + i.price * i.qty, 0) + 39} cards={cards} picked={payMethod.id} onBack={() => go("checkout")} onAddCard={() => { setCardReturn("selectpay"); go("addcard"); }} toast={showToast} onPick={(m) => { setPayMethod(m); showToast({ kind: "success", msg: m.nm + " valgt" }); go("checkout"); }} />;
+    else if (screen === "credit") body = <CreditScreen profile={profile} onBack={() => go("profile")} toast={showToast} nav={nav} />;
+    else if (screen === "emergency") body = <EmergencyContactScreen contact={emergency} onBack={() => go("profile")} toast={showToast} nav={nav} onCall={() => showToast({ kind: "info", msg: "Ringer " + emergency.name + " \u2026" })} onAdd={() => { setEmergency({ name: "Ida S\u00e6verud", phone: "+47 918 22 043" }); showToast({ kind: "success", msg: "N\u00f8dkontakt lagret" }); }} />;
+    else if (screen === "referral") body = <ClubReferral club={activeClub} count={3} goal={5} raised={"1 240"} onBack={goHome} onShare={() => showToast("Deler vervelenken …")} onCopy={() => showToast("Lenke kopiert!")} nav={nav} />;
+    else if (screen === "team") body = <DGTeam onStore={onStore} onBack={goHome} />;
+    else if (screen === "store") body = <DGStore onCart={() => go("cart")} onBack={() => go(club ? "clubhome" : "team")} onProduct={setPmProduct} foodCart={foodCart} addFood={addFood} setFoodQty={setFoodQty} team={activeClub} />;
+    else if (screen === "sportstore") body = <DGSportStore onCart={() => go("cart")} onBack={() => go(club ? "clubhome" : "team")} foodCart={foodCart} addFood={addFood} toast={showToast} team={activeClub} />;
+    else if (screen === "checkout") body = <DGCheckout onPlace={() => go(payMethod.kind === "vipps" ? "vippsok" : "placed")} onBack={() => go("cart")} foodCart={foodCart} setFoodQty={setFoodQty} team={activeClub} payMethod={payMethod} onChangePay={() => go("selectpay")} onChangeAddress={() => go("address")} />;
+    else if (screen === "placed") body = <DGTrack onBack={() => { setFoodCart([]); goHome(); }} onChat={() => setChat(true)} onCall={() => showToast("Ringer Mayank C\u2026")} team={activeClub} />; // track underneath the overlay
+    else if (screen === "track") body = <DGTrack onBack={() => { setFoodCart([]); goHome(); }} onChat={() => setChat(true)} onCall={() => showToast("Ringer Mayank C\u2026")} team={activeClub} />;
+    else if (screen === "matkasser") body = <MatkasseList noClub={!club} noAccount={!hasAccount} onSwitch={() => setClubSheet(true)} onCreateAccount={goCreateAccount} onBack={goHome} onCampaign={(c) => { setMkCampaign(c); go("campaign"); }} club={club} nav={nav} />;
+    else if (screen === "campaign") body = <MatkasseCampaign campaign={mkCampaign} onBack={() => go("matkasser")} onProduct={(b) => { setMkProduct(b); go("mkproduct"); }} {...mkCart} />;
+    else if (screen === "mkproduct") body = <MatkasseProduct campaign={mkCampaign} box={mkProduct} onBack={() => go("campaign")} {...mkCart} />;
+    else if (screen === "mkcheckout") body = <MatkasseCheckout noAccount={!hasAccount} onCreateAccount={goCreateAccount} cart={cart} cartTotal={cartTotal} onBack={() => go("campaign")} onPlace={() => go("mkplaced")} setCartQty={setCartQty} />;
+    else if (screen === "mkplaced") body = <MatkassePlaced cart={cart} onHome={() => { clearCart(); goHome(); }} />;
+
+    // ---- Back-swipe: drag from the left edge to pop the history stack ----
+    const onStagePointerDown = (e) => {
+      if (!entered || (e.pointerType === "mouse" && e.button !== 0)) return;
+      const rect = stageRef.current && stageRef.current.getBoundingClientRect();
+      if (!rect || (e.clientX - rect.left) > 30 || navHist.current.length < 2) return;
+      const el = stageRef.current.querySelector(".dg-viewport > .dg-screen");
+      swipeRef.current = { on: true, x0: e.clientX, y0: e.clientY, dx: 0, el, lock: 0 };
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+    };
+    const onStagePointerMove = (e) => {
+      const s = swipeRef.current; if (!s.on) return;
+      const dx = e.clientX - s.x0, dy = e.clientY - s.y0;
+      if (!s.lock) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        s.lock = Math.abs(dx) >= Math.abs(dy) ? 1 : -1;
+        if (s.lock === -1) { s.on = false; return; } // vertical intent → let it scroll
+      }
+      s.dx = Math.max(0, dx);
+      if (s.el) { s.el.style.transition = "none"; s.el.style.transform = "translateX(" + s.dx + "px)"; s.el.style.opacity = String(Math.max(0.55, 1 - s.dx / 520)); }
+    };
+    const endSwipe = () => {
+      const s = swipeRef.current; if (!s.on) return;
+      s.on = false;
+      const el = s.el, w = (stageRef.current && stageRef.current.getBoundingClientRect().width) || 400;
+      if (s.dx > 70) {
+        if (el) { el.style.transition = "transform .16s ease, opacity .16s ease"; el.style.transform = "translateX(" + w + "px)"; el.style.opacity = "0"; }
+        setTimeout(goBack, 110);
+      } else if (el) {
+        el.style.transition = "transform .28s cubic-bezier(.22,1,.36,1), opacity .2s";
+        el.style.transform = ""; el.style.opacity = "";
+      }
+    };
+
+    return (
+      <div className={"ae-screen" + (__preClub ? " reen-pre" : "") + (__splashToConsent ? " reen-to-consent" : "") + (fromConsent && authStep === "login" ? " reen-from-consent" : "")} ref={stageRef} onPointerDown={onStagePointerDown} onPointerMove={onStagePointerMove} onPointerUp={endSwipe} onPointerCancel={endSwipe} style={{ "--ael-speed": t.loaderSpeed + "s" }}>
+        {t.showLoader && (t.loaderStyle === "ring"
+          ? <DgRingLoaderScreen label={t.loaderLabel} size={Math.round(t.loaderSize * 0.74)} />
+          : t.loaderStyle === "logo"
+          ? <AeLoaderScreen label={t.loaderLabel} size={t.loaderSize} />
+          : <div className="ae-loader-screen"><div style={{ width: "100%", padding: "0 18px", display: "flex", flexDirection: "column", gap: 12 }}><AeSkeleton lines={3} /><AeSkeleton lines={2} /><AeSkeleton lines={4} /></div></div>)}
+        {!entered
+          ? (authStep === "splash"
+              ? <CustomerSplash onDone={() => { const m = document.querySelector(".sp-mark-img"); if (m) window.__reenSplashMark = m.getBoundingClientRect(); setAuthStep(__splashToConsent ? "consent" : "login"); }} markSrc="website/assets/reen-logo-white.svg" wide={true} word={null} tag={<React.Fragment><span className="ln">Fra handlekurv</span><span className="ln">til <em>klubbkasse</em>.</span></React.Fragment>} by={true} />
+              : <div className={"dg-screen" + (authStep === "consent" ? " dgc-screen" : "")} key={"auth-" + authStep}>
+                  {authStep === "consent"
+                    ? <DgConsentGate toast={showToast} onAccept={() => { setFromConsent(true); setAuthStep("login"); }} onDeclined={() => setAuthStep("splash")} onBrowse={() => enterApp()} />
+                    : authStep === "login"
+                    ? <ConsumerLogin onLogin={() => { setHasAccount(true); enterApp(); }} onGuest={() => { if (!club) { window.__dgWheelSpun = false; setScreen("home"); } else setScreen("clubhome"); setEntered(true); }} onSignUp={() => setAuthStep("signup")} onForgot={() => setForgotSheet(true)} markSrc="website/assets/reen-mark-coral.svg" title="Kom i gang med Reen Dugnad" by={true} />
+                    : authStep === "signup"
+                    ? <SignUpScreen sub="Bli med i Reen Dugnad og støtt laget ditt med hver bestilling." onSignUp={(f) => { setProfile((p) => ({ ...p, name: f.name, email: f.email, phone: "+47 " + f.phone })); setAuthStep("otp"); }} onLogin={() => setAuthStep("login")} onBack={() => setAuthStep("login")} toast={showToast} />
+                    : authStep === "otp"
+                    ? <OtpVerifyScreen phone={profile.phone} onVerify={() => { setHasAccount(true); showToast({ kind: "success", msg: "Nummeret er bekreftet" }); window.__dgWheelSpun = false; setScreen("onboard"); setEntered(true); }} onBack={() => setAuthStep("signup")} onChangeNumber={() => setAuthStep("signup")} toast={showToast} />
+                    : null}
+                </div>)
+          : <React.Fragment>
+              <div className="dg-viewport" data-trans="flip">
+                <div className={"dg-screen" + (screen === "teampicker" ? " dg-screen--present" : " dg-screen--" + navDir)} key={key}>{body}</div>
+              </div>
+              {screen === "placed" && <Placed onTrack={() => go("track")} team={activeClub} />}
+              {pmProduct && <ProductModal product={pmProduct} store={{ nm: "McDonalds Laguneveien", kind: "food" }} onClose={() => setPmProduct(null)} onOrder={(p) => { const orig = PB_MENU.find((x) => x.nm === p.nm) || p; for (let i = 0; i < p.q; i++) addFood(orig); setPmProduct(null); showToast(p.q + "\u00d7 " + p.nm + " lagt i kurven"); }} toast={showToast} />}
+            </React.Fragment>}
+        {referNudge && hasAccount && screen === "clubhome" && !celebration && !tourAsked && tourStep < 0 &&
+          <ReferNudge club={activeClub} onClose={() => setReferNudge(false)} onCopy={() => showToast("Lenke kopiert!")} />}
+        <ScorerCardSheet scorer={sheetScorer} club={activeClub} myTeamId={myTeam} onClose={() => setSheetScorer(null)} onFullCard={() => { setSheetScorer(null); setCardScorer(null); setCardBack("leaderboard"); go("playercard"); }} toast={showToast} />
+        {/* Feiringspoppene ligger i skallet: de utløses av hendelser hvor som
+            helst i appen, og redirecter til seksjonen de handler om. */}
+        <DgCelebratePops onCampaign={openCampaign} onShareCampaign={(c) => setShareCamp(c)} onBadges={() => go("mypoints")} onMissions={() => go("missions")} onForm={() => go("form")} onCard={() => go("playercard")}
+          onLeaderboard={(tab) => { setLbTab(tab || "tabell"); setLbTabN((n) => n + 1); go("leaderboard"); }} onRecap={() => go("recap")} />
+        {/* Overgangene ligger over alt annet: de dekker skjermen mens brukeren
+            føres videre, og eier derfor sitt eget lag. */}
+        {entered && !__preClub && hasAccount && club && screen !== "purchases" &&
+          <CpTracker onOpen={() => { setPurchFrom(screen); go("purchases"); }} />}
+        {cpChange && <CpChangeSheet p={cpChange} toast={showToast}
+          onClose={() => setCpChange(null)}
+          onConfirm={(p, target, fee) => {
+            p.method = target;
+            window.CAMP_PURCHASES.CHANGES.unshift({ id: p.id, from: target === "levering" ? "henting" : "levering", to: target, when: "I dag · " + new Date().toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" }), fee: fee });
+            cpBump();
+          }} />}
+        <DgCampaignShareSheet open={!!shareCamp} campaign={shareCamp} onClose={() => setShareCamp(null)} />
+        <DgTransitions onRecap={() => go("recap")} onLeaderboard={(tab) => { setLbTab(tab || "tabell"); setLbTabN((n) => n + 1); go("leaderboard"); }} />
+        <CelebrationOverlay open={!!celebration} {...(celebration || {})} onClose={() => setCelebration(null)} toast={showToast} />
+        <ModeSheet open={modeSheet} onClose={() => setModeSheet(false)} toast={showToast} />
+        <ClubSheet open={clubSheet} current={club} memberNo={memberNo} onClose={() => setClubSheet(false)} onPick={pickClub} onEditMember={() => { setClubSheet(false); setMemberSheet(true); }} />
+        <MemberSheet open={memberSheet} club={activeClub} value={memberNo} onSave={(v) => { setMemberNo(v); setMemberSheet(false); }} onClose={() => setMemberSheet(false)} />
+        <EditProfileSheet open={profileSheet} name={profile.name} email={profile.email} onSave={(n, e) => { setProfile({ name: n, email: e }); setProfileSheet(false); showToast("Profil oppdatert"); }} onClose={() => setProfileSheet(false)} />
+        <EditFieldSheet open={!!editField} field={editField} current={editField ? profile[editField] : ""} onClose={() => setEditField(null)} onSave={(f, v) => { setProfile((p) => ({ ...p, [f]: v })); setEditField(null); showToast({ kind: "success", msg: f === "phone" ? "Kode sendt til " + v : f === "email" ? "E-post oppdatert" : f === "address" ? "Adresse oppdatert" : "Navn oppdatert" }); }} />
+        <DeleteAccountSheet open={delSheet} onClose={() => setDelSheet(false)} onConfirm={() => { setDelSheet(false); showToast({ kind: "error", msg: "Kontoen din slettes \u2014 vi savner deg alt" }); }} />
+        <LogoutSheet open={logoutSheet} onClose={() => setLogoutSheet(false)} onConfirm={() => { setLogoutSheet(false); logout(); }} />
+        <OrderCancelSheet open={!!cancelSheet} orderId={cancelSheet} onClose={() => setCancelSheet(null)} onConfirm={(r) => { setCancelSheet(null); showToast({ kind: "success", msg: "Bestillingen er avbrutt \u2014 " + r.toLowerCase() }); }} />
+        <PromoCodeSheet open={promoSheet} onClose={() => setPromoSheet(false)} onApply={(c) => { setPromoSheet(false); showToast({ kind: "success", msg: "Rabattkoden " + c + " er lagt til" }); }} />
+        <ReviewSheet open={!!reviewSheet} who={reviewSheet} onClose={() => setReviewSheet(null)} onSubmit={(s) => { setReviewSheet(null); showToast({ kind: "heart", msg: "Takk for vurderingen \u2014 " + s + " av 5" }); }} />
+        <TipsSheet open={tipsSheet} onClose={() => setTipsSheet(false)} onSubmit={(a) => { setTipsSheet(false); showToast(a ? { kind: "success", msg: a + " kr i tips til budet" } : { kind: "info", msg: "Fortsatte uten tips" }); }} />
+        <ForgotPasswordSheet open={forgotSheet} onClose={() => setForgotSheet(false)} onSend={(e) => { setForgotSheet(false); showToast({ kind: "success", msg: "Lenke sendt til " + e }); }} />
+        <ChangePasswordSheet open={pwSheet} onClose={() => setPwSheet(false)} onSave={() => { setPwSheet(false); showToast({ kind: "success", msg: "Passordet er endret" }); }} />
+        <WhyFeeSheet open={whyFee} onClose={() => setWhyFee(false)} />
+        {chat && <TrackChat onClose={() => setChat(false)} />}
+        {toast && <AeToast toast={toast} />}
+        <ClubThemeSwitcher club={activeClub} onPick={(c) => { setClub(c); setMemberNo(""); go("clubhome"); }} />
+        <LoaderTweaks t={t} setTweak={setTweak} />
+        {tourAvailable && tourAsked && tourStep < 0 && screen === "clubhome" && !popActive && <TourPrompt open={true} onStart={() => { setTourAsked(false); tourGo(0); }} onSkip={() => { setTourAsked(false); setTourResolved(true); }} again={tourDone} />}
+        {tourAvailable && tourStep >= 0 && <TourSpotlight steps={DG_TOUR_STEPS} index={tourStep} again={tourDone}
+          onNext={() => { if (tourStep >= DG_TOUR_STEPS.length - 1) { setTourStep(-1); setTourResolved(true); go("clubhome"); if (!tourDone) { setTourDone(true); showToast({ kind: "success", msg: "+" + DG_TOUR_POINTS + " poeng for gjennomgangen!" }); } } else tourGo(tourStep + 1); }}
+          onPrev={() => tourGo(Math.max(0, tourStep - 1))}
+          onClose={() => { setTourStep(-1); setTourResolved(true); go("clubhome"); }} />}
+      </div>
+    );
+  }
+  function ClubThemeSwitcher({ club, onPick }) {
+    const clubs = ["saedalen", "fana"].map((id) => (window.ALL_CLUBS || []).find((c) => c.id === id)).filter(Boolean);
+    const panel = (
+      <div style={{ position: "fixed", top: 12, left: "50%", transform: "translateX(-50%)", zIndex: 9999, display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,.97)", borderRadius: 999, padding: "7px 9px 7px 15px", boxShadow: "0 10px 34px -10px rgba(20,20,45,.4)", fontFamily: "var(--ae-font)" }}>
+        <span style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase", color: "#8a8a95", whiteSpace: "nowrap" }}>Klubb-tema</span>
+        {clubs.map((c) => {
+          const on = club && club.id === c.id;
+          return (
+            <button key={c.id} onClick={() => onPick(c)} aria-pressed={on} style={{ display: "inline-flex", alignItems: "center", gap: 7, border: on ? "2px solid #23232b" : "2px solid #e6e6ec", background: on ? "#f2f2f6" : "#fff", borderRadius: 999, padding: "5px 13px 5px 6px", cursor: "pointer", font: "inherit", fontWeight: 800, fontSize: 13, color: "#23232b", whiteSpace: "nowrap" }}>
+              <span style={{ width: 26, height: 26, borderRadius: "50%", background: "#fff", backgroundImage: c.logo ? `url(${c.logo})` : "none", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", display: "inline-grid", placeItems: "center", boxShadow: "0 1px 3px rgba(0,0,0,.2)", fontSize: 11 }}>{!c.logo && (c.init || c.name[0])}</span>
+              {c.short || c.name}
+            </button>
+          );
+        })}
+      </div>
+    );
+    return ReactDOM.createPortal(panel, document.body);
+  }
+  function LoaderTweaks({ t, setTweak }) {
+    return (
+      <TweaksPanel>
+        <TweakSection label="Onboarding" />
+        <TweakToggle label="Foreslå gjennomgang" value={t.tour} onChange={(v) => setTweak("tour", v)} />
+        <TweakSection label="Start appen fra" />
+        <TweakRadio label="Startpunkt" value={t.startFrom} options={["app", "splash", "consent", "login"]} onChange={(v) => { setTweak("startFrom", v); setTimeout(() => location.reload(), 120); }} />
+        <TweakSection label="Lasting" />
+        <TweakToggle label="Vis laster" value={t.showLoader} onChange={(v) => setTweak("showLoader", v)} />
+        <TweakRadio label="Stil" value={t.loaderStyle} options={["ring", "logo", "skjelett"]} onChange={(v) => setTweak("loaderStyle", v)} />
+        <TweakSlider label="Størrelse" value={t.loaderSize} min={44} max={120} step={2} unit="px" onChange={(v) => setTweak("loaderSize", v)} />
+        <TweakSlider label="Hastighet" value={t.loaderSpeed} min={1.2} max={4} step={0.1} unit="s" onChange={(v) => setTweak("loaderSpeed", v)} />
+        <TweakText label="Tekst" value={t.loaderLabel} onChange={(v) => setTweak("loaderLabel", v)} />
+        <TweakSection label="Poeng-økning på kortet" />
+        <TweakToggle label="Animer økningen" value={t.animPoints} onChange={(v) => setTweak("animPoints", v)} />
+        <TweakSlider label="Økning" value={t.animPointsAmt} min={5} max={300} step={5} unit=" poeng" onChange={(v) => setTweak("animPointsAmt", v)} />
+        <TweakButton label="Spill av" onClick={() => { if (t.animPoints !== false) window.dispatchEvent(new CustomEvent("dg:pointsgain", { detail: { points: t.animPointsAmt } })); }} />
+        <TweakSection label="Merke låst opp" />
+        <TweakToggle label="Vis pop-up" value={t.animBadge} onChange={(v) => setTweak("animBadge", v)} />
+        <TweakSelect label="Merke" value={t.animBadgeName} options={["Ildsjel", "Sesongambassadør", "Lokalhelt", "Trofast støtte"]} onChange={(v) => setTweak("animBadgeName", v)} />
+        <TweakButton label="Spill av" onClick={() => window.dgUnlockBadge && window.dgUnlockBadge(t.animBadgeName, { sub: DG_BADGE_SUB[t.animBadgeName], sto: 6, icon: "shield", tone: "gold" })} />
+        <TweakSection label="Ukeskamp og sesongmål" />
+        <TweakToggle label="Vis pop-up" value={t.animGoal} onChange={(v) => setTweak("animGoal", v)} />
+        <TweakRadio label="Type" value={t.animGoalKind} options={["ukeskamp", "sesongmål", "begge"]} onChange={(v) => setTweak("animGoalKind", v)} />
+        <TweakButton label="Spill av" onClick={() => dgPlayGoal(t.animGoalKind)} />
+        <TweakSection label="Form-endring" />
+        <TweakToggle label="Vis pop-up" value={t.animForm} onChange={(v) => setTweak("animForm", v)} />
+        <TweakRadio label="Ny form" value={t.animFormState} options={["i form", "stabil", "ute av form"]} onChange={(v) => setTweak("animFormState", v)} />
+        <TweakButton label="Spill av" onClick={() => window.dgFormChanged && window.dgFormChanged({ "i form": "up", "stabil": "flat", "ute av form": "down" }[t.animFormState] || "up")} />
+        <TweakSection label="Trone i sesongen" />
+        <TweakToggle label="Vis pop-up" value={t.animThrone} onChange={(v) => setTweak("animThrone", v)} />
+        <TweakSelect label="Hendelse" value={t.animThroneKind} options={["tabelltopp", "premiesone", "høyest STØ", "toppscorer", "assistkonge"]} onChange={(v) => setTweak("animThroneKind", v)} />
+        <TweakButton label="Spill av" onClick={() => window.dgThrone && window.dgThrone(t.animThroneKind)} />
+        <TweakSection label="Sesongslutt-kåringer" />
+        <TweakToggle label="Vis pop-up" value={t.animSeason} onChange={(v) => setTweak("animSeason", v)} />
+        <TweakSelect label="Kåring" value={t.animSeasonKind} options={["tabellvinner", "sesongsølv", "sesongbronse", "sesongtoppscorer", "sesongassistkonge", "sesongSTØ"]} onChange={(v) => setTweak("animSeasonKind", v)} />
+        <TweakButton label="Spill av" onClick={() => window.dgThrone && window.dgThrone(t.animSeasonKind)} />
+        <TweakSection label="Lagvalg-overgang" />
+        <TweakToggle label="Vis overgang" value={t.animTeam} onChange={(v) => setTweak("animTeam", v)} />
+        <TweakButton label="Spill av" onClick={() => window.dgTeamPicked && window.dgTeamPicked((typeof LB_TEAMS !== "undefined" && LB_TEAMS[0] && LB_TEAMS[0].name) || "Gutter 14", null, { teamObj: (typeof LB_TEAMS !== "undefined" && LB_TEAMS[0]) || null })} />
+        <TweakSection label="Velkommen i klubben" />
+        <TweakToggle label="Vis velkomst" value={t.animWelcome} onChange={(v) => setTweak("animWelcome", v)} />
+        <TweakButton label="Spill av" onClick={() => window.dgClubWelcome && window.dgClubWelcome()} />
+        <TweakSection label="STØ-rating opp" />
+        <TweakToggle label="Vis pop-up" value={t.animRating} onChange={(v) => setTweak("animRating", v)} />
+        <TweakSlider label="Fra" value={t.animRatingFrom} min={40} max={98} step={1} unit=" STØ" onChange={(v) => { setTweak("animRatingFrom", v); if (t.animRatingTo <= v) setTweak("animRatingTo", Math.min(100, v + 1)); }} />
+        <TweakSlider label="Til" value={t.animRatingTo} min={41} max={100} step={1} unit=" STØ" onChange={(v) => { setTweak("animRatingTo", v); if (t.animRatingFrom >= v) setTweak("animRatingFrom", Math.max(0, v - 1)); }} />
+        <TweakButton label="Spill av" onClick={() => window.dgRatingUp && window.dgRatingUp(t.animRatingFrom, t.animRatingTo, { reason: "Kampanjekjøp · Sommerens grillkasse" })} />
+        <TweakSection label="T16 · Ny kampanje er nå live" />
+        <TweakToggle label="Vis pop-up" value={t.animCampaign} onChange={(v) => setTweak("animCampaign", v)} />
+        <TweakButton label="Spill av" onClick={() => { const cl = window.__dgClub; const list = (window.MK_CAMPAIGNS || []).filter((c) => !cl || c.club === cl.name); const c = list[Math.floor(Math.random() * list.length)] || (window.MK_CAMPAIGNS || [])[0]; if (window.dgCampaignLive) window.dgCampaignLive(c, { force: true }); }} />
+        <TweakSection label="Kjøp via delelenke" />
+        <TweakRadio label="Kilde" value={t.shareSource} options={["app", "reendugnad.no"]} onChange={(v) => setTweak("shareSource", v)} />
+        <TweakButton label="Simuler kjøp" onClick={() => { const r = window.DG_SHARE && window.DG_SHARE.myShares().rows[0]; const id = r ? r.campId : "fana-g1617"; if (window.dgSharePurchase) window.dgSharePurchase(id, t.shareSource === "app" ? "app" : "web"); }} />
+        <TweakSection label="Varselklokke" />
+        <TweakRadio label="Ikon" value={t.notifDot} options={["med varsel", "uten varsel"]} onChange={(v) => setTweak("notifDot", v)} />
+        <TweakSection label="Sesongslutt" />
+        <TweakToggle label="Sesonginnspurt og åpent overgangsvindu" value={t.seasonFinale} onChange={(v) => setTweak("seasonFinale", v)} />
+      </TweaksPanel>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+<script>
+/* Reen-ombranding, lokal til denne prototypen.   Ordet «Ærend» ligger hardkodet i ~25 delte kit-filer som Ærend-prototypene
+   fortsatt trenger. I stedet for å endre dem, byttes ordet ut i DOM-en her.
+   Krediteringen «et konsept av Ærend» er unntatt — den skal stå. */
+(function () {
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
+  var KEEP = { "sp-by": 1, "auth-by": 1, "dg-credit": 1 };
+  function rebrand(t) {
+    return t.replace(/\u00C6rends/g, "Reens")
+            .replace(/\u00C6rend-/g, "Reen-")
+            .replace(/\u00C6rend (?=Bud|Partner|Dugnad|kundest)/g, "Reen ")
+            .replace(/\u00C6rend/g, "Reen Dugnad");
+  }
+  function keep(node) {
+    for (var e = node.parentElement; e; e = e.parentElement) {
+      if (e.classList) for (var k in KEEP) if (e.classList.contains(k)) return true;
+    }
+    return false;
+  }
+  function hit(n) {
+    return n.nodeValue && n.nodeValue.indexOf("\u00C6rend") > -1
+      && !(n.parentElement && SKIP[n.parentElement.tagName]) && !keep(n);
+  }
+  function walk(root) {
+    if (!root || root.nodeType !== 1) return;
+    var it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return hit(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }
+    });
+    var n, list = [];
+    while ((n = it.nextNode())) list.push(n);
+    for (var i = 0; i < list.length; i++) list[i].nodeValue = rebrand(list[i].nodeValue);
+  }
+  /* Æ-merket byttes til Reen-merket. Krediteringens merke er en inline-SVG,
+     ikke en <img>, så den berøres ikke av dette. */
+  var OLD_MARK = /(?:\.\.\/)*assets\/aerend-mark\.svg/;
+  var MARK_DARK = "website/assets/reen-mark.svg";        /* marineblått merke */
+  var MARK_LIGHT = "website/assets/reen-mark-white.svg"; /* hvitt merke */
+  /* Merket ligger både på lyse kort og på klubbfargede flater. Bakgrunnen
+     måles, så merket får riktig variant uansett klubbtema. */
+  /* Merkefeltene på kortene ligger alltid på klubbfarget flate — der er hvit
+     alltid riktig, uansett tema. */
+  var ALWAYS_LIGHT = ".sc-brand, .tc-brand, .lb-org, .dg-sharecard, .dg-playercard, .dg-transfercard";
+  function lumOf(str) {
+    var m = str && str.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(",").map(parseFloat);
+    if (p.length > 3 && p[3] < 0.35) return null;
+    return (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255;
+  }
+  function onDark(el) {
+    if (el.closest && el.closest(ALWAYS_LIGHT)) return true;
+    for (var e = el.parentElement; e && e !== document.body; e = e.parentElement) {
+      var cs = getComputedStyle(e);
+      /* Kortflatene males med gradient, som ligger i background-image —
+         background-color er da gjennomsiktig og sier ingenting. */
+      var img = cs.backgroundImage;
+      if (img && img !== "none") {
+        var stops = img.match(/rgba?\([^)]+\)/g);
+        if (stops && stops.length) {
+          var sum = 0, n = 0;
+          for (var i = 0; i < stops.length; i++) { var l = lumOf(stops[i]); if (l !== null) { sum += l; n++; } }
+          if (n) return (sum / n) < 0.55;
+        }
+      }
+      var solid = lumOf(cs.backgroundColor);
+      if (solid !== null) return solid < 0.55;
+      /* Nesten hvit tekstfarge betyr at flaten er mørk. */
+      var tl = lumOf(cs.color);
+      if (tl !== null && tl > 0.85) return true;
+    }
+    return false;
+  }
+  function markFor(el) { return onDark(el) ? MARK_LIGHT : MARK_DARK; }
+  function swapMarks(root) {
+    if (!root || root.nodeType !== 1) return;
+    var imgs = root.querySelectorAll ? root.querySelectorAll("img") : [];
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (keep(im)) continue;
+      var raw = im.getAttribute("src") || "";
+      if (OLD_MARK.test(raw)) im.setAttribute("src", markFor(im));
+      if (/\u00C6rend/.test(im.getAttribute("alt") || "")) im.setAttribute("alt", "Reen Dugnad");
+    }
+    if (root.tagName === "IMG" && !keep(root)) {
+      var r2 = root.getAttribute("src") || "";
+      if (OLD_MARK.test(r2)) root.setAttribute("src", markFor(root));
+      if (/\u00C6rend/.test(root.getAttribute("alt") || "")) root.setAttribute("alt", "Reen Dugnad");
+    }
+    /* crest-initialen «Æ» hører til det gamle navnet */
+    var crests = root.querySelectorAll ? root.querySelectorAll(".dg-crest, .cp-crest, .lb-crest") : [];
+    for (var c = 0; c < crests.length; c++) {
+      if (crests[c].textContent.trim() === "\u00C6") crests[c].textContent = "R";
+    }
+  }
+
+  function boot() {
+    var root = document.getElementById("root");
+    if (!root || !root.firstChild) return setTimeout(boot, 60);
+    walk(root); swapMarks(root);
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type === "characterData") { if (hit(m.target)) m.target.nodeValue = rebrand(m.target.nodeValue); continue; }
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var nd = m.addedNodes[j];
+          if (nd.nodeType === 3) { if (hit(nd)) nd.nodeValue = rebrand(nd.nodeValue); }
+          else { walk(nd); swapMarks(nd); }
+        }
+      }
+    }).observe(root, { childList: true, subtree: true, characterData: true });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

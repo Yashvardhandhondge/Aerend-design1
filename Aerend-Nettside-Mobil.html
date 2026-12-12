@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Ærend Nettside (mobil)" subtitle="Sædalen IL — kampanje-landingsside, mobil-web" viewport="430x900" -->
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Sædalen IL — kjøp en matkasse (mobil)</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="ui_kits/kit-shared.css" />
+<link rel="stylesheet" href="dugnad/dugnad.css" />
+<link rel="stylesheet" href="dugnad/gamify.css" />
+<link rel="stylesheet" href="website/website.css" />
+<link rel="stylesheet" href="website/club-picker.css" />
+<link rel="stylesheet" href="website/consent-gate.css" />
+<link rel="stylesheet" href="website/legal.css" />
+<link rel="stylesheet" href="website/dark.css" />
+<style>
+  /* ---- Mobil-web: tving enkolonne-layout uavhengig av visningsbredde,
+     sentrert i en telefonbredde-kolonne. ---- */
+  body { background: var(--ae-lavender); margin: 0; }
+  #root { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; overflow-x: hidden; box-shadow: 0 0 80px rgba(45,27,91,.14); }
+  .w-nav-in { padding-top: 14px; padding-bottom: 14px; }
+  .w-nav-club { display: none !important; }
+  /* "Bytt klubb" ligger nå i midtmenyen — vis den, men skjul tekstlenkene på mobil. */
+  .w-nav-links { display: flex !important; }
+  .w-nav-links a { display: none !important; }
+  /* "Se kampanjer" finnes også i heroen og i den faste bunn-CTA-en —
+     skjul nav-knappen så den ikke gjentas tre ganger på forsiden. */
+  .w-nav-cta .w-btn--primary { display: none !important; }
+  .w-wrap { padding-left: 18px; padding-right: 18px; }
+  .w-hero-in { grid-template-columns: 1fr !important; gap: 6px; padding: 30px 16px 40px; text-align: center; }
+  .w-hero h1 { font-size: clamp(29px, 8vw, 40px); margin-top: 16px; line-height: 1.05; }
+  .w-hero .w-lead { margin: 14px auto 0; font-size: 14.5px; line-height: 1.5; max-width: 34ch; }
+  .w-eyebrow { align-self: center; }
+  .w-hero-cta, .w-hero-trust { justify-content: center; }
+  .w-hero-trust { flex-wrap: nowrap; gap: 10px; margin-top: 26px; }
+  .w-hero-trust .stat .v { font-size: 20px; }
+  .w-hero-trust .stat .l { font-size: 11px; }
+  .w-hero-trust .div { height: 32px; }
+  .w-hero-visual { margin-top: 36px; }
+  /* produkt-showcase: trekk inn så den flytende badgen ikke klippes av smal #root */
+  .w-hs { width: 300px; }
+  .w-hs-float { right: -6px !important; top: 140px !important; bottom: auto !important; }
+  /* flytende kort: trekk inn så de ikke klippes av smal #root (overflow-x hidden) */
+  .w-float--a { left: 10px !important; top: 38px !important; }
+  .w-float--b { right: 10px !important; bottom: 64px !important; }
+  .w-sec { padding: 56px 0; }
+  .w-sec-head { text-align: center; }
+  .w-eyebrow { margin-left: auto; margin-right: auto; }
+  .w-steps { grid-template-columns: 1fr !important; max-width: 420px; margin: 0 auto; }
+  .w-camp-applist { grid-template-columns: 1fr !important; max-width: 420px; margin: 0 auto; }
+  /* klubbvelger: tving enkolonne i smal #root */
+  .cp-list { grid-template-columns: 1fr !important; }
+  .cp-help { flex-direction: column !important; align-items: flex-start !important; text-align: left; }
+  .cp-help-btn { width: 100%; justify-content: center; }
+  /* kampanje-/produktside: tving enkolonne (media queries trigges ikke i smal #root) */
+  .w-cd2 { grid-template-columns: 1fr !important; gap: 28px; }
+  .w-cd2-info { position: static !important; }
+  .w-cd2-products .w-prod-grid, .w-prod-grid { grid-template-columns: 1fr !important; max-width: 100%; }
+  .w-cd { grid-template-columns: 1fr !important; gap: 28px; }
+  .w-co { grid-template-columns: 1fr !important; gap: 28px; }
+  .w-pd { display: flex !important; flex-direction: column; gap: 28px; }
+  .w-pd-left, .w-pd-right { display: contents !important; }
+  .w-pd-head { order: 1; width: 100%; }
+  .w-pd-gallery { order: 2; }
+  .w-pd-deliv { order: 3; width: 100%; }
+  .w-pd-desc { order: 4; width: 100%; }
+  .w-pd-buybar-wrap { position: fixed !important; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px; z-index: 80; }
+  .w-pd-buybar { border-radius: 22px 22px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); gap: 14px; }
+  .w-pd-buybar .px .amt { font-size: 24px; }
+  .w-pd-buybar .acts { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  .w-pd-buybar .acts > .w-add-btn, .w-pd-buybar .acts > .w-pd-buy-go { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; }
+  .w-pd-buybar .acts > .w-cstep { flex: 0 0 auto; }
+  .w-cd-meta { grid-template-columns: 1fr 1fr !important; }
+  /* handlekurv-bar: fest nederst på skjermen (alltid synlig, ingen scroll),
+     og brett til to rader så prisen aldri kolliderer med søppelbøtta. */
+  .w-cd2 { padding-bottom: 150px; }
+  .w-pd { padding-bottom: 150px; }
+  .w-cartbar-wrap { position: fixed !important; left: 0; right: 0; bottom: 0; margin: 0 auto !important;
+    max-width: 480px; width: 100%; z-index: 80; padding: 0; }
+  .w-cartbar { flex-wrap: wrap; gap: 12px 14px !important; max-width: 100% !important;
+    border-radius: 22px 22px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)) !important; animation: none; }
+  .w-cartbar .items { flex: 1 1 0; min-width: 0; }
+  .w-cartbar-acts { flex-basis: 100%; justify-content: space-between; }
+  .w-cart-go { flex: 1; justify-content: center; }
+  .w-split { grid-template-columns: 1fr !important; gap: 32px; }
+  .w-split.rev .w-split-media { order: 0; }
+  .w-app-in { grid-template-columns: 1fr !important; gap: 36px; text-align: center; }
+  .w-app-content .w-eyebrow { margin-left: auto; margin-right: auto; }
+  .w-store-btns { justify-content: center; }
+  .w-app-phones { min-height: 0; }
+  .w-band { padding: 40px 24px; }
+  /* sticky bottom buy CTA — mobil-web følelse */
+  .w-mobile-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-top: 1px solid var(--ae-gray-100); max-width: 480px; margin: 0 auto; }
+  .w-mobile-cta .w-btn { flex: 1; justify-content: center; }
+  .w-foot { padding: 26px 0 96px; }
+  /* Kompakt mobil-footer (minimal-varianten): merkevare på topp, så alle
+     lenkene som én sammenhengende prikk-separert rad — Personvern og Vilkår
+     flyter inn på samme rad som resten i stedet for å havne på egen linje. */
+  .w-foot--min { padding: 14px 0; }
+  /* Bunn-CTA-en (kun forsiden) er fixed og dekker bunnen — gi bare da klaring,
+     ellers ligger den grå teksten helt nederst uten tomrom. */
+  #root:has(.w-mobile-cta) .w-foot--min { padding-bottom: 84px; }
+  .w-foot-min { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .w-foot-min .w-logo-crest { width: 26px; height: 26px; }
+  .w-foot-min .w-logo-text { font-size: 15px; }
+  .w-foot-min .w-logo { flex-wrap: wrap; gap: 8px 10px; }
+  .w-foot-min .w-foot-credit { font-size: 11.5px; }
+  .w-foot-min-links { display: block; }
+  .w-foot-min-links a { display: inline; font-size: 12.5px; white-space: nowrap; }
+  .w-foot-min-links a:not(:last-child)::after { content: "·"; margin: 0 9px; color: var(--ae-gray-300); font-weight: 700; }
+  .w-foot-min-bottom { margin-top: 10px; padding-top: 10px; font-size: 11px; }
+  .w-modal-overlay { align-items: flex-end; padding: 0; }
+  .w-modal { max-width: 480px; max-height: 92vh; border-radius: 26px 26px 0 0; animation: w-sheet-up .3s cubic-bezier(.2,1,.4,1) both; }
+  @keyframes w-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+  .w-pmodal { align-items: end; padding: 0; }
+  .w-pmodal-card { max-width: 480px; max-height: min(86vh, 640px); overflow-y: auto; border-radius: 26px 26px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+  /* Kontaktskjema (Start en dugnad): bunnark også på mobil, kompakt så det får plass */
+  .cp-modal { align-items: end; padding: 0; }
+  .cp-modal-card { max-width: 480px; max-height: min(90vh, 720px); overflow-y: auto; border-radius: 26px 26px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .cp-modal-card .cp-modal-head { margin-bottom: 16px; }
+  .cp-modal-card .cp-form { gap: 12px; }
+  .cp-modal-card .cp-field textarea { min-height: 64px; }
+  /* Betalingsoverlay (spinner → checkmark → konfetti): hold den innenfor
+     telefonkolonnen i stedet for hele nettleservinduet, så konfettien og
+     haken sentreres i appen — ikke spres ut over de lavendelfargede margene. */
+  .w-payx { left: 0; right: 0; margin: 0 auto; max-width: 480px; border-radius: 0; }
+
+  /* ---- Godkjenningsmodul (consent gate): hold den innenfor telefonkolonnen
+     i stedet for hele nettleservinduet, og bruk kompakte telefon-marger.
+     (Media queries trigges ikke i smal #root, så vi tvinger her.) ---- */
+  .wcg-overlay { left: 0; right: 0; margin: 0 auto; max-width: 480px; padding: 16px; }
+  .wcg-accent { left: 0; right: 0; margin: 0 auto; max-width: 480px; }
+  .wcg-card { max-width: 100%; padding: 30px 22px 24px; border-radius: 24px; }
+  .wcg-lang { top: 15px; right: 16px; }
+  .wcg-h1 { font-size: 25px; }
+  .wcg-docs { margin-top: 22px; }
+
+  /* ---- Kjøpsvilkår / Personvernerklæring-sidene: kompakt telefon-layout ---- */
+  .wlg-nav-in { padding: 0 18px; height: 60px; }
+  .wlg-logo img { width: 32px; height: 32px; }
+  .wlg-logo span { font-size: 19px; }
+  .wlg-main { padding: 20px 0 56px; }
+  .wlg-wrap { padding: 0 16px; }
+  .wlg-card { padding: 26px 20px 24px; border-radius: 22px; }
+  .wlg-sec { margin-top: 26px; }
+  .wlg-title { font-size: 14px; letter-spacing: 0.12em; }
+  .wlg-updated { font-size: 13px; }
+  .wlg-h { font-size: 15.5px; }
+  .wlg-p, .wlg-ul li { font-size: 14.5px; }
+  .wlg-foot-copy { font-size: 12px; white-space: normal; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg"><rect width="176" height="176" rx="40" fill="#7F5FC4"/><path d="M52 132L88 44l36 88M66 96h60M104 44h22M104 132h22" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+<div id="root"></div>
+<script src="website/splash.js"></script>
+
+<!-- App-komponenter (gjenbrukt 1:1 fra prototypen) -->
+<script type="text/babel" src="dugnad/i18n.jsx"></script>
+<script type="text/babel" src="ui_kits/icons.jsx"></script>
+<script src="dugnad/image-slot.js"></script>
+<script type="text/babel" src="dugnad/gamify.jsx"></script>
+<script type="text/babel" src="dugnad/matkasse.jsx"></script>
+
+<!-- Nettside -->
+<script type="text/babel" src="website/site-data.jsx"></script>
+<script type="text/babel" src="website/tweaks-panel.jsx"></script>
+<script type="text/babel" src="website/consent-gate.jsx"></script>
+<script type="text/babel" src="website/legal.jsx"></script>
+<script type="text/babel" src="website/club-picker.jsx"></script>
+<script type="text/babel" src="website/landing.jsx"></script>
+<script type="text/babel" src="website/campaign.jsx"></script>
+<script type="text/babel" src="website/site-app.jsx"></script>
+<script type="text/babel">
+  /* Marineblå er den valgte paletten — klassen settes én gang, ingen bryter. */
+  document.body.classList.add("w-dark");
+  /* Samtykkeporten vises normalt bare ved første besøk, og betalingsoverlegget
+     bare i to sekunder midt i kassa. Tweaken monterer dem direkte oppå siden så
+     de kan sees for seg. Porten husker samtykke i localStorage — den nullstilles
+     ikke her, så «Normal» viser fortsatt siden slik brukeren forlot den. */
+  function WSiteWithTweaks() {
+    const [t, setTweak] = useTweaks({ vis: "Normal" });
+    const themeVars = (typeof WCLUB_DEFAULT_CLUB !== "undefined" && WCLUB_DEFAULT_CLUB && WCLUB_DEFAULT_CLUB.vars) || {};
+    /* Dokumentradene i porten navigerer til #/vilkar og #/personvern. Når porten
+       er montert av tweaken, ligger den som søsken OVER siden — så vilkårssiden
+       ble tegnet under overlegget og trykket så ut som om det ikke virket.
+       Overlegget slippes derfor når ruten blir en av de juridiske sidene. */
+    React.useEffect(() => {
+      const onHash = () => {
+        if (/^#\/(vilkar|personvern)/.test(location.hash)) setTweak("vis", "Normal");
+      };
+      window.addEventListener("hashchange", onHash);
+      return () => window.removeEventListener("hashchange", onHash);
+    }, []);
+    return (
+      <React.Fragment>
+        <WSite mobile={true} />
+        {t.vis === "Samtykkeport" && <WConsentGate onAccept={() => setTweak("vis", "Normal")} />}
+        {(t.vis === "Behandler betaling" || t.vis === "Betaling godkjent") && (
+          <div className="w-themeroot" style={themeVars} onClick={() => setTweak("vis", "Normal")}>
+            <WPayOverlay phase={t.vis === "Behandler betaling" ? "loading" : "done"} />
+          </div>
+        )}
+        <TweaksPanel title="Nettside">
+          <TweakSection label="Vis skjerm" />
+          <TweakSelect label="Overlegg" value={t.vis} options={["Normal", "Samtykkeport", "Behandler betaling", "Betaling godkjent"]} onChange={(v) => setTweak("vis", v)} />
+        </TweaksPanel>
+      </React.Fragment>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<WSiteWithTweaks />);
+</script>
+</body>
+</html>

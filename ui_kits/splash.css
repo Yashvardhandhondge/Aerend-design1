@@ -1,0 +1,52 @@
+/* Shared Ærend splash — used by Driver (Ærend Bud) & Partner (Ærend Partner).
+   Mirrors the customer splash; pass word + tag. */
+.aesp { position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: linear-gradient(165deg, var(--ae-lavender) 0%, #ece4f8 100%); animation: aesp-fade 280ms ease both; }
+.aesp.out { animation: aesp-out 420ms ease forwards; }
+@keyframes aesp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aesp-out { to { opacity: 0; visibility: hidden; } }
+.aesp-mark { position: relative; width: 104px; height: 104px; display: grid; place-items: center; }
+.aesp-mark svg { width: 104px; height: 104px; display: block; filter: drop-shadow(0 14px 28px rgba(45,27,91,.45)); }
+.aesp-mark .gloss { pointer-events: none; transform-box: fill-box; transform-origin: center; animation: aesp-pop 620ms cubic-bezier(.34,1.56,.64,1) both; }
+.aesp-mark .sq { transform-box: fill-box; transform-origin: center; animation: aesp-pop 620ms cubic-bezier(.34,1.56,.64,1) both; }
+.aesp-mark .stroke { stroke-dasharray: 230; stroke-dashoffset: 230; animation: aesp-draw 620ms ease forwards; }
+.aesp-mark .s1 { animation-delay: .42s; } .aesp-mark .s2 { animation-delay: .60s; }
+.aesp-mark .s3 { animation-delay: .78s; } .aesp-mark .s4 { animation-delay: .92s; } .aesp-mark .s5 { animation-delay: 1.04s; }
+.aesp-word { display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; animation: aesp-rise 540ms cubic-bezier(.22,1,.36,1) 1.15s both; }
+.aesp-word .wm { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; color: var(--ae-purple-600); }
+.aesp-word .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ae-gray-500); }
+.aesp-dots { position: absolute; bottom: 70px; display: flex; gap: 7px; opacity: 0; animation: aesp-rise 400ms ease 1.5s both; }
+.aesp-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--ae-purple-500); animation: aesp-bounce 1s ease-in-out infinite; }
+.aesp-dots span:nth-child(2) { animation-delay: .15s; } .aesp-dots span:nth-child(3) { animation-delay: .3s; }
+.aesp-mark .pulse { position: absolute; inset: 0; border-radius: 30px; border: 2px solid var(--ae-purple-500); opacity: 0; animation: aesp-pulse 1.4s ease-out .7s infinite; }
+@keyframes aesp-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes aesp-draw { to { stroke-dashoffset: 0; } }
+@keyframes aesp-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes aesp-bounce { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-5px); opacity: 1; } }
+@keyframes aesp-pulse { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .aesp, .aesp-mark .sq, .aesp-mark .stroke, .aesp-word, .aesp-dots, .aesp-mark .pulse { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; transform: none !important; }
+}
+
+/* ===== First-screen entrance (connects from splash). Base = visible; plays on [data-enter]. ===== */
+@keyframes ae-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ae-drop { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Driver home */
+.dr-enter[data-enter] .dr-head { animation: ae-drop .55s cubic-bezier(.22,1,.36,1) both; }
+.dr-enter[data-enter] .dr-home-stats { animation: ae-rise .6s cubic-bezier(.22,1,.36,1) .12s both; }
+.dr-enter[data-enter] .dr-dock { animation: ae-rise .65s cubic-bezier(.34,1.56,.64,1) .22s both; }
+
+/* Partner live orders */
+.pt-enter[data-enter] .dr-head { animation: ae-drop .55s cubic-bezier(.22,1,.36,1) both; }
+.pt-enter[data-enter] .pt-tabs { animation: ae-rise .55s cubic-bezier(.22,1,.36,1) .1s both; }
+.pt-enter[data-enter] .pt-order { animation: ae-rise .6s cubic-bezier(.22,1,.36,1) both; }
+.pt-enter[data-enter] .pt-order:nth-child(1) { animation-delay: .18s; }
+.pt-enter[data-enter] .pt-order:nth-child(2) { animation-delay: .26s; }
+.pt-enter[data-enter] .pt-order:nth-child(3) { animation-delay: .34s; }
+.pt-enter[data-enter] .pt-store-dock { animation: ae-rise .6s cubic-bezier(.34,1.56,.64,1) .3s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-enter[data-enter] .dr-head, .dr-enter[data-enter] .dr-home-stats, .dr-enter[data-enter] .dr-dock,
+  .pt-enter[data-enter] .dr-head, .pt-enter[data-enter] .pt-tabs, .pt-enter[data-enter] .pt-order, .pt-enter[data-enter] .pt-store-dock { animation: none !important; }
+}

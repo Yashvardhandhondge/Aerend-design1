@@ -1,0 +1,59 @@
+  // ---------- testscener og testuker (tweaks). Testukene ligger bare i minnet; det lagrede blir ikke rørt.
+  UKE_DEMO = {
+    'Ny uke': { best: 0, total: 6240, uK: 0, uN: 0, uM: 0, uT: 0, uR: 0, seil: [] },
+    'Utenfor topp ti · 516 m': { best: 516, total: 6240, uK: 22, uN: 4, uM: 640, uT: 0, uR: 1, seil: [188, 341, 516] },
+    'Topp ti · 900 m': { best: 900, total: 21400, uK: 31, uN: 7, uM: 1952, uT: 200, uR: 2, seil: [412, 640, 900], merker: { torr: 1 }, samling: { kasse: 1, nerver: 2, brygga: 1, torr: 1 } },
+    'Førsteplass · 1 400 m': { best: 1400, total: 64200, uK: 38, uN: 9, uM: 3310, uT: 200, uR: 2, seil: [520, 980, 1400], merker: { torr: 1 }, samling: { kasse: 1, nerver: 2, brygga: 1, torr: 1 } },
+    'Ett merke unna': { best: 516, total: 6240, uK: 39, uN: 4, uM: 980, uT: 0, uR: 1, seil: [188, 341, 516], samling: { nerver: 2, brygga: 1 }, pynt: { kjol: 'mint', figur: 'brygga' } },
+    'Alle merker tatt': { best: 1120, total: 30000, uK: 52, uN: 12, uM: 2400, uT: 200, uR: 2, seil: [610, 844, 1120], merker: { kasse: 1, torr: 1, rad: 1 }, samling: { kasse: 3, nerver: 2, brygga: 4, torr: 2, rekord: 1, rad: 2 }, pynt: { vimpel: 'striper', kjol: 'gull', figur: 'stjerne' } }
+  };
+  ukeDemo(u) { const d = this.UKE_DEMO[u]; return { uke: this.UKE, best: d.best, total: d.total, uK: d.uK, uN: d.uN, uM: d.uM, uT: d.uT, uR: d.uR, seil: d.seil.map(m => ({ m })), merker: Object.assign({}, d.merker), samling: Object.assign({}, d.samling || { kasse: 1, nerver: 2, brygga: 1 }), pynt: Object.assign({}, d.pynt || { vimpel: 'gull', kjol: 'mint', figur: 'brygga' }) }; }
+  // Scenen fra tweaken brukes én gang per valg (Kunde Bergen sender «navn|teller»), også om spillet monteres på nytt.
+  sceneSjekk() {
+    const v = this.props.scene || 'Av'; if (window.__aeLopScene === v) return; window.__aeLopScene = v;
+    const n = v.split('|')[0]; if (n !== 'Av' && this.rRef.current) this.scene(n);
+  }
+  scene(n) {
+    clearTimeout(this._scT); this.stopp(); this._ovAktiv = false; clearInterval(this._tell); cancelAnimationFrame(this._konfRaf); this._konfRaf = 0; this.fxTom();
+    const ses = this.ses(), tot = Math.max(0, (this.props.seilaser ?? 3) + (this.props.forsinket ? 1 : 0));
+    const ARK = { 'Kaien · ukelisten': 'liste', 'Kaien · sjøkortet': 'kart', 'Kaien · pynt': 'pynt', 'Kaien · vilkår': 'vilkar' };
+    const kai = (ark, cb) => { this._sim = null; this._dod = 0; this._spor = null; this._sky = null; this._ksSatt = false; this.setState({ skjerm: 'start', pause: null, ark: ark || null, siste: null }, () => { this.tegnAlt(); this.tomgangStart(); if (cb) cb(); }); };
+    if (n === 'Kaien' || ARK[n]) return kai(ARK[n]);
+    if (n.indexOf('Seilas') === 0) {
+      if (tot > 0 && this.igjen() <= 0) this.sesSett(Object.assign({}, ses, { brukt: 0 }));
+      const etter = n === 'Seilas · pause' ? () => this.pauseNaa('bruker') : n === 'Seilas · melding fra budet' ? () => this.pauseNaa('melding') : n === 'Seilas · budet ved døra' ? () => this.doraSlutt() : null;
+      return kai(null, () => {
+        this.settSeil(); if (!etter) return;
+        const t0 = performance.now(), vent = () => { if (!this.rRef.current) return; const S = this._sim; if (this.state.skjerm === 'spill' && this._kjor && this._modus === 'spill' && S && !S.slutt && performance.now() - t0 > 2400) etter(); else if (performance.now() - t0 < 9000) this._scT = setTimeout(vent, 150); };
+        this._scT = setTimeout(vent, 600);
+      });
+    }
+    if (n.indexOf('Slutt') === 0) this.demoSlutt(n);
+  }
+  // En seilas regnet frem uten tegning: en los styrer til målet, så går båten rett frem til den treffer noe.
+  demoSim(mm, krasj) {
+    const L = this.led(), S = this.simNy(0), DT = L.DT;
+    const safe = (lane) => { for (let k = 1; k <= 70; k++) { const tk = S.tk + k; if (this.treff(L, tk, DT[tk], 1 << lane, S.i0, 1) >= 0) return k; } return 999; };
+    for (let n = 0; n < 60000 && S.d < mm * 1000; n++) {
+      let dir = 0;
+      if (!S.mv) { const cur = safe(S.lane); if (cur <= 60) { let b = S.lane, bv = cur; for (const q of [S.lane - 1, S.lane + 1]) if (q >= 0 && q <= 2) { const v = safe(q); if (v > bv) { bv = v; b = q; } } dir = b - S.lane; } }
+      this.simSteg(S, dir); S.vest = 1; S.slutt = false;
+    }
+    S.vest = 0; S.vestBrukt = false; S.vestD = 0; S.immun = 0; S.maal = Math.min(this.FELT - 2, (S.kasser + S.nm) % this.FELT);
+    if (krasj) for (let n = 0; n < 1500 && !S.slutt; n++) { this.simSteg(S, 0); if (S.vest) { S.vest = 0; S.maal = this.FELT - 1; } }
+    if (!S.slutt) { S.slutt = true; S.avT = S.avT || 'boye'; }
+    S.ferdig = true; return S;
+  }
+  demoSlutt(n) {
+    const lg = this.lager(), mk = lg.merker || {}, sam = lg.samling || {}, best = lg.best || 0, ses = this.ses(), tot = Math.max(0, (this.props.seilaser ?? 3) + (this.props.forsinket ? 1 : 0));
+    const rek = n === 'Slutt · ny rekord', merke = n === 'Slutt · nytt merke', tom = n === 'Slutt · ingen seilaser igjen';
+    const mal = rek ? best + 40 : Math.max(90, Math.min(merke ? 388 : 311, best > 150 ? best - 60 : 311));
+    const S = this.demoSim(mal, true), m = this.simM(S), rekord = m > best;
+    let nye = [], demoMk = null;
+    if (merke) { const U = this.ukeM(), x = U.find(q => !mk[q[0]] && !sam[q[0]]) || U.find(q => !mk[q[0]]) || U[0], n0 = sam[x[0]] || 0; nye = [{ id: x[0], navn: x[1], forste: n0 === 0, stj: Math.min(3, n0), pynt: x[8] }]; demoMk = { [x[0]]: 1 }; }
+    this._sim = S; this._dod = 1; this._frys = false; this._treffO = null; this._sky = null; this._spor = null; this._hudE = null; this._flaggBest = best; this._m0 = 0; this._ring = null;
+    this._rival = (this.props.rival ?? true) ? this.rival(best) : null; this._portI = this.PORTER.filter(p => m >= p[0]).length; this._smell = {}; for (let i = 0; i < this._portI; i++) this._smell[i] = 1;
+    this.sesSett(Object.assign({}, ses, { brukt: tom ? tot : Math.min(Math.max(1, ses.brukt || 0), Math.max(0, tot - 1)), bestD: Math.max(ses.bestD || 0, m), bestM: Math.max(ses.bestM || 0, m), pb: !!ses.pb || rekord }));
+    const lm = this.lmFor(m);
+    this.setState({ skjerm: 'slutt', pause: null, ark: null, siste: { m, dM: m, rekord, fraRek: best - m, grunn: 'treff', hva: S.avT || 'boye', lm: lm ? lm.navn : '', lane: S.lane, kasser: S.kasser, nm: S.nm, sek: Math.round(S.tk / 60), nye, plassFor: this.plass(best), plass: this.plass(Math.max(best, m)), demo: true, demoMk } }, () => { this.tegnAlt(); this.tellOpp(m); if (rekord) { this.konfetti(80, true); this.lyd('rekord'); } else if (nye.length) this.konfetti(44); this.konfStart(); });
+  }

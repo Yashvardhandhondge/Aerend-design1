@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF;}
+a{color:#1E4F5C;} a:hover{color:#B9441A;}
+</style>
+</helmet>
+<div style="min-height:100vh;padding:40px 24px 80px;font-family:Inter,sans-serif;color:#23201D;display:flex;flex-direction:column;align-items:center;">
+  <div style="width:100%;max-width:960px;display:flex;flex-direction:column;gap:18px;">
+    <div style="display:flex;align-items:center;gap:10px;"><span style="border-radius:7px;padding:4px 9px;background:#23201D;color:#FFFFFF;font-size:10.5px;font-weight:800;letter-spacing:.06em;">DEVELOPER APPENDIX</span><span style="font-size:12.5px;font-weight:700;color:#57534B;">Paste into the repo handoff · source file: <a href="handoff/aerend-order-lifecycle.md">handoff/aerend-order-lifecycle.md</a> · data: <a href="aerend-ordre.js">aerend-ordre.js</a></span></div>
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;">Ærend · Order lifecycle<br><span style="color:#57534B;font-size:18px;font-weight:700;letter-spacing:-0.01em;">Hare-Driver ↔ aerend-app ↔ Hare-Store · one shared order, server-authoritative status</span></div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">1 · Status table (stable ARB keys)</div>
+      <div style="font-size:12.5px;color:#57534B;line-height:1.5;">Clients POST an action and render the returned status. No client derives status locally. Allowed order: <span style="font-family:ui-monospace,Menlo,monospace;color:#1E4F5C;">preparing → courier_to_store → courier_at_store → out_for_delivery → courier_arrived → delivered</span>; anything else is 422 <span style="font-family:ui-monospace,Menlo,monospace;">INVALID_TRANSITION</span>.</div>
+      <div style="display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,.8fr);gap:0 10px;font-size:12px;">
+        <div style="display:contents;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8C847C;"><span style="padding:6px 0;">#</span><span style="padding:6px 0;">KEY</span><span style="padding:6px 0;">NB</span><span style="padding:6px 0;">TRIGGER</span><span style="padding:6px 0;">COURIER</span><span style="padding:6px 0;">CUSTOMER</span><span style="padding:6px 0;">STORE</span></div>
+        <sc-for list="{{ statuser }}" as="s" hint-placeholder-count="7">
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#8C847C;">{{ s.n }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#1E4F5C;word-break:break-all;">{{ s.key }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">{{ s.nb }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ s.utloser }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ s.bud }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);"><span style="font-weight:800;">{{ s.kunde }}</span> · {{ s.kundeLinje }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ s.partner }}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+      <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">2 · Shared mock order {{ ordreId }}</div>
+        <div style="font-size:12.5px;line-height:1.55;display:flex;flex-direction:column;gap:4px;">
+          <span><b>Store</b> · {{ butikk }}</span>
+          <span><b>Deliver to</b> · {{ adresse }} · «{{ dornotat }}»</span>
+          <sc-for list="{{ linjer }}" as="l" hint-placeholder-count="3"><span><b>{{ l.n }} {{ l.navn }}</b> <span style="color:#57534B;">{{ l.tilvalg }}</span> · {{ l.sum }} kr</span></sc-for>
+          <span><b>Total</b> · {{ total }} · <span style="border-radius:7px;padding:2px 7px;background:rgba(46,126,79,.14);color:#2E7E4F;font-weight:800;">Betalt i appen</span></span>
+          <span><b>Times</b> · {{ tider }}</span>
+          <span><b>Proof</b> · PIN {{ pin }} («Vis denne til budet») · <b>Courier</b> · {{ bud }}</span>
+          <span style="color:#8A5A12;font-weight:700;">Courier pay is a config placeholder — the pay model is not final. Zone only before accept; full address after.</span>
+        </div>
+      </div>
+      <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">4 · Gaps in Ærend Kunde Bergen</div>
+        <div style="font-size:12.5px;line-height:1.55;display:flex;flex-direction:column;gap:6px;">
+          <sc-for list="{{ gaps }}" as="g" hint-placeholder-count="8"><span style="display:flex;gap:8px;"><span style="color:#B9441A;font-weight:800;">·</span><span style="font-weight:{{ g.w }};">{{ g.t }}</span></span></sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">3 · Business codes (HTTP 422 unless noted)</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.8fr);gap:0 10px;font-size:12px;">
+        <div style="display:contents;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8C847C;"><span style="padding:6px 0;">CODE</span><span style="padding:6px 0;">TRIGGER</span><span style="padding:6px 0;">COURIER STATE</span><span style="padding:6px 0;">CUSTOMER MIRROR</span><span style="padding:6px 0;">STORE</span></div>
+        <sc-for list="{{ avvik }}" as="a" hint-placeholder-count="6">
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#B9441A;word-break:break-all;">{{ a.kode }}<span style="display:block;color:#8C847C;">HTTP {{ a.http }}</span></span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ a.trigger }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);"><b>{{ a.budTittel }}</b> · {{ a.budCta }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ a.kundeTx }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ a.partner }}</span>
+        </sc-for>
+      </div>
+      <div style="font-size:12px;color:#57534B;">All six are wired in «Ærend Bud» via the demo panel (five taps on the logo) and rendered as a bottom sheet labelled with code + HTTP status. Enable the tweak <b>visKunde</b> in «Ærend Bud» to see the customer screen side by side.</div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">5 · Agent matrix — propose-for-approval (identical to the Ærend Partner appendix)</div>
+      <div style="font-size:12.5px;color:#57534B;line-height:1.5;">Local agents (OpenClaw + Ollama) read the same order data as the apps and write only proposals. No agent assigns orders, changes status, or moves money. In Hare-Driver two agents have a surface: <b>courier_comms</b> (offer flagged «Fra Ærend AI» at the top of available offers, deep link lands on the offer, identical accept/decline + race state, opt-out toggle in profile — default and consent copy are a legal placeholder) and <b>payout_sorting</b> (existing payout list gains Proposed / Approved / Paid; the courier never approves). product_onboarding and ask_aerend_ai have no surface in Hare-Driver.</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:0 10px;font-size:12px;">
+        <div style="display:contents;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8C847C;"><span style="padding:6px 0;">AGENT</span><span style="padding:6px 0;">SURFACE</span><span style="padding:6px 0;">PROPOSES</span><span style="padding:6px 0;">APPROVED BY</span><span style="padding:6px 0;">NEVER</span></div>
+        <sc-for list="{{ agenter }}" as="a" hint-placeholder-count="4">
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);"><b>{{ a.navn }}</b><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8C847C;">{{ a.id }}</span><span style="display:block;font-size:10.5px;font-weight:800;color:{{ a.budC }};">{{ a.budTx }}</span></span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);color:#57534B;">{{ a.hvor }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">{{ a.foreslaar }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:700;color:#2E7E4F;">{{ a.godkjenner }}</span>
+          <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:700;color:#B9441A;">{{ a.aldri }}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:10px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">6 · Missing courier counterparts</div>
+      <div style="font-size:12.5px;color:#57534B;line-height:1.5;">Customer actions in «Ærend Kunde Bergen» that involve the courier, checked against «Ærend Bud». Not built in this round.</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,2fr);gap:0 12px;font-size:12px;">
+        <div style="display:contents;font-size:10px;font-weight:800;letter-spacing:.08em;color:#8C847C;"><span style="padding:6px 0;">CUSTOMER ACTION</span><span style="padding:6px 0;">COURIER SIDE</span><span style="padding:6px 0;">NOTE</span></div>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">Delivery code (PIN / QR)</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#2E7E4F;">Exists</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">Scan code or key in PIN at «Bevis»; locked after 3 attempts → photo + first name fallback.</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">«Ring bud»</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#B9441A;">Missing</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">Courier can call out via relay, but there is no incoming-call state (relay call from customer, full-screen answer over the active leg).</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">«Melding til bud»</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#B9441A;">Missing</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">No inbound message banner or thread in the live leg. Needs read-aloud / quick replies for riding.</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">«Finner ikke døra»</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#B9441A;">Missing</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">No alert when the customer reports the courier can't find the door. Door note from previous courier exists; a live «customer says: …» card at «Ankommet · levering» does not.</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">«Noe mangler»</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#8A5A12;">Partial</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">ITEM_MISSING_AT_PICKUP covers the store counter. A customer-reported missing item after delivery has no courier notification or effect on the trip summary.</span>
+        <span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;">Tracking stage 0–3</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);font-weight:800;color:#2E7E4F;">Mapped</span><span style="padding:9px 0;border-top:1px solid rgba(35,32,29,.08);">0 Bekreftet ↔ received · 1 Tilberedes ↔ preparing / courier_to_store / courier_at_store · 2 På vei ↔ out_for_delivery / courier_arrived · 3 Levert ↔ delivered. Shown live in the «Vis kundens skjerm» panel.</span>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);box-shadow:0 18px 32px -24px rgba(8,24,32,.4);padding:18px 20px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;line-height:1.55;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">7 · Motivation layer</div>
+      <div><b>Config values</b> (all placeholders, source <span style="font-family:ui-monospace,Menlo,monospace;">aerend-ordre.js · MOTIVASJON</span>): rain supplement rule + amount (<span style="font-family:ui-monospace,Menlo,monospace;">config.courier_pay.rain_supplement</span>: 12 kr/trip until 20:00) · challenge definitions + budget (<span style="font-family:ui-monospace,Menlo,monospace;">config.courier_challenges</span>: Fri 16–20, 6 trips → +100 kr, budget 20 000 kr) · default active-days goal (3, options 2–6; weekly streak requires 3 shifts) · level thresholds, names, perks (Nytt bud 0 · Kjent bud 100 · Erfarent bud 250 · Byens bud 500) · instant payout fee + minimum + hours (5 kr · 100 kr · 06:00–23:00) · typical range source (p25–p75 of last 8 Friday shifts, Bergenhus/Årstad: 900–1 300 kr).</div>
+      <div><b>Server events</b>: <span style="font-family:ui-monospace,Menlo,monospace;">delivery_confirmed</span> {breakdown, tips, thanks} · <span style="font-family:ui-monospace,Menlo,monospace;">challenge_progress</span> · <span style="font-family:ui-monospace,Menlo,monospace;">challenge_completed</span> · <span style="font-family:ui-monospace,Menlo,monospace;">badge_unlocked</span> · <span style="font-family:ui-monospace,Menlo,monospace;">level_changed</span> · <span style="font-family:ui-monospace,Menlo,monospace;">cashout_requested</span> / <span style="font-family:ui-monospace,Menlo,monospace;">cashout_status</span>. The client never computes earnings, progress, badges or level.</div>
+      <div><b>422 states</b>: CHALLENGE_ALREADY_STARTED «Utfordringen har startet» · UNDER_MINIMUM «Under minimum» · ALREADY_REQUESTED «Allerede bedt om» · OUTSIDE_HOURS «Utenfor åpningstid». All calm, no error styling.</div>
+      <div><b>Missing courier counterparts</b>: a short thank-you / praise note from the customer to the courier does not exist in «Ærend Kunde Bergen» (the customer can rate and tip in the delivered state, but not write a note to the courier). Needed for the thanks bubble and «Ros fra kunder». Not built in the customer app.</div>
+      <div><b>Motivation guardrails</b> — never add any of this to «Ærend Bud», not even as an «improvement»:
+        <div style="margin-top:4px;display:flex;flex-direction:column;gap:2px;">
+          <span>· påminnelser om rekord, mål eller tap i øyeblikket budet vil gå av vakt</span>
+          <span>· tilfeldige eller skjulte bonuser («heldig tur», mysteriebonus)</span>
+          <span>· noe som belønner fart (farts-merker, tidtaking, «raskeste levering»)</span>
+          <span>· offentlig rangering av bud mot hverandre</span>
+          <span>· poeng eller virtuell valuta i stedet for kroner</span>
+          <span>· nivå, merker eller vurderinger som påvirker tilgang til oppdrag</span>
+          <span>· «opptil»-beløp eller maksbeløp som ikke er typiske</span>
+          <span>· rekker som bare kan holdes ved å jobbe hver dag</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:12px;color:#57534B;line-height:1.55;"><b>Out of scope:</b> pickup («Hent selv») orders · mystery bags · Express («Snart») · Reen Dugnad · changes to «Ærend Kunde Bergen» or Ærend Partner · aerend-app colour palette.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { O: null };
+  async componentDidMount() { const O = await import('./aerend-ordre.js'); this.setState({ O }); }
+  renderVals() {
+    const O = this.state.O; if (!O) return { statuser: [], linjer: [], gaps: [], avvik: [], agenter: [] };
+    const R = O.ORDRE;
+    const TRIG = { OFFER_ALREADY_TAKEN: 'Race on accept', ORDER_CANCELLED_BY_CUSTOMER: 'Customer cancels before pickup; returned on next courier action', STORE_DELAYED: 'Store reports delay (push event)', CUSTOMER_UNREACHABLE: 'Courier cannot reach customer at the door', ITEM_MISSING_AT_PICKUP: 'Item missing at store', COURIER_ABORTED_BEFORE_PICKUP: 'Courier aborts before pickup' };
+    const GAPS = [
+      ['Guest vs. authenticated checkout is unresolved in production. Courier-to-customer contact and order ownership depend on it.', 800],
+      ['No phone number is collected at checkout → courier→customer contact must be in-app relay/chat.', 600],
+      ['No door code / building access instructions; only the free-text door note («Ring på hos Didrik»).', 600],
+      ['No «leave at door» option → delivery is always PIN handover; photo proof is not built.', 600],
+      ['No delivery-instructions field beyond the door note; no alternate recipient.', 600],
+      ['Customer order-summary sheet still shows stale demo copy (Casa Maria · Pizza margherita · 402 kr); production must render from the order object.', 600],
+      ['Customer ETA is static text; production must read the courier ETA from the order object (status 5).', 600],
+      ['kunde-seed.js aktivOrdre (Torgboden) predates the Burger King flow; aerend-ordre.js is the authoritative demo order.', 600]
+    ];
+    return {
+      statuser: O.STATUSER,
+      ordreId: R.id, butikk: R.butikk.navn + ', ' + R.butikk.adresse + ', ' + R.butikk.postnr + ' ' + R.butikk.sted + ' (' + R.butikk.bydel + ')',
+      adresse: R.kunde.adresseVis, dornotat: R.kunde.dornotat,
+      linjer: R.linjer.map(l => ({ n: l.antall + '×', navn: l.navn, tilvalg: l.tilvalg.length ? '(' + l.tilvalg.map(t => t[0]).join(', ') + ')' : '', sum: l.sum })),
+      total: R.priser.varer + ' kr items · ' + R.priser.levering + ' kr delivery (' + R.priser.leveringRegel + ') · ' + R.priser.total + ' kr · ' + R.betaling.metode,
+      tider: 'ordered ' + R.tid.bestilt + ' · ready ' + R.tid.klarKl + ' · window ' + R.tid.vindu + ' · delivered ' + R.tid.levertKl + ' (Europe/Oslo)',
+      pin: R.leveringskode.pin, bud: R.bud.navn + ' · ' + R.bud.kjoretoy,
+      gaps: GAPS.map(g => ({ t: g[0], w: g[1] })),
+      agenter: O.AGENTER.map(a => { const i = a.id === 'courier_comms' || a.id === 'payout_sorting'; return { ...a, budTx: i ? 'Surface in Hare-Driver' : 'No surface in Hare-Driver', budC: i ? '#2E7E4F' : '#8C847C' }; }),
+      avvik: Object.keys(O.AVVIK).map(k => { const a = O.AVVIK[k]; return { kode: k, http: a.http, trigger: TRIG[k], budTittel: a.budTittel, budCta: a.budCta, kundeTx: a.kunde ? '«' + a.kunde + '» · ' + (a.kundeLinje || '') : 'Nothing — customer unaware', partner: a.partner }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Partner app</title>
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="stylesheet" href="../kit-shared.css" />
+<script src="../../lib/button-press.js" defer></script>
+<link rel="stylesheet" href="_driver.css" />
+<link rel="stylesheet" href="_partner.css" />
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="partner-app.css" />
+<link rel="stylesheet" href="surprise-partner.css" />
+<link rel="stylesheet" href="../splash.css" />
+<link rel="stylesheet" href="../../dugnad/dugnad.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="ae-stage">
+  <div id="root"></div>
+</div>
+<script type="text/babel" src="../icons.jsx"></script>
+<script type="text/babel" src="../../dugnad/i18n.jsx"></script>
+<script src="../../lib/prep-sync.js"></script>
+<script src="../../lib/surprise.js"></script>
+<script src="../../lib/partner-analytics.js"></script>
+<script type="text/babel" src="../SharedSplash.jsx"></script>
+<script type="text/babel" src="PartnerDrawer.jsx"></script>
+<script type="text/babel" src="LiveOrders.jsx"></script>
+<script type="text/babel" src="PartnerScreens.jsx"></script>
+<script type="text/babel" src="Sub.jsx"></script>
+<script type="text/babel" src="PartnerOnboarding.jsx"></script>
+<script type="text/babel" src="PartnerExtra.jsx"></script>
+<script type="text/babel" src="PartnerFeed.jsx"></script>
+<script type="text/babel" src="SurpriseBags.jsx"></script>
+<script type="text/babel" src="../../dugnad/auth.jsx"></script>
+<script type="text/babel">
+function App() {
+  const [screen, setScreen] = React.useState(() => (location.hash || "").replace("#", "") || "splash"); // splash | auth | orders | products | history | sub
+  const [drawer, setDrawer] = React.useState(false);
+  const [sub, setSub] = React.useState(null);
+  const [editBag, setEditBag] = React.useState(null);
+  const [toast, setToast] = React.useState(null);
+  const showToast = (m) => { setToast(m); clearTimeout(window.__pt); window.__pt = setTimeout(() => setToast(null), 1600); };
+  const openMenu = () => setDrawer(true);
+  const nav = (key) => {
+    setDrawer(false);
+    if (key === "orders") setScreen("orders");
+    else if (key === "products") setScreen("products");
+    else if (key === "history") setScreen("history");
+    else if (key === "overview") setScreen("overview");
+    else if (key === "analytics") setScreen("analytics");
+    else if (key === "support") setScreen("support");
+    else if (key === "feed") setScreen("feed");
+    else if (key === "surprise") setScreen("surprise");
+    else { setSub(key); setScreen("sub"); }
+  };
+  let body;
+  if (screen === "splash") body = <AeSplash onDone={() => setScreen("auth")} word="ærend partner" tag="Driv butikken din" />;
+  else if (screen === "auth") body = <DugnadAuth role="partner" skipMode={true} onEnter={() => setScreen("onboarding")} />;
+  else if (screen === "onboarding") body = <PartnerOnboarding onDone={() => setScreen("orders")} />;
+  else if (screen === "orders") body = <PartnerLiveOrders onMenu={openMenu} toast={showToast} />;
+  else if (screen === "products") body = <PartnerProducts onMenu={openMenu} toast={showToast} />;
+  else if (screen === "history") body = <PartnerHistory onMenu={openMenu} toast={showToast} />;
+  else if (screen === "overview") body = <PartnerOverview onBack={() => setScreen("orders")} toast={showToast} />;
+  else if (screen === "analytics") body = <PartnerAnalytics onBack={() => setScreen("orders")} toast={showToast} />;
+  else if (screen === "support") body = <PartnerSupport onBack={() => setScreen("orders")} toast={showToast} />;
+  else if (screen === "feed") body = <PartnerFeed onBack={() => setScreen("orders")} toast={showToast} />;
+  else if (screen === "surprise") body = <PartnerSurprise onMenu={openMenu} onNew={() => { setEditBag(null); setScreen("bagEdit"); }} onEdit={(b) => { setEditBag(b); setScreen("bagEdit"); }} onPickup={() => setScreen("pickup")} toast={showToast} />;
+  else if (screen === "bagEdit") body = <PartnerBagEdit bag={editBag} onBack={() => setScreen("surprise")} onSave={() => { setScreen("surprise"); showToast(editBag ? "Posen er oppdatert" : "Posen er lagt ut"); }} toast={showToast} />;
+  else if (screen === "pickup") body = <PartnerPickup onBack={() => setScreen("surprise")} toast={showToast} />;
+  else if (screen === "sub") body = <PartnerSub kind={sub} onBack={() => setScreen("orders")} toast={showToast} />;
+  const white = screen === "products" || screen === "history" || screen === "sub" || screen === "overview" || screen === "support" || screen === "feed" || screen === "analytics" || screen === "surprise" || screen === "bagEdit" || screen === "pickup";
+  return (
+    <div className={"ae-screen" + (white ? " ae-screen--white" : "")}>
+      {body}
+      <PartnerDrawer open={drawer} active={screen} onClose={() => setDrawer(false)} onNav={nav} />
+      {toast && <div className="ae-toast">{toast}</div>}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

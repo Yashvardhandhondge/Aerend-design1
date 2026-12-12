@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F1EFEA;} a{color:#1E4F5C;} a:hover{color:#173E48;}</style>
+</helmet>
+<div style="font-family:'IBM Plex Sans',sans-serif;color:#23201D;max-width:1100px;margin:0 auto;padding:40px 24px 80px;">
+  <div style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#6E6862;">ÆREND BUD · MASTER BRIEF · STEP 4 OF 4</div>
+  <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 6px;">Deliverables — the prototype, complete A–Å</h1>
+  <p style="font-size:15px;line-height:1.5;margin:0 0 10px;max-width:760px;">Prototype: <a href="Ærend Bud.dc.html">Ærend Bud.dc.html</a> (completed in place) reading <em>bud-seed.js</em>. Step 1: <a href="Ærend Bud – inventar (steg 1).dc.html">inventar</a>. Demo: five taps on the Æ mark. Night, Big-weather, Polish/English profile, and Onboarding start are Tweaks or demo actions.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 28px;">
+    <sc-for list="{{ sammendrag }}" as="k" hint-placeholder-count="4"><div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:14px 16px;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:{{ k.c }};">{{ k.n }}</div><div style="font-size:12.5px;font-weight:600;color:#6E6862;">{{ k.navn }}</div></div></sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 12px;">1 · Screen map — before → after</h2>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:32px;">
+    <sc-for list="{{ skjermer }}" as="s" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:52px 210px 150px minmax(0,1fr);gap:14px;align-items:start;border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:12px 14px;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:#6E6862;">{{ s.nr }}</div><div style="font-size:14px;font-weight:600;">{{ s.navn }}</div><div style="display:flex;gap:6px;align-items:center;"><span style="border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:700;background:rgba(35,32,29,.08);color:#57534B;">{{ s.foer }}</span><span style="color:#6E6862;">→</span><span style="border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:700;background:rgba(46,126,79,.16);color:#2E7E4F;">Done</span></div><div style="font-size:13.5px;line-height:1.5;">{{ s.tekst }}</div></div></sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 6px;">2 · Button ledger — every row Done</h2>
+  <sc-for list="{{ ledger }}" as="g" hint-placeholder-count="5">
+    <div style="margin-bottom:18px;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;"><span>{{ g.skjerm }}</span><span style="font-size:12px;font-weight:600;color:#6E6862;">{{ g.tall }}</span></div>
+      <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);overflow:hidden;"><div style="display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(200px,1.8fr) minmax(160px,1.4fr) 130px 70px;gap:12px;padding:8px 14px;background:#F4F2EC;font-size:11px;font-weight:700;letter-spacing:.06em;color:#6E6862;"><div>ELEMENT</div><div>ACTION → STATE</div><div>CONSEQUENCE LINE</div><div>STATES</div><div>REF</div></div>
+        <sc-for list="{{ g.rader }}" as="r" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(200px,1.8fr) minmax(160px,1.4fr) 130px 70px;gap:12px;padding:9px 14px;border-top:1px solid rgba(35,32,29,.08);font-size:13px;line-height:1.45;align-items:start;"><div style="font-weight:600;">{{ r.el }}</div><div>{{ r.a }}</div><div style="color:#57534B;">{{ r.k }}</div><div style="font-size:12px;color:#6E6862;">{{ r.s }}</div><div style="font-size:12px;color:#6E6862;">{{ r.ref }}</div></div></sc-for>
+      </div></div>
+  </sc-for>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:28px 0 10px;">3 · State coverage matrix</h2>
+  <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);overflow:hidden;margin-bottom:28px;">
+    <sc-for list="{{ dekning }}" as="d" hint-placeholder-count="10"><div style="display:grid;grid-template-columns:minmax(200px,1fr) minmax(300px,2fr);gap:12px;padding:8px 14px;border-top:1px solid rgba(35,32,29,.08);font-size:13px;line-height:1.45;"><div style="font-weight:600;">{{ d.s }}</div><div>{{ d.v }}</div></div></sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 10px;">4 · Coherence board — one courier event, three frames</h2>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+    <sc-for list="{{ koherens }}" as="k" hint-placeholder-count="7">
+      <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:12px 14px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;margin-bottom:8px;">{{ k.event }}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+          <div style="border-radius:12px;background:#F4F2EC;padding:10px 12px;"><div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#1E4F5C;">BUD</div><div style="font-size:13px;line-height:1.45;margin-top:3px;">{{ k.bud }}</div></div>
+          <div style="border-radius:12px;background:#F4F2EC;padding:10px 12px;"><div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#8A5A12;">PARTNER</div><div style="font-size:13px;line-height:1.45;margin-top:3px;">{{ k.partner }}</div></div>
+          <div style="border-radius:12px;background:#F4F2EC;padding:10px 12px;"><div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#2E7E4F;">KUNDE</div><div style="font-size:13px;line-height:1.45;margin-top:3px;">{{ k.kunde }}</div></div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 10px;">5 · Verification pass (§6)</h2>
+  <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:6px 16px;margin-bottom:28px;">
+    <sc-for list="{{ verif }}" as="v" hint-placeholder-count="10"><div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid rgba(35,32,29,.08);font-size:13.5px;line-height:1.5;"><div style="font-weight:600;">{{ v.k }}</div><div>{{ v.t }}</div></div></sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 10px;">6 · Assumptions log</h2>
+  <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:6px 16px;margin-bottom:28px;">
+    <sc-for list="{{ antakelser }}" as="a" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:52px minmax(0,1fr) 130px;gap:14px;padding:10px 0;border-top:1px solid rgba(35,32,29,.08);font-size:13.5px;line-height:1.5;"><div style="font-weight:700;color:#6E6862;">{{ a.id }}</div><div>{{ a.tekst }}</div><div style="color:#6E6862;font-size:12.5px;">{{ a.ref }}</div></div></sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 10px;">7 · Known gaps</h2>
+  <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:6px 16px;margin-bottom:28px;">
+    <sc-for list="{{ gaps }}" as="g" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;padding:10px 0;border-top:1px solid rgba(35,32,29,.08);font-size:13.5px;line-height:1.5;"><div>{{ g.t }}</div><div style="color:#6E6862;font-size:12.5px;">{{ g.ref }}</div></div></sc-for>
+  </div>
+
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin:0 0 10px;">8 · Developer handoff notes</h2>
+  <div style="border-radius:14px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);padding:16px 18px;font-size:14px;line-height:1.6;">
+    <p style="margin:0 0 10px;"><strong>Files.</strong> <em>Ærend Bud.dc.html</em> — one frame, state machine, sheets, demo. <em>bud-seed.js</em> — courier, shift, three offers, active run Æ-42K (+Æ-43L), five delivered runs with payment lines, problems with their payment lines, payouts, milestones, door profiles, nb/pl/en labels. <code>sumLinjer()</code> is the only way a run amount is produced; Tjent nå is always the sum of today's runs, tips are a separate list.</p>
+    <p style="margin:0 0 10px;"><strong>Demo control.</strong> Five taps on the mark within 1.5 s. 28 actions mutate the same state so Tjent nå, stage, route strip, Inntekt and Profil stay consistent. Time is frozen at 18:00 (mandag); the offer countdown and the Autopilot Slipp window tick for real. Night/Dag, Regn/Opphold, language, Autopilot, Avslutt vakt and Neste dag are demo actions; the same are reachable from Profil.</p>
+    <p style="margin:0 0 10px;"><strong>Assignment state machine.</strong> Seven stages: Hent → Ankommet henting → Skann → Lever → Ankommet levering → Bevis → Levert. Every transition is the courier's press; geofence only arms the button (pulse). Hentet requires scan OK or typed code; Levert requires proof (photo prevalidated, first name, code scan/PIN; PIN locks after 3 → photo + name + review flag). Stacked runs repeat Lever → Levert for stop 2 with the route strip. Problems end in a payment line and a run summary; wrong order and wrong address return to the stage with the consequence applied.</p>
+    <p style="margin:0 0 10px;"><strong>Spec sections implemented.</strong> Ops spec v3.1 §4.2 (roles, ID-kort), §9 (offer, Autopilot), §10 (live stages, fixed controls), §11 (pickup, samle-QR, waiting pay), §12 (delivery, proof types, code delivery), §13 (problems, five flows), §14 (money, payouts, Forklar), §17.7 B1–B4 (translation profile, problem by voice, door note, explain).</p>
+    <p style="margin:0;"><strong>Illustrative numbers.</strong> Week/month totals apart from today, eight-day series, Neste gode time percentages, payout timestamps, problem compensation amounts (60 / 25 / 45 / 8 / 118), photographer of last week's problem. Everything on today's screens (618 kr, 60 kr tips, 118 / 186 kr offers, +12 kr waiting) is computed from the seed lines.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const S = (nr, navn, foer, tekst) => ({ nr, navn, foer, tekst });
+    const skjermer = [
+      S('3.1', 'Shell', 'Partial', 'Mode pill (Av vakt · På vakt · På oppdrag), Tjent nå in the header in På vakt and live, offline banner listing the actual unsent items with a queue sheet, labels rendered in nb/pl/en (B1), demo drawer behind five taps, ID-kort in the same slot on every live stage.'),
+      S('3.2', 'Onboarding', 'Partial', 'Six steps with saved position and a why per step: Identitet (BankID → Verifisert in profile), Dokumenter og kjøretøy, Utbetaling (Vipps/bank), Tillatelser (posisjon alltid, kamera, varsler with what stops working), Slik virker en tur (seven-stage test with demo-QR and demo-proof), Autopilot (off by default) + Språk (own names incl. nynorsk). Ends in Av vakt.'),
+      S('3.3', 'Av vakt', 'Partial', 'Earnings summary (today and yesterday), menu (Inntekt, Historikk, Dokumenter, Innstillinger, Support), Vaktsammendrag in two seeded variants (rainy Friday with tips and thanks; quiet Thursday) with Ferdig, “Gå på vakt” as the single primary. Score, wallet, bank, feedback rows removed.'),
+      S('3.4', 'På vakt', 'Partial', 'Tjent nå largest with tips beside and hours; Mitt mål set/unset via sheet with distance line and reached state; Neste gode time high/low confidence with Vis kart heat map; health rows (location, battery saver, notifications) with fix action; Autopilot toggle with limits sheet and banner; auto-accept receipt with Slipp (20 s) and Kjør.'),
+      S('3.5', 'Offer', 'Partial', 'Single, stacked and auto-accepted variants: store/strøk, drop, distances, pickup time and window, full payment components (grunn · avstand · stabling · venting · værtillegg), “Ventetillegg fra 3 min”, code line, calm countdown ring, equal-weight Godta / Avslå, decline → next offer, expiry state with Neste tilbud.'),
+      S('3.6', 'Live mode — stages', 'Partial', 'Seven stages, one screen each; fixed lower controls (next action, Naviger, Ring, Ægil, Problem tap/hold) and fixed ID-kort slot; address largest with door line under; Butikken ser / Kunden ser; “kode kreves” fixed on code orders; geofence pre-arm (pulse, courier presses); route strip with both codes on stacked runs; Tjent nå in header.'),
+      S('3.7', 'Pickup', 'Partial', 'Code largest with Hylle B; not-ready → waiting counter → “Ventetillegg påløper · +12 kr”; camera frame; Skann OK green → Hentet; Skann avvist (not assigned); samle-QR with one missing (wait or run with Æ-42K, bonus falls away); Skriv kode works offline; Be butikken bekrefte → pending confirm; offline scan → queued and pending in the banner.'),
+      S('3.8', 'Delivery', 'Partial', 'Door intelligence before arrival (door line, entrance photo, last courier’s note, Vis original in pl/en); Ankommet levering with portkode when consented; proof by type: Ved døren (prevalidate → retake once → Levert), Til person (first-name field), Med kode (scan → “Levert · kode bekreftet”; PIN with attempts; locked → photo + name + “merkes for gjennomgang”); run summary with lines, +kr sliding in, Tjent nå, tip line, goal distance, Forklar, Si noe om døren (B3) with chips and both consent states; Neste.'),
+      S('3.9', 'Problems', 'Partial', 'Problem on every stage: tap → five types with consequence lines; hold → transcript → prefilled (high) or two-type (low) sheet → Send; photo with per-type hint and one retake; store closed → outcome → 60 kr; wrong order → take_anyway / wait_for_correct with time cost → 25 kr; customer unreachable → relay/SMS → 8-min calm counter → return to store 45 kr (code order); wrong address → corrected stop +8 kr; damage → run closed, 118 kr protected. Offline → “Sendes når nettet er tilbake”.'),
+      S('3.10', 'Money', 'Partial', 'Dag / Uke / Måned; per-run rows with component lines and tips separately; payouts with states (Utbetalt / Venter, Vipps 04:00); Beste dag denne uken; Årsoppgave export; Forklar sheet with lines then sentences in nb/pl/en, three follow-ups answered, Noe er feil → problem flow, fallback without sentences (Tweak B4).'),
+      S('3.11', 'Profil', 'Partial', 'Verification badge with date, documents, vehicle, limits (4 km · 95 kr · areas · stacking), Milepæler (100 reached 28 August, next 500 plainly), language, payout, Autopilot, Night, Big-weather, support, rerun onboarding.'),
+      S('3.12', 'Ægil in Bud (voice)', 'Missing', 'Mic on every live stage: commands ankommet / hentet (only after scan or code) / levert (only after proof) / problem; questions «hvor er døren», «hva tjener jeg på denne» answered from the seed lines; offers never accepted by voice; AI disclosure on first use.'),
+      S('3.13', 'Night and Big-weather', 'Partial', 'Night recolours every screen (demo Natt/Dag, sunset 20:12 stated); Big-weather from Profil: 64 pt targets, larger address, full-width next action — the same screens.'),
+      S('3.14', 'Translation (B1)', 'Partial', 'Language nb/pl/en (Tweak or demo): mode pill, offer buttons and payment labels, stage names, Butikken ser / Kunden ser, kode kreves, ventetillegg, Inntekt tabs and Forklar sentences translate; numbers, codes, addresses, times and status values stay; Vis original under the note; Språk in Profil and onboarding.'),
+      S('3.15', 'Offline', 'Partial', 'Banner lists exactly the unsent items (scan client_ts 18:04, door note, problem); typed code works; scan queues with a pending toast; reconnect empties the banner.'),
+      S('§4', 'Demo control', 'Missing', 'Drawer with the 28 actions of §4, all driving shared state.')
+    ];
+    const R = (el, a, k, s, ref) => ({ el, a, k: k || '—', s: s || 'enabled', ref });
+    const groups = [
+      ['Shell', [R('Æ-merket', '5 taps → demo drawer', '', 'always', '§4'), R('Offline-banner · Se', 'Queue sheet listing unsent items · Prøv igjen', 'Items send in order on reconnect', 'offline', '§3.15'), R('Bunnfelt Vakt / Inntekt / Profil', 'Switch modes (hidden in live)', '', 'av/på', '§3.1'), R('Toast · Angre', 'Reverts reversible actions', '', '6 s', '§6')]],
+      ['Av vakt', [R('Gå på vakt', '→ På vakt', 'Areas stated', '', '§3.3'), R('Vaktsammendrag · Ferdig', 'Dismisses', '', 'two variants', '§3.3'), R('Meny (5 rader)', 'Inntekt / Historikk / Dokumenter-ark / Profil / Support-ark', '', '', '§3.3')]],
+      ['På vakt', [R('Mitt mål · rad', 'Goal sheet (800/1000/1200/1500 / ingen)', 'Distance line, reached state', 'set/unset', '§3.4'), R('Vis kart', 'Heat map sheet', 'Historical only', 'high/low', '§3.4'), R('Helse-rader · Slå på/av', 'Fixes the flag', 'What stops working', 'when flagged', '§3.4'), R('Autopilot-bryter', 'Off: immediate · On: limits sheet → confirm', 'Banner “tar alt under 4 km over 95 kr”', '', '§3.4'), R('Grenser-rad', 'Limits sheet (km, kr, areas, stacking)', '', '', '§3.4'), R('Venter på tilbud (demo)', 'Next offer', '', '', '§4')]],
+      ['Offer', [R('Godta', '→ live stage Hent', 'Store named', 'single/stacked', '§3.5'), R('Avslå', '→ next offer', '“Påvirker ikke tilbudene dine”', '', '§3.5'), R('Nedtelling → utløpt', 'Expiry state', '', '0 s', '§3.5'), R('Neste tilbud', 'Loads next', '', 'expired', '§3.5'), R('Slipp / Kjør (autopilot)', 'Release or keep within 20 s', 'No consequence', 'autopilot', '§3.4')]],
+      ['Live stages', [R('Neste handling (Ankommet / Til skann / Hentet / Ankommet / Ta bevis)', 'Advances one stage; guards for scan and proof', 'Toast names what store/customer sees', 'armed/pending', '§3.6'), R('Naviger', 'Map mock → Framme arms button / Google Kart / Tilbake', '', 'fixed slot', '§3.6'), R('Ring', 'Relay sheet: Ring nå + two quick messages', 'Numbers hidden', 'fixed slot', '§3.6'), R('Ægil', 'Voice sheet', 'Disclosure first time', 'fixed slot', '§3.12'), R('Problem · tap', 'Five-type list with consequences', '', 'fixed slot', '§3.9'), R('Problem · hold', 'Transcript sheet → prefilled / two-type', '', '', 'B2'), R('ID-kort', 'Sheet', '', 'fixed slot', '§3.1'), R('Rutestripe', 'Shows both codes, current highlighted', '', 'stacked', '§3.6')]],
+      ['Pickup', [R('Kamera / Skann', 'Skann OK → green', 'Torgboden ser Hentet', 'venter/ok/avvist/mangler/pending', '§3.7'), R('Skriv kode · tastatur', '4 digits → same as scan', 'Works offline', '', '§3.7'), R('Be butikken bekrefte', 'Pending → confirmed', '', '', '§3.7'), R('Skann igjen (avvist)', 'Back to camera', '', '', '§3.7'), R('Vent på Æ-43L / Kjør med Æ-42K', 'Wait or continue', 'Stack bonus falls away', 'samle-QR', '§3.7')]],
+      ['Delivery', [R('Vis original', 'Toggles translated note', '', 'pl/en', 'B1'), R('Ta bilde → Ta bilde igjen → Levert', 'Prevalidate, one retake, deliver', '', 'bilde', '§3.8'), R('Fornavn → Levert', 'Requires a name', '', 'navn', '§3.8'), R('Skann kundens kode', 'Levert · kode bekreftet', '', 'kode', '§3.8'), R('PIN-tastatur', '3 attempts → låst', 'Review flag', 'kode', '§3.8'), R('Låst · Ta bilde + fornavn → Levert', 'Fallback delivery', '“merkes for gjennomgang”', 'låst', '§3.8'), R('Forklar (summary)', 'B4 sheet', '', '', 'B4'), R('Si noe om døren', 'Hold → chips → save', 'Consent state stated', 'consent yes/no', 'B3'), R('Neste', '→ På vakt', '', '', '§3.8')]],
+      ['Problems', [R('Type-rad', 'Prefilled form', 'Consequence line', '', '§3.9'), R('Ta bilde (hint)', 'Retake once → attached', 'Required where hinted', '', '§3.9'), R('Send', 'Outcome / choice / counter / offline', '', 'offline → queued', '§3.9'), R('Ta den med / Vent på riktig', 'Continue with compensation / waiting pay', 'Time cost stated', 'feil ordre', '§3.9'), R('Nedtelling ferdig (demo)', 'Outcome', 'Code order returns to store', 'svarer ikke', '§3.9'), R('Lukk turen · kr', 'Run closed with payment line → summary', 'Amount on the line', '', '§3.9'), R('Avbryt', 'Closes without filing', '', '', '§3.9')]],
+      ['Money · Profil', [R('Dag / Uke / Måned', 'Switches sums from seed', '', '', '§3.10'), R('Tur-rad', 'Forklar sheet', '', '', 'B4'), R('Årsoppgave · Send', 'Confirm → sent', '', 'måned', '§3.10'), R('Forklar · oppfølging (3)', 'Answers inline', '', '', 'B4'), R('Noe er feil', 'Reason → Send', 'Reply time stated', '', 'B4'), R('Profil-rader (12)', 'Sheets: documents, vehicle, limits, language, payout, support; toggles Night/Big-weather; rerun onboarding', '', '', '§3.11')]],
+      ['Ægil', [R('Hold / fraser', 'Interpretation card', '', '', '§3.12'), R('Bekreft', 'Executes the stage action', 'Guards: scan before hentet, proof before levert', '', '§3.12'), R('Spørsmål (døren / tjener)', 'Answer from seed lines', '', '', '§3.12')]],
+      ['Onboarding', [R('‹ / Hopp over / Neste / Til Av vakt', 'Navigate; ends in Av vakt', '', '', '§3.2'), R('BankID', 'Mock verify', '', '', '§3.2'), R('Kjøretøy / Dokumenter', 'Select / upload', '', '', '§3.2'), R('Vipps / Bankkonto', 'Select', 'Payout time stated', '', '§3.2'), R('Tillatelser (3)', 'Grant; what stops working shown', '', '', '§3.2'), R('Testtur (7 steg)', 'Runs through stages', '', '', '§3.2'), R('Autopilot / Språk', 'Toggle / select', '', '', '§3.2')]],
+      ['Demo (§4)', [R('28 handlinger', 'Each mutates shared state; see matrix', 'Toast names the effect', 'drawer', '§4')]]
+    ];
+    const ledger = groups.map(g => ({ skjerm: g[0], rader: g[1], tall: g[1].length + ' rows · all Done' }));
+    const alle = groups.flatMap(g => g[1]);
+    const D = (s, v) => ({ s, v });
+    const K = (event, bud, partner, kunde) => ({ event, bud, partner, kunde });
+    return {
+      sammendrag: [{ navn: 'Screens Done', n: skjermer.length + ' / ' + skjermer.length, c: '#2E7E4F' }, { navn: 'Ledger rows Done', n: alle.length, c: '#2E7E4F' }, { navn: 'Demo actions', n: 28, c: '#23201D' }, { navn: 'Problem flows', n: 5, c: '#23201D' }, { navn: 'Known gaps', n: 3, c: '#8A5A12' }],
+      skjermer, ledger,
+      dekning: [D('Av vakt / På vakt / På oppdrag', 'Start → Gå på vakt → Godta'), D('Vaktsammendrag regn / rolig', 'Demo → Avslutt vakt (Regn/Opphold decides variant)'), D('Mitt mål set / unset / reached', 'På vakt → Mitt mål → sheet; reached after Levert when ≥ goal'), D('Neste gode time høy / lav', 'Tweak tillit'), D('Health rows', 'Seed: battery saver on; others via fixing'), D('Autopilot on/off, limits, banner, receipt with Slipp', 'På vakt toggle or Demo → Autopilot / Nytt tilbud · autopilot'), D('Offer single / stacked / autopilot / expired', 'Demo → Nytt tilbud …; wait 42 s for expiry; Avslå cycles'), D('Stage 1–7', 'Godta → press each next action; Demo → Ankommet arms'), D('Not ready → waiting → +12 kr', 'Demo → Ikke klar +1 min ×3'), D('Scan OK / avvist / samle mangler / pending', 'Demo → Skann …; Offline first for pending'), D('Skriv kode, Be butikken bekrefte', 'Stage Skann buttons'), D('Route strip, stop 2', 'Nytt tilbud · stablet → deliver stop 1'), D('Door intelligence, Vis original', 'Stage Lever; language pl/en'), D('Proof bilde / navn / kode / PIN feil / låst fallback', 'Stage Bevis: single = kode, stop 2 = navn; Demo → Bevis …'), D('Run summary, +kr, tip, goal, Forklar, B3 row', 'After Levert; Demo → Tips kommer inn'), D('Problems ×5, each to a payment line', 'Problem button or Demo → Problem …'), D('Problem by voice high / low', 'Hold Problem → phrase / “noe rart med posen”'), D('Offline queue, pending, reconnect', 'Demo → Offline; scan; note; Online'), D('Night / Big-weather', 'Demo Natt · Profil Storværsmodus'), D('Language nb / pl / en', 'Demo Bytt språk · Profil Språk'), D('Payout venter → utbetalt', 'Demo → Neste dag'), D('Onboarding 6 steps', 'Tweak start · Profil Oppsett')],
+      koherens: [
+        K('Accepted', 'Stage Hent · “Bud kommer 18:03” · Tjent nå unchanged', 'Card Æ-42K shows courier Kari · ETA 18:03 in Klar/Tilberedes', '“Bekreftet · klar 18:12” — courier not yet shown'),
+        K('Arrived at store', 'Ankommet henting · “Klar om 2 min · forutsagt 18:05”', 'Card: “Kari · ved butikken”; Henting tile visible', '“Tilberedes · 18:12–18:22”'),
+        K('Waiting past 3 min', '“Ventetillegg påløper · +12 kr” in the moment; line on summary', 'Trenger deg: “Bud venter · Æ-42K · 3 min” → Lever ut / Prioriter', 'Unchanged “Tilberedes” — waiting is invisible to customer'),
+        K('Scan', 'Green “Skann godkjent” → Hentet', 'Henting tile: green flash → order to Hentet; Kasse: “På vei · Kari”', '“På vei · Kari” with window'),
+        K('Arrived at drop', 'Ankommet levering · door line + portkode (consent)', 'Kasse: “På vei” unchanged', '“Budet er ved døren” · proof type shown'),
+        K('Delivered', 'Summary +118 kr · Tjent nå 736 kr · Forklar · door note', 'Order → Levert · Solgt i kveld updates', '“Levert 18:2x” · tip and thanks prompt'),
+        K('Problem (store closed)', 'Send → outcome → “Tur ut · 60 kr” → summary', 'Trenger deg courier card with the courier’s words; store paused state', '“Bestillingen er kansellert · refundert”')
+      ],
+      verif: [
+        { k: 'Reachability', t: 'All states in §3 appear in the matrix with a path.' },
+        { k: 'No dead ends', t: 'Every sheet has ✕ and backdrop; every flow ends in a stage, a summary or a toast; every problem terminates with a payment line (60 / 25 / 45 / 8 / 118 kr) or returns to the stage with its consequence applied.' },
+        { k: 'Reconciliation', t: 'Tjent nå 618 = 106 + 128 + 104 + 178 + 102 (sumLinjer of five seed runs); tips 60 = 30 + 30 listed separately. Offer 118 = 78 + 28 + 0 + 0 + 12; stacked 186 = 108 + 42 + 24 + 0 + 12. Inntekt Dag = Tjent nå; Uke/Måned = seed totals adjusted by today’s delta. Forklar sentences read only the line values. Vaktsammendrag = seed variant sums. Payout today = Tjent nå, pending until Neste dag.' },
+        { k: 'Coherence', t: 'Board above: seven events × Bud / Partner / Kunde using the same status words as Ærend Partner (Ny · Tilberedes · Klar · Hentet · Levert) and customer sentences.' },
+        { k: 'Fixed positions', t: 'Next action, Naviger, Ring, Ægil, Problem and ID-kort occupy the same coordinates on all seven stages, in Night and Big-weather.' },
+        { k: 'Safety', t: 'One decision per stage; all controls one-handed in the lower third; nothing needed to keep the stage visible; geofence only arms (pulse), the courier presses.' },
+        { k: 'Money honesty', t: 'No projections (Neste gode time is historical and labelled by confidence); pending labelled; waiting pay visible the moment the threshold is crossed; tips separate and immediate; no acceptance rate, streak, badge or comparison — the 4,9 score and “Tilbakemeldinger” were removed; milestones are plain text.' },
+        { k: 'Contrast and reach', t: 'Ink #23201D / #F2F5F6 on glass ≥ 7:1; 56 pt targets (64 in Big-weather); primary in lower third; Night palette for low light.' },
+        { k: 'Copy', t: 'Bokmål, sentence case, no exclamation marks, Æ- prefix on every code; pl/en never touch numbers, codes, addresses, times or status values.' },
+        { k: 'Offline', t: 'Scan and typed code work offline (queued with client_ts); door note and problem queue; banner lists exactly the unsent items; reconnect empties it.' },
+        { k: 'Agents', t: 'B1 has Vis original and untouched fields; B2 has the tap list; B3 has Hopp over and consent states; B4 has the lines first and a fallback without sentences; nothing filed without Send.' }
+      ],
+      antakelser: [
+        { id: 'A1', tekst: 'Ops spec v3.1 and earlier Bud briefs are not in the project; §3 is treated as authoritative.', ref: 'Precedence' },
+        { id: 'A2', tekst: 'Visual language kept (glass, Bergen scene) on the user’s explicit instruction; the brief’s “no glass” clause is overruled.', ref: 'Brief intro' },
+        { id: 'A3', tekst: 'Seven stages replace eight; stacked runs reuse Lever → Levert for stop 2 with the route strip.', ref: '§3.6' },
+        { id: 'A4', tekst: 'Time frozen at 18:00; offer countdown and Slipp window tick live; all other events come from the demo drawer.', ref: '§2, §4' },
+        { id: 'A5', tekst: 'Voice is mocked with hold-to-speak and seeded phrases; recognition confidence is chosen by phrase (unknown phrase → low confidence two-type sheet).', ref: '§3.12, B2' },
+        { id: 'A6', tekst: 'The detached B1–B4 player is retired; its states live inline and are covered in the matrix.', ref: 'B1–B4' },
+        { id: 'A7', tekst: 'Butikk/kunde chat replaced by the relay call sheet with two quick messages; support is a sheet under Profil and Av vakt.', ref: '§3.6' },
+        { id: 'A8', tekst: 'Problem compensation amounts (60 / 25 / 45 / 8) and “Kunden svarer ikke” for a code order always returning to the store are seeded per the brief; the 8-minute counter is skipped by a labelled demo button.', ref: '§3.9' },
+        { id: 'A9', tekst: 'Milestones are shown as one plain text row (100 reached · next 500 · 214 total); no badge, no progress bar.', ref: '§2, §6' }
+      ],
+      gaps: [
+        { t: 'Speech recognition, camera capture and QR scanning are simulated (chips, black capture frames, demo scan).', ref: '§3.7–3.9, §3.12' },
+        { t: 'Nynorsk selects the bokmål label set (no separate nn strings in the seed).', ref: '§3.2, B1' },
+        { t: 'The heat map is a 4×3 intensity grid, not a real map; geography is illustrative.', ref: '§3.4' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

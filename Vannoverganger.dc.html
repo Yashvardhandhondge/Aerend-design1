@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#E2DFD8;-webkit-font-smoothing:antialiased;}a{color:#1E4F5C;}a:hover{color:#E95C2C;}</style>
+</helmet>
+<section data-screen-label="Vannoverganger" style="padding:64px 64px 110px;display:flex;flex-direction:column;gap:44px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;max-width:1138px;">
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:620px;">
+      <span style="font:600 13px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#246459;">Ærend · Overganger</span>
+      <h1 style="margin:0;font:800 44px/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#1E4F5C;">Vann og bobler</h1>
+      <p style="margin:0;font:500 16px/1.5 'Inter',sans-serif;color:#3F5C63;text-wrap:pretty;">Seks korte overganger, én per navigasjonstype. Alle under 600 ms. Klikk en telefon for å spille den av på nytt.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="font:600 13px/1 'Inter',sans-serif;color:#3F5C63;">Fart</span>
+      <div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(30,79,92,.08);">
+        <button onClick="{{ fart1 }}" style="border:0;cursor:pointer;padding:9px 14px;border-radius:999px;font:600 13px/1 'Inter',sans-serif;background:{{ bg1 }};color:{{ fg1 }};">1×</button>
+        <button onClick="{{ fart05 }}" style="border:0;cursor:pointer;padding:9px 14px;border-radius:999px;font:600 13px/1 'Inter',sans-serif;background:{{ bg05 }};color:{{ fg05 }};">0,5×</button>
+        <button onClick="{{ fart025 }}" style="border:0;cursor:pointer;padding:9px 14px;border-radius:999px;font:600 13px/1 'Inter',sans-serif;background:{{ bg025 }};color:{{ fg025 }};">0,25×</button>
+      </div>
+      <button onClick="{{ pauseBytt }}" style="border:0;cursor:pointer;padding:13px 18px;border-radius:999px;font:700 13px/1 'Plus Jakarta Sans',sans-serif;background:#1E4F5C;color:#fff;box-shadow:0 3px 0 #123540;">{{ pauseTx }}</button>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:60px 44px;max-width:1138px;">
+
+    <!-- 1a Dråpe -->
+    <div id="1a" data-ov="1a" style="display:flex;flex-direction:column;gap:20px;width:350px;">
+      <div onClick="{{ spill1a }}" title="Klikk for å spille av på nytt" style="cursor:pointer;width:350px;height:734px;box-sizing:border-box;padding:10px;border-radius:50px;background:#0E1F24;box-shadow:0 40px 70px -34px rgba(14,40,46,.6),inset 0 0 0 1.5px rgba(255,255,255,.08);">
+        <div style="position:relative;width:330px;height:714px;border-radius:40px;overflow:hidden;background:#0B1B20;isolation:isolate;transform:translateZ(0);">
+          <div data-r="a" style="position:absolute;inset:0;background:#E2DFD8;transform-origin:165px 384px;">
+            <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#1E4F5C;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+            <div style="position:absolute;left:20px;right:20px;top:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;flex-direction:column;gap:4px;"><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Nygårdsgaten 5</span><span style="font:700 22px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">God kveld, Didrik</span></div>
+              <span style="width:38px;height:38px;border-radius:50%;background:#1E4F5C;box-shadow:inset 0 0 0 2px rgba(92,224,184,.55);flex:none;"></span>
+            </div>
+            <div style="position:absolute;left:16px;right:16px;top:112px;height:176px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#4A8E99 0%,#2A6774 44%,#1C4E5A 45%,#153F4A 100%);box-shadow:0 14px 28px -16px rgba(14,40,46,.6);">
+              <div style="position:absolute;left:0;right:0;bottom:0;height:55%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.08) 0 1px,rgba(255,255,255,0) 1px 8px);"></div>
+              <span style="position:absolute;left:16px;top:16px;font:600 12px/1 'Inter',sans-serif;color:rgba(255,255,255,.92);">Vågen · 9° · lett regn</span>
+              <span style="position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);font:700 13px/1 'Plus Jakarta Sans',sans-serif;color:#fff;"><span style="width:8px;height:8px;border-radius:50%;background:#5CE0B8;"></span>Fjordfiske</span>
+            </div>
+            <span style="position:absolute;left:20px;top:306px;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">I nærheten</span>
+            <div data-r="kort" style="position:absolute;left:16px;right:16px;top:332px;height:104px;box-sizing:border-box;padding:10px;border-radius:22px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 22px -14px rgba(30,79,92,.45);display:flex;align-items:center;gap:14px;">
+              <span style="width:84px;height:84px;border-radius:16px;flex:none;background:linear-gradient(150deg,#EE8148,#B7461F);"></span>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;"><span style="font:700 16px/1.1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Burger King</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Bryggen · 15–25 min</span><span style="padding:5px 8px;border-radius:999px;background:rgba(92,224,184,.24);font:600 11px/1 'Inter',sans-serif;color:#14594A;">Gratis frakt over 300 kr</span></div>
+            </div>
+            <div style="position:absolute;left:16px;right:16px;top:448px;height:104px;box-sizing:border-box;padding:10px;border-radius:22px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 22px -14px rgba(30,79,92,.45);display:flex;align-items:center;gap:14px;">
+              <span style="width:84px;height:84px;border-radius:16px;flex:none;background:linear-gradient(150deg,#E3BE84,#A9824A);"></span>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;"><span style="font:700 16px/1.1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Sandviken Bakeri</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Sandviken · 20–30 min</span><span style="padding:5px 8px;border-radius:999px;background:rgba(92,224,184,.24);font:600 11px/1 'Inter',sans-serif;color:#14594A;">Forundringspose 59 kr</span></div>
+            </div>
+            <div style="position:absolute;left:14px;right:14px;bottom:14px;height:62px;border-radius:31px;background:rgba(30,79,92,.95);box-shadow:0 12px 26px -12px rgba(14,40,46,.55);">
+              <div style="position:absolute;left:0;top:0;width:48px;height:40px;border-radius:20px;background:rgba(92,224,184,.16);box-shadow:inset 0 0 0 1px rgba(92,224,184,.38);transform:translate3d(6.2px,11px,0);"></div>
+              <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;">
+                <span style="display:flex;color:#5CE0B8;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"></path></svg></span>
+                <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg></span>
+                <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"></path><path d="M9 8.5h6M9 12h6"></path></svg></span>
+                <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></span>
+                <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"></path></svg></span>
+              </div>
+            </div>
+          </div>
+          <div data-r="dim" style="position:absolute;inset:0;background:#0B1B20;opacity:0;pointer-events:none;"></div>
+          <div data-r="b" style="position:absolute;inset:0;background:#1E4F5C;visibility:hidden;">
+            <div data-r="binn" style="position:absolute;inset:0;">
+              <div style="position:absolute;left:0;right:0;top:0;height:240px;background:linear-gradient(165deg,#EE8148 0%,#B04A26 46%,#1E4F5C 100%);"></div>
+              <div style="position:absolute;left:0;right:0;top:150px;height:92px;background:linear-gradient(180deg,rgba(30,79,92,0),#1E4F5C);"></div>
+              <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#fff;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+              <div data-r="tilbake" style="position:absolute;left:16px;top:50px;width:38px;height:38px;border-radius:50%;background:rgba(14,40,46,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></div>
+              <div style="position:absolute;left:20px;right:20px;top:170px;display:flex;flex-direction:column;gap:6px;"><span style="font:800 26px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#fff;">Burger King</span><span style="font:500 13px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.8);">Bryggen · 15–25 min · 4,6</span></div>
+              <div style="position:absolute;left:16px;right:16px;top:250px;display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(150deg,#EE8148,#B7461F);"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;">Whopper-meny</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.68);">Burger, pommes frites og drikke</span></div><span style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">129 kr</span></div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(150deg,#E9A25B,#B9662A);"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;">Crispy Chicken</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.68);">Sprø kylling med salat</span></div><span style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">119 kr</span></div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(150deg,#E3BE84,#A9824A);"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;">Løkringer</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.68);">9 stk med dipp</span></div><span style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">49 kr</span></div>
+              </div>
+              <div style="position:absolute;left:20px;right:20px;bottom:24px;height:56px;border-radius:28px;background:linear-gradient(180deg,#F26D3D,#E95C2C);box-shadow:0 4px 0 #B8431C,0 14px 26px -10px rgba(233,92,44,.6);display:flex;align-items:center;justify-content:center;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Til kurven · 258 kr</div>
+            </div>
+          </div>
+          <svg width="330" height="714" viewBox="0 0 330 714" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible;">
+            <circle data-r="ring2" cx="165" cy="384" r="0" fill="none" stroke="#5CE0B8" stroke-width="1" style="opacity:0;"></circle>
+            <circle data-r="ring" cx="165" cy="384" r="0" fill="none" stroke="#5CE0B8" stroke-width="2" style="opacity:0;"></circle>
+            <circle data-r="ring3" cx="165" cy="384" r="0" fill="none" stroke="rgba(30,79,92,.55)" stroke-width="1.5" style="opacity:0;"></circle>
+          </svg>
+          <div style="position:absolute;top:11px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:13px;background:#000;pointer-events:none;"></div>
+          <div data-r="trykk" style="position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px rgba(14,40,46,.16),0 4px 12px rgba(14,40,46,.22);opacity:0;pointer-events:none;"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 4px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:#1E4F5C;padding:5px 8px;border-radius:7px;">1a</span><span style="font:800 20px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">Dråpe</span><span style="font:600 12px/1 'Inter',sans-serif;color:#4E6A71;">Kort → butikk</span></div>
+        <p style="margin:0;font:500 14px/1.45 'Inter',sans-serif;color:#3F5C63;text-wrap:pretty;">Skjermen åpner seg som en dråpe fra trykkpunktet, med en tynn mintring like foran kanten. Tilbake trekker seg inn og lander med en liten ring.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><span data-r="cIn" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Inn 460 ms</span><span data-r="cUt" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Ut 380 ms</span><span style="font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#4E6A71;">cubic-bezier(.55, 0, .1, 1)</span></div>
+      </div>
+    </div>
+
+    <!-- 1b Bølge -->
+    <div id="1b" data-ov="1b" style="display:flex;flex-direction:column;gap:20px;width:350px;">
+      <div onClick="{{ spill1b }}" title="Klikk for å spille av på nytt" style="cursor:pointer;width:350px;height:734px;box-sizing:border-box;padding:10px;border-radius:50px;background:#0E1F24;box-shadow:0 40px 70px -34px rgba(14,40,46,.6),inset 0 0 0 1.5px rgba(255,255,255,.08);">
+        <div style="position:relative;width:330px;height:714px;border-radius:40px;overflow:hidden;background:#0B1B20;isolation:isolate;transform:translateZ(0);">
+          <div data-r="a" style="position:absolute;inset:0;background:#E2DFD8;transform-origin:50% 30%;">
+            <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#1E4F5C;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+            <div style="position:absolute;left:20px;right:20px;top:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;flex-direction:column;gap:4px;"><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Nygårdsgaten 5</span><span style="font:700 22px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">God kveld, Didrik</span></div>
+              <span style="width:38px;height:38px;border-radius:50%;background:#1E4F5C;box-shadow:inset 0 0 0 2px rgba(92,224,184,.55);flex:none;"></span>
+            </div>
+            <div data-r="hero" style="position:absolute;left:16px;right:16px;top:112px;height:176px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#4A8E99 0%,#2A6774 44%,#1C4E5A 45%,#153F4A 100%);box-shadow:0 14px 28px -16px rgba(14,40,46,.6);">
+              <div style="position:absolute;left:0;right:0;bottom:0;height:55%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.08) 0 1px,rgba(255,255,255,0) 1px 8px);"></div>
+              <span style="position:absolute;left:16px;top:16px;font:600 12px/1 'Inter',sans-serif;color:rgba(255,255,255,.92);">Vågen · 9° · lett regn</span>
+              <span style="position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);font:700 13px/1 'Plus Jakarta Sans',sans-serif;color:#fff;"><span style="width:8px;height:8px;border-radius:50%;background:#5CE0B8;"></span>Fjordfiske</span>
+            </div>
+            <span style="position:absolute;left:20px;top:306px;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">I nærheten</span>
+            <div style="position:absolute;left:16px;right:16px;top:332px;height:104px;box-sizing:border-box;padding:10px;border-radius:22px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 22px -14px rgba(30,79,92,.45);display:flex;align-items:center;gap:14px;">
+              <span style="width:84px;height:84px;border-radius:16px;flex:none;background:linear-gradient(150deg,#EE8148,#B7461F);"></span>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;"><span style="font:700 16px/1.1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Burger King</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Bryggen · 15–25 min</span><span style="padding:5px 8px;border-radius:999px;background:rgba(92,224,184,.24);font:600 11px/1 'Inter',sans-serif;color:#14594A;">Gratis frakt over 300 kr</span></div>
+            </div>
+            <div style="position:absolute;left:16px;right:16px;top:448px;height:104px;box-sizing:border-box;padding:10px;border-radius:22px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 22px -14px rgba(30,79,92,.45);display:flex;align-items:center;gap:14px;">
+              <span style="width:84px;height:84px;border-radius:16px;flex:none;background:linear-gradient(150deg,#E3BE84,#A9824A);"></span>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;"><span style="font:700 16px/1.1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Sandviken Bakeri</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Sandviken · 20–30 min</span><span style="padding:5px 8px;border-radius:999px;background:rgba(92,224,184,.24);font:600 11px/1 'Inter',sans-serif;color:#14594A;">Forundringspose 59 kr</span></div>
+            </div>
+            <div style="position:absolute;left:14px;right:14px;bottom:14px;height:62px;border-radius:31px;background:rgba(30,79,92,.95);box-shadow:0 12px 26px -12px rgba(14,40,46,.55);">
+              <div style="position:absolute;left:0;top:0;width:48px;height:40px;border-radius:20px;background:rgba(92,224,184,.16);box-shadow:inset 0 0 0 1px rgba(92,224,184,.38);transform:translate3d(6.2px,11px,0);"></div>
+              <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;">
+                <span style="display:flex;color:#5CE0B8;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"></path></svg></span>
+                <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg></span>
+                <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"></path><path d="M9 8.5h6M9 12h6"></path></svg></span>
+                <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></span>
+                <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"></path></svg></span>
+              </div>
+            </div>
+          </div>
+          <div data-r="dim" style="position:absolute;inset:0;background:#0B1B20;opacity:0;pointer-events:none;"></div>
+          <div data-r="b" style="position:absolute;inset:0;visibility:hidden;background:linear-gradient(180deg,#2A6977 0%,#1A4A56 42%,#0F3039 100%);">
+            <div data-r="binn" style="position:absolute;inset:0;">
+              <div style="position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,rgba(255,255,255,0) 1px 10px);"></div>
+              <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#fff;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+              <div data-r="tilbake" style="position:absolute;left:16px;top:50px;width:38px;height:38px;border-radius:50%;background:rgba(14,40,46,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></div>
+              <div style="position:absolute;left:0;right:0;top:108px;display:flex;flex-direction:column;align-items:center;gap:8px;"><span style="font:800 28px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#fff;">Fjordfiske</span><span style="font:500 13px/1.3 'Inter',sans-serif;color:rgba(255,255,255,.78);">Kast ut og vent på napp</span></div>
+              <div style="position:absolute;left:55px;top:240px;width:220px;height:220px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;">
+                <div style="width:146px;height:146px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;">
+                  <div style="width:72px;height:72px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(92,224,184,.5);background:rgba(92,224,184,.08);display:flex;align-items:center;justify-content:center;"><span style="width:12px;height:12px;border-radius:50%;background:#5CE0B8;"></span></div>
+                </div>
+              </div>
+              <div style="position:absolute;left:0;right:0;top:500px;display:flex;justify-content:center;"><span style="padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font:600 13px/1 'Inter',sans-serif;color:#fff;">3 kast igjen i dag</span></div>
+              <div style="position:absolute;left:20px;right:20px;bottom:24px;height:56px;border-radius:28px;background:linear-gradient(180deg,#F26D3D,#E95C2C);box-shadow:0 4px 0 #B8431C,0 14px 26px -10px rgba(233,92,44,.6);display:flex;align-items:center;justify-content:center;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Kast</div>
+            </div>
+          </div>
+          <span data-r="f0" style="position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.6);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="f1" style="position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.6);background:rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="f2" style="position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.6);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="f3" style="position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.6);background:rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="f4" style="position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.6);background:rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="f5" style="position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.6);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <svg width="330" height="714" viewBox="0 0 330 714" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible;">
+            <polyline data-r="glod" points="0,800 330,800" fill="none" stroke="rgba(92,224,184,.28)" stroke-width="6" stroke-linejoin="round" style="opacity:0;"></polyline>
+            <polyline data-r="kant" points="0,800 330,800" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.5" stroke-linejoin="round" style="opacity:0;"></polyline>
+          </svg>
+          <div style="position:absolute;top:11px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:13px;background:#000;pointer-events:none;"></div>
+          <div data-r="trykk" style="position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px rgba(14,40,46,.16),0 4px 12px rgba(14,40,46,.22);opacity:0;pointer-events:none;"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 4px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:#1E4F5C;padding:5px 8px;border-radius:7px;">1b</span><span style="font:800 20px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">Bølge</span><span style="font:600 12px/1 'Inter',sans-serif;color:#4E6A71;">Hero → fullskjerm</span></div>
+        <p style="margin:0;font:500 14px/1.45 'Inter',sans-serif;color:#3F5C63;text-wrap:pretty;">Ny skjerm stiger opp med en bølgekant som roer seg og legger seg flat i toppen. Små bobler følger kanten.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><span data-r="cIn" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Inn 520 ms</span><span data-r="cUt" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Ut 380 ms</span><span style="font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#4E6A71;">cubic-bezier(.25, 1, .5, 1)</span></div>
+      </div>
+    </div>
+
+    <!-- 1c Bobleløft -->
+    <div id="1c" data-ov="1c" style="display:flex;flex-direction:column;gap:20px;width:350px;">
+      <div onClick="{{ spill1c }}" title="Klikk for å spille av på nytt" style="cursor:pointer;width:350px;height:734px;box-sizing:border-box;padding:10px;border-radius:50px;background:#0E1F24;box-shadow:0 40px 70px -34px rgba(14,40,46,.6),inset 0 0 0 1.5px rgba(255,255,255,.08);">
+        <div style="position:relative;width:330px;height:714px;border-radius:40px;overflow:hidden;background:#E2DFD8;isolation:isolate;transform:translateZ(0);">
+          <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#1E4F5C;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+          <div data-r="a" style="position:absolute;inset:0;">
+            <div style="position:absolute;left:20px;right:20px;top:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;flex-direction:column;gap:4px;"><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Nygårdsgaten 5</span><span style="font:700 22px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">God kveld, Didrik</span></div>
+              <span style="width:38px;height:38px;border-radius:50%;background:#1E4F5C;box-shadow:inset 0 0 0 2px rgba(92,224,184,.55);flex:none;"></span>
+            </div>
+            <div style="position:absolute;left:16px;right:16px;top:112px;height:176px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#4A8E99 0%,#2A6774 44%,#1C4E5A 45%,#153F4A 100%);box-shadow:0 14px 28px -16px rgba(14,40,46,.6);">
+              <div style="position:absolute;left:0;right:0;bottom:0;height:55%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.08) 0 1px,rgba(255,255,255,0) 1px 8px);"></div>
+              <span style="position:absolute;left:16px;top:16px;font:600 12px/1 'Inter',sans-serif;color:rgba(255,255,255,.92);">Vågen · 9° · lett regn</span>
+              <span style="position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);font:700 13px/1 'Plus Jakarta Sans',sans-serif;color:#fff;"><span style="width:8px;height:8px;border-radius:50%;background:#5CE0B8;"></span>Fjordfiske</span>
+            </div>
+            <span style="position:absolute;left:20px;top:306px;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">I nærheten</span>
+            <div style="position:absolute;left:16px;right:16px;top:332px;height:104px;box-sizing:border-box;padding:10px;border-radius:22px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 22px -14px rgba(30,79,92,.45);display:flex;align-items:center;gap:14px;">
+              <span style="width:84px;height:84px;border-radius:16px;flex:none;background:linear-gradient(150deg,#EE8148,#B7461F);"></span>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;"><span style="font:700 16px/1.1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Burger King</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Bryggen · 15–25 min</span><span style="padding:5px 8px;border-radius:999px;background:rgba(92,224,184,.24);font:600 11px/1 'Inter',sans-serif;color:#14594A;">Gratis frakt over 300 kr</span></div>
+            </div>
+            <div style="position:absolute;left:16px;right:16px;top:448px;height:104px;box-sizing:border-box;padding:10px;border-radius:22px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 22px -14px rgba(30,79,92,.45);display:flex;align-items:center;gap:14px;">
+              <span style="width:84px;height:84px;border-radius:16px;flex:none;background:linear-gradient(150deg,#E3BE84,#A9824A);"></span>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;"><span style="font:700 16px/1.1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Sandviken Bakeri</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Sandviken · 20–30 min</span><span style="padding:5px 8px;border-radius:999px;background:rgba(92,224,184,.24);font:600 11px/1 'Inter',sans-serif;color:#14594A;">Forundringspose 59 kr</span></div>
+            </div>
+          </div>
+          <div data-r="b" style="position:absolute;inset:0;opacity:0;">
+            <span style="position:absolute;left:20px;top:56px;font:800 28px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#1E4F5C;">Utforsk</span>
+            <div style="position:absolute;left:16px;right:16px;top:102px;height:46px;border-radius:23px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);display:flex;align-items:center;gap:10px;padding:0 16px;box-sizing:border-box;color:#4E6A71;font:500 14px/1 'Inter',sans-serif;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>Søk etter mat og butikker</div>
+            <div style="position:absolute;left:16px;right:16px;top:164px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+              <div style="height:146px;border-radius:22px;background:linear-gradient(150deg,#EE8148,#B7461F);display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Restaurant</div>
+              <div style="height:146px;border-radius:22px;background:linear-gradient(150deg,#7DB07A,#3F7A4B);display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Dagligvare</div>
+              <div style="height:146px;border-radius:22px;background:linear-gradient(150deg,#D9AE6E,#96703A);display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Bakeri</div>
+              <div style="height:146px;border-radius:22px;background:linear-gradient(150deg,#4A8E99,#1E4F5C);display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Fisk og sjømat</div>
+            </div>
+            <span style="position:absolute;left:20px;top:486px;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Populært i kveld</span>
+            <div style="position:absolute;left:16px;right:16px;top:512px;height:104px;box-sizing:border-box;padding:10px;border-radius:22px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 22px -14px rgba(30,79,92,.45);display:flex;align-items:center;gap:14px;">
+              <span style="width:84px;height:84px;border-radius:16px;flex:none;background:linear-gradient(150deg,#5F9FAA,#24606D);"></span>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;"><span style="font:700 16px/1.1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Nordnes Fisk</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Nordnes · 25–35 min</span><span style="padding:5px 8px;border-radius:999px;background:rgba(92,224,184,.24);font:600 11px/1 'Inter',sans-serif;color:#14594A;">Fiskesuppe 189 kr</span></div>
+            </div>
+          </div>
+          <span data-r="b0" style="position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(30,110,120,.55);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.2);opacity:0;pointer-events:none;"></span>
+          <span data-r="b1" style="position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(30,110,120,.55);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.2);opacity:0;pointer-events:none;"></span>
+          <span data-r="b2" style="position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(30,110,120,.55);background:rgba(92,224,184,.2);opacity:0;pointer-events:none;"></span>
+          <span data-r="b3" style="position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(30,110,120,.55);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.2);opacity:0;pointer-events:none;"></span>
+          <span data-r="b4" style="position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(30,110,120,.55);background:rgba(92,224,184,.2);opacity:0;pointer-events:none;"></span>
+          <span data-r="b5" style="position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(30,110,120,.55);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.2);opacity:0;pointer-events:none;"></span>
+          <span data-r="b6" style="position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(30,110,120,.55);background:rgba(92,224,184,.2);opacity:0;pointer-events:none;"></span>
+          <div style="position:absolute;left:14px;right:14px;bottom:14px;height:62px;border-radius:31px;background:rgba(30,79,92,.95);box-shadow:0 12px 26px -12px rgba(14,40,46,.55);">
+            <div data-r="ind" style="position:absolute;left:0;top:0;width:48px;height:40px;border-radius:20px;background:rgba(92,224,184,.16);box-shadow:inset 0 0 0 1px rgba(92,224,184,.38);transform:translate3d(6.2px,11px,0);"></div>
+            <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;">
+              <span data-r="ic0" style="display:flex;color:#5CE0B8;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"></path></svg></span>
+              <span data-r="ic1" style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg></span>
+              <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"></path><path d="M9 8.5h6M9 12h6"></path></svg></span>
+              <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></span>
+              <span style="display:flex;color:rgba(255,255,255,.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"></path></svg></span>
+            </div>
+          </div>
+          <div style="position:absolute;top:11px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:13px;background:#000;pointer-events:none;"></div>
+          <div data-r="trykk" style="position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px rgba(14,40,46,.16),0 4px 12px rgba(14,40,46,.22);opacity:0;pointer-events:none;"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 4px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:#1E4F5C;padding:5px 8px;border-radius:7px;">1c</span><span style="font:800 20px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">Bobleløft</span><span style="font:600 12px/1 'Inter',sans-serif;color:#4E6A71;">Fanebytte</span></div>
+        <p style="margin:0;font:500 14px/1.45 'Inter',sans-serif;color:#3F5C63;text-wrap:pretty;">Indikatoren strekker seg som væske mellom fanene. Innholdet bytter med et lite løft, og bobler stiger fra fanen du trykket på.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><span data-r="cIn" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Inn 420 ms</span><span data-r="cUt" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Ut 420 ms</span><span style="font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#4E6A71;">cubic-bezier(.2, .8, .2, 1)</span></div>
+      </div>
+    </div>
+
+    <!-- 1d Menisk -->
+    <div id="1d" data-ov="1d" style="display:flex;flex-direction:column;gap:20px;width:350px;">
+      <div onClick="{{ spill1d }}" title="Klikk for å spille av på nytt" style="cursor:pointer;width:350px;height:734px;box-sizing:border-box;padding:10px;border-radius:50px;background:#0E1F24;box-shadow:0 40px 70px -34px rgba(14,40,46,.6),inset 0 0 0 1.5px rgba(255,255,255,.08);">
+        <div style="position:relative;width:330px;height:714px;border-radius:40px;overflow:hidden;background:#0B1B20;isolation:isolate;transform:translateZ(0);">
+          <div data-r="a" style="position:absolute;inset:0;background:#1E4F5C;">
+            <div style="position:absolute;left:0;right:0;top:0;height:240px;background:linear-gradient(165deg,#EE8148 0%,#B04A26 46%,#1E4F5C 100%);"></div>
+            <div style="position:absolute;left:0;right:0;top:150px;height:92px;background:linear-gradient(180deg,rgba(30,79,92,0),#1E4F5C);"></div>
+            <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#fff;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+            <div style="position:absolute;left:16px;top:50px;width:38px;height:38px;border-radius:50%;background:rgba(14,40,46,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></div>
+            <div style="position:absolute;left:20px;right:20px;top:170px;display:flex;flex-direction:column;gap:6px;"><span style="font:800 26px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#fff;">Burger King</span><span style="font:500 13px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.8);">Bryggen · 15–25 min · 4,6</span></div>
+            <div style="position:absolute;left:16px;right:16px;top:250px;display:flex;flex-direction:column;gap:10px;">
+              <div data-r="rad" style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(150deg,#EE8148,#B7461F);"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;">Whopper-meny</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.68);">Burger, pommes frites og drikke</span></div><span style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">129 kr</span></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(150deg,#E9A25B,#B9662A);"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;">Crispy Chicken</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.68);">Sprø kylling med salat</span></div><span style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">119 kr</span></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(150deg,#E3BE84,#A9824A);"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;">Løkringer</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.68);">9 stk med dipp</span></div><span style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">49 kr</span></div>
+            </div>
+            <div style="position:absolute;left:20px;right:20px;bottom:24px;height:56px;border-radius:28px;background:linear-gradient(180deg,#F26D3D,#E95C2C);box-shadow:0 4px 0 #B8431C,0 14px 26px -10px rgba(233,92,44,.6);display:flex;align-items:center;justify-content:center;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Til kurven · 258 kr</div>
+          </div>
+          <div data-r="dim" style="position:absolute;inset:0;background:#0B1B20;opacity:0;pointer-events:none;"></div>
+          <div data-r="b" style="position:absolute;inset:0;background:#173F4A;visibility:hidden;transform:translate3d(330px,0,0);">
+            <div style="position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(160deg,#EE8148 0%,#B7461F 55%,#7A3020 100%);"></div>
+            <div style="position:absolute;left:0;right:0;top:214px;height:88px;background:linear-gradient(180deg,rgba(23,63,74,0),#173F4A);"></div>
+            <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#fff;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+            <div data-r="tilbake" style="position:absolute;left:16px;top:50px;width:38px;height:38px;border-radius:50%;background:rgba(14,40,46,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></div>
+            <div style="position:absolute;left:20px;right:20px;top:312px;display:flex;flex-direction:column;gap:8px;"><span style="font:800 24px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#fff;">Whopper-meny</span><span style="font:500 13px/1.45 'Inter',sans-serif;color:rgba(255,255,255,.76);text-wrap:pretty;">Flammegrillet burger med pommes frites og drikke.</span></div>
+            <div style="position:absolute;left:16px;right:16px;top:408px;display:flex;flex-direction:column;gap:10px;">
+              <span style="padding-left:4px;font:700 12px/1 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8FF0D2;">Velg drikke</span>
+              <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(92,224,184,.1);box-shadow:inset 0 0 0 1px rgba(92,224,184,.5);"><span style="width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid #5CE0B8;display:flex;align-items:center;justify-content:center;flex:none;"><span style="width:10px;height:10px;border-radius:50%;background:#5CE0B8;"></span></span><span style="flex:1;font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Coca-Cola 0,5 l</span><span style="font:500 12px/1 'Inter',sans-serif;color:rgba(255,255,255,.7);">Inkludert</span></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.35);flex:none;"></span><span style="flex:1;font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Farris 0,5 l</span><span style="font:500 12px/1 'Inter',sans-serif;color:rgba(255,255,255,.7);">Inkludert</span></div>
+            </div>
+            <div style="position:absolute;left:20px;right:20px;bottom:24px;height:56px;border-radius:28px;background:linear-gradient(180deg,#F26D3D,#E95C2C);box-shadow:0 4px 0 #B8431C,0 14px 26px -10px rgba(233,92,44,.6);display:flex;align-items:center;justify-content:center;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Legg til · 129 kr</div>
+            <svg width="330" height="714" viewBox="0 0 330 714" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible;"><polyline data-r="kant" points="0,0 0,714" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-linejoin="round" style="opacity:0;"></polyline></svg>
+          </div>
+          <div style="position:absolute;top:11px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:13px;background:#000;pointer-events:none;"></div>
+          <div data-r="trykk" style="position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px rgba(14,40,46,.16),0 4px 12px rgba(14,40,46,.22);opacity:0;pointer-events:none;"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 4px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:#1E4F5C;padding:5px 8px;border-radius:7px;">1d</span><span style="font:800 20px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">Menisk</span><span style="font:600 12px/1 'Inter',sans-serif;color:#4E6A71;">Push til detalj</span></div>
+        <p style="margin:0;font:500 14px/1.45 'Inter',sans-serif;color:#3F5C63;text-wrap:pretty;">Forkanten buer seg som vannflaten i et glass og retter seg ut idet skjermen lander. Tilbake drar kanten etter seg.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><span data-r="cIn" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Inn 440 ms</span><span data-r="cUt" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Ut 400 ms</span><span style="font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#4E6A71;">cubic-bezier(.32, .72, 0, 1)</span></div>
+      </div>
+    </div>
+
+    <!-- 1e Dykk -->
+    <div id="1e" data-ov="1e" style="display:flex;flex-direction:column;gap:20px;width:350px;">
+      <div onClick="{{ spill1e }}" title="Klikk for å spille av på nytt" style="cursor:pointer;width:350px;height:734px;box-sizing:border-box;padding:10px;border-radius:50px;background:#0E1F24;box-shadow:0 40px 70px -34px rgba(14,40,46,.6),inset 0 0 0 1.5px rgba(255,255,255,.08);">
+        <div style="position:relative;width:330px;height:714px;border-radius:40px;overflow:hidden;background:#0B1B20;isolation:isolate;transform:translateZ(0);">
+          <div data-r="a" style="position:absolute;inset:0;background:#E2DFD8;border-radius:40px;overflow:hidden;transform-origin:50% 0;">
+            <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#1E4F5C;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+            <div style="position:absolute;left:20px;right:20px;top:56px;display:flex;flex-direction:column;gap:4px;"><span style="font:800 28px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#1E4F5C;">Kurv</span><span style="font:500 13px/1.3 'Inter',sans-serif;color:#4E6A71;">Burger King · Bryggen</span></div>
+            <div style="position:absolute;left:16px;right:16px;top:132px;display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(150deg,#EE8148,#B7461F);"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Whopper-meny</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">2 stk</span></div><span style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">258 kr</span></div>
+              <div data-r="levRad" style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:#1E4F5C;color:#5CE0B8;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;">Levering</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:#4E6A71;">Nygårdsgaten 5 · 18:12–18:22</span></div><span style="display:flex;color:#4E6A71;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span></div>
+            </div>
+            <div style="position:absolute;left:20px;right:20px;top:304px;display:flex;flex-direction:column;gap:12px;font:500 14px/1 'Inter',sans-serif;color:#3F5C63;">
+              <div style="display:flex;justify-content:space-between;"><span>Varer</span><span>258 kr</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Frakt</span><span>39 kr</span></div>
+              <div style="height:1px;background:rgba(30,79,92,.14);"></div>
+              <div style="display:flex;justify-content:space-between;font:800 17px/1 'Plus Jakarta Sans',sans-serif;color:#1E4F5C;"><span>Totalt</span><span>297 kr</span></div>
+            </div>
+            <div style="position:absolute;left:16px;right:16px;top:434px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(92,224,184,.22);font:600 13px/1.3 'Inter',sans-serif;color:#14594A;"><span style="width:8px;height:8px;border-radius:50%;background:#2FBF94;flex:none;"></span>Legg til 42 kr for gratis frakt</div>
+            <div style="position:absolute;left:20px;right:20px;bottom:24px;height:56px;border-radius:28px;background:linear-gradient(180deg,#F26D3D,#E95C2C);box-shadow:0 4px 0 #B8431C,0 14px 26px -10px rgba(233,92,44,.6);display:flex;align-items:center;justify-content:center;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Bestill · 297 kr</div>
+          </div>
+          <div data-r="dim" style="position:absolute;inset:0;background:#0B1B20;opacity:0;pointer-events:none;"></div>
+          <div data-r="ark" style="position:absolute;left:0;right:0;bottom:0;height:440px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#24606D 0%,#1A4A56 40%,#163F4A 100%);visibility:hidden;transform:translate3d(0,470px,0);">
+            <div style="position:absolute;left:50%;top:10px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.3);"></div>
+            <div style="position:absolute;left:20px;right:20px;top:32px;display:flex;flex-direction:column;gap:10px;">
+              <div data-r="r0" style="display:flex;flex-direction:column;gap:5px;margin-bottom:6px;"><span style="font:800 22px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#fff;">Levering</span><span style="font:500 13px/1.3 'Inter',sans-serif;color:rgba(255,255,255,.75);">Velg hvordan du vil få maten</span></div>
+              <div data-r="r1" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(92,224,184,.1);box-shadow:inset 0 0 0 1px rgba(92,224,184,.5);"><span style="width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid #5CE0B8;display:flex;align-items:center;justify-content:center;flex:none;"><span style="width:10px;height:10px;border-radius:50%;background:#5CE0B8;"></span></span><div style="flex:1;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.1 'Plus Jakarta Sans',sans-serif;color:#fff;">Levering</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.72);">18:12–18:22 · 39 kr</span></div></div>
+              <div data-r="r2" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.35);flex:none;"></span><div style="flex:1;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.1 'Plus Jakarta Sans',sans-serif;color:#fff;">Henting</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.72);">Klar 18:05 · Bryggen</span></div></div>
+              <div data-r="r3" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#5CE0B8;flex:none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg></span><div style="flex:1;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.1 'Plus Jakarta Sans',sans-serif;color:#fff;">Nygårdsgaten 5</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.72);">Inngang fra gaten · 2. etasje</span></div></div>
+            </div>
+            <div style="position:absolute;left:20px;right:20px;bottom:24px;height:56px;border-radius:28px;background:linear-gradient(180deg,#F26D3D,#E95C2C);box-shadow:0 4px 0 #B8431C,0 14px 26px -10px rgba(233,92,44,.6);display:flex;align-items:center;justify-content:center;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Bekreft</div>
+          </div>
+          <span data-r="k0" style="position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.65);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="k1" style="position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.65);background:rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="k2" style="position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.65);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,0) 34%),rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="k3" style="position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.65);background:rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <span data-r="k4" style="position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;box-sizing:border-box;border:1.2px solid rgba(255,255,255,.65);background:rgba(92,224,184,.12);opacity:0;pointer-events:none;"></span>
+          <div style="position:absolute;top:11px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:13px;background:#000;pointer-events:none;"></div>
+          <div data-r="trykk" style="position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px rgba(14,40,46,.16),0 4px 12px rgba(14,40,46,.22);opacity:0;pointer-events:none;"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 4px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:#1E4F5C;padding:5px 8px;border-radius:7px;">1e</span><span style="font:800 20px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">Dykk</span><span style="font:600 12px/1 'Inter',sans-serif;color:#4E6A71;">Ark nedenfra</span></div>
+        <p style="margin:0;font:500 14px/1.45 'Inter',sans-serif;color:#3F5C63;text-wrap:pretty;">Arket kommer opp med et lite etterslep i midten, som om det bryter vannflaten. Innholdet glir inn trinnvis, og noen bobler slipper fra kanten.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><span data-r="cIn" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Inn 480 ms</span><span data-r="cUt" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Ut 300 ms</span><span style="font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#4E6A71;">cubic-bezier(.3, 1.12, .5, 1)</span></div>
+      </div>
+    </div>
+
+    <!-- 1f Fyll -->
+    <div id="1f" data-ov="1f" style="display:flex;flex-direction:column;gap:20px;width:350px;">
+      <div onClick="{{ spill1f }}" title="Klikk for å spille av på nytt" style="cursor:pointer;width:350px;height:734px;box-sizing:border-box;padding:10px;border-radius:50px;background:#0E1F24;box-shadow:0 40px 70px -34px rgba(14,40,46,.6),inset 0 0 0 1.5px rgba(255,255,255,.08);">
+        <div style="position:relative;width:330px;height:714px;border-radius:40px;overflow:hidden;background:#0B1B20;isolation:isolate;transform:translateZ(0);">
+          <div data-r="a" style="position:absolute;inset:0;background:#1E4F5C;">
+            <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#fff;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+            <div style="position:absolute;left:20px;right:20px;top:56px;display:flex;flex-direction:column;gap:4px;"><span style="font:800 28px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:#fff;">Kurv</span><span style="font:500 13px/1.3 'Inter',sans-serif;color:rgba(255,255,255,.75);">Burger King · Bryggen</span></div>
+            <div style="position:absolute;left:16px;right:16px;top:132px;display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(150deg,#EE8148,#B7461F);"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;">Whopper-meny</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.68);">2 stk</span></div><span style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">258 kr</span></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:44px;height:44px;border-radius:12px;flex:none;background:rgba(92,224,184,.14);color:#5CE0B8;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"><span style="font:700 14px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;">Levering</span><span style="font:500 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.68);">Nygårdsgaten 5 · 18:12–18:22</span></div></div>
+            </div>
+            <div style="position:absolute;left:20px;right:20px;top:304px;display:flex;flex-direction:column;gap:12px;font:500 14px/1 'Inter',sans-serif;color:rgba(255,255,255,.78);">
+              <div style="display:flex;justify-content:space-between;"><span>Varer</span><span>258 kr</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Frakt</span><span>39 kr</span></div>
+              <div style="height:1px;background:rgba(255,255,255,.14);"></div>
+              <div style="display:flex;justify-content:space-between;font:800 17px/1 'Plus Jakarta Sans',sans-serif;color:#fff;"><span>Totalt</span><span>297 kr</span></div>
+            </div>
+            <div style="position:absolute;left:16px;right:16px;top:434px;display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);"><span style="width:38px;height:26px;border-radius:6px;background:#FF5B24;display:flex;align-items:center;justify-content:center;font:800 10px/1 'Plus Jakarta Sans',sans-serif;color:#fff;flex:none;">Vipps</span><span style="flex:1;font:600 14px/1 'Plus Jakarta Sans',sans-serif;color:#fff;">Betal med Vipps</span><span style="display:flex;color:rgba(255,255,255,.6);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span></div>
+          </div>
+          <div data-r="b" style="position:absolute;inset:0;visibility:hidden;background:linear-gradient(180deg,#2A6977 0%,#1E4F5C 52%,#173F4A 100%);">
+            <div style="position:absolute;left:0;right:0;bottom:0;height:40%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,rgba(255,255,255,0) 1px 10px);"></div>
+            <div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;box-sizing:border-box;font:600 14px/1 'Inter',sans-serif;color:#fff;"><span>18:12</span><span style="width:23px;height:11px;border-radius:3.5px;border:1.5px solid currentColor;box-sizing:border-box;opacity:.75;"></span></div>
+            <div style="position:absolute;left:0;right:0;top:214px;display:flex;flex-direction:column;align-items:center;gap:20px;">
+              <svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"></circle><circle data-r="sirkel" cx="46" cy="46" r="34" fill="none" stroke="#5CE0B8" stroke-width="3" stroke-linecap="round" stroke-dasharray="213.6" transform="rotate(-90 46 46)" style="stroke-dashoffset:213.6;"></circle><path data-r="hake" d="M32 47l9.5 9.5L61 37" fill="none" stroke="#5CE0B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="42" style="stroke-dashoffset:42;"></path></svg>
+              <div data-r="tekst" style="display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;">
+                <span style="font:800 28px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#fff;">Bestilt</span>
+                <span style="font:500 14px/1.3 'Inter',sans-serif;color:rgba(255,255,255,.78);">Burger King · Æ-42K</span>
+                <span style="margin-top:6px;padding:9px 14px;border-radius:999px;background:rgba(92,224,184,.16);box-shadow:inset 0 0 0 1px rgba(92,224,184,.42);font:600 13px/1 'Inter',sans-serif;color:#8FF0D2;">Ankommer 18:12–18:22</span>
+              </div>
+            </div>
+          </div>
+          <div data-r="ctaW" style="position:absolute;inset:0;pointer-events:none;transform-origin:165px 664px;">
+            <div data-r="cta" style="position:absolute;left:20px;top:636px;width:290px;height:56px;border-radius:28px;background:linear-gradient(180deg,#F26D3D,#E95C2C);box-shadow:0 4px 0 #B8431C,0 14px 26px -10px rgba(233,92,44,.6);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+              <span data-r="ctaTx" style="font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#fff;white-space:nowrap;">Bestill · 297 kr</span>
+            </div>
+          </div>
+          <svg width="330" height="714" viewBox="0 0 330 714" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible;"><circle data-r="ring" cx="165" cy="664" r="0" fill="none" stroke="#5CE0B8" stroke-width="2" style="opacity:0;"></circle></svg>
+          <div style="position:absolute;top:11px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:13px;background:#000;pointer-events:none;"></div>
+          <div data-r="trykk" style="position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px rgba(14,40,46,.16),0 4px 12px rgba(14,40,46,.22);opacity:0;pointer-events:none;"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 4px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:#1E4F5C;padding:5px 8px;border-radius:7px;">1f</span><span style="font:800 20px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#1E4F5C;">Fyll</span><span style="font:600 12px/1 'Inter',sans-serif;color:#4E6A71;">Bestill → bekreftet</span></div>
+        <p style="margin:0;font:500 14px/1.45 'Inter',sans-serif;color:#3F5C63;text-wrap:pretty;">Knappen samler seg til en dråpe som brister og fyller skjermen. Haken tegnes idet fyllet er ferdig.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><span data-r="cIn" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Inn 580 ms</span><span data-r="cUt" style="padding:6px 10px;border-radius:999px;background:rgba(30,79,92,.08);color:#1E4F5C;font:600 12px/1 'Inter',sans-serif;">Ut 300 ms</span><span style="font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#4E6A71;">cubic-bezier(.6, 0, .3, 1)</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;visTrykk&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Avspilling&quot;},&quot;holdMs&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1000,&quot;min&quot;:500,&quot;max&quot;:2000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Avspilling&quot;},&quot;forskjov&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Avspilling&quot;}}">
+class Component extends DCLogic {
+  state = { fart: 1, pause: false };
+
+  componentDidMount() {
+    const bz = (x1, y1, x2, y2) => {
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+      const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t;
+      const dx = t => (3 * ax * t + 2 * bx) * t + cx;
+      return x => {
+        if (x <= 0) return 0; if (x >= 1) return 1;
+        let t = x;
+        for (let i = 0; i < 8; i++) { const d = sx(t) - x, s = dx(t); if (Math.abs(d) < 1e-6) return sy(t); if (Math.abs(s) < 1e-6) break; t -= d / s; }
+        let lo = 0, hi = 1; t = x;
+        for (let i = 0; i < 30; i++) { const v = sx(t); if (Math.abs(v - x) < 1e-6) break; if (v < x) lo = t; else hi = t; t = (lo + hi) / 2; }
+        return sy(t);
+      };
+    };
+    this.E = {
+      liquid: bz(.55, 0, .1, 1), ut: bz(.22, 1, .36, 1), inn: bz(.45, 0, .2, 1), ios: bz(.32, .72, 0, 1),
+      bolge: bz(.25, 1, .5, 1), synk: bz(.4, 0, 1, 1), spr: bz(.3, 1.12, .5, 1), samle: bz(.6, 0, .3, 1),
+      tab: bz(.2, .8, .2, 1), tabSakte: bz(.55, 0, .15, 1)
+    };
+    this.OV = [
+      { id: '1a', inn: 460, ut: 380, tA: [165, 384], pA: 'kort', psA: .975, tB: [35, 69], pB: 'tilbake', psB: .88, f: this.t1a },
+      { id: '1b', inn: 520, ut: 380, tA: [165, 200], pA: 'hero', psA: .985, tB: [35, 69], pB: 'tilbake', psB: .88, f: this.t1b },
+      { id: '1c', inn: 420, ut: 420, tA: [104.6, 669], pA: 'ic1', psA: .82, tB: [44.2, 669], pB: 'ic0', psB: .82, f: this.t1c },
+      { id: '1d', inn: 440, ut: 400, tA: [165, 284], pA: 'rad', psA: .975, tB: [35, 69], pB: 'tilbake', psB: .88, f: this.t1d },
+      { id: '1e', inn: 480, ut: 300, tA: [165, 244], pA: 'levRad', psA: .975, tB: [165, 160], pB: null, f: this.t1e },
+      { id: '1f', inn: 580, ut: 300, tA: [165, 664], pA: 'ctaW', psA: .965, tB: null, pB: null, f: this.t1f }
+    ];
+    this.klokke = 0; this._fr = 0; this.start = {};
+    let sist = performance.now();
+    const loop = now => {
+      this._raf = requestAnimationFrame(loop);
+      const dt = Math.min(50, now - sist); sist = now;
+      if (!this.state.pause) this.klokke += dt * this.state.fart;
+      this._fr++;
+      this.tegn();
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() { cancelAnimationFrame(this._raf); }
+
+  s(el, k, v) { if (!el) return; const c = el.__ov || (el.__ov = {}); if (c[k] !== v) { c[k] = v; el.style[k] = v; } }
+  sa(el, k, v) { if (!el) return; const c = el.__ova || (el.__ova = {}); if (c[k] !== v) { c[k] = v; el.setAttribute(k, v); } }
+
+  kart(id) {
+    const c = this._k || (this._k = {}); let m = c[id];
+    if (m && m.__root.isConnected && this._fr - m.__t < 120) return m;
+    const root = document.querySelector('[data-ov="' + id + '"]'); if (!root) return null;
+    m = { __root: root, __t: this._fr };
+    root.querySelectorAll('[data-r]').forEach(el => { m[el.getAttribute('data-r')] = el; });
+    c[id] = m; return m;
+  }
+
+  off(i) { return (this.props.forskjov ?? true) ? i * 340 : 0; }
+
+  tegn() {
+    const hold = this.props.holdMs ?? 1000, TR = 170, UT = 220, vis = this.props.visTrykk ?? true;
+    this.OV.forEach((o, i) => {
+      const r = this.kart(o.id); if (!r) return;
+      const cyc = 2 * hold + o.inn + o.ut;
+      const t = (((this.klokke + this.off(i) - (this.start[o.id] || 0)) % cyc) + cyc) % cyc;
+      let p, inn, fase;
+      if (t < hold) { p = 0; inn = true; fase = 0; }
+      else if (t < hold + o.inn) { p = (t - hold) / o.inn; inn = true; fase = 1; }
+      else if (t < 2 * hold + o.inn) { p = 1; inn = true; fase = 2; }
+      else { p = (t - 2 * hold - o.inn) / o.ut; inn = false; fase = 3; }
+      o.f.call(this, r, p, inn);
+      const da = t - (hold - TR), db = t - (2 * hold + o.inn - TR);
+      let d = -1, pt = null, pel = null, ps = 1;
+      if (da >= 0 && da < TR + UT) { d = da; pt = o.tA; pel = o.pA; ps = o.psA || .97; }
+      else if (o.tB && db >= 0 && db < TR + UT) { d = db; pt = o.tB; pel = o.pB; ps = o.psB || .9; }
+      let k = 0, op = 0, sc = 1;
+      if (d >= 0) {
+        if (d < TR) { k = this.E.ut(d / TR); op = Math.min(1, d / 60); sc = .6 + .4 * k; }
+        else { const f = (d - TR) / UT; k = 1 - this.E.inn(f); op = 1 - f; sc = 1 + .35 * f; }
+      }
+      [o.pA, o.pB].forEach(n => { if (n && n !== pel) this.s(r[n], 'transform', 'scale(1)'); });
+      if (pel) this.s(r[pel], 'transform', 'scale(' + (1 - (1 - ps) * k).toFixed(4) + ')');
+      if (vis && pt && op > 0) {
+        this.s(r.trykk, 'opacity', op.toFixed(3));
+        this.s(r.trykk, 'transform', 'translate3d(' + (pt[0] - 18).toFixed(1) + 'px,' + (pt[1] - 18).toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')');
+      } else this.s(r.trykk, 'opacity', '0');
+      const chip = (el, a) => { this.s(el, 'background', a ? '#1E4F5C' : 'rgba(30,79,92,.08)'); this.s(el, 'color', a ? '#FFFFFF' : '#1E4F5C'); };
+      chip(r.cIn, fase === 1); chip(r.cUt, fase === 3);
+    });
+  }
+
+  t1a(r, p, inn) {
+    const E = this.E, R = 422, cl = v => Math.max(0, Math.min(1, v));
+    if (inn) {
+      const e = E.liquid(p), rad = e * R;
+      this.s(r.b, 'visibility', p > 0 ? 'visible' : 'hidden');
+      this.s(r.b, 'clipPath', p >= 1 ? 'none' : 'circle(' + rad.toFixed(1) + 'px at 165px 384px)');
+      this.s(r.binn, 'transform', 'translate3d(0,' + (16 * (1 - E.ut(p))).toFixed(1) + 'px,0)');
+      this.s(r.a, 'transform', 'scale(' + (1 - .04 * e).toFixed(4) + ')');
+      this.s(r.dim, 'opacity', (.3 * e).toFixed(3));
+      const fade = p > 0 && p < 1 ? Math.min(1, p * 10) * Math.pow(1 - p, .8) : 0;
+      this.sa(r.ring, 'r', Math.min(R, rad + 12).toFixed(1)); this.s(r.ring, 'opacity', (.95 * fade).toFixed(3));
+      this.sa(r.ring2, 'r', Math.min(R, rad + 30 * Math.sin(Math.PI * p)).toFixed(1)); this.s(r.ring2, 'opacity', (.45 * fade).toFixed(3));
+      this.s(r.ring3, 'opacity', '0');
+    } else {
+      const e = E.inn(p), rad = (1 - e) * R;
+      this.s(r.b, 'visibility', p < 1 ? 'visible' : 'hidden');
+      this.s(r.b, 'clipPath', 'circle(' + rad.toFixed(1) + 'px at 165px 384px)');
+      this.s(r.binn, 'transform', 'translate3d(0,0,0)');
+      this.s(r.a, 'transform', 'scale(' + (.96 + .04 * e).toFixed(4) + ')');
+      this.s(r.dim, 'opacity', (.3 * (1 - e)).toFixed(3));
+      this.s(r.ring, 'opacity', '0'); this.s(r.ring2, 'opacity', '0');
+      const q = cl((p - .66) / .34);
+      this.sa(r.ring3, 'r', (6 + 48 * E.ut(q)).toFixed(1));
+      this.s(r.ring3, 'opacity', q > 0 && q < 1 ? (.8 * (1 - q)).toFixed(3) : '0');
+    }
+  }
+
+  t1b(r, p, inn) {
+    const E = this.E, W = 330, H = 714, N = 30;
+    let e, y0, amp, ph, k;
+    if (inn) { e = E.bolge(p); y0 = (H + 30) * (1 - e); amp = 18 * Math.sin(Math.PI * p); ph = p * Math.PI * 1.4; k = e; }
+    else { e = E.synk(p); y0 = (H + 30) * e; amp = 14 * Math.sin(Math.PI * p); ph = -p * Math.PI * 1.2; k = 1 - e; }
+    const yf = x => y0 + amp * (.72 * Math.sin(2 * Math.PI * x / W * .85 + ph) + .28 * Math.sin(2 * Math.PI * x / W * 1.9 - ph * 1.5 + 1.2));
+    const full = inn ? p >= 1 : p <= 0, skjult = inn ? p <= 0 : p >= 1;
+    let poly = '', pts = '';
+    for (let i = 0; i <= N; i++) { const x = i * W / N, y = yf(x); poly += x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,'; pts += x.toFixed(1) + ',' + y.toFixed(1) + ' '; }
+    this.s(r.b, 'visibility', skjult ? 'hidden' : 'visible');
+    this.s(r.b, 'clipPath', full || skjult ? 'none' : 'polygon(' + poly + W + 'px ' + H + 'px,0px ' + H + 'px)');
+    this.s(r.binn, 'transform', 'translate3d(0,' + (inn ? 36 * (1 - E.ut(p)) : 0).toFixed(1) + 'px,0)');
+    this.s(r.a, 'transform', 'translate3d(0,' + (-26 * k).toFixed(1) + 'px,0) scale(' + (1 - .03 * k).toFixed(4) + ')');
+    this.s(r.dim, 'opacity', (.34 * k).toFixed(3));
+    const eo = full || skjult ? 0 : Math.min(1, amp / 5);
+    this.sa(r.kant, 'points', pts); this.sa(r.glod, 'points', pts);
+    this.s(r.kant, 'opacity', (.85 * eo).toFixed(3)); this.s(r.glod, 'opacity', eo.toFixed(3));
+    const FX = [38, 88, 146, 198, 250, 296], FS = [6, 4, 7, 5, 4, 6];
+    for (let j = 0; j < 6; j++) {
+      const x = FX[j], y = yf(x) + 8 + (j % 3) * 7 - (inn ? 22 * E.ut(p) : 0);
+      this.s(r['f' + j], 'transform', 'translate3d(' + (x - FS[j] / 2).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)');
+      this.s(r['f' + j], 'opacity', (.9 * eo * (amp / 18)).toFixed(3));
+    }
+  }
+
+  t1c(r, p, inn) {
+    const E = this.E, cl = v => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t;
+    const IW = 48, L0 = 6.2, L1 = 66.6, fa = E.tab(p), sl = E.tabSakte(p);
+    let L, Rr;
+    if (inn) { Rr = lerp(L0 + IW, L1 + IW, fa); L = lerp(L0, L1, sl); }
+    else { L = lerp(L1, L0, fa); Rr = lerp(L1 + IW, L0 + IW, sl); }
+    const w = Rr - L, st = cl((w - IW) / 40), h = 40 - 6 * st;
+    this.s(r.ind, 'width', w.toFixed(1) + 'px'); this.s(r.ind, 'height', h.toFixed(1) + 'px');
+    this.s(r.ind, 'transform', 'translate3d(' + L.toFixed(1) + 'px,' + (11 + (40 - h) / 2).toFixed(1) + 'px,0)');
+    const k = inn ? cl((p - .12) / .5) : 1 - cl((p - .12) / .5);
+    const mix = t => 'rgba(' + Math.round(92 + 163 * t) + ',' + Math.round(224 + 31 * t) + ',' + Math.round(184 + 71 * t) + ',' + (1 - .45 * t).toFixed(3) + ')';
+    this.s(r.ic0, 'color', mix(k)); this.s(r.ic1, 'color', mix(1 - k));
+    const ut = inn ? r.a : r.b, inp = inn ? r.b : r.a;
+    const q1 = cl(p / .4), q2 = cl((p - .18) / .62);
+    this.s(ut, 'opacity', (1 - E.inn(q1)).toFixed(3)); this.s(ut, 'transform', 'translate3d(0,' + (-8 * E.ut(q1)).toFixed(1) + 'px,0)');
+    this.s(inp, 'opacity', E.ut(q2).toFixed(3)); this.s(inp, 'transform', 'translate3d(0,' + (14 * (1 - E.ut(q2))).toFixed(1) + 'px,0)');
+    const x0 = inn ? 104.6 : 44.2, y0 = 646;
+    const B = [[-6, 120, 7, 9], [8, 160, -6, 6], [-14, 96, -5, 5], [14, 132, 8, 8], [0, 182, 4, 4], [-4, 74, -8, 6], [10, 108, 5, 5]];
+    for (let j = 0; j < 7; j++) {
+      const b = B[j], q = cl((p - j * .05) / .62), el = r['b' + j];
+      const x = x0 + b[0] + b[2] * Math.sin(q * Math.PI * 1.3 + j), y = y0 - b[1] * E.ut(q);
+      const op = q <= 0 || q >= 1 ? 0 : (q < .18 ? q / .18 : 1 - (q - .18) / .82) * .9;
+      this.s(el, 'transform', 'translate3d(' + (x - b[3] / 2).toFixed(1) + 'px,' + (y - b[3] / 2).toFixed(1) + 'px,0) scale(' + (.5 + .5 * Math.min(1, q * 2.5)).toFixed(3) + ')');
+      this.s(el, 'opacity', op.toFixed(3));
+    }
+  }
+
+  t1d(r, p, inn) {
+    const E = this.E, W = 330, H = 714, N = 24, e = E.ios(p);
+    const tx = inn ? W * (1 - e) : W * e, b = inn ? 30 * Math.sin(Math.PI * p) : -24 * Math.sin(Math.PI * p);
+    const k = inn ? e : 1 - e, skjult = inn ? p <= 0 : p >= 1;
+    let poly = W + 'px 0px,', pts = '';
+    for (let i = 0; i <= N; i++) {
+      const y = i * H / N, sn = Math.sin(Math.PI * y / H), x = b >= 0 ? b * (1 - sn) : -b * sn;
+      poly += x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,'; pts += (x + .75).toFixed(1) + ',' + y.toFixed(1) + ' ';
+    }
+    this.s(r.b, 'visibility', skjult ? 'hidden' : 'visible');
+    this.s(r.b, 'transform', 'translate3d(' + tx.toFixed(1) + 'px,0,0)');
+    this.s(r.b, 'clipPath', Math.abs(b) < .4 ? 'none' : 'polygon(' + poly + W + 'px ' + H + 'px)');
+    this.sa(r.kant, 'points', pts); this.s(r.kant, 'opacity', (Math.min(1, Math.abs(b) / 8) * .7).toFixed(3));
+    this.s(r.a, 'transform', 'translate3d(' + (-W * .26 * k).toFixed(1) + 'px,0,0)');
+    this.s(r.dim, 'opacity', (.4 * k).toFixed(3));
+  }
+
+  t1e(r, p, inn) {
+    const E = this.E, cl = v => Math.max(0, Math.min(1, v)), W = 330, HS = 440, OFF = 470, N = 24;
+    let ty, amp = 0, k;
+    if (inn) { ty = OFF * (1 - E.spr(p)); const q = cl(p / .72); amp = 15 * Math.sin(Math.PI * q) * (1 - .35 * q); k = E.ut(p); }
+    else { ty = OFF * E.synk(p); k = 1 - E.inn(p); }
+    const skjult = inn ? p <= 0 : p >= 1;
+    this.s(r.ark, 'visibility', skjult ? 'hidden' : 'visible');
+    this.s(r.ark, 'transform', 'translate3d(0,' + ty.toFixed(1) + 'px,0)');
+    if (amp < .4) this.s(r.ark, 'clipPath', 'none');
+    else {
+      let poly = '';
+      for (let i = 0; i <= N; i++) { const x = i * W / N; poly += x.toFixed(1) + 'px ' + (amp * Math.sin(Math.PI * x / W)).toFixed(1) + 'px,'; }
+      this.s(r.ark, 'clipPath', 'polygon(' + poly + W + 'px ' + (HS + 40) + 'px,0px ' + (HS + 40) + 'px)');
+    }
+    this.s(r.dim, 'opacity', (.45 * k).toFixed(3));
+    this.s(r.a, 'transform', 'translate3d(0,' + (10 * k).toFixed(1) + 'px,0) scale(' + (1 - .05 * k).toFixed(4) + ')');
+    for (let i = 0; i < 4; i++) {
+      const q = inn ? cl((p - .1 - i * .06) / .5) : 1, el = r['r' + i];
+      this.s(el, 'opacity', E.ut(q).toFixed(3)); this.s(el, 'transform', 'translate3d(0,' + (16 * (1 - E.ut(q))).toFixed(1) + 'px,0)');
+    }
+    const BX = [64, 122, 184, 238, 284], BS = [6, 4, 7, 5, 4], BR = [46, 30, 58, 38, 26];
+    for (let j = 0; j < 5; j++) {
+      const q = inn ? cl((p - .26 - j * .045) / .5) : 0, x = BX[j];
+      const y = 714 - HS + ty + amp * Math.sin(Math.PI * x / W) - 4 - BR[j] * E.ut(q);
+      this.s(r['k' + j], 'transform', 'translate3d(' + (x - BS[j] / 2).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)');
+      this.s(r['k' + j], 'opacity', q > 0 && q < 1 ? (.85 * Math.sin(Math.PI * q)).toFixed(3) : '0');
+    }
+  }
+
+  t1f(r, p, inn) {
+    const E = this.E, cl = v => Math.max(0, Math.min(1, v)), R = 692;
+    if (inn) {
+      const q1 = cl(p / .3), g = E.samle(q1), q2 = cl((p - .26) / .74), e = E.liquid(q2);
+      this.s(r.cta, 'width', (290 - 234 * g).toFixed(1) + 'px'); this.s(r.cta, 'left', (20 + 117 * g).toFixed(1) + 'px');
+      this.s(r.ctaTx, 'opacity', (1 - cl(q1 / .45)).toFixed(3));
+      this.s(r.cta, 'opacity', (1 - cl(q2 / .3)).toFixed(3));
+      this.s(r.cta, 'transform', 'scale(' + (1 + .35 * E.ut(cl(q2 / .3))).toFixed(4) + ')');
+      const rad = 28 + e * (R - 28);
+      this.s(r.b, 'opacity', '1'); this.s(r.b, 'visibility', q2 > 0 ? 'visible' : 'hidden');
+      this.s(r.b, 'clipPath', q2 >= 1 ? 'none' : 'circle(' + rad.toFixed(1) + 'px at 165px 664px)');
+      const fade = q2 > 0 && q2 < 1 ? Math.min(1, q2 * 10) * Math.pow(1 - q2, .8) : 0;
+      this.sa(r.ring, 'r', Math.min(R, rad + 12).toFixed(1)); this.s(r.ring, 'opacity', (.9 * fade).toFixed(3));
+      const q3 = cl((p - .5) / .42), q4 = cl((p - .68) / .32), q5 = cl((p - .58) / .42);
+      this.s(r.sirkel, 'strokeDashoffset', (213.6 * (1 - E.ut(q3))).toFixed(1));
+      this.s(r.hake, 'strokeDashoffset', (42 * (1 - E.ut(q4))).toFixed(1));
+      this.s(r.tekst, 'opacity', E.ut(q5).toFixed(3));
+      this.s(r.tekst, 'transform', 'translate3d(0,' + (10 * (1 - E.ut(q5))).toFixed(1) + 'px,0)');
+    } else {
+      const e = E.inn(p);
+      this.s(r.cta, 'width', '290px'); this.s(r.cta, 'left', '20px'); this.s(r.ctaTx, 'opacity', '1'); this.s(r.cta, 'transform', 'scale(1)');
+      this.s(r.cta, 'opacity', e.toFixed(3));
+      this.s(r.b, 'clipPath', 'none'); this.s(r.b, 'visibility', p < 1 ? 'visible' : 'hidden'); this.s(r.b, 'opacity', (1 - e).toFixed(3));
+      this.s(r.ring, 'opacity', '0');
+    }
+  }
+
+  renderVals() {
+    const f = this.state.fart, pa = this.state.pause;
+    const ids = ['1a', '1b', '1c', '1d', '1e', '1f'];
+    const sp = id => () => {
+      if (!this.OV) return;
+      const hold = this.props.holdMs ?? 1000, i = ids.indexOf(id);
+      this.start[id] = this.klokke + this.off(i) - (hold - 320);
+    };
+    const v = {
+      fart1: () => this.setState({ fart: 1 }), fart05: () => this.setState({ fart: .5 }), fart025: () => this.setState({ fart: .25 }),
+      bg1: f === 1 ? '#1E4F5C' : 'transparent', fg1: f === 1 ? '#FFFFFF' : '#1E4F5C',
+      bg05: f === .5 ? '#1E4F5C' : 'transparent', fg05: f === .5 ? '#FFFFFF' : '#1E4F5C',
+      bg025: f === .25 ? '#1E4F5C' : 'transparent', fg025: f === .25 ? '#FFFFFF' : '#1E4F5C',
+      pauseBytt: () => this.setState(s => ({ pause: !s.pause })), pauseTx: pa ? 'Spill av' : 'Pause'
+    };
+    ids.forEach(id => { v['spill' + id] = sp(id); });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

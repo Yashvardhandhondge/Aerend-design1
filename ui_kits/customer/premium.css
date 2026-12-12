@@ -1,0 +1,239 @@
+/* =====================================================================
+   Ærend Customer — PREMIUM reskin (korall + navy)
+   Loaded LAST in ui_kits/customer/index.html. Ren reskin: alle skjermer,
+   flyter og komponenter er urørt — kun tokens, flater og bevegelse.
+   Palett fra Reen-splashen: korall #E86657 som handling/energi, navy
+   #16304F som base/kontrast. Kitet er token-drevet, så remappen under
+   gjør mesteparten; resten er målrettede overstyringer av hardkodet
+   lilla + et håndverkslag (skygger, mikrobevegelse).
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Korall-rampe i lilla-rampens roller. 700 er også tekst på lys flate,
+     så den er mørknet forbi Reen-hoveren for kontrast (≈4.9:1). */
+  --ae-purple-700: #B84937;
+  --ae-purple-600: #E86657;
+  --ae-purple-500: #F08D80;
+  --ae-purple-400: #F5B8AF;
+  --ae-purple-100: #FCE7E1;
+  --ae-lavender:   #FAF4F0;   /* varm alabast, ikke kald lavendel */
+  --ae-midnight:   #16304F;   /* navy overtar overskrifter/mørke flater */
+  --ae-ink:        #182A3E;
+
+  /* Nøytraler tones mot navy så de hører til de nye overskriftene. */
+  --ae-gray-50:  #F7F8FA;
+  --ae-gray-100: #EDEFF2;
+  --ae-gray-300: #CBD2DA;
+  --ae-gray-400: #97A1AE;
+  --ae-gray-500: #6E7A89;
+  --ae-gray-600: #4E5D70;
+  --ae-gray-700: #3E4C5E;
+
+  /* Acid-pillen lever inne i navy-heroen — lys korall pop'er der. */
+  --ae-acid: #F5907A;
+
+  --ae-font: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Skygger: navy-tonet dybde, korall-glød på handlinger. */
+  --ae-shadow-card:   0 0 0 1px rgba(22,48,79,0.05), 0 2px 5px rgba(22,48,79,0.06), 0 12px 24px -10px rgba(22,48,79,0.16);
+  --ae-shadow-button: 0 1px 2px rgba(22,48,79,0.10), 0 7px 18px -7px rgba(232,102,87,0.55);
+  --ae-shadow-deep:   0 24px 64px -16px rgba(22,48,79,0.26);
+
+  /* Shiny-systemet: varm hvit→fersken på nøytrale flater, korall-metall
+     på handlingsflater — samme lag som Reen-knappene. */
+  --ae-shiny: linear-gradient(155deg, #ffffff 0%, #fdf0ec 60%, #fae2da 100%);
+  --ae-shiny-purple: linear-gradient(150deg, #F5907A 0%, #E86657 55%, #D9503F 100%);
+  --ae-shiny-shadow: 0 2px 2px rgba(255,255,255,.9) inset, 0 -3px 8px rgba(232,102,87,.13) inset, 0 10px 20px -6px rgba(22,48,79,.4);
+  --ae-shiny-shadow-sm: 0 1px 1px rgba(255,255,255,.9) inset, 0 -2px 6px rgba(232,102,87,.11) inset, 0 6px 14px -5px rgba(22,48,79,.32);
+  --ae-shiny-shadow-purple: 0 1px 1px rgba(255,255,255,.45) inset, 0 2px 6px rgba(94,42,34,.4);
+
+  /* Feed-tokens (feed.css) følger med. --fd-primary maler flater (pille,
+     chips, knapper) og må være handlingskorallen; feed.css bruker den også
+     som tekstfarge, så de tilfellene settes eksplisitt til blekk-korallen. */
+  --fd-primary: #E86657;
+  --fd-primary-ink: #B84937;
+  --fd-accent:  #F08D80;
+  --fd-text:    #16304F;
+  --fd-muted:   #4E5D70;
+  --fd-border:  #F0E7E2;
+  --fd-bg:      #FAF4F0;
+  --fd-track:   #F3EAE5;   /* var udefinert — lilla fallback slo inn */
+}
+
+/* Feed-tekst på lys flate: blekk-korall, ikke flatekorallen (2,98:1). */
+.fd-head .title,
+.fd-post .pacts .visit,
+.fd-post .phead .byae,
+.fd-empty .btn,
+.fd-prof-btns .visit,
+.fd-nav .item.on { color: var(--fd-primary-ink); }
+.fd-post .pacts .visit, .fd-empty .btn, .fd-prof-btns .visit { border-color: var(--fd-primary-ink); }
+/* Segmentpillens glød fulgte lilla. */
+.fd-seg-pill { box-shadow: 0 2px 8px rgba(232,102,87,.32); }
+.fd-prof-card { box-shadow: 0 8px 24px rgba(22,48,79,0.08); }
+
+/* Scenebakteppet rundt telefonrammen: navy-tint i stedet for kittets lilla. */
+.ae-stage { background: radial-gradient(1200px 800px at 50% -10%, rgba(22,48,79,0.08), transparent 60%), var(--ae-lavender); }
+
+/* ---- Merket: alle inline-SVG-gradienter (splash, login, AI, kreditering)
+   bytter stopp fra lilla til korall via presentasjonsattributt-match. ---- */
+stop[stop-color="#b69ee8"] { stop-color: #F7A28E; }
+stop[stop-color="#7f5fc4"] { stop-color: #E86657; }
+stop[stop-color="#6b4fa8"] { stop-color: #D9503F; }
+.sp-by { color: #4E5D70; }
+.sp-by strong { color: #E86657; }
+.sp-word .wm { color: var(--ae-midnight); }
+.sp-mark svg { filter: drop-shadow(0 14px 28px rgba(232,102,87,.38)); }
+
+/* ---- Navy-heroene: basen er navy, korallen er energien oppå. Samme
+   gradient som Reen-splashen, så de to appene deler slektskap. ---- */
+.h-hero, .tf-top { background: linear-gradient(170deg, #1B3A5C 0%, #16304F 58%, #12283F 100%); }
+.tf-top .cart .count { background: var(--ae-purple-600); border-color: #16304F; }
+.h-search { background: linear-gradient(160deg, #ffffff 0%, #fdf0ec 100%);
+  box-shadow: 0 1px 1px rgba(255,255,255,.9) inset, 0 -2px 6px rgba(232,102,87,.10) inset, 0 8px 20px -6px rgba(4,12,24,.5); }
+.h-search .spark { background: var(--ae-shiny-purple);
+  box-shadow: 0 2px 5px rgba(4,12,24,.4), 0 1px 1px rgba(255,255,255,.5) inset; }
+.h-circle-btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.16); }
+.h-circle-btn.acid { background: var(--ae-shiny);
+  box-shadow: 0 2px 2px rgba(255,255,255,.9) inset, 0 -3px 8px rgba(232,102,87,.13) inset, 0 8px 18px -5px rgba(4,12,24,.5); }
+
+/* ---- Kategorihjulet: fysiske pucker. Hver brikke er tre lag — sidevegg
+   (tykkelsen), toppflate (materialet) og glans (lyset) — så de leser som
+   støpte objekter i stedet for flate sirkler med skygge. ---- */
+.h-wheel { perspective: 900px; }
+.h-wheel::before { content:""; position:absolute; left:50%; top:50%; width:330px; height:330px; margin:-165px 0 0 -165px;
+  border-radius:50%; pointer-events:none;
+  background: radial-gradient(closest-side, rgba(240,141,128,.16), rgba(240,141,128,.05) 58%, transparent 72%); }
+.h-wheel .chip { background: none; box-shadow: none; overflow: visible;
+  filter: drop-shadow(0 16px 16px rgba(2,8,18,.5)) drop-shadow(0 3px 4px rgba(2,8,18,.35)); }
+.h-wheel .chip:hover { box-shadow: none; }
+.h-wheel .chip .wall { position:absolute; inset:0; border-radius:50%;
+  background: linear-gradient(180deg, #F6DED5 0%, #D19C8B 40%, #A8664F 74%, #8A4E3C 100%);
+  transform: translateY(5px) scale(.985); }
+.h-wheel .chip .face { position:absolute; inset:0; border-radius:50%; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  background:
+    radial-gradient(78% 60% at 30% 16%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(168deg, #FFFDFC 0%, #FFF2ED 38%, #FBDDD3 76%, #F2C6B7 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,1),
+    inset 0 -5px 9px -3px rgba(150,70,52,.32),
+    inset 0 0 0 1px rgba(255,255,255,.7),
+    inset 0 0 14px -4px rgba(232,102,87,.18); }
+.h-wheel .chip .sheen { position:absolute; left:-14%; top:-30%; width:100%; height:78%; pointer-events:none;
+  border-radius:50%; transform: rotate(-18deg);
+  background: linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.28) 46%, rgba(255,255,255,0) 100%);
+  filter: blur(4px); opacity:.72; }
+.h-wheel .chip .ic { position:relative; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  color: var(--ae-purple-700);
+  background: linear-gradient(180deg, #F7DDD4 0%, #FFF8F5 100%);
+  box-shadow: inset 0 2px 3px rgba(150,70,52,.30), inset 0 -1.5px 0 rgba(255,255,255,1), 0 1px 0 rgba(255,255,255,.9); }
+.h-wheel .chip .lb { position:relative; font-size:10px; font-weight:800; letter-spacing:.005em; line-height:1;
+  color: var(--ae-purple-700); text-shadow: 0 1px 0 rgba(255,255,255,.95); }
+.h-wheel .chip svg { filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)); }
+.h-wheel .chip:active .face { transform: translateY(2px); }
+.h-wheel .chip:active .wall { transform: translateY(3px) scale(.985); }
+.h-wheel .chip .face, .h-wheel .chip .wall { transition: transform .16s cubic-bezier(.34,1.4,.5,1); }
+
+/* Midtpucken: korallmerket som en støpt brikke med egen tykkelse og gloss. */
+.h-wheel .orb { width:86px; height:86px; border-radius:28px; padding:0; background:none; box-shadow:none; overflow:visible;
+  filter: drop-shadow(0 20px 22px rgba(2,8,18,.6)) drop-shadow(0 4px 6px rgba(2,8,18,.4)); }
+.h-wheel .orb .wall { position:absolute; inset:0; border-radius:28px;
+  background: linear-gradient(180deg, #C4523E 0%, #8E3323 62%, #6E2417 100%);
+  transform: translateY(7px) scale(.99); }
+.h-wheel .orb .face { position:absolute; inset:0; border-radius:28px; overflow:hidden;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55), inset 0 -4px 0 rgba(90,25,15,.38),
+    inset 0 0 0 1px rgba(255,255,255,.28), inset 0 -14px 22px -12px rgba(90,25,15,.55); }
+.h-wheel .orb .face img { width:100%; height:100%; border-radius:28px; filter:none; }
+.h-wheel .orb .gloss { position:absolute; left:5%; top:4%; right:30%; height:42%; pointer-events:none;
+  border-radius:22px 22px 60% 40%;
+  background: linear-gradient(170deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.16) 55%, rgba(255,255,255,0) 100%);
+  filter: blur(.5px); }
+
+/* Banene: tynnere, med lysende topp der pucken «går inn» i lyset. */
+.h-wheel .ring-bg::before, .h-wheel .ring-bg::after { border-color: rgba(255,255,255,.10); }
+.h-wheel .ring-bg::before { border-top-color: rgba(240,141,128,.55); box-shadow: 0 0 22px -6px rgba(240,141,128,.30) inset; }
+.h-wheel .ring-bg::after { border-top-color: rgba(240,141,128,.7); box-shadow: 0 0 30px -10px rgba(240,141,128,.28) inset; }
+
+/* ---- Nav-pillen: navy glass, korall aktiv brikke. ---- */
+.ae-pillnav .pill { border-color: rgba(22,48,79,0.10);
+  box-shadow: 0 14px 34px -12px rgba(22,48,79,0.34), 0 2px 6px -2px rgba(22,48,79,0.12); }
+.pn-item.on { box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 6px 14px -4px rgba(232,102,87,.6); }
+
+/* ---- Hardkodet lilla-glød → korall/navy, flate for flate. ---- */
+.ps-row .ic svg, .lr .ic svg, .cl-chip svg, .sd-subcat svg, .sd-logo svg { filter: drop-shadow(0 1px 1px rgba(184,73,55,.3)); }
+.ae-btn--primary, .pm-foot .order, .op-foot .ae-btn--primary {
+  box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 8px 20px -6px rgba(232,102,87,.55) !important; }
+.ae-input:focus { border-color: var(--ae-purple-600); box-shadow: 0 0 0 4px rgba(232,102,87,0.14); }
+.ps-field input:focus { border-color: var(--ae-purple-600); box-shadow: 0 0 0 4px rgba(232,102,87,0.14); }
+.sh-opt[data-on="true"] { border-color: var(--ae-purple-600); background: rgba(232,102,87,0.05); }
+.tk-step.active .node { box-shadow: 0 0 0 4px rgba(232,102,87,0.18); }
+.tk-otp { background: linear-gradient(135deg, rgba(232,102,87,0.12), rgba(232,102,87,0.04)); border-color: rgba(232,102,87,0.26); }
+.sp-pin[data-on="true"] { box-shadow: 0 4px 14px rgba(232,102,87,.55); }
+.sp-mapme { box-shadow: 0 0 0 6px rgba(232,102,87,.22); }
+.ae-btn--ghost:hover { background: rgba(232,102,87,0.08); }
+
+/* Forundringsposer-inngangen: navy kort med korall-ikonbrikke. */
+.sp-entry { background: linear-gradient(140deg, #1B3A5C, #12283F); }
+.sp-entry .ic { background: var(--ae-shiny-purple);
+  box-shadow: 0 1px 1px rgba(255,255,255,.4) inset, 0 4px 10px -3px rgba(4,12,24,.5); }
+
+/* Navy-tonede scrims i forundringsposer (var midnattslilla). */
+.sp-card .ph .cat { background: rgba(22,48,79,.66); }
+.sp-card .ph .sold { background: rgba(22,48,79,.58); }
+.sp-hero .scrim { background: linear-gradient(to bottom, rgba(22,48,79,.44) 0, rgba(22,48,79,0) 46%, rgba(22,48,79,.52) 100%); }
+
+/* =====================================================================
+   HÅNDVERKSLAGET — dybde, respons og liv. Ingen struktur endres.
+   ===================================================================== */
+
+/* Kort svarer på trykk: senkes et hakk med kortere skygge. */
+.h-rcard:active, .sd-prod:active, .tf-card:active, .sr-row:active,
+.h-promo-card:active, .sp-card:active, .cl-item:active, .ps-order:active {
+  transform: translateY(1px) scale(.985);
+  transition: transform .12s ease, box-shadow .15s ease;
+  box-shadow: 0 1px 2px rgba(22,48,79,.08), 0 6px 14px -8px rgba(22,48,79,.22);
+}
+
+/* Skjermbytte: innholdet stiger inn med lett stagger. Screens remountes,
+   så animasjonen kjører kun ved navigasjon — ikke ved re-render. */
+.ae-body > * { animation: prem-rise .42s cubic-bezier(.22,1,.36,1) both; }
+.ae-body > *:nth-child(1) { animation-delay: 0s; }
+.ae-body > *:nth-child(2) { animation-delay: .04s; }
+.ae-body > *:nth-child(3) { animation-delay: .08s; }
+.ae-body > *:nth-child(4) { animation-delay: .12s; }
+.ae-body > *:nth-child(5) { animation-delay: .16s; }
+.ae-body > *:nth-child(n+6) { animation-delay: .2s; }
+@keyframes prem-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* «Se alle» leser som en handling: korall-pille med tynn kant. */
+.h-see-all { font-weight: 800; color: var(--ae-purple-700); background: var(--ae-purple-100);
+  box-shadow: inset 0 0 0 1px rgba(232,102,87,.22); }
+
+/* Produktkortenes pluss og pris får mer smell. */
+.sd-prod .price { color: var(--ae-purple-700); }
+.sd-prod .add { border-radius: 11px; }
+
+/* Kvitteringsfargen på delte sveipeknapper følger korallen via tokens. */
+
+/* Kortskyggene: app.css hardkoder den gamle lilla midnattstinten
+   rgba(45,27,91,…) i stedet for å lese --ae-shadow-card, så token-remappen
+   over aldri nådde appens største kort. Samme alfaer, navy tint. */
+.h-rcard { box-shadow: 0 2px 4px rgba(22,48,79,.05), 0 14px 26px -12px rgba(22,48,79,.26); }
+.h-rcard:hover { box-shadow: 0 4px 8px rgba(22,48,79,.07), 0 20px 34px -14px rgba(22,48,79,.34); }
+.h-promo-card { box-shadow: 0 2px 4px rgba(22,48,79,.05), 0 16px 30px -12px rgba(22,48,79,.28); }
+.h-promo-card:hover { box-shadow: 0 4px 8px rgba(22,48,79,.07), 0 22px 40px -14px rgba(22,48,79,.36); }
+.h-promo-card .badge { box-shadow: 0 4px 8px rgba(22,48,79,.2); }
+.sd-prod { box-shadow: 0 2px 4px rgba(22,48,79,.05), 0 16px 30px -12px rgba(22,48,79,.26); }
+.sd-prod:hover { box-shadow: 0 4px 8px rgba(22,48,79,.07), 0 22px 40px -14px rgba(22,48,79,.34); }
+.sd-prod .ph { box-shadow: 0 6px 14px -5px rgba(22,48,79,.32); }
+.tf-card { box-shadow: 0 4px 14px rgba(22,48,79,.09); }
+.co-card { box-shadow: 0 2px 4px rgba(22,48,79,.05), 0 16px 30px -12px rgba(22,48,79,.24); }
+.sp-entry { box-shadow: 0 10px 26px -12px rgba(22,48,79,.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-body > * { animation: none; }
+  .h-rcard:active, .sd-prod:active, .tf-card:active, .sr-row:active,
+  .h-promo-card:active, .sp-card:active, .cl-item:active, .ps-order:active { transform: none; }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Velg din klubb (web)" subtitle="reendugnad.no — klubbvelger, desktop + mobil" -->
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ærend · Velg din klubb</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="website/website.css" />
+<link rel="stylesheet" href="website/club-picker.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 176 176" xmlns="http://www.w3.org/2000/svg"><rect width="176" height="176" rx="40" fill="#7F5FC4"/><path d="M52 132L88 44l36 88M66 96h60M104 44h22M104 132h22" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+<div id="root"></div>
+
+<!-- icon set + small shared components (self-contained) -->
+<script type="text/babel" src="dugnad/i18n.jsx"></script>
+<script type="text/babel" src="website/site-data.jsx"></script>
+<!-- tweaks shell -->
+<script type="text/babel" src="website/tweaks-panel.jsx"></script>
+<!-- club picker screen -->
+<script type="text/babel" src="website/club-picker.jsx"></script>
+<script type="text/babel">
+  ReactDOM.createRoot(document.getElementById("root")).render(<ClubPicker />);
+</script>
+</body>
+</html>

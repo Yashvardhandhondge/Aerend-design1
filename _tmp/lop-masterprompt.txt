@@ -1,0 +1,122 @@
+ÆREND
+Fjordløpet — masterprompt 2: forbedringer
+Versjon 1.0 · 20. november 2026 · hører til spec-dokumentet «Fjordløpet – The Waiting Game v1.2» · brukes etter masterprompt v1.1, som bygget spillet
+Slik bruker du den
+Åpne Claude Design-prosjektet der «Ærend Kunde Bergen» og komponenten «Fjordlopet» ligger.
+Kopier alt mellom de to linjene under, og lim det inn som én melding.
+Claude Design stopper etter runde 1. Spill noen seilaser, og svar «fortsett» eller si hva som må justeres før runde 2.
+Når runde 2 er ferdig, går du gjennom punktene under «Kontroll før du leverer» nederst i prompten.
+Runde 1 er selve spillfølelsen: én distanse, redningsvest, tettere løp, tilbakemeldinger og ny sluttskjerm. Runde 2 er det som gir grunn til å komme tilbake: spøkelsesbåt, landemerker, rival, sjøkort og merker. Poengene og premiene er uendret.
+KOPIER FRA HER
+OPPDRAG
+Forbedre spillet «Fjordløpet» i prototypen «Ærend Kunde Bergen». Spillet finnes og virker, og skal ikke bygges på nytt. Målet er at hver seilas skal være tett, lett å lese og vanskelig å legge fra seg: det skal alltid være noe å gjøre, alt kunden gjør skal gi et svar, og sluttskjermen skal gjøre det lett å seile en gang til.
+Gjør endringene i komponentfilen «Fjordlopet», så de gjelder alle prototypene som importerer den.
+ARBEIDSMÅTE
+Gjør dette i to runder.
+Runde 1: punkt 1, 2, 3, 4, 5, 9 og 12. Stopp og vis meg spillet.
+Runde 2, når jeg har svart: punkt 6, 7, 8, 10 og 11.
+HARDE GRENSER
+Endre bare Fjordløpet. Ingen andre skjermer, farger, tekster eller logikk.
+Behold det som virker: kaien med Bryggen, sjøkortet med tåke, ukelisten, losgraden, livbøyene for seilaser igjen, leveringsstripen, vilkårene og reglene for når spillet er åpent.
+Behold poengreglene: Bøye 1 gir 3 poeng, Bøye 2 gir 6, Bryggen gir 12, ny rekord gir 3 ekstra, maks 15 per bestilling.
+Bruk Ærend designsystem: fjord #1E4F5C, ull #F5F3EF, bark #23201D, mint #5CE0B8, glød #F26D3D (maks ett glød-element per flate), gull #F2C14E, Plus Jakarta Sans.
+Løpet er fortsatt fast og likt hver gang. Ingen tilfeldighet, verken i løpet eller i belønningene.
+Legg ikke til noe av dette: ekstra seilaser mot betaling eller større handlekurv, premier som trekkes tilfeldig, eller rekker og fremgang som går tapt når kunden ikke bestiller.
+1. ÉN DISTANSE
+I dag viser spillet to forskjellige distanser. Under spilling står det 241 m øverst, mens «Bøye 2 om 299 m» regner fra 201 m. På sluttskjermen står det 311 m, mens «229 m til Bøye 2» regner fra 271 m. Årsaken er at hver kasse legger til 20 m.
+Fjern kassebonusen. Distansen er bare hvor langt båten har seilt.
+Det samme tallet brukes overalt: under spilling, på sluttskjermen, på sjøkortet, i ukelisten, i merkene og i losgraden.
+2. KASSER GIR REDNINGSVEST
+Kassene får et formål. Vis en måler med åtte felt øverst, ved distansen. Hver kasse fyller ett felt, og kassen flyr synlig fra vannet til måleren.
+Når måleren er full får båten en redningsvest, vist som en livbøye rundt båten.
+Treffer båten en hindring med redningsvest: livbøyen sprekker, måleren tømmes, båten blinker og kan ikke treffes i ett sekund, teksten «Redningsvesten tok støyten» vises ved båten, og seilasen fortsetter.
+Uten redningsvest avslutter et treff seilasen.
+Kasser som plukkes mens måleren er full teller i statistikken og i merket Kassejeger, men ikke i måleren.
+Gull og Platina starter bestillingens første seilas med full måler. Det erstatter redningsvesten de har i dag. Bronse og Sølv starter med tom måler.
+Brikkene med antall kasser og «Nære på» øverst fjernes. Måleren tar plassen.
+3. NÆRE PÅ
+«Nære på» skal belønnes. Det er nære på når båten forlater banen til en hindring mindre enn 0,3 sekunder før den ville truffet, eller går inn i en bane mindre enn 0,3 sekunder etter at en hindring i bevegelse har forlatt den. Det telles én gang per hindring.
+Hver «Nære på» fyller ett felt i måleren, som en kasse.
+Vis teksten «Nære på» ved hindringen, ikke midt på skjermen.
+4. FYLL VANNET
+I dag er det én hindring og to kasser på skjermen om gangen, og to til tre sekunder mellom hvert valg. Det er for lite.
+De første 40 meterne er åpent vann. Etter det skal kunden ta et valg omtrent hvert sekund: 0,9 til 1,4 sekunder mellom radene, og 0,6 til 0,9 sekunder etter 700 m. Et valg er en rad som tvinger et banebytte, eller som byr på kasser i en annen bane.
+Det skal aldri gå mer enn to sekunder uten et valg.
+Bygg løpet i bølger: 8 til 12 sekunder der presset øker, så 2 til 3 sekunder åpent vann med en kassebue. Etter hver milepæl kommer alltid en slik pust.
+Legg kassene i buer på tre til fem som tegner en vei mellom banene, omtrent én bue per 60 m. Minst halvparten av buene går gjennom den vanskelige siden, så kunden må velge mellom trygt og lønnsomt.
+Bruk alle hindringene, også sammen: bøye, tømmerstokk, fiskegarn, kajakk, Beffen, måke og regnbyge. Det skal alltid finnes en vei gjennom med de banebyttene kunden rekker.
+Marker de tre banene med svake skumstriper, så det er tydelig hvor båten kan ligge.
+Kunden har styringen innen 1,5 sekunder etter trykk på «Sett seil» eller «Seil igjen».
+5. SPILLFØLELSE
+Alt kunden gjør skal gi et svar som synes. Lyd er av som standard, så ingenting skal være avhengig av lyd.
+Banebytte: båten krenger og kaster sprut på yttersiden.
+Kasse: kassen flyr til måleren, og feltet lyser opp.
+Nære på: teksten ved hindringen og et zoom på 3 prosent i 0,2 sekunder.
+Full måler: livbøyen lukker seg rundt båten.
+Redningsvest brukt: livbøyen sprekker, og båten blinker i ett sekund.
+Milepæl: vimpelrekken smeller, og poengene flyr til telleren. Vis feiringen én gang og med én tekst. I dag står «Bøye 1 · 3 poeng» to steder samtidig.
+«Din beste» passert: «Ny rekord» og et gullglimt.
+Treff: bildet fryser i 0,15 sekunder, så et plask, og båten kantrer.
+Fart: skumstripene og breddene går fortere, og kjølvannet blir lengre.
+Farten i spillet endres aldri for effektens skyld. Ingen sakte film.
+Med redusert bevegelse: ingen zoom, ingen risting og ingen parallakse. Resten beholdes.
+Lyd: legg en lydbryter på pauseskjermen. Lag lydene i koden, uten lydfiler. Med lyd på: et sus ved banebytte, en tone som stiger ett trinn for hver kasse på rad og begynner på nytt etter 1,5 sekunder, et horn ved milepæl, en fanfare ved ny rekord og et dunk ved treff.
+6. SPØKELSESBÅTEN
+Fra og med kundens andre seilas på ukens led seiler en gjennomsiktig båt kundens egen beste seilas, banebytte for banebytte. Ta opp banebyttene i hver seilas, og spill av den beste.
+Spøkelsesbåten kan ikke treffes og stopper ved flagget «Din beste».
+Har kunden en rekord fra før uten opptak, lag et opptak som passer til løpet frem til rekorden.
+Vis aldri andre kunders seilaser som spøkelser.
+7. LANDEMERKER
+Sett 8 til 12 landemerker på breddene på faste steder i løpet: Naustet, Kranen, Fyret, Akvariet, Festningen, Seilskipet, Verftet og Sjøbadet. De påvirker ikke spillet.
+Plasser et landemerke 20 til 40 m før de vanskeligste stedene, så kunden kan huske «etter Fyret kommer måken».
+Tegn dem i samme stil som Bryggen på kaien.
+8. RIVALEN
+Kunden rett over på ukelisten er rivalen. I prototypen er kunden nummer 31 med 516 m, og «Seiler 30» har 528 m.
+Vis rivalen tre steder: på kaien («Seiler 30 · 12 m foran deg»), som et flagg på vannet der rivalen stoppet, og på sluttskjermen.
+Flaggene på vannet er «Din beste» i mint, rivalen i ull og «Ukens beste» i gull.
+Er kunden på førsteplass, vises den som ligger bak.
+9. SLUTTSKJERMEN
+I dag ligger «Seil igjen» under seks moduler, og skjermen sier ikke hva som stoppet seilasen. Bygg den om slik at dette vises uten å rulle, i denne rekkefølgen:
+Linje 1: distansen, stort. «311 m»
+Linje 2: hva som stoppet seilasen, og hvor. «Tømmerstokken etter Fyret tok deg ved 311 m». Ved ny rekord står «Ny rekord» her i stedet, i gull. Før landemerkene finnes: «Tømmerstokken tok deg ved 311 m».
+Linje 3: det nærmeste målet, bare ett. Velg det som er kortest unna i meter av neste milepæl, kundens rekord, rivalen og topp ti. Mangler et merke en femdel eller mindre, vises merket i stedet. Eksempler: «29 m til Bøye 2 · +6 poeng», «Seiler 30 er 12 m foran deg», «4 kasser til Kassejeger».
+Linje 4: poengene for bestillingen så langt, og når de utbetales. «+3 poeng når ærendet er levert»
+Linje 5: knappen «Seil igjen · 2 igjen» i glød, innen rekkevidde for tommelen.
+«Til kaien» og «Til sporing» er små lenker under knappen.
+Under, ved rulling: statistikk, ukens merker, sjøkortet med et merke der seilasen stoppet, og lenken til ukelisten.
+Sluttskjermen er oppe innen 0,9 sekunder etter treffet.
+Etter bestillingens siste seilas beholdes linje 3, og knappen byttes med «Neste seilas ved neste bestilling» og «Til sporing».
+Fjern brikken «Redningsvesten tok støyten» fra sluttskjermen. Teksten hører hjemme i spillet, i øyeblikket vesten brukes.
+10. SJØKORTET
+Trykk på sjøkortet åpner det i full skjerm: landemerkene med navn, milepælene, og et merke der hver av ukens seilaser stoppet («Her gikk det galt»). Tåken ligger fortsatt over det kunden ikke har seilt.
+Vis rivalens flagg på sjøkortet sammen med «Din beste» og «Ukens beste».
+11. MERKER
+Merkene gir ikke poeng. Første gang et merke tas, låser det opp pynt til båten. Tas det igjen en senere uke, får merket en stjerne, opptil tre.
+Seks merker. Tre vises hver uke, de samme for alle:
+Kassejeger: 40 kasser i løpet av uken. Låser opp vimpel i gull.
+Stålnerver: 10 «Nære på» i løpet av uken. Låser opp kjølvann i mint.
+Bryggevant: 1 000 m seilt i løpet av uken. Låser opp gallionsfigur med Bryggen-gavl.
+Tørrskodd: nå Bøye 1 uten å bruke redningsvest. Låser opp kjølvann i gull.
+Rekordjeger: slå egen rekord to ganger i løpet av uken. Låser opp gallionsfigur med stjerne.
+Tre på rad: tre seilaser forbi Bøye 1 i samme bestilling. Låser opp vimpel med tre striper.
+Når et merke tas, vises det på sluttskjermen sammen med pynten det låser opp.
+På kaien kan kunden velge hvilken pynt båten skal ha. Pynt påvirker aldri spillet.
+12. RETTELSER
+Leveringsstripen skal ligge øverst også under spilling, i en smal utgave som ikke dekker banene.
+Ægil nederst i venstre hjørne dekker venstre bane under spilling. Flytt ham ut av banene, eller vis ham bare ved milepæler og treff.
+Øverst under spilling står bare dette: distansen, én linje med neste mål («Bøye 2 om 299 m»), måleren og pauseknappen.
+TWEAKS
+Behold de som finnes, og legg til: måler ved start (0–8 felt), spøkelsesbåt (av/på), rival (av/på), tetthet (rolig, normal, tett), lyd (av/på).
+KONTROLL FØR DU LEVERER
+Distansen er den samme på spillskjermen, sluttskjermen, sjøkortet og i merkene.
+Etter 40 m går det aldri mer enn to sekunder uten et valg.
+Åtte kasser gir redningsvest, og et treff med redningsvest avslutter ikke seilasen.
+Milepælen feires én gang.
+Sluttskjermen viser distanse, årsak, ett mål, poeng og «Seil igjen» uten å rulle.
+En ny seilas er i gang innen 1,5 sekunder etter trykk på «Seil igjen».
+Spøkelsesbåten vises fra andre seilas og kan ikke treffes.
+Leveringsstripen er synlig under spilling.
+Glød er brukt på maks ett element per flate.
+Spillet kan fortsatt spilles med én tommel, og reglene for når spillet er åpent er uendret.
+Avslutt hver runde med en kort liste over hva som ble endret.
+TIL HER

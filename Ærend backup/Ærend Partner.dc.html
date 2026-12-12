@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#F5F3EF"></rect><path d="M30 54 L60 32 L90 54 V88 H30 Z" fill="none" stroke="#1E4F5C" stroke-width="5" stroke-linejoin="round"></path><rect x="46" y="62" width="28" height="26" rx="4" fill="#F26D3D"></rect><path d="M24 54 H96" stroke="#1E4F5C" stroke-width="5" stroke-linecap="round"></path></svg></template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF;}
+a{color:#1E4F5C;} a:hover{color:#B9441A;}
+@keyframes ptInn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@keyframes ptArk{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes ptPuls{0%,100%{opacity:.5;}50%{opacity:1;}}
+@keyframes ptUsett{0%,100%{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);}50%{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5),0 0 0 6px rgba(185,68,26,.18);}}
+@keyframes ptRegn{0%{transform:translateY(-12px);opacity:0;}15%{opacity:.6;}100%{transform:translateY(46px);opacity:0;}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;}}
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <symbol id="p-merke-flat" viewBox="-30 -14 172 138"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="#3A7D8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="#F26D3D" stroke-width="6.5" stroke-linecap="round"></path></g></symbol>
+    <symbol id="p-merke-mono" viewBox="-30 -14 172 138"><g transform="rotate(-5 60 53)"><path d="M14 90 L60 16 V90 M34 58 H60 M62 16 H104 M62 53 H96 M62 90 H104" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-14 60 H8 M-8 76 H4" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"></path></g></symbol>
+    <symbol id="p-bryggen" viewBox="0 0 390 74" preserveAspectRatio="none">
+      <g transform="skewX(-2)"><path d="M0 70 V26 L12 12 L24 26 V70 Z" fill="#7A3A2A"></path><path d="M26 70 V30 L40 14 L54 30 V70 Z" fill="#8E3B2E"></path></g>
+      <path d="M56 70 V32 L70 16 L84 32 V70 Z" fill="#E1642E"></path><path d="M86 70 V36 L99 20 L112 36 V70 Z" fill="#C8443A"></path><path d="M114 70 V38 L127 23 L140 38 V70 Z" fill="#E9E2D2"></path><path d="M142 70 V40 L155 26 L168 40 V70 Z" fill="#F4F1EA"></path><path d="M170 70 V42 L182 29 L194 42 V70 Z" fill="#C8443A"></path><path d="M196 70 V44 L208 32 L220 44 V70 Z" fill="#E1642E"></path><path d="M222 70 V46 L234 34 L246 46 V70 Z" fill="#D9A254"></path><path d="M248 70 V47 L259 36 L270 47 V70 Z" fill="#F4F1EA"></path><path d="M272 70 V48 L283 38 L294 48 V70 Z" fill="#C8443A"></path><path d="M296 70 V50 L307 40 L318 50 V70 Z" fill="#E9E2D2"></path><path d="M320 70 V51 L331 42 L342 51 V70 Z" fill="#D9A254"></path><path d="M344 70 V52 L355 43 L366 52 V70 Z" fill="#E1642E"></path><path d="M368 70 V53 L379 44 L390 53 V70 Z" fill="#C8443A"></path>
+      <g fill="#FFCE7A" opacity=".95"><rect x="6" y="34" width="4" height="6"></rect><rect x="34" y="38" width="4" height="6"></rect><rect x="64" y="42" width="4" height="6"></rect><rect x="94" y="45" width="4" height="6"></rect><rect x="122" y="47" width="4" height="5"></rect><rect x="150" y="49" width="4" height="5"></rect><rect x="178" y="51" width="4" height="5"></rect><rect x="204" y="52" width="4" height="5"></rect><rect x="230" y="54" width="4" height="5"></rect><rect x="255" y="55" width="4" height="5"></rect><rect x="279" y="56" width="4" height="5"></rect><rect x="303" y="57" width="4" height="5"></rect><rect x="327" y="58" width="4" height="5"></rect><rect x="351" y="59" width="4" height="5"></rect><rect x="375" y="60" width="4" height="5"></rect></g>
+      <rect y="69" width="390" height="5" fill="#2C2114"></rect>
+    </symbol>
+    <symbol id="p-fjell" viewBox="0 0 390 46" preserveAspectRatio="none"><path d="M0 46 C50 26 110 12 180 8 C250 4 320 14 390 26 V46 Z" fill="#2E5A4C"></path><path d="M0 46 C60 32 130 22 200 20 C270 18 330 26 390 36 V46 Z" fill="#24443C"></path></symbol>
+  </defs>
+</svg>
+<div style="min-height:100vh;padding:34px 24px 60px;font-family:Inter,sans-serif;color:#23201D;display:flex;flex-direction:column;align-items:center;">
+  <div style="display:flex;align-items:center;gap:0;">
+    <svg width="40" height="32"><use href="#p-merke-flat" width="40" height="32"></use></svg>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.045em;margin-left:-5px;">rend Partner</span>
+  </div>
+  <div style="font-size:12.5px;color:#57534B;margin-top:5px;max-width:580px;text-align:center;line-height:1.5;">Alt fra dagens prototype, i det nye språket: ordrekøen med fire stadier, ny ordre med nedtelling og klargjøringstid, avvisning med begrunnelse, pause, varer med tilbud, forundringsposer med margin og henting, feed med innlegg og historier, analyse, oppgjør og støtte.</div>
+  <div style="display:flex;gap:5px;margin-top:14px;flex-wrap:wrap;justify-content:center;max-width:640px;">
+    <sc-for list="{{ chips }}" as="c" hint-placeholder-count="9">
+    <span onClick="{{ c.fn }}" style="cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ c.bg }};border:1px solid rgba(35,32,29,.14);font-size:11.5px;font-weight:800;color:{{ c.c }};">{{ c.navn }}</span>
+    </sc-for>
+  </div>
+
+  <div style="width:390px;height:844px;border-radius:36px;overflow:hidden;position:relative;margin-top:18px;background:{{ bg }};box-shadow:0 0 0 1px rgba(35,32,29,.14),0 30px 70px -30px rgba(15,35,45,.55);">
+    <sc-if value="{{ pSpiller }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:90;background:#F4F2EC;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#23201D;">
+      <div style="display:flex;align-items:center;gap:8px;padding:52px 16px 10px;">
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;border-radius:8px;padding:5px 8px;background:#23201D;color:#FFFFFF;font-size:11px;font-weight:800;letter-spacing:.04em;flex:none;">{{ pSteg }}</span>
+        <span style="flex:1;min-width:0;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ pNavn }}</span>
+        <span onClick="{{ pForrige }}" style="cursor:pointer;width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+        <span onClick="{{ pNeste }}" style="cursor:pointer;width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
+        <span onClick="{{ pLukk }}" style="cursor:pointer;width:44px;height:44px;border-radius:12px;background:#23201D;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+      </div>
+      <sc-if value="{{ pAvNaa }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:flex-start;margin:0 16px 10px;border-radius:12px;padding:10px 12px;background:rgba(35,32,29,.06);"><span style="flex:none;border-radius:6px;padding:1px 6px;background:#23201D;color:#FFFFFF;font-size:9px;font-weight:800;margin-top:1px;">AV</span><span style="flex:1;font-size:12px;font-weight:600;color:#57534B;line-height:1.4;">Funksjonen {{ pGruppe }} er slått av i Tweaks. Slå den på for å spille av.</span></div></sc-if>
+      <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:0 12px 24px;">
+        <sc-if value="{{ pPaa }}" hint-placeholder-val="{{ true }}"><dc-import name="AErend-partner-P" steg="{{ pSteg }}" hint-size="100%,300px"></dc-import></sc-if>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ pArkAapent }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ pLukkArk }}" style="position:absolute;inset:0;z-index:91;background:rgba(15,25,30,.55);"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:640px;z-index:92;border-radius:26px 26px 0 0;background:#F4F2EC;font-family:Inter,system-ui,sans-serif;color:#23201D;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;gap:10px;padding:14px 16px 10px;">
+        <div style="flex:1;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;letter-spacing:-0.02em;">Agentfunksjoner</div><div style="font-size:12px;font-weight:700;color:#57534B;">{{ pPaaAntall }} av 5 på · trykk en rad for å spille av</div></div>
+        <span onClick="{{ pLukkArk }}" style="cursor:pointer;width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(35,32,29,.12);display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+      </div>
+      <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:0 16px 24px;">
+        <sc-for list="{{ pListe }}" as="t" hint-placeholder-count="4">
+          <sc-if value="{{ t.erSeksjon }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px;"><span style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#57534B;">{{ t.tekst }}</span><span onClick="{{ t.vend }}" style="cursor:pointer;position:relative;width:48px;height:28px;border-radius:999px;background:{{ t.brBg }};"><span style="position:absolute;top:3px;left:{{ t.knapp }}px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(35,32,29,.35);"></span></span></div></sc-if>
+          <sc-if value="{{ t.erRad }}" hint-placeholder-val="{{ true }}"><div onClick="{{ t.spill }}" style="cursor:pointer;display:flex;align-items:center;gap:10px;height:56px;border-radius:14px;padding:0 12px;margin-bottom:7px;background:{{ t.bg }};border:1px solid rgba(35,32,29,.1);"><span style="font-family:'Plus Jakarta Sans',sans-serif;border-radius:7px;padding:4px 7px;background:{{ t.idBg }};color:{{ t.idFg }};font-size:10.5px;font-weight:800;flex:none;">{{ t.id }}</span><span style="flex:1;min-width:0;font-size:13.5px;font-weight:800;color:{{ t.fg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ t.navn }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8C847C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div></sc-if>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+
+    <div style="position:absolute;left:0;right:0;top:0;height:152px;overflow:hidden;z-index:8;background:{{ himmel }};">
+      <svg width="390" height="52" viewBox="0 0 390 46" preserveAspectRatio="none" style="position:absolute;left:0;top:34px;"><use href="#p-fjell" width="390" height="46"></use></svg>
+      <svg width="390" height="80" viewBox="0 0 390 74" preserveAspectRatio="none" style="position:absolute;left:0;top:68px;"><use href="#p-bryggen" width="390" height="74"></use></svg>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:26px;background:{{ vannGrad }};"></div>
+      <sc-if value="{{ regn }}" hint-placeholder-val="{{ true }}">
+      <span style="position:absolute;left:18%;top:4px;width:1px;height:11px;background:rgba(255,255,255,.5);animation:ptRegn 1.5s .1s linear infinite;"></span>
+      <span style="position:absolute;left:58%;top:2px;width:1px;height:10px;background:rgba(255,255,255,.45);animation:ptRegn 1.3s .6s linear infinite;"></span>
+      <span style="position:absolute;left:84%;top:6px;width:1px;height:11px;background:rgba(255,255,255,.5);animation:ptRegn 1.6s 1s linear infinite;"></span>
+      </sc-if>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(180deg,rgba(0,0,0,0),{{ sceneFade }});"></div>
+    </div>
+
+    <div style="position:absolute;left:8px;right:8px;top:8px;height:56px;border-radius:18px;background:{{ glassBg }};backdrop-filter:blur(26px) saturate(1.4);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 14px 26px -14px rgba(8,24,32,.55);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:20;">
+      <span style="display:flex;align-items:center;gap:0;color:{{ tekst }};"><svg width="30" height="24"><use href="#p-merke-mono" width="30" height="24"></use></svg><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;letter-spacing:-0.05em;margin-left:-4px;">rend Partner</span></span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;font-weight:800;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">13:58</span>
+        <span onClick="{{ apnePause }}" style="cursor:pointer;display:flex;align-items:center;gap:5px;border-radius:9px;padding:5px 10px;background:{{ statusBg }};font-size:11px;font-weight:800;color:{{ statusC }};"><span style="width:7px;height:7px;border-radius:99px;background:{{ statusDot }};"></span>{{ statusTx }}</span>
+      </span>
+    </div>
+
+    <sc-if value="{{ erDrift }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;display:flex;flex-direction:column;padding-bottom:84px;animation:ptInn .18s ease-out both;">
+      <div style="flex:none;padding:0 12px 8px;">
+        <div style="border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 16px 28px -20px rgba(8,24,32,.5);padding:12px 14px;display:flex;align-items:center;gap:12px;">
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:10.5px;font-weight:800;color:{{ tekst2 }};letter-spacing:.05em;">SOLGT I KVELD</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;letter-spacing:-0.03em;color:{{ tekst }};font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap;">{{ solgtKr }} kr</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:3px;"><span style="font-size:11.5px;font-weight:700;color:{{ tekst }};">{{ solgtAntall }}</span><span style="font-size:11.5px;font-weight:700;color:{{ sammC }};">{{ sammTx }}</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;">
+            <span style="border-radius:9px;padding:4px 9px;background:rgba(185,68,26,.14);font-size:11px;font-weight:800;color:#B9441A;font-variant-numeric:tabular-nums;white-space:nowrap;">{{ koNy }} nye</span>
+            <span style="border-radius:9px;padding:4px 9px;background:rgba(138,90,18,.16);font-size:11px;font-weight:800;color:#8A5A12;font-variant-numeric:tabular-nums;white-space:nowrap;">{{ koPrep }} tilberedes</span>
+          </div>
+        </div>
+        <div onClick="{{ apneAutodrift }}" style="margin-top:8px;cursor:pointer;display:flex;align-items:center;gap:9px;border-radius:16px;padding:9px 12px;background:{{ autoBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -14px rgba(8,24,32,.45);">
+          <span style="width:9px;height:9px;border-radius:99px;background:{{ autoDot }};box-shadow:0 0 8px {{ autoDot }};flex:none;"></span>
+          <span style="flex:1;font-size:12.5px;font-weight:800;color:{{ tekst }};line-height:1.3;">{{ autoLinje }}</span>
+          <span style="border-radius:8px;padding:3px 8px;background:rgba(30,79,92,.12);font-size:10.5px;font-weight:800;color:#1E4F5C;white-space:nowrap;">{{ autoNivaa }}</span>
+        </div>
+        <sc-if value="{{ harTrenger }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:8px;border-radius:18px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid rgba(185,68,26,.3);box-shadow:inset 0 1.5px 0 {{ glassLys }},0 14px 24px -18px rgba(185,68,26,.45);padding:2px 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0 4px;"><span style="font-size:11px;font-weight:800;color:#B9441A;letter-spacing:.05em;">TRENGER DEG</span><span style="font-size:10.5px;font-weight:800;color:{{ tekst2 }};">{{ trengerAntall }}</span></div>
+          <sc-for list="{{ trenger }}" as="q" hint-placeholder-count="0">
+          <div onClick="{{ q.fn }}" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid {{ kant }};">
+            <span style="width:8px;height:8px;border-radius:99px;background:{{ q.dot }};flex:none;"></span>
+            <div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:800;color:{{ tekst }};">{{ q.navn }}</div><div style="font-size:10.5px;font-weight:600;color:{{ tekst2 }};">{{ q.under }}</div></div>
+            <span style="font-size:11px;font-weight:800;color:#1E4F5C;white-space:nowrap;">{{ q.cta }}</span>
+          </div>
+          </sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{ visForklaring }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:8px;border-radius:18px;background:rgba(138,90,18,.12);border:1px solid rgba(138,90,18,.3);padding:12px 13px;">
+          <div style="font-size:12.5px;font-weight:800;color:#8A5A12;">Dere ble pauset 18:04 fordi ingen enhet svarte</div>
+          <div style="font-size:11.5px;font-weight:600;color:{{ tekst }};margin-top:3px;line-height:1.45;">Ordre Æ-42K ble kansellert og refundert. Kunden fikk beskjed. Kjøkken-iPaden var dempet og på 4 % batteri.</div>
+          <div onClick="{{ fortsettEtterPause }}" style="cursor:pointer;margin-top:10px;height:46px;border-radius:14px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 12px 20px -10px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:#FFFFFF;">Ta imot ordrer igjen</div>
+        </div>
+        </sc-if>
+      </div>
+      <div style="padding:0 12px;">
+        <div style="border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 16px 28px -20px rgba(8,24,32,.5);padding:12px 13px;display:flex;align-items:center;gap:12px;">
+          <span style="width:50px;height:50px;border-radius:16px;background:linear-gradient(165deg,#DCE9EC,#9FB6C2);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 14px -8px rgba(30,79,92,.5);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2" stroke-linejoin="round"><path d="M4 10h16v10H4z"></path><path d="M3 6h18l-1 4H4z"></path><path d="M9 20v-6h6v6"></path></svg></span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};">Forstandsby Store</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:2px;"><span style="width:8px;height:8px;border-radius:99px;background:{{ statusDot }};"></span><span style="font-size:12.5px;font-weight:800;color:{{ statusC }};">{{ butikkLinje }}</span></div>
+          </div>
+          <div onClick="{{ apnePause }}" style="cursor:pointer;width:58px;height:34px;border-radius:999px;background:{{ butikkBrytBg }};box-shadow:inset 0 2px 5px rgba(8,24,32,.25);position:relative;flex:none;transition:background .2s ease;"><span style="position:absolute;top:3px;left:{{ butikkBrytX }}px;width:28px;height:28px;border-radius:99px;background:#FFFFFF;box-shadow:0 2px 5px rgba(8,24,32,.45);transition:left .2s ease;"></span></div>
+        </div>
+      </div>
+      <div style="padding:10px 12px 14px;display:flex;gap:7px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;">
+        <sc-for list="{{ faner }}" as="f" hint-placeholder-count="5">
+        <div onClick="{{ f.fn }}" style="cursor:pointer;flex:none;display:flex;align-items:center;gap:8px;border-radius:999px;padding:11px 15px;background:{{ f.bg }};border:1.5px solid {{ f.bd }};box-shadow:{{ f.sh }};transition:all .18s ease;">
+          <span style="width:9px;height:9px;border-radius:99px;background:{{ f.dot }};flex:none;"></span>
+          <span style="font-size:14px;font-weight:800;color:{{ f.c }};white-space:nowrap;">{{ f.navn }}</span>
+          <span style="min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:{{ f.badgeBg }};display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:{{ f.badgeC }};font-variant-numeric:tabular-nums;">{{ f.n }}</span>
+        </div>
+        </sc-for>
+      </div>
+      <div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:4px 12px 80px;">
+        <sc-for list="{{ ordrer }}" as="o" hint-placeholder-count="3">
+        <div onClick="{{ o.settFn }}" style="margin-bottom:10px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px) saturate(1.3);border:1.5px solid {{ o.kant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 32px -20px rgba(8,24,32,.5);padding:13px 14px;animation:{{ o.anim }};">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="border-radius:11px;padding:5px 11px;background:{{ flate }};font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5);">{{ o.kode }}</span>
+            <span style="display:flex;align-items:center;gap:5px;border-radius:11px;padding:5px 10px;background:{{ o.typeBg }};font-size:12.5px;font-weight:800;color:{{ o.typeC }};white-space:nowrap;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="{{ o.typeIkon }}"></path></svg>{{ o.typeTx }}</span>
+            <span style="flex:1;"></span>
+            <span onClick="{{ o.menyFn }}" style="cursor:pointer;width:52px;height:52px;margin:-8px -6px -8px 0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:{{ tekst2 }};">···</span>
+          </div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:{{ tekst }};letter-spacing:-0.02em;margin-top:9px;">{{ o.kunde }}</div>
+          <div style="margin-top:7px;">
+            <div style="display:flex;align-items:baseline;gap:9px;margin-top:4px;">
+              <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:#1E4F5C;font-variant-numeric:tabular-nums;">{{ o.l1a }}</span>
+              <span style="font-size:16px;font-weight:700;color:{{ tekst }};">{{ o.l1n }}</span>
+            </div>
+            <sc-if value="{{ o.harL2 }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:baseline;gap:9px;margin-top:4px;">
+              <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:#1E4F5C;font-variant-numeric:tabular-nums;">{{ o.l2a }}</span>
+              <span style="font-size:16px;font-weight:700;color:{{ tekst }};">{{ o.l2n }}</span>
+            </div>
+            </sc-if>
+            <sc-if value="{{ o.harMer }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;font-weight:700;color:{{ tekst2 }};margin-top:5px;">{{ o.merTx }}</div></sc-if>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:11px;">
+            <span style="display:flex;align-items:center;gap:6px;border-radius:11px;padding:6px 11px;background:{{ o.pilleBg }};font-size:12.5px;font-weight:800;color:{{ o.pilleC }};white-space:nowrap;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V12l3.5 2"></path></svg>{{ o.status }}</span>
+            <span style="flex:1;"></span>
+            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ o.sum }}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:{{ o.klokkeC }};font-variant-numeric:tabular-nums;">{{ o.vindu }}</span>
+            <span style="font-size:12px;font-weight:800;color:{{ o.klokkeC }};">{{ o.igjen }}</span>
+            <sc-if value="{{ o.usikker }}" hint-placeholder-val="{{ false }}"><span style="border-radius:7px;padding:2px 7px;background:rgba(138,90,18,.16);font-size:10px;font-weight:800;color:#8A5A12;">usikker tid</span></sc-if>
+            <sc-if value="{{ o.budVenter }}" hint-placeholder-val="{{ false }}"><span style="border-radius:7px;padding:2px 7px;background:rgba(185,68,26,.14);font-size:10px;font-weight:800;color:#B9441A;">Bud venter · 3 min</span></sc-if>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:700;color:{{ tekst2 }};"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg><span>Kunden ser: <b style="color:{{ tekst }};">{{ o.kundeblikk }}</b></span></div>
+          <sc-if value="{{ o.visTid }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <div onClick="{{ o.plus5 }}" style="cursor:pointer;flex:1;height:40px;border-radius:12px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 8px 14px -10px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:{{ tekst }};">+5</div>
+            <div onClick="{{ o.plus10 }}" style="cursor:pointer;flex:1;height:40px;border-radius:12px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 8px 14px -10px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:{{ tekst }};">+10</div>
+            <div onClick="{{ o.plus15 }}" style="cursor:pointer;flex:1;height:40px;border-radius:12px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 8px 14px -10px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:{{ tekst }};">+15</div>
+            <sc-if value="{{ o.visBekreft }}" hint-placeholder-val="{{ false }}"><div onClick="{{ o.bekreftTid }}" style="cursor:pointer;flex:1.6;height:40px;border-radius:12px;background:linear-gradient(168deg,#41A06A,#2E7E4F 60%,#22643C);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 10px 16px -10px rgba(34,100,60,.7);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#FFFFFF;">Bekreft tiden</div></sc-if>
+          </div>
+          </sc-if>
+          <sc-if value="{{ o.visPrim }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ o.primFn }}" style="cursor:pointer;margin-top:12px;height:58px;border-radius:16px;background:{{ o.primBg }};box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,20,26,.28),0 16px 26px -12px {{ o.primSkygge }};display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:800;color:#FFFFFF;" style-active="transform:scale(.985);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>{{ o.prim }}</div>
+          </sc-if>
+        </div>
+        </sc-for>
+        <sc-if value="{{ ingenOrdrer }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:40px;text-align:center;padding:0 24px;">
+          <span style="display:inline-flex;width:52px;height:52px;border-radius:17px;background:{{ flate }};align-items:center;justify-content:center;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 10px 18px -12px rgba(8,24,32,.5);"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l2 18H4z"></path><path d="M9 8h6M9 13h6"></path></svg></span>
+          <div style="font-size:14px;font-weight:800;color:{{ tekst }};margin-top:11px;">Ingen ordrer i {{ faneNavn }}</div>
+          <div style="font-size:12px;font-weight:600;color:{{ tekst2 }};margin-top:3px;">Nye ordrer varsles med lyd og vibrasjon, og legger seg øverst.</div>
+        </div>
+        </sc-if>
+      </div>
+      <div style="position:absolute;left:12px;right:12px;bottom:84px;display:flex;gap:8px;">
+        <div onClick="{{ nyOrdre }}" style="cursor:pointer;flex:1;height:50px;border-radius:16px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 14px 24px -12px rgba(8,24,32,.5);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;color:{{ tekst }};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 21h4"></path></svg>Simuler ny ordre</div>
+        <div onClick="{{ apnePause }}" style="cursor:pointer;width:50px;height:50px;border-radius:16px;background:{{ pauseBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 14px 24px -12px rgba(8,24,32,.5);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ pauseC }}" stroke-width="2.4" stroke-linecap="round"><path d="M9 5v14M15 5v14"></path></svg></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erVarer }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:0 12px 96px;animation:ptInn .18s ease-out both;">
+      <div style="display:flex;gap:4px;padding:4px;border-radius:15px;background:{{ flate }};box-shadow:inset 0 2px 5px rgba(8,24,32,.18);">
+        <div onClick="{{ segProd }}" style="cursor:pointer;flex:1;height:44px;border-radius:12px;background:{{ segPbg }};box-shadow:{{ segPsh }};display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:{{ segPc }};">Produkter</div>
+        <div onClick="{{ segTilbud }}" style="cursor:pointer;flex:1;height:44px;border-radius:12px;background:{{ segTbg }};box-shadow:{{ segTsh }};display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:{{ segTc }};">Tilbud</div>
+      </div>
+
+      <sc-if value="{{ visProdukter }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:9px;height:50px;border-radius:16px;background:{{ kortGlass }};backdrop-filter:blur(20px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 12px 22px -14px rgba(8,24,32,.45);padding:0 14px;margin-top:10px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.3-4.3"></path></svg>
+        <input type="text" value="{{ vareSok }}" onChange="{{ vareSkriv }}" placeholder="Søk i produkter …" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:Inter,sans-serif;font-size:13.5px;font-weight:700;color:{{ tekst }};">
+      </div>
+      <div style="display:flex;gap:7px;margin-top:10px;overflow-x:auto;scrollbar-width:none;">
+        <sc-for list="{{ vareKat }}" as="k" hint-placeholder-count="4">
+        <span onClick="{{ k.fn }}" style="cursor:pointer;flex:none;border-radius:999px;padding:9px 15px;background:{{ k.bg }};border:1px solid {{ k.bd }};box-shadow:{{ k.sh }};font-size:12.5px;font-weight:800;color:{{ k.c }};white-space:nowrap;">{{ k.navn }}</span>
+        </sc-for>
+      </div>
+      <sc-for list="{{ vareRader }}" as="v" hint-placeholder-count="6">
+      <sc-if value="{{ v.erHode }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 8px;">
+        <span style="font-size:11px;font-weight:800;color:{{ tekst2 }};letter-spacing:.08em;">{{ v.hodeNavn }}</span>
+        <span style="font-size:12px;font-weight:800;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">{{ v.hodeAntall }}</span>
+      </div>
+      </sc-if>
+      <sc-if value="{{ v.erVare }}" hint-placeholder-val="{{ true }}">
+      <div onClick="{{ v.aapne }}" style="cursor:pointer;margin-bottom:9px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 30px -20px rgba(8,24,32,.5);padding:12px 13px;display:flex;align-items:center;gap:11px;">
+        <span style="width:50px;height:50px;border-radius:16px;background:{{ v.tint }};display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 14px -8px rgba(60,35,10,.45);"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.2" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg></span>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};">{{ v.navn }}</span><sc-if value="{{ v.harTilbud }}" hint-placeholder-val="{{ false }}"><span style="border-radius:8px;padding:2px 8px;background:#B9441A;font-size:10.5px;font-weight:800;color:#FFFFFF;white-space:nowrap;">{{ v.merke }}</span></sc-if></div>
+          <div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;">{{ v.meta }}</div>
+          <div style="display:flex;align-items:baseline;gap:7px;margin-top:3px;"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ v.pris }}</span><span style="font-size:12px;font-weight:700;color:{{ tekst2 }};text-decoration:line-through;">{{ v.foer }}</span></div>
+        </div>
+        <div onClick="{{ v.brytFn }}" style="cursor:pointer;width:54px;height:32px;border-radius:999px;background:{{ v.brytBg }};box-shadow:inset 0 2px 5px rgba(8,24,32,.25);position:relative;flex:none;transition:background .2s ease;">
+          <span style="position:absolute;top:3px;left:{{ v.brytX }}px;width:26px;height:26px;border-radius:99px;background:#FFFFFF;box-shadow:0 2px 4px rgba(8,24,32,.4);transition:left .2s ease;"></span>
+        </div>
+      </div>
+      </sc-if>
+      </sc-for>
+      <sc-if value="{{ ingenVarer }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align:center;padding:40px 20px;font-size:13.5px;font-weight:700;color:{{ tekst2 }};">Ingen produkter matcher.</div>
+      </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ visTilbud }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+        <span style="font-size:11px;font-weight:800;color:{{ tekst2 }};letter-spacing:.08em;line-height:1.2;">AKTIVE<br>TILBUD</span>
+        <div onClick="{{ nyttTilbud }}" style="cursor:pointer;flex:1;height:50px;border-radius:16px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 12px 22px -14px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:800;color:{{ tekst }};"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Nytt tilbud</div>
+      </div>
+      <sc-for list="{{ tilbudListe }}" as="t" hint-placeholder-count="3">
+      <div style="margin-top:10px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 2px 3px -1px rgba(8,24,32,.12),0 18px 30px -20px rgba(8,24,32,.5);padding:13px 14px;">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <span style="width:44px;height:44px;border-radius:14px;background:{{ t.tint }};display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 14px -8px rgba(60,35,10,.45);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.2" stroke-linejoin="round"><path d="M13 3H5v8l8 8 8-8z"></path><circle cx="9" cy="7" r="1.4"></circle></svg></span>
+          <div style="flex:1;min-width:0;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};">{{ t.tittel }}</div><div style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};margin-top:2px;">{{ t.under }}</div></div>
+          <div onClick="{{ t.brytFn }}" style="cursor:pointer;width:54px;height:32px;border-radius:999px;background:{{ t.brytBg }};box-shadow:inset 0 2px 5px rgba(8,24,32,.25);position:relative;flex:none;"><span style="position:absolute;top:3px;left:{{ t.brytX }}px;width:26px;height:26px;border-radius:99px;background:#FFFFFF;box-shadow:0 2px 4px rgba(8,24,32,.4);transition:left .2s ease;"></span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:11px;">
+          <sc-if value="{{ t.kanRedigere }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ t.redFn }}" style="cursor:pointer;flex:1;height:48px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;color:{{ tekst }};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"></path></svg>{{ t.redTx }}</div>
+          </sc-if>
+          <div onClick="{{ t.slettFn }}" style="cursor:pointer;flex:1;height:48px;border-radius:14px;background:{{ knappBg }};border:1px solid rgba(185,68,26,.3);box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;color:#B9441A;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Slett</div>
+        </div>
+        <sc-if value="{{ t.aapen }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:11px;padding-top:11px;border-top:1px solid {{ kant }};">
+          <div style="font-size:12px;font-weight:800;color:{{ tekst2 }};">Rabatt (%)</div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <div onClick="{{ t.ned }}" style="cursor:pointer;width:52px;height:52px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }};display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:{{ tekst }};">−</div>
+            <div style="flex:1;height:52px;border-radius:14px;background:{{ flate }};box-shadow:inset 0 2px 5px rgba(8,24,32,.18);display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ t.pst }}</div>
+            <div onClick="{{ t.opp }}" style="cursor:pointer;width:52px;height:52px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }};display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:{{ tekst }};">+</div>
+          </div>
+          <div onClick="{{ t.lagre }}" style="cursor:pointer;margin-top:9px;height:52px;border-radius:14px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 14px 24px -12px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;color:#FFFFFF;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>Lagre</div>
+        </div>
+        </sc-if>
+      </div>
+      </sc-for>
+      <div style="margin-top:12px;border-radius:16px;background:rgba(30,79,92,.1);border:1px solid rgba(30,79,92,.22);padding:12px 14px;display:flex;gap:9px;align-items:flex-start;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E4F5C" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M12 11v5"></path></svg>
+        <span style="font-size:12px;font-weight:700;color:#1E4F5C;line-height:1.45;">Tilbud du aktiverer her vises i sortimentet i admin-panelet og i kundeappen.</span>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erPoser }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:0 12px 96px;animation:ptInn .18s ease-out both;">
+      <div style="border-radius:22px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),0 20px 36px -18px rgba(23,62,72,.75);padding:15px;">
+        <div style="font-size:11.5px;font-weight:800;color:#B9CBD5;">Forundringsposer i dag</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-top:2px;font-variant-numeric:tabular-nums;">{{ poseIgjen }} av {{ poseTotalt }} igjen</div>
+        <div style="display:flex;gap:9px;margin-top:12px;">
+          <div style="flex:1;border-radius:13px;background:rgba(255,255,255,.12);padding:9px 11px;"><div style="font-size:10px;font-weight:800;color:#B9CBD5;">Pris</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#FFFFFF;font-variant-numeric:tabular-nums;">{{ posePris }} kr</div></div>
+          <div style="flex:1;border-radius:13px;background:rgba(255,255,255,.12);padding:9px 11px;"><div style="font-size:10px;font-weight:800;color:#B9CBD5;">Verdi minst</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#FFFFFF;font-variant-numeric:tabular-nums;">{{ poseVerdi }} kr</div></div>
+          <div style="flex:1;border-radius:13px;background:rgba(255,255,255,.12);padding:9px 11px;"><div style="font-size:10px;font-weight:800;color:#B9CBD5;">Til deg</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#5CE0B8;font-variant-numeric:tabular-nums;">{{ poseNetto }} kr</div></div>
+        </div>
+      </div>
+      <div style="margin-top:11px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:13px 14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:12.5px;font-weight:800;color:{{ tekst }};">Marginhjelperen</span><span style="font-size:11px;font-weight:800;color:{{ tekst2 }};">Ærend tar {{ poseGebyr }} %</span></div>
+        <div style="height:12px;border-radius:6px;background:{{ flate }};box-shadow:inset 0 2px 5px rgba(8,24,32,.2);margin-top:10px;overflow:hidden;display:flex;">
+          <span style="width:{{ poseNettoPst }}%;background:linear-gradient(90deg,#2E7E4F,#41A06A);"></span>
+          <span style="width:{{ poseGebyrPst }}%;background:linear-gradient(90deg,#B9441A,#E1642E);"></span>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:9px;">
+          <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:{{ tekst2 }};"><span style="width:9px;height:9px;border-radius:3px;background:#2E7E4F;"></span>Til butikken {{ poseNetto }} kr</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:{{ tekst2 }};"><span style="width:9px;height:9px;border-radius:3px;background:#B9441A;"></span>Ærend {{ poseFee }} kr</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <div onClick="{{ poseMinus }}" style="cursor:pointer;flex:1;height:44px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:{{ tekst }};">− pris</div>
+          <div onClick="{{ posePluss }}" style="cursor:pointer;flex:1;height:44px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:{{ tekst }};">+ pris</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:11px;">
+        <div onClick="{{ posePause }}" style="cursor:pointer;flex:1;height:50px;border-radius:16px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 12px 22px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:{{ tekst }};">{{ posePauseTx }}</div>
+        <div onClick="{{ apneHenting }}" style="cursor:pointer;flex:1;height:50px;border-radius:16px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 14px 24px -12px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:#FFFFFF;">Henting med kode</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 4px 8px;">
+        <span style="font-size:12px;font-weight:800;color:{{ tekst2 }};">Aktive poser</span>
+        <span onClick="{{ nyPose }}" style="cursor:pointer;font-size:11.5px;font-weight:800;color:#1E4F5C;">+ Ny pose</span>
+      </div>
+      <sc-for list="{{ poseListe }}" as="b" hint-placeholder-count="2">
+      <div style="margin-bottom:9px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:13px 14px;">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <span style="width:46px;height:46px;border-radius:15px;background:linear-gradient(165deg,#F6D9B4,#D2854A);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 14px -8px rgba(60,35,10,.45);"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#23201D" stroke-width="2.2" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"></path><path d="M10 8c0-3 4-3 4 0"></path></svg></span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};">{{ b.tittel }}</div>
+            <div style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};margin-top:2px;font-variant-numeric:tabular-nums;">{{ b.pris }} kr · verdi minst {{ b.verdi }} kr · {{ b.vindu }}</div>
+            <div style="font-size:11.5px;font-weight:800;color:{{ b.statusC }};margin-top:2px;font-variant-numeric:tabular-nums;">{{ b.status }}</div>
+          </div>
+          <div onClick="{{ b.pauseFn }}" style="cursor:pointer;width:54px;height:32px;border-radius:999px;background:{{ b.brytBg }};box-shadow:inset 0 2px 5px rgba(8,24,32,.25);position:relative;flex:none;"><span style="position:absolute;top:3px;left:{{ b.brytX }}px;width:26px;height:26px;border-radius:99px;background:#FFFFFF;box-shadow:0 2px 4px rgba(8,24,32,.4);transition:left .2s ease;"></span></div>
+        </div>
+        <div onClick="{{ b.redFn }}" style="cursor:pointer;margin-top:11px;height:48px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;color:{{ tekst }};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"></path></svg>Rediger posen</div>
+      </div>
+      </sc-for>
+      <div style="font-size:12px;font-weight:800;color:{{ tekst2 }};margin:16px 4px 8px;">Reservert i dag</div>
+      <sc-for list="{{ poseOrdrer }}" as="p" hint-placeholder-count="3">
+      <div style="margin-bottom:9px;border-radius:18px;background:{{ kortGlass }};backdrop-filter:blur(20px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 14px 24px -18px rgba(8,24,32,.45);padding:12px 13px;display:flex;align-items:center;gap:11px;">
+        <span style="width:40px;height:40px;border-radius:13px;background:{{ flate }};display:flex;align-items:center;justify-content:center;flex:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;color:{{ tekst }};">{{ p.kode }}</span>
+        <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;color:{{ tekst }};">{{ p.navn }}</div><div style="font-size:11px;font-weight:700;color:{{ tekst2 }};">{{ p.vindu }}</div></div>
+        <span style="border-radius:9px;padding:5px 9px;background:{{ p.stBg }};font-size:10.5px;font-weight:800;color:{{ p.stC }};">{{ p.status }}</span>
+      </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erFeed }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:0 12px 96px;animation:ptInn .18s ease-out both;">
+      <div style="border-radius:22px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 32px -20px rgba(8,24,32,.5);padding:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="width:52px;height:52px;border-radius:17px;background:linear-gradient(165deg,#F6D9B4,#D2854A);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 10px 16px -8px rgba(60,35,10,.5);font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#23201D;">FS</span>
+          <div style="flex:1;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:{{ tekst }};">Forstandsby Store</div><div style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">1 240 følgere · {{ innleggAntall }} innlegg</div></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <div onClick="{{ nyttInnlegg }}" style="cursor:pointer;flex:1;height:46px;border-radius:14px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 14px 24px -12px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#FFFFFF;">Nytt innlegg</div>
+          <div onClick="{{ nyHistorie }}" style="cursor:pointer;flex:1;height:46px;border-radius:14px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 12px 20px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:{{ tekst }};">Ny historie</div>
+        </div>
+      </div>
+      <sc-for list="{{ innlegg }}" as="i" hint-placeholder-count="3">
+      <div onClick="{{ i.aapneFn }}" style="cursor:pointer;margin-top:11px;border-radius:20px;overflow:hidden;background:{{ kortGlass }};backdrop-filter:blur(20px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);">
+        <div style="height:118px;background:{{ i.grad }};position:relative;display:flex;align-items:flex-end;padding:12px 14px;">
+          <span style="position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 20%, rgba(255,255,255,.35), rgba(255,255,255,0) 60%);"></span>
+          <span style="position:relative;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#FFFFFF;text-shadow:0 2px 10px rgba(15,31,43,.5);line-height:1.2;">{{ i.tittel }}</span>
+          <sc-if value="{{ i.erHistorie }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:10px;right:10px;border-radius:9px;padding:4px 9px;background:rgba(15,31,43,.5);backdrop-filter:blur(10px);font-size:9.5px;font-weight:800;color:#FFFFFF;">Historie · 24 t</span></sc-if>
+        </div>
+        <div style="padding:11px 14px 13px;">
+          <div style="font-size:12px;font-weight:700;color:{{ tekst2 }};line-height:1.4;">{{ i.tekst }}</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:10px;font-size:11px;font-weight:800;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">
+            <span>{{ i.visninger }} visninger</span><span>{{ i.ordrer }} ordrer</span>
+            <span onClick="{{ i.delFn }}" style="cursor:pointer;margin-left:auto;color:#1E4F5C;">Del ›</span>
+          </div>
+        </div>
+      </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erKomponer }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:0 12px 96px;animation:ptInn .18s ease-out both;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span onClick="{{ tilFeed }}" style="cursor:pointer;width:36px;height:36px;border-radius:12px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }};display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ tekst }}" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};">{{ komponerTittel }}</span>
+      </div>
+      <div style="margin-top:12px;border-radius:20px;overflow:hidden;box-shadow:0 20px 36px -18px rgba(8,24,32,.6);">
+        <div style="height:{{ komponerH }}px;background:{{ komponerBg }};position:relative;display:flex;align-items:flex-end;padding:14px;">
+          <span style="position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 20%, rgba(255,255,255,.35), rgba(255,255,255,0) 60%);"></span>
+          <span style="position:relative;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:#FFFFFF;text-shadow:0 2px 10px rgba(15,31,43,.5);line-height:1.25;">{{ komponerTekst }}</span>
+          <sc-if value="{{ erHistorie }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:12px;right:12px;border-radius:9px;padding:4px 10px;background:rgba(15,31,43,.5);backdrop-filter:blur(10px);font-size:10px;font-weight:800;color:#FFFFFF;">Forsvinner om 24 t</span></sc-if>
+        </div>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;color:{{ tekst2 }};margin:14px 4px 8px;">Bakgrunn</div>
+      <div style="display:flex;gap:8px;">
+        <sc-for list="{{ gradienter }}" as="g" hint-placeholder-count="4">
+        <div onClick="{{ g.fn }}" style="cursor:pointer;flex:1;height:56px;border-radius:15px;background:{{ g.bg }};border:2.5px solid {{ g.bd }};box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 8px 14px -10px rgba(8,24,32,.5);"></div>
+        </sc-for>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;color:{{ tekst2 }};margin:14px 4px 8px;">Tekst</div>
+      <div style="border-radius:16px;background:{{ kortGlass }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }};padding:12px 14px;">
+        <input type="text" value="{{ komponerTekst }}" onChange="{{ komponerSkriv }}" placeholder="Én linje som selger" style="width:100%;border:none;outline:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:{{ tekst }};">
+      </div>
+      <div style="font-size:11.5px;font-weight:800;color:{{ tekst2 }};margin:14px 4px 8px;">Koble til produkt</div>
+      <div style="border-radius:16px;background:{{ kortGlass }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }};padding:2px 14px;">
+        <sc-for list="{{ komponerVarer }}" as="k" hint-placeholder-count="3">
+        <div onClick="{{ k.fn }}" style="cursor:pointer;display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid {{ kant }};">
+          <span style="width:22px;height:22px;border-radius:99px;border:2px solid {{ k.bd }};display:flex;align-items:center;justify-content:center;flex:none;"><span style="width:11px;height:11px;border-radius:99px;background:{{ k.dot }};"></span></span>
+          <span style="flex:1;font-size:13px;font-weight:700;color:{{ tekst }};">{{ k.navn }}</span>
+          <span style="font-size:12.5px;font-weight:800;color:{{ tekst2 }};font-variant-numeric:tabular-nums;">{{ k.pris }}</span>
+        </div>
+        </sc-for>
+      </div>
+      <div onClick="{{ publiser }}" style="cursor:pointer;margin-top:13px;height:58px;border-radius:16px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:800;color:#FFFFFF;">{{ publiserTx }}</div>
+      <div style="font-size:11px;font-weight:600;color:{{ tekst2 }};text-align:center;margin-top:9px;line-height:1.45;">Forhåndsvisningen over er nøyaktig det kunden ser i Ærend-appen.</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erInnlegg }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:0 12px 96px;animation:ptInn .18s ease-out both;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span onClick="{{ tilFeed }}" style="cursor:pointer;width:36px;height:36px;border-radius:12px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }};display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ tekst }}" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};">Innlegg</span>
+      </div>
+      <div style="margin-top:12px;border-radius:20px;overflow:hidden;background:{{ kortGlass }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);">
+        <div style="height:150px;background:{{ postGrad }};position:relative;display:flex;align-items:flex-end;padding:14px;">
+          <span style="position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 20%, rgba(255,255,255,.35), rgba(255,255,255,0) 60%);"></span>
+          <span style="position:relative;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#FFFFFF;text-shadow:0 2px 10px rgba(15,31,43,.5);line-height:1.2;">{{ postTittel }}</span>
+        </div>
+        <div style="padding:13px 14px 15px;">
+          <div style="font-size:13px;font-weight:600;color:{{ tekst2 }};line-height:1.45;">{{ postTekst }}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;">
+            <div style="border-radius:14px;background:{{ flate }};padding:10px 11px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5);"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Visninger</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ postVis }}</div></div>
+            <div style="border-radius:14px;background:{{ flate }};padding:10px 11px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5);"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Ordrer</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ postOrdrer }}</div></div>
+            <div style="border-radius:14px;background:{{ flate }};padding:10px 11px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5);"><div style="font-size:10px;font-weight:800;color:{{ tekst2 }};">Omsetning</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ postOms }}</div></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <div onClick="{{ delInnlegg }}" style="cursor:pointer;flex:1;height:50px;border-radius:14px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 14px 24px -12px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:#FFFFFF;">Del</div>
+            <div onClick="{{ slettInnlegg }}" style="cursor:pointer;flex:1;height:50px;border-radius:14px;background:{{ knappBg }};border:1px solid rgba(185,68,26,.3);box-shadow:inset 0 1.5px 0 {{ glassLys }};display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:#B9441A;">Slett innlegget</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erMer }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:0 12px 96px;animation:ptInn .18s ease-out both;">
+      <div style="border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:13px 14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:12.5px;font-weight:800;color:{{ tekst }};">I dag</span><span onClick="{{ visAnalyse }}" style="cursor:pointer;font-size:11.5px;font-weight:800;color:#1E4F5C;">Salgsanalyse ›</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <sc-for list="{{ dagTall }}" as="d" hint-placeholder-count="4">
+          <div style="border-radius:15px;background:{{ flate }};padding:10px 12px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 14px -10px rgba(8,24,32,.5);"><div style="font-size:10.5px;font-weight:800;color:{{ tekst2 }};">{{ d.navn }}</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ d.verdi }}</div></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="margin-top:11px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-for list="{{ merMeny }}" as="m" hint-placeholder-count="0">
+        <div onClick="{{ m.fn }}" style="cursor:pointer;display:flex;align-items:center;gap:11px;height:54px;border-bottom:1px solid {{ kant }};">
+          <span style="flex:1;font-size:13.5px;font-weight:700;color:{{ tekst }};">{{ m.navn }}</span>
+          <span style="font-size:11.5px;font-weight:800;color:{{ m.merkeC }};">{{ m.merke }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ tekst2 }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+        </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erSub }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:0 12px 96px;animation:ptInn .18s ease-out both;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span onClick="{{ tilMer }}" style="cursor:pointer;width:36px;height:36px;border-radius:12px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ tekst }}" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};">{{ subTittel }}</span>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:{{ tekst2 }};margin-top:8px;line-height:1.45;">{{ subLinje }}</div>
+      <sc-if value="{{ subErAnalyse }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:12px;display:flex;gap:4px;padding:4px;border-radius:15px;background:{{ flate }};box-shadow:inset 0 2px 5px rgba(8,24,32,.18);">
+        <div onClick="{{ periodeUke }}" style="cursor:pointer;flex:1;height:40px;border-radius:12px;background:{{ ukeBg }};box-shadow:{{ ukeSh }};display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:{{ ukeC }};">Denne uken</div>
+        <div onClick="{{ periodeMnd }}" style="cursor:pointer;flex:1;height:40px;border-radius:12px;background:{{ mndBg }};box-shadow:{{ mndSh }};display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:{{ mndC }};">Denne måneden</div>
+      </div>
+      <div style="margin-top:11px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:14px;">
+        <div style="display:flex;align-items:flex-end;gap:6px;height:110px;">
+          <sc-for list="{{ soyler }}" as="s" hint-placeholder-count="7">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="width:100%;height:{{ s.h }}px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#3A7D8C,#1E4F5C);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),0 6px 10px -8px rgba(8,24,32,.6);"></div>
+            <span style="font-size:9.5px;font-weight:800;color:{{ tekst2 }};">{{ s.t }}</span>
+          </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+      <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-if value="{{ visGraf }}" hint-placeholder-val="{{ false }}">
+        <div style="margin:10px 0 4px;border-radius:14px;background:{{ flate }};padding:12px 12px 8px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:11.5px;font-weight:800;color:{{ tekst }};">{{ grafTittel }} · siste 8 uker</span><span style="font-size:10.5px;font-weight:700;color:{{ tekst2 }};">denne uken til høyre</span></div>
+          <div style="display:flex;align-items:flex-end;gap:6px;height:72px;margin-top:10px;">
+            <sc-for list="{{ grafStolper }}" as="g" hint-placeholder-count="8"><div style="flex:1;height:{{ g.h }}%;border-radius:5px 5px 2px 2px;background:{{ g.bg }};"></div></sc-for>
+          </div>
+        </div>
+        </sc-if>
+        <sc-for list="{{ subRader }}" as="r" hint-placeholder-count="0">
+        <div onClick="{{ r.fn }}" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid {{ kant }};">
+          <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;color:{{ tekst }};">{{ r.navn }}</div><div style="font-size:11px;font-weight:600;color:{{ tekst2 }};margin-top:2px;">{{ r.under }}</div></div>
+          <span style="font-size:12.5px;font-weight:800;color:{{ r.vC }};font-variant-numeric:tabular-nums;white-space:nowrap;">{{ r.verdi }}</span>
+        </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ subHarCta }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ subCtaFn }}" style="cursor:pointer;margin-top:12px;height:54px;border-radius:16px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 16px 26px -12px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:800;color:#FFFFFF;">{{ subCta }}</div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erStotte }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;display:flex;flex-direction:column;animation:ptInn .18s ease-out both;">
+      <div style="flex:none;display:flex;align-items:center;gap:10px;padding:0 12px 10px;">
+        <span onClick="{{ tilMer }}" style="cursor:pointer;width:36px;height:36px;border-radius:12px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }};display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ tekst }}" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+        <div style="flex:1;"><div style="font-size:14px;font-weight:800;color:{{ tekst }};">Partner-support</div><div style="font-size:11px;font-weight:700;color:{{ tekst2 }};">Svarer normalt på to minutter</div></div>
+      </div>
+      <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:4px 12px;display:flex;flex-direction:column;gap:9px;">
+        <sc-for list="{{ stotteMeld }}" as="c" hint-placeholder-count="0">
+        <div style="align-self:{{ c.side }};max-width:80%;border-radius:{{ c.radius }};background:{{ c.bg }};box-shadow:{{ c.sh }};padding:11px 14px;">
+          <div style="font-size:13px;font-weight:600;color:{{ c.c }};line-height:1.4;">{{ c.tx }}</div>
+        </div>
+        </sc-for>
+      </div>
+      <div style="flex:none;padding:10px 12px 96px;">
+        <div style="display:flex;gap:7px;margin-bottom:9px;overflow-x:auto;scrollbar-width:none;">
+          <sc-for list="{{ stotteHurtig }}" as="q" hint-placeholder-count="0">
+          <span onClick="{{ q.fn }}" style="cursor:pointer;flex:none;border-radius:999px;padding:9px 13px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 8px 14px -10px rgba(8,24,32,.4);font-size:11.5px;font-weight:700;color:{{ tekst }};white-space:nowrap;">{{ q.tx }}</span>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" value="{{ stotteInn }}" onChange="{{ stotteSkriv }}" onKeyDown="{{ stotteTast }}" placeholder="Skriv til support" style="flex:1;min-width:0;height:52px;border-radius:15px;border:1px solid {{ glassKant }};background:{{ knappBg }};box-shadow:inset 0 1.5px 0 {{ glassLys }};padding:0 14px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:{{ tekst }};outline:none;">
+          <div onClick="{{ stotteSend }}" style="cursor:pointer;width:52px;height:52px;border-radius:15px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 12px 20px -10px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"></path></svg></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ erOnb }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:158px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:0 12px 96px;animation:ptInn .18s ease-out both;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:{{ tekst }};">Kom i gang som partner</div>
+      <div style="font-size:12px;font-weight:600;color:{{ tekst2 }};margin-top:3px;">Seks steg. Vi husker hvor du var om du må gå ut.</div>
+      <sc-if value="{{ onbPnr }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1.5px solid #1E4F5C;box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:14px;">
+        <div style="font-size:11px;font-weight:800;color:#1E4F5C;">Steg 2 · BankID</div>
+        <div style="font-size:13.5px;font-weight:800;color:{{ tekst }};margin-top:2px;">Personnummer (11 siffer)</div>
+        <div style="margin-top:9px;height:52px;border-radius:14px;background:{{ flate }};box-shadow:inset 0 2px 5px rgba(8,24,32,.2);display:flex;align-items:center;padding:0 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};letter-spacing:.06em;font-variant-numeric:tabular-nums;">090887 •••••</div>
+        <div onClick="{{ onbVerifiser }}" style="cursor:pointer;margin-top:10px;height:50px;border-radius:14px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 14px 22px -10px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#FFFFFF;">Verifiser med BankID</div>
+      </div>
+      </sc-if>
+      <div style="margin-top:12px;border-radius:20px;background:{{ kortGlass }};backdrop-filter:blur(22px);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 30px -20px rgba(8,24,32,.5);padding:2px 14px;">
+        <sc-for list="{{ onbSteg }}" as="s" hint-placeholder-count="6">
+        <div onClick="{{ s.fn }}" style="cursor:pointer;display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-bottom:1px solid {{ kant }};">
+          <span style="width:28px;height:28px;border-radius:99px;background:{{ s.nrBg }};box-shadow:{{ s.nrSh }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:{{ s.nrC }};flex:none;">{{ s.nr }}</span>
+          <div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:800;color:{{ tekst }};">{{ s.navn }}</div><div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;line-height:1.4;">{{ s.hvorfor }}</div></div>
+          <span style="font-size:11px;font-weight:800;color:{{ s.stC }};white-space:nowrap;">{{ s.status }}</span>
+        </div>
+        </sc-for>
+      </div>
+      <div onClick="{{ onbNeste }}" style="cursor:pointer;margin-top:13px;height:58px;border-radius:16px;background:linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 16px 28px -12px rgba(23,62,72,.75);display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:800;color:#FFFFFF;">{{ onbCta }}</div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visArk }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ lukkArk }}" style="position:absolute;inset:0;background:rgba(15,25,30,.55);backdrop-filter:blur(3px);z-index:30;"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;z-index:31;border-radius:26px 26px 0 0;background:{{ glassArk }};backdrop-filter:blur(34px) saturate(1.4);border-top:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 -20px 40px -18px rgba(8,24,32,.6);padding:16px 16px 26px;max-height:82%;overflow-y:auto;scrollbar-width:none;animation:ptArk .3s cubic-bezier(.2,.9,.3,1) both;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:{{ tekst }};">{{ arkTittel }}</div><div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;line-height:1.4;">{{ arkLinje }}</div></div>
+        <sc-if value="{{ arkNed }}" hint-placeholder-val="{{ false }}">
+        <span style="display:flex;align-items:center;gap:7px;flex:none;">
+          <svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="{{ kant }}" stroke-width="4"></circle><circle cx="18" cy="18" r="15" fill="none" stroke="#1E4F5C" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="{{ ringOff }}" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
+          <span style="font-size:12.5px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ nedtelling }} s</span>
+        </span>
+        </sc-if>
+      </div>
+      <sc-if value="{{ arkSett }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ settOrdre }}" style="cursor:pointer;margin-top:12px;">
+        <div style="height:8px;border-radius:5px;background:{{ flate }};box-shadow:inset 0 2px 4px rgba(8,24,32,.2);overflow:hidden;"><span style="display:block;height:100%;width:{{ settPst }}%;border-radius:5px;background:{{ settFarge }};transition:width 1s linear;"></span></div>
+        <div style="font-size:11.5px;font-weight:700;color:{{ tekst2 }};text-align:center;margin-top:7px;">{{ settTx }}</div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ arkEgen }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:11px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:12.5px;font-weight:800;color:{{ tekst2 }};">Egendefinert tid</span>
+        <div style="flex:1;display:flex;align-items:center;gap:8px;">
+          <div onClick="{{ egenMinus }}" style="cursor:pointer;width:44px;height:44px;border-radius:13px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 8px 14px -10px rgba(8,24,32,.4);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:{{ tekst }};">−</div>
+          <div style="flex:1;height:44px;border-radius:13px;background:{{ flate }};box-shadow:inset 0 2px 5px rgba(8,24,32,.18);display:flex;align-items:center;justify-content:center;gap:5px;"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ prepNa }}</span><span style="font-size:12px;font-weight:700;color:{{ tekst2 }};">min</span></div>
+          <div onClick="{{ egenPluss }}" style="cursor:pointer;width:44px;height:44px;border-radius:13px;background:{{ knappBg }};border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 8px 14px -10px rgba(8,24,32,.4);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:{{ tekst }};">+</div>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:{{ tekst2 }};margin-top:7px;">Kunden ser når maten er klar.</div>
+      </sc-if>
+      <sc-if value="{{ arkDemp }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ demp }}" style="cursor:pointer;margin-top:12px;border-radius:14px;background:{{ dempBg }};border:1px solid {{ glassKant }};padding:10px 12px;display:flex;align-items:center;gap:9px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ dempC }}" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 21h4"></path></svg>
+        <span style="flex:1;font-size:11.5px;font-weight:800;color:{{ dempC }};">{{ dempTx }}</span>
+        <span style="font-size:11px;font-weight:800;color:{{ tekst2 }};">{{ dempCta }}</span>
+      </div>
+      </sc-if>
+      <sc-for list="{{ arkRader }}" as="r" hint-placeholder-count="0">
+      <div onClick="{{ r.fn }}" style="cursor:pointer;margin-top:9px;border-radius:16px;background:{{ r.bg }};border:1.5px solid {{ r.bd }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 10px 18px -12px rgba(8,24,32,.4);padding:13px;display:flex;align-items:center;gap:11px;">
+        <sc-if value="{{ r.harBoks }}" hint-placeholder-val="{{ false }}"><span style="width:24px;height:24px;border-radius:8px;background:{{ r.boksBg }};border:1.5px solid {{ r.bd }};display:flex;align-items:center;justify-content:center;flex:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity:{{ r.op }};"><path d="M4.5 12.5l5 5 10-11"></path></svg></span></sc-if>
+        <div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:800;color:{{ tekst }};">{{ r.navn }}</div><div style="font-size:11.5px;font-weight:600;color:{{ tekst2 }};margin-top:2px;line-height:1.4;">{{ r.under }}</div></div>
+        <span style="font-size:12.5px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;white-space:nowrap;">{{ r.verdi }}</span>
+      </div>
+      </sc-for>
+      <sc-if value="{{ arkNotat }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:11px;border-radius:16px;background:rgba(185,68,26,.1);border:1.5px solid rgba(185,68,26,.35);padding:13px 14px;">
+        <div style="font-size:11px;font-weight:800;color:#B9441A;">Kundens notat</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:{{ tekst }};line-height:1.3;margin-top:4px;">«Uten wasabi, og legg soyaen ved siden av. Ring på hos Hansen, 3. etasje.»</div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ arkKode }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:12px;display:flex;justify-content:center;gap:9px;">
+        <sc-for list="{{ kodeFelt }}" as="k" hint-placeholder-count="4">
+        <span style="width:58px;height:68px;border-radius:16px;background:{{ flate }};border:2px solid {{ k.bd }};box-shadow:inset 0 2px 5px rgba(8,24,32,.18);display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:{{ tekst }};font-variant-numeric:tabular-nums;">{{ k.v }}</span>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;">
+        <sc-for list="{{ tastatur }}" as="t" hint-placeholder-count="12">
+        <div onClick="{{ t.fn }}" style="cursor:pointer;height:54px;border-radius:14px;background:{{ t.bg }};border:1px solid {{ t.bd }};box-shadow:{{ t.sh }};display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;color:{{ tekst }};" style-active="transform:scale(.96);">{{ t.tx }}</div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{ arkHarCta }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:8px;margin-top:13px;">
+        <div onClick="{{ lukkArk }}" style="cursor:pointer;flex:1;height:56px;border-radius:16px;background:{{ knappBg }};border:1.5px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 12px 20px -12px rgba(8,24,32,.45);display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:800;color:{{ tekst }};">{{ arkAvbryt }}</div>
+        <div onClick="{{ arkCtaFn }}" style="cursor:pointer;flex:1.4;height:56px;border-radius:16px;background:{{ arkCtaBg }};box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 16px 26px -12px rgba(23,62,72,.7);display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:800;color:#FFFFFF;">{{ arkCta }}</div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visNavbar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;left:8px;right:8px;bottom:8px;height:64px;z-index:26;border-radius:22px;background:{{ glassBg }};backdrop-filter:blur(34px) saturate(1.45);border:1px solid {{ glassKant }};box-shadow:inset 0 1.5px 0 {{ glassLys }},0 18px 34px -14px rgba(8,24,32,.6);display:flex;align-items:center;justify-content:space-around;padding:0 6px;">
+      <sc-for list="{{ navbar }}" as="n" hint-placeholder-count="5">
+      <div onClick="{{ n.fn }}" style="cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:14px;background:{{ n.bg }};transition:background .18s ease;">
+        <span style="color:{{ n.c }};">{{ n.ikon }}</span>
+        <span style="font-size:9.5px;font-weight:800;color:{{ n.c }};white-space:nowrap;">{{ n.navn }}</span>
+        <sc-if value="{{ n.harBadge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;margin:-30px 0 0 22px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#B9441A;color:#FFFFFF;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;">{{ n.badge }}</span></sc-if>
+      </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ visToast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:16px;right:16px;bottom:84px;z-index:40;border-radius:14px;background:#23201D;box-shadow:0 16px 28px -14px rgba(8,24,32,.7);padding:12px 15px;font-size:12.5px;font-weight:700;color:#F5F3EF;">{{ toast }}</div>
+    </sc-if>
+  </div>
+
+  <div style="max-width:580px;font-size:12px;color:#57534B;line-height:1.55;margin-top:16px;">Ingen kapasitet fra prototypen er utelatt: fire ordrestadier med antall, ny ordre med nedtelling, demping og klargjøringstid (+10/15/20/30), avvisning med begrunnelse, ordremeny og detalj, pause 30/60/resten av dagen, varer med utsolgt og tilbud, forundringsposer med marginhjelper og hentekode, feed med innlegg, historier og deling, salgsanalyse, oppgjør, butikkbytte, profil, bank, preferanser, support og seks-stegs onboarding med BankID.</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;nattmodus&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Forhold&quot;},&quot;regn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Forhold&quot;},&quot;autodrift&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Auto&quot;,&quot;options&quot;:[&quot;Manuell&quot;,&quot;Assistert&quot;,&quot;Auto&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Autodrift&quot;},&quot;enhetsrolle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Kasse&quot;,&quot;options&quot;:[&quot;Kasse&quot;,&quot;Kjøkken&quot;,&quot;Henting&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Autodrift&quot;},&quot;eskalering&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Sett&quot;,&quot;options&quot;:[&quot;Sett&quot;,&quot;0–60 s · lyd&quot;,&quot;2 min · push og Ægil&quot;,&quot;4 min · autopause&quot;,&quot;Etter pause · forklaring&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Autodrift&quot;},&quot;kveld&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Sterk fredag&quot;,&quot;options&quot;:[&quot;Rolig tirsdag&quot;,&quot;Sterk fredag&quot;,&quot;Første dag på Ærend&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Salg&quot;},&quot;P1 Skriv beskrivelsen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;},&quot;P2 Bildeforbedring&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;},&quot;P3 Kampanjeforslag&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;},&quot;P4 Sett opp med Ægil&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;},&quot;P5 Åpningstidsunntak&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agentfunksjoner&quot;}}">
+class Component extends DCLogic {
+  state = { skjerm: 'drift', fane: 'ny', ark: null, sub: null, toast: '', paused: false, dempet: false,
+    ned: 60, prep: 15, avvisGrunn: null, posePris: 149, posePausert: false, kode: ['', '', '', ''],
+    periode: 'uke', onb: 2, stotteInn: '', stotteMeld: null, valgtOrdre: null,
+    ordrer: [
+      { nr: 2211, kunde: 'Didrik H.', varer: 3, sum: '298 kr', type: 'LEV', klokke: '14:12', stadium: 'ny' },
+      { nr: 2210, kunde: 'Marte S.', varer: 2, sum: '184 kr', type: 'LEV', klokke: '14:06', stadium: 'prep' },
+      { nr: 2209, kunde: 'Jonas B.', varer: 5, sum: '512 kr', type: 'HENT', klokke: '13:58', stadium: 'klar' },
+      { nr: 2208, kunde: 'Ida K.', varer: 1, sum: '89 kr', type: 'LEV', klokke: '13:44', stadium: 'levering' },
+      { nr: 2207, kunde: 'Sofie R.', varer: 3, sum: '78 kr', type: 'HENT', klokke: '13:30', stadium: 'hentet' }
+    ] };
+  setState(u, cb) {
+    super.setState(u, cb);
+    Promise.resolve().then(() => { try { this.forceUpdate(); } catch (e) {} });
+  }
+  componentDidMount() { this._t = setInterval(() => { if (this.state.ark === 'ny') this.setState(s => ({ ned: s.ned > 0 ? s.ned - 1 : 0 })); }, 1000); }
+  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._m); }
+  si(m) { this.setState({ toast: m }); clearTimeout(this._m); this._m = setTimeout(() => this.setState({ toast: '' }), 2000); }
+  gaa(s) { this.setState({ skjerm: s, ark: null, sub: null }); }
+  vindu(o, st) {
+    const ekstra = ((st.ekstraTid || {})[o.nr] || 0);
+    const [h, m] = o.klokke.split(':').map(Number);
+    const start = h * 60 + m + 8 + ekstra, slutt = start + 10;
+    const f = (t) => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+    return f(start) + '–' + f(slutt);
+  }
+  plussTid(o, n) {
+    const ny = { ...(this.state.ekstraTid || {}) }; ny[o.nr] = (ny[o.nr] || 0) + n;
+    this.setState({ ekstraTid: ny });
+    const v = this.vindu(o, { ...this.state, ekstraTid: ny });
+    this.si('Kunden får nytt vindu ' + v + '. Budet flyttes.');
+  }
+  ordreTikk(kr) {
+    const K = { 'Rolig tirsdag': [2140, 6], 'Sterk fredag': [7860, 14], 'Første dag på Ærend': [640, 2] }[this.props.kveld || 'Sterk fredag'];
+    const start = this.state.solgt === undefined ? K[0] : this.state.solgt, slutt = start + kr, t0 = Date.now();
+    clearInterval(this._tikk);
+    this._tikk = setInterval(() => {
+      const p = Math.min(1, (Date.now() - t0) / 400);
+      this.setState({ solgt: Math.round(start + (slutt - start) * p) });
+      if (p >= 1) { clearInterval(this._tikk); this.setState({ solgtN: (this.state.solgtN === undefined ? K[1] : this.state.solgtN) + 1 }); }
+    }, 25);
+  }
+  flytt(nr, til, melding) {
+    this.setState(s => ({ ordrer: s.ordrer.map(o => o.nr === nr ? { ...o, stadium: til } : o), ark: null }));
+    this.si(melding);
+  }
+  VARER = [
+    { id: 'a', kat: 'Hovedretter', navn: 'Laksenigiri-sett', meta: '8 ingredienser', pris: 189, paa: true, tilbud: { type: 'percent', verdi: 10 } },
+    { id: 'b', kat: 'Hovedretter', navn: 'Trøffel-smashburger', meta: 'Storfe · brioche', pris: 165, paa: true, tilbud: null },
+    { id: 'c', kat: 'Tilbehør', navn: 'Misosuppe', meta: 'Vegansk', pris: 39, paa: false, tilbud: null },
+    { id: 'd', kat: 'Tilbehør', navn: 'Edamame', meta: 'Med havsalt', pris: 69, paa: true, tilbud: null },
+    { id: 'e', kat: 'Drikke', navn: 'Sprudlevann', meta: '330 ml', pris: 29, paa: true, tilbud: null },
+    { id: 'f', kat: 'Drikke', navn: 'Ramune', meta: 'Original', pris: 40, paa: true, tilbud: { type: 'percent', verdi: 20 } }
+  ];
+  TILBUD = [
+    { id: 't1', tittel: 'Sunn dag · −20 %', under: 'Hele butikken · Aktivt', pst: 20, paa: true, red: true },
+    { id: 't2', tittel: 'Laksenigiri-sett · −15 %', under: 'Hovedretter · Aktivt', pst: 15, paa: true, red: true },
+    { id: 't3', tittel: 'Kaffe + bolle · 2 for 1', under: 'Kombitilbud · Av', pst: 0, paa: false, red: false }
+  ];
+  merke(v) {
+    const t = v.tilbud; if (!t) return null;
+    if (t.type === 'percent') return { merke: '−' + t.verdi + ' %', na: Math.round(v.pris * (1 - t.verdi / 100)) };
+    if (t.type === 'fixed') return { merke: 'Tilbud', na: t.verdi };
+    return { merke: '2 for 1', na: v.pris };
+  }
+  vareVals(st, T, G) {
+    const endret = st.vareEndret || {};
+    const alle = this.VARER.map(v => ({ ...v, ...(endret[v.id] || {}) }));
+    const q = (st.vareSok || '').toLowerCase(), katF = st.vareKatF || 'Alle';
+    const treff = alle.filter(v => (katF === 'Alle' || v.kat === katF) && (!q || (v.navn + ' ' + v.meta).toLowerCase().indexOf(q) >= 0));
+    const grupper = [];
+    treff.forEach(v => {
+      let g = grupper.find(x => x.key === v.kat);
+      if (!g) { g = { navn: v.kat.toUpperCase(), key: v.kat, varer: [], antall: 0 }; grupper.push(g); }
+      const inf = this.merke(v);
+      g.varer.push({
+        navn: v.navn, meta: v.meta, tint: 'linear-gradient(165deg,#F6D9B4,#D2854A)',
+        harTilbud: !!inf, merke: inf ? inf.merke : '',
+        pris: v.paa ? (inf ? inf.na : v.pris) + ' kr' : 'Utsolgt',
+        foer: inf && v.paa ? v.pris + ' kr' : '',
+        brytBg: v.paa ? '#2E7E4F' : (st.natt ? '#2E3A42' : 'rgba(35,32,29,.22)'), brytX: v.paa ? 25 : 3,
+        aapne: () => this.setState({ ark: 'vare', vareRad: v, vPst: v.tilbud && v.tilbud.type === 'percent' ? v.tilbud.verdi : 20, vFast: Math.round(v.pris * 0.8), vAntall: 25, vType: v.tilbud ? v.tilbud.type : 'none' }),
+        brytFn: (ev) => {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          const e2 = { ...endret }; e2[v.id] = { ...(e2[v.id] || {}), paa: !v.paa };
+          this.setState({ vareEndret: e2 });
+          this.si(!v.paa ? v.navn + ' er i salg igjen' : v.navn + ' er utsolgt — tilbake i morgen');
+        }
+      });
+      g.antall = g.varer.length;
+    });
+    const tEndret = st.tilbudEndret || {}, slettet = st.tilbudSlettet || [];
+    const vareRader = [];
+    grupper.forEach(g => {
+      vareRader.push({ erHode: true, erVare: false, hodeNavn: g.navn, hodeAntall: g.antall, navn: '', meta: '', tint: '', harTilbud: false, merke: '', pris: '', foer: '', brytBg: 'transparent', brytX: 3, aapne: () => {}, brytFn: () => {} });
+      g.varer.forEach(v => vareRader.push({ ...v, erHode: false, erVare: true, hodeNavn: '', hodeAntall: '' }));
+    });
+    return {
+      vareRader, ingenVarer: treff.length === 0,
+      nyttTilbud: () => this.si('Nytt tilbud: velg produkt eller hele butikken, type og verdi'),
+      tilbudListe: this.TILBUD.filter(t => slettet.indexOf(t.id) < 0).map(t => {
+        const e = tEndret[t.id] || {}, paa = e.paa !== undefined ? e.paa : t.paa, pst = e.pst !== undefined ? e.pst : t.pst;
+        const aapen = st.tilbudAapen === t.id;
+        return {
+          tittel: t.red ? t.tittel.replace(/−\d+ %/, '−' + pst + ' %') : t.tittel,
+          under: t.under.replace(paa ? 'Av' : 'Aktivt', paa ? 'Aktivt' : 'Av'),
+          tint: 'linear-gradient(165deg,#DCE9EC,#9FB6C2)', pst,
+          brytBg: paa ? '#2E7E4F' : (st.natt ? '#2E3A42' : 'rgba(35,32,29,.22)'), brytX: paa ? 25 : 3,
+          kanRedigere: t.red, redTx: aapen ? 'Lukk' : 'Rediger', aapen,
+          brytFn: () => { const e2 = { ...tEndret }; e2[t.id] = { ...(e2[t.id] || {}), paa: !paa }; this.setState({ tilbudEndret: e2 }); this.si(!paa ? 'Tilbudet er aktivt i kundeappen' : 'Tilbudet er slått av'); },
+          redFn: () => this.setState({ tilbudAapen: aapen ? null : t.id }),
+          slettFn: () => { this.setState({ tilbudSlettet: slettet.concat([t.id]), tilbudAapen: null }); this.si('Tilbudet er slettet'); },
+          ned: () => { const e2 = { ...tEndret }; e2[t.id] = { ...(e2[t.id] || {}), pst: Math.max(5, pst - 5) }; this.setState({ tilbudEndret: e2 }); },
+          opp: () => { const e2 = { ...tEndret }; e2[t.id] = { ...(e2[t.id] || {}), pst: Math.min(70, pst + 5) }; this.setState({ tilbudEndret: e2 }); },
+          lagre: () => { this.setState({ tilbudAapen: null }); this.si('Tilbudet er lagret og synket til kundeappen'); }
+        };
+      })
+    };
+  }
+  PFUNK = [["P1.1","Redigering · tomt felt"],["P1.2","Utkast med handlinger"],["P1.3","Allergener foreslått · ingen avkrysset"],["P1.4","Noen avkrysset · kategori-chip"],["P1.5","Uten bilde · tekstbasert utkast"],["P1.6","Beskrivelser å se over (14)"],["P1.7","Fallback · ingen forslag"],["P2.1","Tablett · Forbedret forhåndsvalgt"],["P2.2","Telefon · glidebryter"],["P2.3","Original forhåndsvalgt · QA-grunn"],["P2.4","Forbedring ikke tilgjengelig"],["P3.1","Kortet øverst i Innsikt"],["P3.2","Inne i Ukens melding"],["P3.3","Endre · prognosen oppdateres"],["P3.4","Publisert"],["P3.5","Resultat uken etter"],["P4.1","Inngang ved siden av skjemaet"],["P4.2","1 · Hva selger dere mest?"],["P4.3","2 · Tider, med rettet svar"],["P4.4","3 · Samtidige bestillinger"],["P4.5","4 · Åpningstider"],["P4.6","5 · Enheter og roller"],["P4.7","Oppsummering · én rad redigeres"],["P4.8","Lagret → testordre"],["P5.1","Fritekstlinjen"],["P5.2","Tolket til rader"],["P5.3","Én rad rettet"],["P5.4","Lagret"],["P5.5","Helligdagskort"],["P5.7","Tolkingsfeil"]];
+  PSEK = { P1: 'P1 · Skriv beskrivelsen', P2: 'P2 · Bildeforbedring', P3: 'P3 · Kampanjeforslag', P4: 'P4 · Sett opp med Ægil', P5: 'P5 · Åpningstidsunntak' };
+  PPROP = {"P1":"P1 Skriv beskrivelsen","P2":"P2 Bildeforbedring","P3":"P3 Kampanjeforslag","P4":"P4 Sett opp med Ægil","P5":"P5 Åpningstidsunntak"};
+  pPaaFor(st, id) { const g = id.slice(0, 2); const ov = st.pAv || {}; if (ov[g] !== undefined) return !ov[g]; return this.props[this.PPROP[g]] !== false; }
+  spillP(id) { if (!this.pPaaFor(this.state, id)) { this.si('Slått av i Tweaks: ' + id.slice(0, 2)); } this.setState({ pSteg: id, pArk: false, ark: null }); }
+  pGaa(r) { const i = this.PFUNK.findIndex(t => t[0] === this.state.pSteg); const n = (i < 0 ? 0 : (i + r + this.PFUNK.length) % this.PFUNK.length); this.setState({ pSteg: this.PFUNK[n][0] }); }
+  pMenyRader(st) {
+    const T2 = '#57534B';
+    return [
+      { navn: 'Beskrivelser å se over', fn: () => this.spillP('P1.6'), merke: this.pPaaFor(st, 'P1.1') ? '14' : 'Av', merkeC: this.pPaaFor(st, 'P1.1') ? '#B9441A' : T2 },
+      { navn: 'Bildeforbedring', fn: () => this.spillP('P2.1'), merke: this.pPaaFor(st, 'P2.1') ? 'På' : 'Av', merkeC: T2 },
+      { navn: 'Kampanjeforslag', fn: () => this.spillP('P3.1'), merke: this.pPaaFor(st, 'P3.1') ? 'Denne uken' : 'Av', merkeC: this.pPaaFor(st, 'P3.1') ? '#2E7E4F' : T2 },
+      { navn: 'Sett opp med Ægil', fn: () => this.spillP('P4.1'), merke: '', merkeC: T2 },
+      { navn: 'Åpningstidsunntak', fn: () => this.spillP('P5.1'), merke: '3 unntak', merkeC: T2 },
+      { navn: 'Agentfunksjoner · tweaks', fn: () => this.setState({ pArk: true }), merke: ['P1','P2','P3','P4','P5'].filter(g => this.pPaaFor(st, g + '.1')).length + ' av 5', merkeC: T2 }
+    ];
+  }
+  partnerAgentVals(st) {
+    const steg = st.pSteg || null, rad = this.PFUNK.find(t => t[0] === steg);
+    let liste = [], sist = null;
+    this.PFUNK.forEach(([id, navn]) => {
+      const g = id.slice(0, 2);
+      if (g !== sist) { const paa = this.pPaaFor(st, id); liste.push({ id: 'S' + g, erSeksjon: true, erRad: false, tekst: this.PSEK[g].toUpperCase(), brBg: paa ? '#1E4F5C' : 'rgba(35,32,29,.2)', knapp: paa ? 23 : 3, vend: () => this.setState(s2 => ({ pAv: Object.assign({}, s2.pAv, { [g]: this.pPaaFor(s2, id) }) })) }); sist = g; }
+      const paa = this.pPaaFor(st, id), aktiv = id === steg;
+      liste.push({ id, navn, erSeksjon: false, erRad: true, bg: aktiv ? '#1E4F5C' : '#FFFFFF', fg: aktiv ? '#FFFFFF' : (paa ? '#23201D' : '#8C847C'), idBg: aktiv ? 'rgba(255,255,255,.2)' : (paa ? '#23201D' : 'rgba(35,32,29,.12)'), idFg: aktiv || paa ? '#FFFFFF' : '#57534B', spill: () => this.spillP(id) });
+    });
+    return {
+      pSpiller: !!rad, pSteg: steg || 'P1.2', pNavn: rad ? rad[1] : '', pPaa: !!rad && this.pPaaFor(st, rad[0]), pAvNaa: !!rad && !this.pPaaFor(st, rad[0]), pGruppe: rad ? rad[0].slice(0, 2) : '',
+      pLukk: () => this.setState({ pSteg: null }), pNeste: () => this.pGaa(1), pForrige: () => this.pGaa(-1),
+      pArkAapent: !!st.pArk, pLukkArk: () => this.setState({ pArk: false }),
+      pListe: liste, pPaaAntall: ['P1', 'P2', 'P3', 'P4', 'P5'].filter(g => this.pPaaFor(st, g + '.1')).length
+    };
+  }
+  SUB = {
+    innsikt: ['Innsikt', 'Én rad, ett tall, én setning. Bare deg mot deg selv — aldri mot andre butikker. Trykk en rad for åtte uker.', [
+      ['Solgt denne uken', '41 bestillinger · alt stemmer med Oppgjør', '28 640 kr'],
+      ['Sammenliknet med forrige uke', 'Samme ukedager, samme åpningstider', '+12 %'],
+      ['Beste dag', 'Fredag · 14 bestillinger', '9 860 kr'],
+      ['Beste time', 'Fredag 18–19 · forrige uke: torsdag 17–18', '2 410 kr'],
+      ['Bestselger', '62 porsjoner denne uken', 'Fiskesuppe'],
+      ['Solgte ut', 'Fiskesuppe solgte ut kl. 18:40 tre av fem dager', '3 varer'],
+      ['Innleggene dine ga', 'Innlegget om rekene ga flest', '41 bestillinger'],
+      ['Nye kunder', '9 av dem kom tilbake innen 14 dager', '23'],
+      ['Levert som lovet', 'Andel innenfor lovet vindu — driver gjenbestillinger', '94 %'],
+      ['Svinn til salg', 'Forundringsposer · verdi som ellers ble kastet: 3 100 kr', '1 340 kr'],
+      ['Din egen kanal', '7 bestillinger via din lenke · 6 % provisjon', '2 380 kr']
+    ], false],
+    ukens: ['Ukens melding', 'Sendt mandag 08:00 som push. Lagret her. Én observasjon fra tallene — aldri en instruks.', [
+      ['Uke 36', '41 bestillinger', '28 640 kr'],
+      ['Mot forrige uke', 'Samme ukedager', '+12 %'],
+      ['Beste dag', 'fredag', '9 860 kr'],
+      ['Bestselger', 'Fiskesuppe', '62 porsjoner'],
+      ['Innleggene dine ga', 'Innlegget om rekene ga flest', '41 bestillinger'],
+      ['Din egen kanal', 'Direktelenken', '7 bestillinger'],
+      ['Solgte ut', 'Fiskesuppe, Rekesmørbrød, Kanelbolle', '3 varer'],
+      ['Observasjon', 'Fiskesuppe selger ut før 19 på torsdager. Flere porsjoner?', '']
+    ], false],
+    analyse: ['Salgsanalyse', 'Ordrer, omsetning og hva som selger — nok til å handle på, ikke et dashbord for sin egen del.', [
+      ['Ordrer', 'Denne perioden', '184'], ['Omsetning', 'Inkl. mva', '38 420 kr'],
+      ['Snittordre', 'Per bestilling', '209 kr'], ['Akseptrate', 'Av mottatte ordrer', '96 %'],
+      ['Klargjøringstid', 'Faktisk mot lovet', '17 av 15 min'], ['Utsolgt', 'Ganger i perioden', '4'],
+      ['Laksenigiri-sett', 'Bestselger', '24 solgt'], ['Ramen shoyu', 'Nummer to', '19 solgt'],
+      ['Trøffel-smashburger', 'Nummer tre', '16 solgt'],
+      ['Travleste time', 'Flest ordrer', '17–18 · 21 ordrer'],
+      ['Roligste time', 'Færrest ordrer', '14–15 · 4 ordrer']
+    ], false],
+    lommebok: ['Lommebok', 'Oppgjør inn og utbetalinger ut, som i dagens lommebok.', [
+      ['Oppgjør #AE-2207', 'I dag · 14:34', '+167 kr'], ['Oppgjør #AE-2206', 'I dag · 13:12', '+298 kr'],
+      ['Oppgjør #AE-2204', 'I går · 19:40', '+512 kr'], ['Utbetaling til bank', '04.09 · fullført', '−29 140 kr'],
+      ['Saldo', 'Tilgjengelig nå', '977 kr']
+    ], 'Se alle bevegelser'],
+    passord: ['Endre passord', 'Gjelder for kontoen som er logget inn nå.', [
+      ['Nåværende passord', 'Kreves for å bytte', '••••••••'],
+      ['Nytt passord', 'Minst 10 tegn', '••••••••'],
+      ['Bekreft nytt passord', 'Skriv det samme', '••••••••']
+    ], 'Lagre passord'],
+    oppgjor: ['Oppgjør', 'Provisjon og gebyrer i klare tall, med per-ordre-oppdeling tilgjengelig.', [
+      ['Utbetalt 8 412 kr for i går', 'Torsdag 04.09 · 14 ordrer · til konto •• 2210', '8 412 kr'],
+      ['Denne måneden', 'Utbetalt så langt · forrige måned samme dato: 24 120 kr', '26 980 kr'],
+      ['Til utbetaling', 'Fredag 11.09 · merket til behandling', '32 480 kr'], ['Omsetning', 'Denne perioden', '38 420 kr'],
+      ['Ærend-provisjon', '14 % av ordreverdi', '−5 380 kr'], ['Kortgebyr', 'Vipps og kort', '−560 kr'],
+      ['Forrige utbetaling', '04.09 · fullført', '29 140 kr']
+    ], 'Se per ordre'],
+    butikker: ['Butikker', 'Bytt mellom utsalgsstedene du har tilgang til.', [
+      ['Forstandsby Store', 'Bryggen 11 · aktiv', 'Aktiv'], ['Jenseide', 'Sandviken · åpen', 'Bytt'],
+      ['Torgboden', 'Fisketorget · stengt nå', 'Bytt']
+    ], 'Legg til utsalgssted'],
+    profil: ['Profil og tilgang', 'Kontoen, passord og hvem som kan gjøre hva.', [
+      ['Butikknavn', 'Vises i kundeappen', 'Forstandsby Store'], ['Kontaktperson', 'Ansvarlig', 'Mikael Berg'],
+      ['Telefon', 'For bud og support', '+47 55 12 34 56'], ['E-post', 'For kvitteringer', 'post@forstandsby.no'],
+      ['Adresse', 'Hentested', 'Vestre Strømkaien 7'], ['Org.nr', 'Verifisert', '918 234 555'],
+      ['Daglig leder', 'Full tilgang', 'Mikael'],
+      ['Ansatt · Drift', 'Ser ikke oppgjør', 'Sander'], ['Sommervikar · Drift', 'Ser ikke oppgjør', 'Nora']
+    ], 'Legg til ansatt'],
+    bank: ['Bankkonto', 'Hit går oppgjøret hver fredag.', [
+      ['Konto', 'Sparebanken Vest', '•• 2043'], ['Kontoeier', 'Forstandsby AS', 'Bekreftet'],
+      ['Org.nr', 'Verifisert i Brønnøysund', '925 118 442'], ['Utbetaling', 'Fast dag', 'Fredag']
+    ], 'Endre konto'],
+    apningstider: ['Åpningstider', 'Med unntak og helligdager. Kunden ser alltid en klar setning.', [
+      ['Man–fre', 'Ordinær åpning', '10–21'], ['Lørdag', 'Ordinær åpning', '10–20'],
+      ['Søndag', 'Stengt', 'Stengt'], ['17. mai', 'Unntak', 'Stengt'],
+      ['Kunden ser', 'Sammendrag', 'Åpent til 21']
+    ], 'Legg til unntak'],
+    bilder: ['Bilder', 'Bildene bestemmer appetitten i kundeappen. 4:3 for butikk, 1:1 for varer.', [
+      ['Butikkbilde', '4:3 · godkjent', 'Ok'], ['Laksenigiri-sett', '1:1 · godkjent', 'Ok'],
+      ['Ramen shoyu', '1:1 · for mørkt', 'Bytt'], ['Edamame', 'Mangler bilde', 'Mangler'],
+      ['Krav', 'Naturlig lys, ekte mat, ingen logo', 'Les']
+    ], 'Last opp bilde'],
+    preferanser: ['Preferanser', 'Varsler, lyd og hvordan Drift oppfører seg.', [
+      ['Lyd ved ny ordre', 'Eskalerende til den kvitteres', 'På'],
+      ['Vibrasjon', 'Ved ny ordre', 'På'],
+      ['Automatisk godta', 'Ordrer under 300 kr', 'Av'],
+      ['Standard klargjøringstid', 'Brukes på nye ordrer', '15 min'],
+      ['Nettbrettmodus', 'Større kø, to kolonner', 'Av'],
+      ['Språk', 'Norsk bokmål', 'Endre']
+    ], false]
+  };
+  renderVals() {
+    const st = this.state, natt = this.props.nattmodus ?? false, s = st.skjerm;
+    const T = natt
+      ? { bg: '#0F1418', kort: '#1A2228', flate: '#212B32', kant: '#2E3A42', tekst: '#F2F5F6', tekst2: '#9BA8B0' }
+      : { bg: '#F1EFEA', kort: '#FFFFFF', flate: '#F4F2EC', kant: 'rgba(35,32,29,.12)', tekst: '#23201D', tekst2: '#6E6862' };
+    const G = {
+      glassBg: natt ? 'rgba(21,27,33,.62)' : 'rgba(255,255,255,.62)',
+      glassKant: natt ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.9)',
+      glassLys: natt ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.95)',
+      kortGlass: natt ? 'rgba(26,34,40,.72)' : 'rgba(255,255,255,.72)',
+      glassArk: natt ? 'rgba(21,27,33,.92)' : 'rgba(255,255,255,.9)',
+      knappBg: natt ? 'linear-gradient(180deg,rgba(46,58,66,.9),rgba(30,40,47,.9))' : 'linear-gradient(180deg,#FFFFFF,#F1EEE7)'
+    };
+    const STAD = {
+      ny: ['Ny', 'rgba(185,68,26,.16)', '#B9441A', 'Se ordre & godta', 'linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%)', 'rgba(23,62,72,.7)', '#B9441A'],
+      prep: ['Tilberedes', 'rgba(138,90,18,.18)', '#8A5A12', 'Klar for henting', 'linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%)', 'rgba(23,62,72,.7)', '#8A5A12'],
+      klar: ['Klar for henting', 'rgba(46,126,79,.16)', '#2E7E4F', 'Hentet av bud', 'linear-gradient(168deg,#41A06A,#2E7E4F 60%,#22643C)', 'rgba(34,100,60,.7)', '#2E7E4F'],
+      levering: ['Under levering', 'rgba(30,79,92,.14)', '#1E4F5C', 'Marker som levert', 'linear-gradient(168deg,#2A6B7C 0%,#1E4F5C 58%,#173E48 100%)', 'rgba(23,62,72,.7)', '#1E4F5C'],
+      hentet: ['Levert', 'rgba(46,126,79,.16)', '#2E7E4F', 'Fullfør og arkiver', 'linear-gradient(168deg,#41A06A,#2E7E4F 60%,#22643C)', 'rgba(34,100,60,.7)', '#2E7E4F']
+    };
+    const LINJER = {
+      2211: [['2×', 'Kylling katsu'], ['1×', 'Edamame'], ['1×', 'Grønn te']],
+      2210: [['1×', 'Laksenigiri-sett · for 2'], ['2×', 'Misosuppe']],
+      2209: [['2×', 'Kanelbolle'], ['1×', 'Flat white']],
+      2208: [['1×', 'Ramen shoyu']],
+      2212: [['2×', 'Kylling katsu'], ['1×', 'Edamame'], ['1×', 'Grønn te']]
+    };
+    const TINT = { LEV: 'linear-gradient(165deg,#DCE9EC,#9FB6C2)', HENT: 'linear-gradient(165deg,#F6D9B4,#D2854A)' };
+    const nivaa = st.nivaaValg || this.props.autodrift || 'Auto';
+    const K = ({
+      'Rolig tirsdag': { solgt: 2140, n: 6, samm: 'som en vanlig tirsdag', sammC: T.tekst2 },
+      'Sterk fredag': { solgt: 7860, n: 14, samm: 'vs. forrige fredag: +18 %', sammC: '#2E7E4F' },
+      'Første dag på Ærend': { solgt: 640, n: 2, samm: 'første dag — sammenlikning fra neste uke', sammC: T.tekst2 }
+    })[this.props.kveld || 'Sterk fredag'];
+    this.SUB.autodrift = ['Autodrift', 'Automatikken i klartekst. Auto-godta krever en Kasse- eller Kjøkken-enhet med puls de siste 60 sekundene.', [
+      ['Nivå · Manuell', 'Hver ordre trenger et trykk — for de første dagene eller etter eget valg', nivaa === 'Manuell' ? 'Valgt' : 'Velg'],
+      ['Nivå · Assistert', 'Auto-godta, men du bekrefter hver forutsagt tid i læreuken', nivaa === 'Assistert' ? 'Valgt' : 'Velg'],
+      ['Nivå · Auto', 'Auto-godta, forutsagte tider, ingen trykk — standard etter læreuken', nivaa === 'Auto' ? 'Valgt' : 'Velg'],
+      ['Puls · Kasse-iPhone', 'Eier · 82 % · volum 80 % · puls for 4 s siden', 'Lever'],
+      ['Puls · Kjøkken-iPad', 'Kjøkken · 9 % · dempet · puls for 12 s siden', 'Flagget'],
+      ['Puls · Henting-iPad', 'Henting · 64 % · volum 100 % · puls for 2 s siden', 'Lever'],
+      ['Tider · Dine standardtider', 'Sushi 12 min · Varmmat 15 min · Drikke 3 min · travelt +5', 'Rediger'],
+      ['Tider · Lært av kjøkkenet ditt', 'Fredag kl. 18 bruker dere 14 min · torsdag kl. 12 bruker dere 9 min', 'Les'],
+      ['Tider · Unntak nå', (st.ekstraTid && Object.keys(st.ekstraTid).length) ? Object.keys(st.ekstraTid).length + ' ordre med ekstra tid' : 'Ingen aktive unntak', (st.ekstraTid && Object.keys(st.ekstraTid).length) ? 'Nullstill' : '—'],
+      ['Kapasitet', 'Samtidige ordrer kjøkkenet holder. Over dette forlenges tidene og travelmodus foreslås', (st.kapasitet || 6) + ' ordrer'],
+      ['Lyd · eskalerende varsel', 'Gjentar og øker til ordren er sett. Kjøkken-iPaden er dempet', 'Test lyd']
+    ], false];
+    const rolle = this.props.enhetsrolle || 'Kasse';
+    const trinn = this.props.eskalering || 'Sett';
+    const antall = (k) => st.ordrer.filter(o => o.stadium === k).length;
+    const usette = st.ordrer.filter(o => o.stadium === 'ny' && !(st.settOrdre || {})[o.nr]).length;
+    const liste = st.ordrer.filter(o => o.stadium === st.fane);
+    const chip = (navn, id) => ({ navn, bg: (s === id || (id === 'sub' && s === 'sub')) ? '#23201D' : '#FFFFFF', c: (s === id) ? '#F5F3EF' : '#57534B', fn: () => this.gaa(id) });
+    const prisNetto = Math.round(st.posePris * 0.86), fee = st.posePris - prisNetto;
+    const per = st.periode === 'uke' ? [58, 72, 64, 88, 96, 78, 52] : [70, 84, 62, 90, 74, 96, 68];
+    const dager = st.periode === 'uke' ? ['ma', 'ti', 'on', 'to', 'fr', 'lø', 'sø'] : ['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7'];
+    const onbData = [
+      ['Velkommen', 'Kort om hvordan Ærend fungerer for butikken.'],
+      ['BankID', 'Personnummer og BankID for daglig leder — krav for å ta imot betaling.'],
+      ['Butikkinfo', 'Navn, adresse, org.nr og kontaktperson.'],
+      ['Ordreflyt', 'Hvordan en ordre går fra Ny til Hentet, og hva du skal trykke.'],
+      ['Pakking', 'Forsegling, kjølevarer og hvordan posen merkes for budet.'],
+      ['Klar', 'Vi åpner butikken i kundeappen når du er klar.']
+    ];
+    const arkData = {
+      ny: ['Ny ordre · Levering', 'Henrik B. · Nøstegaten 12 · 168 kr', [
+        ['2× Kylling katsu', 'Uten chili', '218 kr'],
+        ['1× Edamame', 'Med havsalt', '69 kr'],
+        ['1× Grønn te', 'Varm', '40 kr'],
+        ['Klargjøringstid', 'Kunden ser når maten er klar', st.prep + ' min']
+      ], 'Avvis', 'Godta · ' + st.prep + ' min', 'linear-gradient(168deg,#41A06A,#2E7E4F 60%,#22643C)'],
+      prep: ['Klargjøringstid', 'Kunden ser tiden med en gang. Velg det som faktisk stemmer.', [10, 15, 20, 30].map(n => [n + ' minutter', n === 15 ? 'Standard for butikken' : (n < 15 ? 'Raskere enn normalt' : 'Travelt nå'), n === st.prep ? 'Valgt' : '']), 'Avbryt', 'Sett tiden', 'linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48)'],
+      avvis: ['Avvis ordren?', 'Kunden får beskjed og pengene refunderes. Velg grunn — den deles med kunden.', [
+        ['Utsolgt', 'Kunden får beskjed om at varen er tom', ''],
+        ['For travelt nå', 'Kunden kan bestille senere', ''],
+        ['Stenger snart', 'Kunden ser åpningstiden', ''],
+        ['Annet', 'Skriv en kort forklaring', '']
+      ], 'Behold', 'Avvis ordren', 'linear-gradient(168deg,#D0552A,#B9441A 60%,#8E3413)'],
+      meny: ['Ordre #' + (st.valgtOrdre || 2211), 'Alt du kan gjøre med denne ordren.', [
+        ['Se detaljer', 'Varer, notat og totalsum', ''],
+        ['Endre klargjøringstid', 'Kunden varsles om ny tid', st.prep + ' min'],
+        ['Skriv til kunden', 'Melding i ordren', ''],
+        ['Avvis ordren', 'Med begrunnelse', '']
+      ], 'Lukk', false, ''],
+      pause: [st.paused ? 'Åpne for nye ordrer?' : 'Pause nye ordrer', st.paused ? 'Butikken vises som åpen i kundeappen igjen.' : 'Butikken vises som «Åpner snart». Ordrer du alt har tatt imot, blir ikke berørt.', st.paused ? [['Åpne nå', 'Kundeappen oppdateres umiddelbart', '']] : [
+        ['Pause i 15 minutter', 'Åpner automatisk 14:13', ''],
+        ['Pause i 30 minutter', 'Åpner automatisk 14:28', ''],
+        ['Pause i 60 minutter', 'Åpner automatisk 14:58', ''],
+        ['Resten av dagen', 'Åpner i morgen 10:00', ''],
+        ['Forleng alle tider', '+10 min på alt i køen', '']
+      ], 'Avbryt', false, ''],
+      tilbud: ['Tilbud på varen', 'Prosent eller kroner av. Kundeappen viser merket umiddelbart.', [
+        ['−10 %', 'Vanligste rabatt', ''], ['−20 %', 'Til å tømme lager', ''],
+        ['−30 kr', 'Fast kronebeløp', ''], ['Ingen tilbud', 'Fjern merket', '']
+      ], 'Avbryt', false, ''],
+      henting: ['Henting av forundringspose', 'Kunden viser koden i appen. Tast den her.', [], 'Avbryt', 'Bekreft henting', 'linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48)'],
+      pose: [(st.poseRad ? st.poseRad.tittel : 'Ny forundringspose'), 'Tittel, pris, verdi, hentevindu og antall. Verdigulvet vises alltid til kunden.', [
+        ['Tittel', 'Vises i kundeappen', (st.poseRad ? st.poseRad.tittel : 'Forundringspose')],
+        ['Pris', 'Det kunden betaler', (st.pPris || 149) + ' kr'],
+        ['Verdi minst', 'Verdigulv — må være reelt', (st.pVerdi || 300) + ' kr'],
+        ['Hentevindu', 'Når kunden kan hente', (st.pVindu || '16–18')],
+        ['Antall poser', 'Så mange du faktisk får til', (st.pAntall || 6) + ' stk'],
+        ['Til butikken', 'Etter Ærends 14 %', Math.round((st.pPris || 149) * 0.86) + ' kr']
+      ], 'Avbryt', (st.poseRad ? 'Lagre posen' : 'Opprett posen'), 'linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48)'],
+      vare: [(st.vareRad ? st.vareRad.navn : 'Produkt'), 'Pris, tilgjengelighet og tilbud. Endringen synkes til admin-panelet og kundeappen.', [
+        ['Pris', 'Grunnpris inkl. mva', (st.vareRad ? st.vareRad.pris : 0) + ' kr'],
+        ['Tilgjengelig nå', 'Vises i kundeappen', (st.vareRad && st.vareRad.paa) ? 'Ja' : 'Utsolgt'],
+        ['Ingen tilbud', 'Full pris', ''],
+        ['Prosent', 'Rabatt i prosent', '−' + (st.vPst || 20) + ' %'],
+        ['Fast pris', 'Sett tilbudspris i kroner', (st.vFast || 0) + ' kr'],
+        ['2 for 1', 'Kjøp 2, betal for 1', ''],
+        ['Begrenset antall', 'Selg tilbudet til antallet er brukt opp', (st.vAntall || 25) + ' stk']
+      ], 'Avbryt', 'Lagre varen', 'linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48)'],
+      detalj: ['Ordre #' + (st.valgtOrdre || 2211), 'Varer, valg, allergener og kundens notat i full lengde.', [
+        ['Endre klargjøringstid', 'Kunden varsles om ny tid', st.prep + ' min'],
+        ['Laksenigiri-sett', '1 stk · uten wasabi · soya ved siden av', '189 kr'],
+        ['Edamame', '1 stk · ekstra havsalt', '69 kr'],
+        ['Ramune', '1 stk · original', '40 kr'],
+        ['Allergener', 'Fisk, soya, sesam. Ingen nøtter i denne ordren.', ''],
+        ['Totalt inkl. mva', 'Betalt med Vipps', '298 kr']
+      ], 'Lukk', false, ''],
+      del: ['Del innlegget', 'Følgere sendes rett til tilbudet i Ærend-appen.', [
+        ['Instagram', 'Historie med lenke', ''], ['Facebook', 'Innlegg på siden', ''],
+        ['Kopier lenke', 'aerend.no/f/forstandsby', ''], ['Last ned bilde', 'For plakat i vinduet', '']
+      ], 'Lukk', false, '']
+    };
+    const A = st.ark && arkData[st.ark] ? arkData[st.ark] : null;
+    return {
+      ...T, ...G, regn: this.props.regn ?? true,
+      himmel: natt ? 'linear-gradient(180deg,#0F1F2B,#1A3345)' : 'linear-gradient(180deg,#7E93A3,#98AAB4)',
+      vannGrad: natt ? 'linear-gradient(180deg,#23405C,#0F2630)' : 'linear-gradient(180deg,#5F97A3,#2B5F6D)',
+      sceneFade: natt ? 'rgba(15,20,24,.75)' : 'rgba(241,239,234,.6)',
+      statusTx: st.paused ? 'Pauset' : 'Åpen', statusC: st.paused ? '#8A5A12' : '#2E7E4F',
+      statusBg: st.paused ? 'rgba(138,90,18,.18)' : 'rgba(46,126,79,.16)', statusDot: st.paused ? '#8A5A12' : '#2E7E4F',
+      chips: [chip('Drift', 'drift'), chip('Varer', 'varer'), chip('Poser', 'poser'), chip('Feed', 'feed'), chip('Mer', 'mer'), chip('Support', 'stotte'), chip('Onboarding', 'onb'),
+        { navn: 'Agent-tweaks', bg: '#1E4F5C', c: '#FFFFFF', fn: () => this.setState({ pArk: true }) },
+        { navn: 'Analyse', bg: s === 'sub' && st.sub === 'analyse' ? '#23201D' : '#FFFFFF', c: s === 'sub' && st.sub === 'analyse' ? '#F5F3EF' : '#57534B', fn: () => this.setState({ skjerm: 'sub', sub: 'analyse' }) },
+        { navn: 'Oppgjør', bg: s === 'sub' && st.sub === 'oppgjor' ? '#23201D' : '#FFFFFF', c: s === 'sub' && st.sub === 'oppgjor' ? '#F5F3EF' : '#57534B', fn: () => this.setState({ skjerm: 'sub', sub: 'oppgjor' }) }],
+      erDrift: s === 'drift', erVarer: s === 'varer', erPoser: s === 'poser', erFeed: s === 'feed', erMer: s === 'mer', erSub: s === 'sub', erStotte: s === 'stotte', erOnb: s === 'onb',
+      visNavbar: ['drift', 'varer', 'poser', 'feed', 'mer', 'sub', 'komponer', 'innlegg'].indexOf(s) >= 0,
+      navbar: [['Drift', 'drift', 'M4 6h16M4 12h16M4 18h10'], ['Varer', 'varer', 'M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8'], ['Poser', 'poser', 'M6 8h12l-1 12H7zM10 8c0-3 4-3 4 0'], ['Feed', 'feed', 'M4 6h16v9H8l-4 3z'], ['Mer', 'mer', 'M5 12h.01M12 12h.01M19 12h.01']].map(item => {
+        const aktiv = s === item[1] || (item[1] === 'mer' && s === 'sub');
+        return { navn: item[0], bg: aktiv ? (natt ? 'rgba(255,255,255,.12)' : 'rgba(30,79,92,.12)') : 'transparent',
+          c: aktiv ? (natt ? '#F2F5F6' : '#1E4F5C') : T.tekst2,
+          harBadge: item[1] === 'drift' && antall('ny') > 0, badge: antall('ny'),
+          ikon: React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('path', { d: item[2] })),
+          fn: () => this.gaa(item[1]) };
+      }),
+      koNy: antall('ny'), koPrep: antall('prep'),
+      solgtKr: (st.solgt === undefined ? K.solgt : st.solgt).toLocaleString('nb-NO'),
+      solgtAntall: (st.solgtN === undefined ? K.n : st.solgtN) + ' bestillinger',
+      solgtN: st.solgtN === undefined ? K.n : st.solgtN,
+      snittKr: Math.round((st.solgt === undefined ? K.solgt : st.solgt) / Math.max(1, st.solgtN === undefined ? K.n : st.solgtN)),
+      sammTx: K.samm, sammC: K.sammC,
+      butikkLinje: st.paused ? 'Pauset · tar ikke imot ordrer' : 'Åpen · tar imot ordrer',
+      butikkBrytBg: st.paused ? (natt ? '#2E3A42' : 'rgba(35,32,29,.22)') : '#2E7E4F', butikkBrytX: st.paused ? 3 : 27,
+      faner: [['Ny', 'ny'], ['Tilberedes', 'prep'], ['Klar', 'klar'], ['Under levering', 'levering'], ['Levert', 'hentet']].map(f => {
+        const paa = st.fane === f[1], S = STAD[f[1]];
+        return { navn: f[0], n: antall(f[1]), dot: S[6],
+          bg: paa ? G.kortGlass : G.knappBg, bd: paa ? '#1E4F5C' : G.glassKant,
+          c: T.tekst, badgeBg: paa ? '#1E4F5C' : T.flate, badgeC: paa ? '#FFFFFF' : T.tekst,
+          sh: paa ? 'inset 0 1.5px 0 ' + G.glassLys + ',0 14px 22px -12px rgba(8,24,32,.5)' : 'inset 0 1.5px 0 ' + G.glassLys,
+          fn: () => this.setState({ fane: f[1] }) };
+      }),
+      faneNavn: { ny: 'Ny', prep: 'Tilberedes', klar: 'Klar for henting', levering: 'Under levering', hentet: 'Levert' }[st.fane],
+      ordrer: liste.map(o => {
+        const S = STAD[o.stadium], sein = o.stadium === 'ny' || o.stadium === 'prep';
+        const alle = LINJER[o.nr] || [['1×', 'Vare']], vist = alle.slice(0, 2), rest = alle.length - vist.length;
+        return { nr: o.nr, kunde: o.kunde, varer: o.varer, sum: o.sum, type: o.type, tint: TINT[o.type],
+          typeTx: o.type === 'HENT' ? 'Henting' : 'Levering',
+          typeBg: o.type === 'HENT' ? 'rgba(46,126,79,.16)' : 'rgba(30,79,92,.12)',
+          typeC: o.type === 'HENT' ? '#2E7E4F' : '#1E4F5C',
+          typeIkon: o.type === 'HENT' ? 'M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8' : 'M3 7h11v8H3zM14 10h4l3 3v2h-7zM6.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+          l1a: vist[0] ? vist[0][0] : '', l1n: vist[0] ? vist[0][1] : '',
+          harL2: !!vist[1], l2a: vist[1] ? vist[1][0] : '', l2n: vist[1] ? vist[1][1] : '',
+          harMer: rest > 0, merTx: '+' + rest + (rest === 1 ? ' vare til' : ' varer til'),
+          status: S[0], pilleBg: S[1], pilleC: S[2], prim: S[3], primBg: S[4], primSkygge: S[5], klokke: o.klokke,
+          igjen: o.stadium === 'hentet' ? 'levert' : (o.stadium === 'levering' ? 'hos budet' : 'lovet'),
+          klokkeC: sein ? '#B9441A' : T.tekst2,
+          kode: 'Æ-' + String(o.nr).slice(-2) + 'K',
+          sett: !!(st.settOrdre || {})[o.nr] || o.stadium !== 'ny',
+          kant: (o.stadium === 'ny' && !(st.settOrdre || {})[o.nr]) ? 'rgba(185,68,26,.55)' : G.glassKant,
+          anim: (o.stadium === 'ny' && !(st.settOrdre || {})[o.nr]) ? 'ptUsett 1.6s ease-in-out infinite' : 'none',
+          settFn: () => { if (o.stadium === 'ny' && !(st.settOrdre || {})[o.nr]) { const m = { ...(st.settOrdre || {}) }; m[o.nr] = true; this.setState({ settOrdre: m }); this.si('Sett — kunden ser nå «Tilberedes»'); } },
+          vindu: this.vindu(o, st),
+          usikker: o.nr === 2211,
+          budVenter: o.stadium === 'klar',
+          kundeblikk: o.stadium === 'ny' ? (((st.settOrdre || {})[o.nr]) ? 'Tilberedes · ' + this.vindu(o, st) : 'Bekreftet · sendt til kjøkkenet') : (o.stadium === 'prep' ? 'Tilberedes · ' + this.vindu(o, st) : (o.stadium === 'klar' ? 'Tilberedes · ' + this.vindu(o, st) : (o.stadium === 'levering' ? 'På vei' : 'Levert'))),
+          visTid: o.stadium === 'ny' || o.stadium === 'prep',
+          visBekreft: nivaa === 'Assistert' && o.stadium === 'ny' && !(st.bekreftet || {})[o.nr],
+          bekreftTid: (ev) => { this.stopp(ev); const m = { ...(st.bekreftet || {}) }; m[o.nr] = true; this.setState({ bekreftet: m }); this.si('Tiden er bekreftet — modellen lærer av det'); },
+          plus5: (ev) => { this.stopp(ev); this.plussTid(o, 5); }, plus10: (ev) => { this.stopp(ev); this.plussTid(o, 10); }, plus15: (ev) => { this.stopp(ev); this.plussTid(o, 15); },
+          visPrim: !(nivaa === 'Auto' && o.stadium === 'ny') && !(nivaa === 'Assistert' && o.stadium === 'ny' && !(st.bekreftet || {})[o.nr]),
+          primFn: () => {
+            if (o.stadium === 'ny') { this.flytt(o.nr, 'prep', 'Ordre #' + o.nr + ' godtatt · ' + st.prep + ' min'); this.setState({ fane: 'prep' }); return; }
+            if (o.stadium === 'prep') { this.flytt(o.nr, 'klar', 'Ordre #' + o.nr + ' er klar for henting'); this.setState({ fane: 'klar' }); return; }
+            if (o.stadium === 'klar') { this.flytt(o.nr, 'levering', 'Ordre #' + o.nr + ' hentet av budet'); this.setState({ fane: 'levering' }); return; }
+            if (o.stadium === 'levering') { this.flytt(o.nr, 'hentet', 'Ordre #' + o.nr + ' er levert'); this.setState({ fane: 'hentet' }); this.ordreTikk(parseInt(o.sum, 10) || 0); return; }
+            this.setState(s2 => ({ ordrer: s2.ordrer.filter(x => x.nr !== o.nr) })); this.si('Ordre #' + o.nr + ' fullført og arkivert');
+          },
+          detFn: () => this.setState({ ark: 'detalj', valgtOrdre: o.nr }),
+          menyFn: () => this.setState({ ark: 'meny', valgtOrdre: o.nr })
+        };
+      }),
+      ingenOrdrer: liste.length === 0,
+      autoNivaa: nivaa, apneAutodrift: () => this.setState({ skjerm: 'sub', sub: 'autodrift' }),
+      autoDot: st.paused ? '#8A5A12' : (nivaa === 'Manuell' ? '#6E6862' : '#2E7E4F'),
+      autoBg: G.kortGlass,
+      autoLinje: st.paused ? 'Pauset · åpner igjen ' + (st.pauseTil || 'snart') : (nivaa === 'Manuell' ? 'Manuell · ' + antall('ny') + ' venter på deg · neste bud 18:05' : 'Autodrift på · ' + (antall('ny') + antall('prep')) + ' i kø · neste bud 18:05 · kapasitet ' + (antall('prep') + antall('ny')) + '/' + (st.kapasitet || 6)),
+      koTop: 150 + 52 + (usette > 0 || trinn !== 'Sett' || st.lavtBatteri !== false ? 0 : 0),
+      harTrenger: (usette > 0 && trinn !== 'Sett') || st.budProblem || (st.lavtBatteri !== false) || st.allergen !== false,
+      trengerAntall: ((usette > 0 && trinn !== 'Sett') ? 1 : 0) + (st.budProblem ? 1 : 0) + (st.lavtBatteri !== false ? 1 : 0) + (st.allergen !== false ? 1 : 0) + ' punkter',
+      trenger: [].concat(
+        (usette > 0 && trinn !== 'Sett') ? [{ navn: 'Usett ordre Æ-11K', under: trinn === '0–60 s · lyd' ? 'Lyden eskalerer på alle enheter' : (trinn === '2 min · push og Ægil' ? 'Push sendt til eier · Ægil ringer' : (trinn === '4 min · autopause' ? 'Butikken er pauset · kunden kan vente eller avbryte' : 'Se forklaringskortet')), cta: 'Sett', dot: '#B9441A', fn: () => { const m = { ...(st.settOrdre || {}) }; st.ordrer.forEach(o => { if (o.stadium === 'ny') m[o.nr] = true; }); this.setState({ settOrdre: m }); this.si('Ordren er kvittert som sett'); } }] : [],
+        st.budProblem ? [{ navn: 'Bud: «Ordren er ikke startet»', under: 'Kunden ser fortsatt Tilberedes · ETA flyttet 6 min', cta: 'Svar', dot: '#B9441A', fn: () => { this.setState({ budProblem: false, ark: 'meny', valgtOrdre: 2210 }); } }] : [],
+        st.allergen !== false ? [{ navn: 'Allergen ikke kvittert · Æ-10K', under: 'Nøtteallergi i notatet — kjøkkenet må bekrefte', cta: 'Kvitter', dot: '#8A5A12', fn: () => { this.setState({ allergen: false }); this.si('Allergen kvittert av kjøkkenet'); } }] : [],
+        st.lavtBatteri !== false ? [{ navn: 'Kjøkken-iPad · 9 % batteri, dempet', under: 'Under 5 % pauses butikken automatisk', cta: 'Puls', dot: '#8A5A12', fn: () => this.setState({ skjerm: 'sub', sub: 'autodrift' }) }] : []
+      ),
+      visForklaring: trinn === 'Etter pause · forklaring' && !st.forklartLest,
+      fortsettEtterPause: () => { this.setState({ forklartLest: true, paused: false }); this.si('Dere tar imot ordrer igjen'); },
+      erKjokken: rolle === 'Kjøkken' && s === 'drift', erHenting: rolle === 'Henting' && s === 'drift', erKasse: rolle === 'Kasse',
+      erDriftKasse: s === 'drift' && rolle === 'Kasse',
+      nyOrdre: () => this.setState({ ark: 'ny', ned: 60, dempet: false, sett: false }),
+      apnePause: () => this.setState({ ark: 'pause' }),
+      pauseBg: st.paused ? 'rgba(138,90,18,.2)' : G.knappBg, pauseC: st.paused ? '#8A5A12' : T.tekst,
+      segProd: () => this.setState({ vareSeg: 'prod' }), segTilbud: () => this.setState({ vareSeg: 'tilbud' }),
+      visProdukter: (st.vareSeg || 'prod') === 'prod', visTilbud: st.vareSeg === 'tilbud',
+      segPbg: (st.vareSeg || 'prod') === 'prod' ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C)' : 'transparent',
+      segPc: (st.vareSeg || 'prod') === 'prod' ? '#FFFFFF' : T.tekst2,
+      segPsh: (st.vareSeg || 'prod') === 'prod' ? 'inset 0 1.5px 0 rgba(255,255,255,.3),0 8px 14px -10px rgba(23,62,72,.7)' : 'none',
+      segTbg: st.vareSeg === 'tilbud' ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C)' : 'transparent',
+      segTc: st.vareSeg === 'tilbud' ? '#FFFFFF' : T.tekst2,
+      segTsh: st.vareSeg === 'tilbud' ? 'inset 0 1.5px 0 rgba(255,255,255,.3),0 8px 14px -10px rgba(23,62,72,.7)' : 'none',
+      vareSok: st.vareSok || '', vareSkriv: (ev) => this.setState({ vareSok: ev.target.value }),
+      vareKat: ['Alle', 'Hovedretter', 'Tilbehør', 'Drikke'].map(k => {
+        const paa = (st.vareKatF || 'Alle') === k;
+        return { navn: k, bg: paa ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C)' : G.knappBg, bd: paa ? 'transparent' : G.glassKant,
+          c: paa ? '#FFFFFF' : T.tekst, sh: paa ? 'inset 0 1.5px 0 rgba(255,255,255,.3),0 10px 16px -10px rgba(23,62,72,.65)' : 'inset 0 1.5px 0 ' + G.glassLys,
+          fn: () => this.setState({ vareKatF: k }) };
+      }),
+      ...this.vareVals(st, T, G),
+      poseIgjen: st.posePausert ? 0 : 3, poseTotalt: 6, posePris: st.posePris, poseVerdi: st.posePris * 2,
+      poseNetto: prisNetto, poseFee: fee, poseGebyr: 14,
+      poseNettoPst: Math.round((prisNetto / st.posePris) * 100), poseGebyrPst: Math.round((fee / st.posePris) * 100),
+      poseMinus: () => this.setState({ posePris: Math.max(79, st.posePris - 10) }),
+      posePluss: () => this.setState({ posePris: Math.min(299, st.posePris + 10) }),
+      posePause: () => { this.setState({ posePausert: !st.posePausert }); this.si(st.posePausert ? 'Poser er i salg igjen' : 'Poser pauset for i dag'); },
+      posePauseTx: st.posePausert ? 'Selg poser igjen' : 'Pause posene',
+      apneHenting: () => this.setState({ ark: 'henting', kode: ['', '', '', ''] }),
+      nyPose: () => this.setState({ ark: 'pose', poseRad: null, pPris: 149, pVerdi: 300, pVindu: '16–18', pAntall: 6 }),
+      poseListe: [
+        { id: 'b1', tittel: 'Forundringspose · sushi', pris: 149, verdi: 300, vindu: 'hentes 16–18', igjen: 3, av: 6 },
+        { id: 'b2', tittel: 'Bakeripose · kveld', pris: 99, verdi: 250, vindu: 'hentes 18–20', igjen: 0, av: 4 }
+      ].map(b => {
+        const pausert = (st.posePausertId || {})[b.id] === true;
+        return { tittel: b.tittel, pris: b.pris, verdi: b.verdi, vindu: b.vindu,
+          status: pausert ? 'Pauset i dag' : (b.igjen === 0 ? 'Utsolgt · ' + b.av + ' solgt' : b.igjen + ' av ' + b.av + ' igjen'),
+          statusC: pausert ? '#8A5A12' : (b.igjen === 0 ? T.tekst2 : '#2E7E4F'),
+          brytBg: pausert ? (natt ? '#2E3A42' : 'rgba(35,32,29,.22)') : '#2E7E4F', brytX: pausert ? 3 : 25,
+          pauseFn: () => { const m = { ...(st.posePausertId || {}) }; m[b.id] = !pausert; this.setState({ posePausertId: m }); this.si(pausert ? b.tittel + ' er i salg igjen' : b.tittel + ' er pauset for i dag'); },
+          redFn: () => this.setState({ ark: 'pose', poseRad: b, pPris: b.pris, pVerdi: b.verdi, pVindu: b.vindu.replace('hentes ', ''), pAntall: b.av })
+        };
+      }),
+      poseOrdrer: [['4729', 'Didrik H.', '16–18', 'Reservert'], ['8102', 'Marte S.', '16–18', 'Hentet'], ['5514', 'Jonas B.', '18–20', 'Reservert']].map(p => ({
+        kode: p[0], navn: p[1], vindu: 'Hentes ' + p[2], status: p[3],
+        stBg: p[3] === 'Hentet' ? 'rgba(46,126,79,.16)' : 'rgba(30,79,92,.14)', stC: p[3] === 'Hentet' ? '#2E7E4F' : '#1E4F5C'
+      })),
+      innleggAntall: 12,
+      innlegg: [
+        { tittel: 'Fersk skrei i dag', tekst: 'Kom rett fra Torget i morges. Vi lager suppe av den til 16.', grad: 'linear-gradient(160deg,#2A6B7C,#173E48)', visninger: '1 840', ordrer: 14, erHistorie: false },
+        { tittel: '−20 % på nigiri til 18', tekst: 'Historie som forsvinner om 24 timer. Følgere sendes rett til tilbudet.', grad: 'linear-gradient(160deg,#B9441A,#8E3413)', visninger: '960', ordrer: 8, erHistorie: true },
+        { tittel: 'Bak disken', tekst: 'Sander ruller maki. Vi legger ut litt hver uke — det gir flest ordrer.', grad: 'linear-gradient(160deg,#3F8F5F,#22643C)', visninger: '1 210', ordrer: 5, erHistorie: false }
+      ].map(i => ({ ...i, oms: i.ordrer * 210 + ' kr',
+        delFn: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.setState({ ark: 'del' }); },
+        aapneFn: () => this.setState({ skjerm: 'innlegg', postValgt: { ...i, oms: i.ordrer * 210 + ' kr' } }) })),
+      nyttInnlegg: () => this.setState({ skjerm: 'komponer', kType: 'post', kTekst: 'Fersk skrei i dag', kGrad: 0, kVare: 0 }),
+      nyHistorie: () => this.setState({ skjerm: 'komponer', kType: 'story', kTekst: '−20 % på nigiri til 18', kGrad: 1, kVare: 0 }),
+      erKomponer: s === 'komponer', erInnlegg: s === 'innlegg', tilFeed: () => this.gaa('feed'),
+      komponerTittel: st.kType === 'story' ? 'Ny historie' : 'Nytt innlegg',
+      komponerH: st.kType === 'story' ? 220 : 150,
+      erHistorie: st.kType === 'story',
+      komponerTekst: st.kTekst || '', komponerSkriv: (ev) => this.setState({ kTekst: ev.target.value }),
+      komponerBg: ['linear-gradient(160deg,#2A6B7C,#173E48)', 'linear-gradient(160deg,#B9441A,#8E3413)', 'linear-gradient(160deg,#3F8F5F,#22643C)', 'linear-gradient(160deg,#8A5A12,#5E3C0A)'][st.kGrad || 0],
+      gradienter: ['linear-gradient(160deg,#2A6B7C,#173E48)', 'linear-gradient(160deg,#B9441A,#8E3413)', 'linear-gradient(160deg,#3F8F5F,#22643C)', 'linear-gradient(160deg,#8A5A12,#5E3C0A)'].map((g, i) => ({
+        bg: g, bd: (st.kGrad || 0) === i ? '#1E4F5C' : 'transparent', fn: () => this.setState({ kGrad: i })
+      })),
+      komponerVarer: [['Ingen kobling', ''], ['Laksenigiri-sett', '189 kr'], ['Ramen shoyu', '179 kr'], ['Ramune', '40 kr']].map((v, i) => ({
+        navn: v[0], pris: v[1], bd: (st.kVare || 0) === i ? '#1E4F5C' : T.kant, dot: (st.kVare || 0) === i ? '#1E4F5C' : 'transparent',
+        fn: () => this.setState({ kVare: i })
+      })),
+      publiserTx: st.kType === 'story' ? 'Publiser historien' : 'Publiser innlegget',
+      publiser: () => { this.gaa('feed'); this.si(st.kType === 'story' ? 'Historien er publisert — synlig i 24 timer' : 'Innlegget er publisert i Ærend-feeden'); },
+      postTittel: st.postValgt ? st.postValgt.tittel : '', postTekst: st.postValgt ? st.postValgt.tekst : '',
+      postGrad: st.postValgt ? st.postValgt.grad : '', postVis: st.postValgt ? st.postValgt.visninger : '',
+      postOrdrer: st.postValgt ? st.postValgt.ordrer : '', postOms: st.postValgt ? st.postValgt.oms : '',
+      delInnlegg: () => this.setState({ ark: 'del' }),
+      slettInnlegg: () => { this.gaa('feed'); this.si('Innlegget er slettet'); },
+      dagTall: [['Bestillinger', String(st.solgtN === undefined ? K.n : st.solgtN)], ['Omsetning', (st.solgt === undefined ? K.solgt : st.solgt).toLocaleString('nb-NO') + ' kr'], ['Snittordre', Math.round((st.solgt === undefined ? K.solgt : st.solgt) / Math.max(1, st.solgtN === undefined ? K.n : st.solgtN)) + ' kr'], ['Levert som lovet', '94 %']].map(d => ({ navn: d[0], verdi: d[1] })),
+      visAnalyse: () => this.setState({ skjerm: 'sub', sub: 'analyse' }),
+      merMeny: [
+        { navn: 'Autodrift', fn: () => this.setState({ skjerm: 'sub', sub: 'autodrift' }), merke: nivaa, merkeC: '#2E7E4F' },
+        { navn: 'Innsikt', fn: () => this.setState({ skjerm: 'sub', sub: 'innsikt' }), merke: '+12 %', merkeC: '#2E7E4F' },
+        { navn: 'Ukens melding', fn: () => this.setState({ skjerm: 'sub', sub: 'ukens' }), merke: 'Mandag', merkeC: T.tekst2 },
+        { navn: 'Salgsanalyse', fn: () => this.setState({ skjerm: 'sub', sub: 'analyse' }), merke: '', merkeC: T.tekst2 },
+        { navn: 'Oppgjør', fn: () => this.setState({ skjerm: 'sub', sub: 'oppgjor' }), merke: '32 480 kr', merkeC: T.tekst },
+        { navn: 'Butikker', fn: () => this.setState({ skjerm: 'sub', sub: 'butikker' }), merke: 'Forstandsby', merkeC: T.tekst2 },
+        { navn: 'Profil og tilgang', fn: () => this.setState({ skjerm: 'sub', sub: 'profil' }), merke: '3 ansatte', merkeC: T.tekst2 },
+        { navn: 'Lommebok', fn: () => this.setState({ skjerm: 'sub', sub: 'lommebok' }), merke: '977 kr', merkeC: T.tekst },
+        { navn: 'Bankkonto', fn: () => this.setState({ skjerm: 'sub', sub: 'bank' }), merke: '•• 2043', merkeC: T.tekst2 },
+        { navn: 'Endre passord', fn: () => this.setState({ skjerm: 'sub', sub: 'passord' }), merke: '', merkeC: T.tekst2 },
+        { navn: 'Åpningstider', fn: () => this.setState({ skjerm: 'sub', sub: 'apningstider' }), merke: '10–21', merkeC: T.tekst2 },
+        { navn: 'Bilder', fn: () => this.setState({ skjerm: 'sub', sub: 'bilder' }), merke: '1 mangler', merkeC: '#B9441A' },
+        { navn: 'Preferanser', fn: () => this.setState({ skjerm: 'sub', sub: 'preferanser' }), merke: '', merkeC: T.tekst2 },
+        { navn: 'Support', fn: () => this.gaa('stotte'), merke: '', merkeC: T.tekst2 },
+        { navn: 'Onboarding-status', fn: () => this.gaa('onb'), merke: 'Fullført', merkeC: '#2E7E4F' }
+      ].concat(this.pMenyRader(st)),
+      tilMer: () => this.gaa('mer'),
+      ...this.partnerAgentVals(st),
+      subTittel: st.sub ? this.SUB[st.sub][0] : '', subLinje: st.sub ? this.SUB[st.sub][1] : '',
+      visGraf: st.sub === 'innsikt' && !!st.graf, grafTittel: st.graf || '',
+      grafStolper: [58, 64, 52, 70, 61, 74, 66, 82].map((h, i) => ({ h, bg: i === 7 ? '#1E4F5C' : (natt ? 'rgba(255,255,255,.22)' : 'rgba(30,79,92,.28)') })),
+      subRader: st.sub ? this.SUB[st.sub][2].map(r => ({ navn: r[0], under: r[1], verdi: r[2], vC: (r[2] === 'Mangler' || r[2] === 'Flagget') ? '#B9441A' : ((r[2] === 'Ok' || r[2] === 'Aktiv' || r[2] === 'Bekreftet' || r[2] === 'Valgt' || r[2] === 'Lever') ? '#2E7E4F' : T.tekst),
+        fn: () => {
+          if (st.sub === 'innsikt') { this.setState({ graf: st.graf === r[0] ? null : r[0] }); return; }
+          if (st.sub !== 'autodrift') return;
+          if (r[0].indexOf('Nivå · ') === 0) { const n = r[0].replace('Nivå · ', ''); this.setState({ nivaaValg: n }); this.si('Autodrift satt til ' + n + (n === 'Assistert' ? ' — du bekrefter tidene i læreuken' : '')); return; }
+          if (r[0] === 'Tider · Unntak nå') { this.setState({ ekstraTid: {} }); this.si('Unntakene er nullstilt'); return; }
+          if (r[0] === 'Kapasitet') { this.setState({ kapasitet: ((st.kapasitet || 6) % 10) + 1 }); return; }
+          if (r[0].indexOf('Lyd') === 0) { this.si('Spiller eskalerende varsel på alle enheter'); return; }
+          if (r[0].indexOf('Puls · Kjøkken') === 0) { this.si('Kjøkken-iPaden: lad og slå på lyd — under 5 % pauses butikken'); return; }
+          this.si(r[0]);
+        } })) : [],
+      subHarCta: !!(st.sub && this.SUB[st.sub][3]), subCta: st.sub && this.SUB[st.sub][3] ? this.SUB[st.sub][3] : '',
+      subCtaFn: () => this.si(this.SUB[st.sub][3] + ' — åpnet'),
+      subErAnalyse: st.sub === 'analyse',
+      periodeUke: () => this.setState({ periode: 'uke' }), periodeMnd: () => this.setState({ periode: 'mnd' }),
+      ukeBg: st.periode === 'uke' ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C)' : 'transparent', ukeC: st.periode === 'uke' ? '#FFFFFF' : T.tekst2,
+      ukeSh: st.periode === 'uke' ? 'inset 0 1.5px 0 rgba(255,255,255,.3),0 8px 14px -10px rgba(23,62,72,.7)' : 'none',
+      mndBg: st.periode === 'mnd' ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C)' : 'transparent', mndC: st.periode === 'mnd' ? '#FFFFFF' : T.tekst2,
+      mndSh: st.periode === 'mnd' ? 'inset 0 1.5px 0 rgba(255,255,255,.3),0 8px 14px -10px rgba(23,62,72,.7)' : 'none',
+      soyler: per.map((v, i) => ({ h: Math.round(v * 0.95), t: dager[i] })),
+      stotteMeld: (st.stotteMeld || [{ meg: false, tx: 'Hei! Dette er Ærend Partner-support. Hva kan vi hjelpe deg med?' }]).map(c => ({
+        tx: c.tx, side: c.meg ? 'flex-end' : 'flex-start', radius: c.meg ? '18px 18px 5px 18px' : '18px 18px 18px 5px',
+        bg: c.meg ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C 58%,#173E48)' : G.kortGlass, c: c.meg ? '#FFFFFF' : T.tekst,
+        sh: c.meg ? 'inset 0 1.5px 0 rgba(255,255,255,.28),0 12px 20px -12px rgba(23,62,72,.6)' : 'inset 0 1.5px 0 ' + G.glassLys + ',0 12px 20px -14px rgba(8,24,32,.4)'
+      })),
+      stotteHurtig: ['Ordre kom ikke inn', 'Feil i oppgjøret', 'Endre åpningstider', 'Budet kom ikke'].map(q => ({ tx: q, fn: () => this.setState({ stotteInn: q }) })),
+      stotteInn: st.stotteInn, stotteSkriv: (ev) => this.setState({ stotteInn: ev.target.value }),
+      stotteTast: (ev) => { if (ev.key === 'Enter') this.stotteSend(); },
+      stotteSend: () => this.stotteSend(),
+      onbPnr: st.onb === 1,
+      onbSteg: onbData.map((d, n) => {
+        const ferdig = n < st.onb, aktiv = n === st.onb;
+        return { nr: n + 1, navn: d[0], hvorfor: d[1],
+          status: ferdig ? 'Ferdig' : (aktiv ? 'Nå' : 'Venter'),
+          stC: ferdig ? '#2E7E4F' : (aktiv ? '#1E4F5C' : T.tekst2),
+          nrBg: ferdig ? 'linear-gradient(168deg,#41A06A,#2E7E4F)' : (aktiv ? 'linear-gradient(168deg,#2A6B7C,#1E4F5C)' : T.flate),
+          nrSh: ferdig || aktiv ? 'inset 0 1.5px 0 rgba(255,255,255,.3),0 6px 12px -8px rgba(8,24,32,.6)' : 'inset 0 1.5px 0 rgba(255,255,255,.4)',
+          nrC: ferdig || aktiv ? '#FFFFFF' : T.tekst2,
+          fn: () => this.si(d[0] + ' — ' + d[1]) };
+      }),
+      onbCta: st.onb >= 6 ? 'Åpne butikken i kundeappen' : 'Fortsett med ' + onbData[Math.min(st.onb, 5)][0],
+      onbNeste: () => { if (st.onb >= 6) { this.si('Butikken er åpnet i kundeappen'); return; } this.setState({ onb: st.onb + 1 }); this.si(onbData[st.onb][0] + ' er fullført'); },
+      onbVerifiser: () => { this.si('Verifiserer med BankID …'); setTimeout(() => { this.setState({ onb: 2 }); this.si('Identitet bekreftet med BankID'); }, 1300); },
+      visArk: !!A, arkTittel: A ? A[0] : '', arkLinje: A ? A[1] : '',
+      arkNed: st.ark === 'ny', nedtelling: st.ned, ringOff: 94 - Math.round(94 * (st.ned / 60)),
+      arkSett: st.ark === 'ny', settPst: st.sett ? 100 : Math.round((st.ned / 60) * 100),
+      settFarge: st.sett ? '#2E7E4F' : (st.ned < 20 ? '#B9441A' : '#8A5A12'),
+      settTx: st.sett ? 'Kvittert — du har sett ordren' : 'Trykk hvor som helst for å bekrefte at du har sett ordren',
+      settOrdre: () => { this.setState({ sett: true }); this.si('Kvittert — kunden ser at butikken har sett ordren'); },
+      arkEgen: st.ark === 'ny' || st.ark === 'prep', prepNa: st.prep,
+      egenMinus: () => this.setState({ prep: Math.max(5, st.prep - 5) }),
+      egenPluss: () => this.setState({ prep: Math.min(60, st.prep + 5) }),
+      arkDemp: st.ark === 'ny', dempet: st.dempet,
+      dempTx: st.dempet ? 'Varsel dempet' : 'Ny ordre · lyd og vibrasjon på',
+      dempC: st.dempet ? T.tekst2 : '#1E4F5C', dempBg: st.dempet ? T.flate : 'rgba(30,79,92,.1)', dempCta: st.dempet ? 'Slå på' : 'Demp',
+      demp: () => this.setState({ dempet: !st.dempet }),
+      arkKode: st.ark === 'henting', arkNotat: st.ark === 'detalj',
+      kodeFelt: [0, 1, 2, 3].map(n => ({ v: st.kode[n] || '', bd: st.kode.findIndex(c => !c) === n ? '#1E4F5C' : T.kant })),
+      tastatur: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(t => ({
+        tx: t, bg: t === '' ? 'transparent' : G.knappBg, bd: t === '' ? 'transparent' : G.glassKant,
+        sh: t === '' ? 'none' : 'inset 0 1.5px 0 ' + G.glassLys + ',0 8px 14px -10px rgba(8,24,32,.45)',
+        fn: () => {
+          if (t === '') return;
+          const k = this.state.kode.slice();
+          if (t === '⌫') { const i = k.filter(Boolean).length - 1; if (i >= 0) k[i] = ''; }
+          else { const i = k.findIndex(c => !c); if (i >= 0) k[i] = t; }
+          this.setState({ kode: k });
+          if (k.every(Boolean)) setTimeout(() => { this.setState({ ark: null, kode: ['', '', '', ''] }); this.si('Pose utlevert — kode godkjent'); }, 500);
+        }
+      })),
+      arkRader: A ? (A[2] || []).map((r, n) => {
+        const typeMap = { 'Ingen tilbud': 'none', 'Prosent': 'percent', 'Fast pris': 'fixed', '2 for 1': 'bogo' };
+        const valgt = (st.ark === 'prep' && parseInt(r[0], 10) === st.prep) || (st.ark === 'avvis' && st.avvisGrunn === n)
+          || (st.ark === 'vare' && ((typeMap[r[0]] && typeMap[r[0]] === (st.vType || 'none')) || (r[0] === 'Tilgjengelig nå' && st.vareRad && st.vareRad.paa) || (r[0] === 'Begrenset antall' && st.vBegrenset)));
+        return { navn: r[0], under: r[1], verdi: r[2] || '',
+          bg: valgt ? 'rgba(30,79,92,.1)' : T.flate, bd: valgt ? '#1E4F5C' : G.glassKant,
+          harBoks: st.ark === 'avvis' || st.ark === 'prep' || st.ark === 'tilbud' || (st.ark === 'vare' && r[0] !== 'Pris'),
+          boksBg: valgt ? '#1E4F5C' : T.kort, op: valgt ? 1 : 0,
+          fn: () => {
+            if (st.ark === 'prep') { this.setState({ prep: parseInt(r[0], 10) }); return; }
+            if (st.ark === 'avvis') { this.setState({ avvisGrunn: n }); return; }
+            if (st.ark === 'ny' && r[0] === 'Klargjøringstid') { this.setState({ ark: 'prep' }); return; }
+            if (st.ark === 'pose') {
+              if (r[0] === 'Pris') { this.setState({ pPris: Math.min(299, (st.pPris || 149) + 10) }); return; }
+              if (r[0] === 'Verdi minst') { this.setState({ pVerdi: Math.min(600, (st.pVerdi || 300) + 50) }); return; }
+              if (r[0] === 'Hentevindu') { const v = ['16–18', '18–20', '20–21']; const i = v.indexOf(st.pVindu || '16–18'); this.setState({ pVindu: v[(i + 1) % 3] }); return; }
+              if (r[0] === 'Antall poser') { this.setState({ pAntall: ((st.pAntall || 6) % 12) + 1 }); return; }
+              if (r[0] === 'Tittel') { this.si('Tittelfelt — tastatur i produksjon'); return; }
+              return;
+            }
+            if (st.ark === 'ny' && r[0] === 'Klargjøringstid') { this.setState({ ark: 'prep' }); return; }
+            if (st.ark === 'pose') {
+          this.setState({ ark: null });
+          this.si(st.poseRad ? 'Posen er lagret — synlig i kundeappen' : 'Posen er opprettet · ' + (st.pAntall || 6) + ' stk til ' + (st.pPris || 149) + ' kr');
+          return;
+        }
+        if (st.ark === 'vare') {
+              if (r[0] === 'Tilgjengelig nå') { const e2 = { ...(st.vareEndret || {}) }; const v = st.vareRad; e2[v.id] = { ...(e2[v.id] || {}), paa: !(st.vareRad.paa) }; this.setState({ vareEndret: e2, vareRad: { ...v, paa: !v.paa } }); return; }
+              if (r[0] === 'Pris') { this.si('Prisfelt — tastatur i produksjon'); return; }
+              if (r[0] === 'Begrenset antall') { this.setState({ vBegrenset: !st.vBegrenset }); return; }
+              const typer = { 'Ingen tilbud': 'none', 'Prosent': 'percent', 'Fast pris': 'fixed', '2 for 1': 'bogo' };
+              if (typer[r[0]]) { this.setState({ vType: typer[r[0]] }); return; }
+              return;
+            }
+            if (st.ark === 'tilbud') {
+              const pst = r[0] === 'Ingen tilbud' ? 0 : (r[0].indexOf('%') > 0 ? parseInt(r[0].replace(/[^\d]/g, ''), 10) : 20);
+              const a = st.rabatt ? st.rabatt.slice() : [10, 0, 0, 0, 20];
+              a[st.valgtVare] = pst; this.setState({ rabatt: a, ark: null });
+              this.si(pst ? 'Tilbud lagt ut: −' + pst + ' %' : 'Tilbudet er fjernet'); return;
+            }
+            if (st.ark === 'pause') {
+              if (r[0] === 'Åpne nå') { this.setState({ paused: false, ark: null }); this.si('Butikken er åpen igjen'); return; }
+              if (r[0] === 'Forleng alle tider') { this.setState({ ark: null }); this.si('+10 min lagt på alle ordrer i køen'); return; }
+              this.setState({ paused: true, ark: null }); this.si(r[0] + ' — ' + r[1]); return;
+            }
+            if (st.ark === 'meny') {
+              if (r[0] === 'Se detaljer') { this.setState({ ark: 'detalj' }); return; }
+              if (r[0] === 'Endre klargjøringstid') { this.setState({ ark: 'prep' }); return; }
+              if (r[0] === 'Skriv til kunden') { this.setState({ ark: null }); this.si('Melding sendt til kunden'); return; }
+              this.setState({ ark: 'avvis' }); return;
+            }
+            if (st.ark === 'detalj' && r[0] === 'Endre klargjøringstid') { this.setState({ ark: 'prep' }); return; }
+            if (st.ark === 'del') { this.setState({ ark: null }); this.si(r[0] === 'Kopier lenke' ? 'Lenken er kopiert' : 'Delt til ' + r[0]); return; }
+            this.si(r[0]);
+          } };
+      }) : [],
+      arkHarCta: !!(A && A[4]), arkAvbryt: A ? A[3] : '', arkCta: A && A[4] ? A[4] : '', arkCtaBg: A ? A[5] : '',
+      arkCtaFn: () => {
+        if (st.ark === 'ny') {
+          const nr = 2212;
+          this.setState(s2 => ({ ordrer: [{ nr, kunde: 'Didrik H.', varer: 3, sum: '298 kr', type: 'LEV', klokke: '14:22', stadium: 'prep' }].concat(s2.ordrer), ark: null, fane: 'prep' }));
+          this.si('Ordre #' + nr + ' godtatt med ' + st.prep + ' min'); return;
+        }
+        if (st.ark === 'prep') { this.setState({ ark: null }); this.si('Klargjøringstid satt til ' + st.prep + ' min — kunden er varslet'); return; }
+        if (st.ark === 'avvis') {
+          if (st.avvisGrunn === null) { this.si('Velg en grunn først — den deles med kunden'); return; }
+          this.setState(s2 => ({ ordrer: s2.ordrer.filter(o => o.stadium !== 'ny'), ark: null, avvisGrunn: null }));
+          this.si('Ordren er avvist. Kunden er varslet og pengene refunderes.'); return;
+        }
+        if (st.ark === 'pose') {
+          this.setState({ ark: null });
+          this.si(st.poseRad ? 'Posen er lagret — synlig i kundeappen' : 'Posen er opprettet · ' + (st.pAntall || 6) + ' stk til ' + (st.pPris || 149) + ' kr');
+          return;
+        }
+        if (st.ark === 'vare') {
+          const v = st.vareRad, e2 = { ...(st.vareEndret || {}) };
+          const t = st.vType === 'none' ? null : (st.vType === 'percent' ? { type: 'percent', verdi: st.vPst || 20 } : (st.vType === 'fixed' ? { type: 'fixed', verdi: st.vFast || 0 } : { type: 'bogo' }));
+          e2[v.id] = { ...(e2[v.id] || {}), tilbud: t, paa: v.paa };
+          this.setState({ vareEndret: e2, ark: null });
+          this.si(v.navn + ' er lagret — synket til admin-panelet og kundeappen'); return;
+        }
+        if (st.ark === 'henting') { this.setState({ ark: null }); this.si('Bekreft ved å taste koden'); return; }
+        this.setState({ ark: null });
+      },
+      lukkArk: () => this.setState({ ark: null, avvisGrunn: null }),
+      visToast: st.toast !== '', toast: st.toast
+    };
+  }
+  stotteSend() {
+    const st = this.state, tx = (st.stotteInn || '').trim();
+    if (!tx) return;
+    const liste = (st.stotteMeld || [{ meg: false, tx: 'Hei! Dette er Ærend Partner-support. Hva kan vi hjelpe deg med?' }]).concat([{ meg: true, tx }]);
+    this.setState({ stotteMeld: liste, stotteInn: '' });
+    setTimeout(() => this.setState(s => ({ stotteMeld: (s.stotteMeld || []).concat([{ meg: false, tx: 'Vi ser på det nå og svarer deg her.' }]) })), 1100);
+  }
+}
+</script>
+</body>
+</html>

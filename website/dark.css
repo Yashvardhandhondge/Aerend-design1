@@ -1,0 +1,177 @@
+/* Reen — marineblå flate FØR klubbvalg (klubbvelgeren) og på plattformstripen.
+   Klubbens egen landingsside er aldri berørt: der eier klubbtemaet alle flater. */
+.w-dark { --reen-navy: #16304F; --reen-navy-deep: #0F1E2E; --reen-orange: #E86657; --reen-orange-lo: #F0866F; }
+
+/* Plattformstripe — Reens eget bånd over klubbnavigasjonen, ikke en klubbseksjon.
+   Båndet møtte den hvite navigasjonen i en hard kant. Nå: svak dybde i flaten,
+   korall hårstrek langs underkanten som skille, og luftigere sats. */
+.w-dark .w-platform { background: #101F2E; box-shadow: inset 0 -1px 0 rgba(255,255,255,.07); }
+.w-dark .w-platform-in { min-height: 34px; }
+.w-dark .w-hero-by { font-size: 11px; gap: 12px; letter-spacing: .005em; }
+.w-dark .w-hero-by img { width: 18px; height: 18px; opacity: .8; }
+.w-dark .w-hero-by img.w-hero-wordmark { width: auto; height: 13px; opacity: .78; }
+.w-dark .w-hero-by b { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.62); }
+.w-dark .w-hero-by .sep { height: 10px; background: rgba(255,255,255,.14); margin: 0 2px; }
+.w-dark .w-hero-by { color: rgba(255,255,255,.42); }
+/* Beskrivelsen er den primære opplysningen og må derfor stå lysere enn
+   avsenderkreditten ved siden av. Egne alfaverdier, ingen stablet opacity. */
+.w-dark .w-hero-desc { color: rgba(255,255,255,.66); }
+.w-dark .w-hero-maker { color: rgba(255,255,255,.44); opacity: 1; }
+.w-dark .w-hero-by strong { font-weight: 700; color: rgba(255,255,255,.62); }
+.w-dark .w-hero-by .sep { background: rgba(255,255,255,.2); }
+.w-dark .w-hero-by img { filter: brightness(0) invert(1); opacity: .82; }
+
+/* ---- Kontaktmodalen på klubbvelgeren — samme navy/glass som resten av siden ---- */
+.w-dark .cp-modal { background: rgba(8,20,36,.62); backdrop-filter: blur(6px); }
+.w-dark .cp-modal-card { background: #1B3A5C; border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 1px 0 rgba(255,255,255,.10) inset, 0 30px 70px -20px rgba(4,12,24,.7); }
+.w-dark .cp-modal-x { background: rgba(255,255,255,.10); color: rgba(255,255,255,.8); }
+.w-dark .cp-modal-x:hover { background: rgba(232,102,87,.22); color: #fff; }
+.w-dark .cp-modal-head .ic { background: rgba(232,102,87,.16); color: var(--reen-orange-lo); }
+.w-dark .cp-modal-head h3, .w-dark .cp-modal-ok h3, .w-dark .cp-field > span { color: #fff; }
+.w-dark .cp-modal-head p, .w-dark .cp-modal-ok p { color: rgba(255,255,255,.72); }
+.w-dark .cp-field > span i { color: rgba(255,255,255,.5); }
+.w-dark .cp-field input, .w-dark .cp-field textarea { background: rgba(0,0,0,.22); color: #fff;
+  border-color: rgba(255,255,255,.12); box-shadow: 0 1px 2px rgba(0,0,0,.28) inset; }
+.w-dark .cp-field input::placeholder, .w-dark .cp-field textarea::placeholder { color: rgba(255,255,255,.45); }
+.w-dark .cp-field input:focus, .w-dark .cp-field textarea:focus { background: rgba(0,0,0,.3);
+  border-color: var(--reen-orange); box-shadow: 0 0 0 4px rgba(232,102,87,.18); }
+.w-dark .cp-modal-cancel { background: rgba(255,255,255,.10); color: rgba(255,255,255,.82); }
+.w-dark .cp-modal-cancel:hover { background: rgba(255,255,255,.16); }
+.w-dark .cp-modal-send { background: linear-gradient(180deg, #F0866F 0%, #E86657 52%, #D8543F 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.28) inset, 0 -2px 8px rgba(0,0,0,.16) inset,
+    0 10px 22px -8px rgba(232,102,87,.55), 0 2px 5px rgba(4,12,24,.35); }
+.w-dark .cp-modal-ok .ic { background: rgba(232,102,87,.16); color: var(--reen-orange-lo); }
+
+/* Hjertemerket i «forespørsel sendt» arvet lilla fyll fra --ae-purple-100.
+   Samme behandling som knappene: senket navy, korall hårstrek, korall hjerte. */
+.w-dark .cp-modal-ok .ic {
+  background: linear-gradient(180deg, #1E4064 0%, #16304F 100%);
+  border: 1px solid rgba(232,102,87,.42); color: var(--reen-orange);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 2px 6px rgba(0,0,0,.28), 0 0 22px rgba(232,102,87,.16);
+}
+.w-dark .cp-modal-ok h3 { color: #fff; }
+.w-dark .cp-modal-ok p { color: rgba(255,255,255,.72); }
+
+/* ---- Klubbvelgeren (før klubbvalg) — samme marineblå flate som splashen ---- */
+.w-dark .cp-hero { background: #1B3A5C; }
+/* De to lilla/grønne radialglødene hører til lavendelflaten — på navy blir de lyse flekker */
+.w-dark .cp-hero::before, .w-dark .cp-hero::after { display: none; }
+.w-dark .cp-nav { background: #1B3A5C; backdrop-filter: none; }
+.w-dark .cp-nav::after { background: none; }
+.w-dark .cp-accent { background: linear-gradient(90deg, #F0866F, #E86657); }
+.w-dark .cp-logo-txt .nm, .w-dark .cp-h1, .w-dark .cp-name { color: #fff; }
+.w-dark .cp-logo-txt .by { color: rgba(255,255,255,.6); }
+.w-dark .cp-logo-txt .by strong { color: var(--reen-orange-lo); }
+.w-dark .cp-lead { color: rgba(255,255,255,.78); }
+.w-dark .cp-eyebrow { color: var(--reen-orange-lo); background: rgba(232,102,87,.14); }
+.w-dark .cp-count { color: rgba(255,255,255,.6); }
+.w-dark .cp-count b { color: #fff; }
+.w-dark .cp-help, .w-dark .cp-empty { background: rgba(255,255,255,.055); border-color: rgba(232,102,87,.35); box-shadow: none; }
+.w-dark .cp-help .ic, .w-dark .cp-empty .ic { background: rgba(232,102,87,.16); color: var(--reen-orange-lo); }
+.w-dark .cp-help .tx b, .w-dark .cp-empty h3 { color: #fff; }
+.w-dark .cp-help .tx span, .w-dark .cp-empty p { color: rgba(255,255,255,.7); }
+.w-dark .cp-card { background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.12); box-shadow: none; }
+.w-dark .cp-card:hover { border-color: rgba(232,102,87,.45); background: rgba(255,255,255,.09); box-shadow: none; }
+.w-dark .cp-loc { color: rgba(255,255,255,.6); }
+.w-dark .cp-boxes { color: var(--reen-orange-lo); background: rgba(232,102,87,.14); }
+.w-dark .cp-raised { color: rgba(255,255,255,.72); }
+.w-dark .cp-chev { background: rgba(255,255,255,.10); color: #fff; }
+.w-dark .cp-card:hover .cp-chev { background: var(--reen-orange); color: #fff; }
+.w-dark .cp-search-input { background: rgba(255,255,255,.08); color: #fff; box-shadow: none; border-color: rgba(255,255,255,.14); }
+.w-dark .cp-search-input::placeholder { color: rgba(255,255,255,.5); }
+.w-dark .cp-search-input:focus { border-color: var(--reen-orange); box-shadow: 0 0 0 4px rgba(232,102,87,.18); }
+.w-dark .cp-search-ic { color: rgba(255,255,255,.55); }
+.w-dark .cp-search-clear { background: rgba(255,255,255,.12); color: rgba(255,255,255,.8); }
+.w-dark .cp-foot-links a, .w-dark .cp-foot-site { color: var(--reen-orange-lo); }
+.w-dark .cp-foot-links .sep { color: rgba(255,255,255,.3); }
+.w-dark .cp-foot-copy { color: rgba(255,255,255,.5); }
+
+.w-dark .cp-nav .cp-lang { background: rgba(255,255,255,.09); }
+.w-dark .cp-nav .cp-lang button { color: rgba(255,255,255,.7); }
+.w-dark .cp-nav .cp-lang button[aria-selected="true"] { background: rgba(255,255,255,.12); color: #fff; }
+
+/* ---- Relieff: samme oppbygning som appens knapper — hard topplinje, gradient,
+   tett kontaktskygge, løft, og en glød i flatens egen farge. Bare Reen-flater. ---- */
+.w-dark .cp-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+  border-color: rgba(255,255,255,.16);
+  box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 -1px 0 rgba(8,20,36,.35) inset,
+    0 2px 3px rgba(8,20,36,.35), 0 14px 26px -10px rgba(8,20,36,.6);
+}
+.w-dark .cp-card:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.06));
+  border-color: rgba(232,102,87,.5);
+  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 -1px 0 rgba(8,20,36,.35) inset,
+    0 3px 4px rgba(8,20,36,.35), 0 20px 34px -12px rgba(8,20,36,.65), 0 8px 30px -6px rgba(232,102,87,.35);
+}
+.w-dark .cp-card:active { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 2px 4px rgba(8,20,36,.4); }
+
+.w-dark .cp-help, .w-dark .cp-empty {
+  background: linear-gradient(180deg, rgba(232,102,87,.16), rgba(232,102,87,.07));
+  box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 2px 3px rgba(8,20,36,.3), 0 16px 30px -12px rgba(8,20,36,.55);
+}
+.w-dark .cp-help .ic, .w-dark .cp-empty .ic {
+  background: linear-gradient(180deg, rgba(232,102,87,.3), rgba(232,102,87,.14));
+  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 3px 8px -3px rgba(8,20,36,.5);
+}
+.w-dark .cp-help-btn {
+  background: linear-gradient(180deg, #F0866F 0%, #E86657 55%, #D9503F 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.34) inset, 0 -1px 0 rgba(120,30,20,.4) inset,
+    0 2px 3px rgba(8,20,36,.4), 0 12px 24px -8px rgba(8,20,36,.6), 0 6px 22px -6px rgba(232,102,87,.55);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.w-dark .cp-help-btn:hover { transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 -1px 0 rgba(120,30,20,.4) inset,
+    0 3px 4px rgba(8,20,36,.4), 0 18px 32px -10px rgba(8,20,36,.65), 0 10px 30px -6px rgba(232,102,87,.7); }
+.w-dark .cp-help-btn:active { transform: translateY(0); box-shadow: 0 2px 5px rgba(8,20,36,.5), 0 1px 0 rgba(255,255,255,.2) inset; }
+
+.w-dark .cp-search-input {
+  background: linear-gradient(180deg, rgba(8,20,36,.34), rgba(8,20,36,.16));
+  box-shadow: 0 2px 5px rgba(8,20,36,.4) inset, 0 -1px 0 rgba(255,255,255,.09) inset;
+}
+.w-dark .cp-search-input:focus { border-color: var(--reen-orange);
+  box-shadow: 0 2px 5px rgba(8,20,36,.4) inset, 0 0 0 4px rgba(232,102,87,.2), 0 6px 20px -6px rgba(232,102,87,.4); }
+
+.w-dark .cp-chev {
+  background: linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
+  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 3px 7px -3px rgba(8,20,36,.55);
+}
+.w-dark .cp-card:hover .cp-chev {
+  background: linear-gradient(180deg, #F0866F, #E86657);
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 4px 10px -3px rgba(8,20,36,.55), 0 4px 16px -4px rgba(232,102,87,.7);
+}
+.w-dark .cp-crest, .w-dark .cp-crest.logo {
+  box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 3px 5px rgba(8,20,36,.4), 0 10px 20px -8px rgba(8,20,36,.6);
+}
+/* Korall tekst må stå på en MØRK flate, ikke en korall-tonet — en korall fyll løfter
+   grunnluminansen og bryter kontrastkravet. Fyllet er derfor navy med korall hårstrek. */
+.w-dark .cp-boxes {
+  background: linear-gradient(180deg, rgba(8,20,36,.42), rgba(8,20,36,.26));
+  box-shadow: 0 0 0 1px rgba(232,102,87,.4) inset, 0 1px 0 rgba(255,255,255,.1) inset, 0 2px 5px -2px rgba(8,20,36,.45);
+}
+.w-dark .cp-eyebrow {
+  background: linear-gradient(180deg, rgba(8,20,36,.42), rgba(8,20,36,.26));
+  box-shadow: 0 0 0 1px rgba(232,102,87,.4) inset, 0 1px 0 rgba(255,255,255,.12) inset, 0 3px 8px -3px rgba(8,20,36,.5);
+}
+.w-dark .cp-nav .cp-lang {
+  background: linear-gradient(180deg, rgba(8,20,36,.32), rgba(8,20,36,.14));
+  box-shadow: 0 2px 4px rgba(8,20,36,.35) inset, 0 -1px 0 rgba(255,255,255,.08) inset;
+}
+.w-dark .cp-nav .cp-lang button[aria-selected="true"] {
+  background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.09));
+  box-shadow: 0 1px 0 rgba(255,255,255,.24) inset, 0 2px 5px -2px rgba(8,20,36,.5);
+}
+/* Reen-merket i navigasjonen får samme relieff som på innloggingen */
+.w-dark .cp-logo { position: relative; }
+.w-dark .cp-logo-reen { filter: none; }
+.w-dark .cp-logo-mark img { filter: brightness(0) invert(1); }
+@media (prefers-reduced-motion: reduce) {
+  .w-dark .cp-card:hover, .w-dark .cp-help-btn:hover { transform: none; }
+}
+@media (max-width: 720px) {
+  /* Mobil: skyggene skaleres ned så de ikke sluker den smalere flaten */
+  .w-dark .cp-card { box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 2px 3px rgba(8,20,36,.35), 0 10px 20px -10px rgba(8,20,36,.6); }
+  .w-dark .cp-help-btn { box-shadow: 0 1px 0 rgba(255,255,255,.34) inset, 0 2px 3px rgba(8,20,36,.4),
+    0 10px 20px -8px rgba(8,20,36,.6), 0 5px 18px -6px rgba(232,102,87,.55); }
+}

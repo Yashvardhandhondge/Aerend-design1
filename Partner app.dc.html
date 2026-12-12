@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="colors_and_type.css" />
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; }
+  a { color: var(--ae-purple-700); text-decoration: none; }
+  a:hover { color: var(--ae-purple-600); }
+</style>
+</helmet>
+<div style="height: 100vh; display: flex; flex-direction: column; background: var(--ae-lavender); font-family: var(--ae-font);">
+  <div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: var(--ae-white); border-bottom: 1px solid var(--ae-gray-100);">
+    <span style="font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ae-gray-400); margin-right: 6px;">Ærend</span>
+    <div style="display: flex; gap: 6px;">
+      <a href="Kunde%20app.dc.html" style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ae-gray-600); background: var(--ae-purple-100);" style-hover="background: var(--ae-purple-100); color: var(--ae-midnight);">Kunde</a>
+      <a href="Sj%C3%A5f%C3%B8r%20app.dc.html" style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ae-gray-600); background: var(--ae-purple-100);" style-hover="background: var(--ae-purple-100); color: var(--ae-midnight);">Sjåfør</a>
+      <span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--ae-midnight); color: var(--ae-white);">Partner</span>
+    </div>
+  </div>
+  <iframe src="ui_kits/partner/index.html" title="Ærend partnerapp" style="flex: 1; width: 100%; border: 0; display: block;"></iframe>
+</div>
+</x-dc>
+</body>
+</html>

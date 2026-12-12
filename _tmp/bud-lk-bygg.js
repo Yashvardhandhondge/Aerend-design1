@@ -1,0 +1,39 @@
+// Turkort v2 (des. 2026): «Kunden ser / Butikken ser» og «Ankommet» i etappen Lever, og mykere skygge under kortet. Kilde: _tmp/bud-lk0.txt. Resultat: _tmp/bud-lk.dc.html.
+// Kjøres etter bud-r4-bygg.js og bud-nt-bygg.js ved ny bygging.
+const { readFile, saveFile, log } = h;
+const t = await readFile(h.inn || '_tmp/bud-lk0.txt'), L = t.split('\n'), feil = [];
+const KL = L.findIndex(l => /class Component extends DCLogic/.test(l)) + 1;
+const finn = (re, a, b) => { for (let i = (a || 1); i <= (b || L.length); i++) if (re.test(L[i - 1])) return i; feil.push('fant ikke ' + re); return 0; };
+const rep = (n, a, b) => { if (!n) return; const l = L[n - 1], c = l.split(a).length - 1; if (c !== 1) { feil.push('linje ' + n + ': ' + c + ' treff for «' + a.slice(0, 70) + '»'); return; } L[n - 1] = l.split(a).join(b); };
+const tell = (s) => [(s.match(/<sc-if\b/g) || []).length, (s.match(/<\/sc-if>/g) || []).length], for0 = tell(L.slice(0, KL - 1).join('\n'));
+const ind = (n) => L[n - 1].match(/^\s*/)[0];
+// 1. Skyggen under kortet: rullefeltet kuttet den til en hard mørk kant. Mykere skygge og plass under.
+let n = finn(/<div data-live-rull="1" style="flex:1;min-height:0;overflow-y:\{\{ rullOv \}\};scrollbar-width:none;padding:8px 16px 8px;">/, 1, KL);
+rep(n, 'padding:8px 16px 8px;', 'padding:8px 16px 18px;');
+n = finn(/<div data-live-kort="1" data-tur="live-kort"/, 1, KL); rep(n, 'class="mk2a">', 'class="mk2a mkbfk2">');
+const s0 = finn(/<style data-modus-vars/, 1, KL); let s1 = s0; if (s0) { while (s1 < KL && !/<\/style>/.test(L[s1 - 1])) s1++; if (L[s1 - 1].trim() !== '</style>') feil.push('stilblokken'); else L[s1 - 1] = ':root:not([data-ae-modus="lys"]) .mkbfk2{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 10px 22px -16px rgba(4,18,26,.45) !important}\n:root[data-ae-modus="lys"] .mkbfk2{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 10px 22px -16px rgba(3,49,60,0.18) !important}\n' + L[s1 - 1]; }
+// 2. «Kunden ser» og «Butikken ser» stablet, med kundens status i en brikke
+const sp = finn(/<sc-if value="\{\{ visSpeil \}\}" hint-placeholder-val="\{\{ true \}\}"><div style="margin-top:10px;display:flex;/, 1, KL);
+if (sp) {
+  if (!/^\s*<sc-if value="\{\{ harButikkSer \}\}"/.test(L[sp]) || !/KUNDEN SER/.test(L[sp + 1]) || L[sp + 2].trim() !== '</div></sc-if>') feil.push('speilblokken');
+  else {
+    const l = L[sp - 1], i = l.indexOf('<sc-if value="{{ visSpeil }}"'), PERS = '<circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path>', BUT = '<path d="M4 9l2-5h12l2 5"></path><path d="M4 9h16v11H4z"></path><path d="M10 20v-5h4v5"></path>';
+    L[sp - 1] = l.slice(0, i) + '<sc-if value="{{ visSpeil }}" hint-placeholder-val="{{ true }}"><div style="margin-top:12px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);" data-screen-label="Butikken og kunden ser" class="mk2g">';
+    L[sp] = ind(sp + 1) + '<div style="display:flex;align-items:center;gap:10px;padding:11px 12px;" class="mk2k"><span style="flex:none;width:34px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(92,224,184,.3);display:flex;align-items:center;justify-content:center;" class="mk2l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FF0CB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mka">' + PERS + '</svg></span><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;" class="mk5">KUNDEN SER<span style="width:6px;height:6px;border-radius:50%;background:#5CE0B8;box-shadow:0 0 6px #5CE0B8;animation:budPuls 1.6s ease-in-out infinite;" class="mkv"></span></div><div style="font-size:14.5px;font-weight:800;line-height:1.3;margin-top:1px;text-wrap:pretty;" class="mkc">{{ spKundeLinje }}</div></div><sc-if value="{{ spKundePilleVis }}" hint-placeholder-val="{{ true }}"><span style="flex:none;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;" class="mk21">{{ spKundePille }}</span></sc-if></div>';
+    L[sp + 1] = ind(sp + 1) + '<sc-if value="{{ harButikkSer }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:10px;padding:10px 12px;" class="mk2n"><span style="flex:none;width:34px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1.5px 0 rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;" class="mk2i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DCE9EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mk2j">' + BUT + '</svg></span><div style="flex:1;min-width:0;"><div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;" class="mk9">BUTIKKEN SER</div><div style="font-size:14px;font-weight:800;line-height:1.3;margin-top:1px;text-wrap:pretty;" class="mkc">{{ butikkSer }}</div></div></div></sc-if>';
+  }
+}
+// 3. «Ankommet» i etappen Lever: egen rad med radar, tekst og avstand
+n = finn(/^\s*<div style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;font-weight:700;" class="mk6">.*\{\{ armedTx \}\}<\/div>\s*$/, 1, KL);
+if (n) L[n - 1] = ind(n) + '<div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);" data-screen-label="Ankommet · klargjøres" class="mk2g"><span style="position:relative;flex:none;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;" class="mk2i"><span style="position:absolute;inset:7px;animation:budRadar 2s ease-out infinite;" class="mk2o"></span><span style="width:8px;height:8px;border-radius:50%;background:#5CE0B8;box-shadow:0 0 8px #5CE0B8;"></span></span><div style="flex:1;min-width:0;"><div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;" class="mk9">ANKOMMET</div><div style="font-size:13.5px;font-weight:800;line-height:1.3;margin-top:1px;text-wrap:pretty;" class="mkc">{{ armedTx }}</div></div><span style="flex:none;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;" class="mk2d">{{ liveAvstand }}</span></div>';
+// Logikken: «Kunden ser» deles i tekst og brikke (status eller tid). Legges på etter ankVals, så «Ved døra» også kommer med.
+n = finn(/^    try \{ Object\.assign\(v, this\.ankVals\(v\)\); \} catch \(e\) \{ console\.warn\('ankommet', e\); \}\s*$/, KL);
+if (n) L[n - 1] += "\n    try { Object.assign(v, this.speilVals(v)); } catch (e) {}";
+n = finn(/^  ankVals\(v\) \{/, KL);
+if (n) L[n - 1] = "  // «Kunden ser» i turkortet: teksten, og status eller tidsvindu i en brikke til høyre.\n  speilVals(v) { const k = String(v.kundenSer || ''), TID = /\\b\\d{2}:\\d{2}(?:–\\d{2}:\\d{2})?\\b/, tid = (k.match(TID) || [])[0] || '', d = k.split(' · '), status = d[0] || ''; let rest = d.slice(1).join(' · ').replace(/\\s*·?\\s*kommer\\s+\\d{2}:\\d{2}(?:–\\d{2}:\\d{2})?/, '').replace(/^\\d{2}:\\d{2}(?:–\\d{2}:\\d{2})?$/, '').trim(); const linje = rest || status, pille = tid || (rest ? status : ''); return { spKundeLinje: linje, spKundePille: pille, spKundePilleVis: !!pille }; }\n" + L[n - 1];
+const ut = L.join('\n'), UL = ut.split('\n'), ci = UL.findIndex(l => /class Component extends DCLogic/.test(l)), e1 = tell(UL.slice(0, ci).join('\n'));
+let src = UL.slice(ci).join('\n'); src = src.slice(src.indexOf('class Component extends DCLogic'), src.lastIndexOf('</script>'));
+let syn = 'ok'; try { new Function('DCLogic', 'React', src + '\nreturn Component;'); } catch (e) { syn = String(e); }
+log('feil: ' + JSON.stringify(feil) + ' · sc-if ' + for0 + ' → ' + e1 + ' · syntaks ' + syn + ' · tegn ' + t.length + ' → ' + ut.length);
+if (!feil.length && syn === 'ok' && e1[0] - for0[0] === e1[1] - for0[1]) { await saveFile(h.ut || '_tmp/bud-lk.dc.html', ut); log('lagret'); return ut; }
+return null;

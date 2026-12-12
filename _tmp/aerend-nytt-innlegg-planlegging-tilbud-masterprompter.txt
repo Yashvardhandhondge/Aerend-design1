@@ -1,0 +1,144 @@
+ÆREND
+Nytt innlegg: planlegging og tilbud — masterprompter til Claude Design
+Versjon 1.0 · 24. november 2026 · hører til spec-dokumentet «Feed Posts: Scheduled Publishing and Posts from Offers v1.0»
+Slik bruker du dem
+[ListParagraph] Prompt A er for prototypen «Ærend Partner». Den legger til planlegging og tilbud i «Nytt innlegg». Dette er hovedprompten.
+[ListParagraph] Prompt B er for «Ærend Kunde Bergen». Den legger til kortet kunden ser når et innlegg kommer fra et tilbud. Den er kort, og kan kjøres når som helst etter A.
+[ListParagraph] Åpne riktig prototype, kopier alt mellom de to linjene, og lim det inn som én melding.
+[ListParagraph] Gå gjennom punktene under «Kontroll før du leverer» nederst i hver prompt når Claude Design er ferdig.
+Prompt A beskriver skjermen slik den ser ut i appen i dag. Ser prototypen annerledes ut, følger Claude Design prototypen og skriver hva som avvek.
+Prompt A · «Ærend Partner»
+KOPIER FRA HER
+OPPDRAG
+Utvid «Nytt innlegg» i prototypen «Ærend Partner» med to funksjoner: planlagt publisering, og innlegg laget fra et tilbud butikken allerede har. Bygg videre på skjermen slik den er. Den skal ikke bygges på nytt.
+SLIK ER SKJERMEN I DAG
+«Nytt innlegg» er et ark med to steg: «Velg produkt» og «Se og publiser».
+Steg 1 har søkefeltet «Søk i produktkatalogen», kategoribrikker med antall («Mest solgt», «Alle», «Sodas», «Water» og flere), overskriften «ALLE PRODUKTER» med «Bildet følger produktet» til høyre, og produktrader med bilde, navn, pris, kategori og knappen «Velg».
+Et utsolgt produkt er grået ut med teksten «Utsolgt · kan ikke brukes nå».
+Avviker prototypen fra dette, følg prototypen, bygg det samme der, og skriv i sluttlisten hva som avvek.
+HARDE GRENSER
+Endre bare «Nytt innlegg», listen over butikkens innlegg og tilbudskortet under Butikk. Ingen andre skjermer.
+Behold utseendet: fjord bakgrunn, mint for det som er valgt, lyse «Velg»-knapper, samme kort, samme avstander og samme skrift.
+Ærend designsystem: fjord #1E4F5C, ull #F5F3EF, bark #23201D, mint #5CE0B8, glød #F26D3D (maks ett glød-element per flate), gull #F2C14E, Plus Jakarta Sans.
+Ægil brukes ikke i Partner.
+Pris, førpris og prosent kan aldri skrives inn for hånd. De kommer alltid fra produktet eller tilbudet.
+1. STEG 1: PRODUKT ELLER TILBUD
+Legg en bryter med to valg over søkefeltet: «Produkt» og «Tilbud». «Produkt» er valgt som standard og viser dagens liste uendret.
+Stegnavnet følger bryteren: «Velg produkt» eller «Velg tilbud».
+Undertittelen blir: «Velg produktet eller tilbudet innlegget skal handle om. Bilde og pris følger med.»
+Et utsolgt produkt kan nå velges, men bare for et planlagt innlegg. Raden får teksten «Utsolgt nå · kan planlegges» og en «Velg»-knapp.
+2. TILBUDSLISTEN
+Når «Tilbud» er valgt:
+Søkefeltet får teksten «Søk i tilbudene».
+Brikkene blir «Aktive», «Kommende» og «Alle», med antall.
+Overskriften blir «DINE TILBUD», med «Bilde og pris følger tilbudet» til høyre.
+Hver rad har bilde, navnet på tilbudet, en prislinje og «Velg». Har tilbudet flere produkter, ligger bildene litt oppå hverandre.
+Prislinjen for ett produkt: «149 kr · før 189 kr · til søn 29. nov». Førprisen er gjennomstreket.
+Uten førpris: «179 kr · til man 30. nov».
+Flere produkter: «fra 119 kr · 6 produkter · til søn 29. nov».
+Kommende tilbud: «Starter fre 27. nov».
+Rader som ikke kan velges er grået ut som det utsolgte produktet er i dag, uten «Velg»-knapp, og med én av disse tekstene:
+«Har allerede et innlegg», med lenken «Se innlegget»
+«Tilbudet er snart over»
+«Satt på pause · kan ikke brukes nå»
+«Kan ikke brukes i innlegg ennå»
+Tom liste: «Du har ingen tilbud ennå» og knappen «Lag tilbud».
+EKSEMPELDATA
+Bruk disse tilbudene, med produktene som allerede finnes i prototypen:
+«Black Dragon Roll til lunsj» · aktivt · 149 kr, før 189 kr · til søn 29. nov
+«Maki-uke» · aktivt · 6 produkter, fra 119 kr · til søn 29. nov
+«Chicken Noodles fredag» · kommende · 199 kr, før 240 kr · starter fre 27. nov
+«Nyhet: Chili Hot Pot» · aktivt · 179 kr, ingen førpris · til man 30. nov
+«Sushi-kveld» · aktivt · har allerede et innlegg
+«Fri levering over 300 kr» · aktivt · kan ikke brukes i innlegg ennå
+«Mandagsmaki» · satt på pause
+3. STEG 2: SE OG PUBLISER
+Forhåndsvisningen viser innlegget slik kunden ser det.
+For et tilbud: opptil fire bilder med prikker under, merket «Tilbud» i gull, tilbudsprisen stort, førprisen gjennomstreket og «−21 %» når tilbudet har førpris, og linjen «Gjelder til søn 29. nov».
+Overskriften er fylt ut med navnet på tilbudet og kan endres. Teksten skriver butikken selv.
+Under forhåndsvisningen står to rolige linjer: «Pris og bilder følger tilbudet» og «Innlegget tas ned når tilbudet er over».
+Skriver butikken pris, «før», «spar» eller prosent i overskriften eller teksten, vises en linje under feltet: «Prisen står allerede i innlegget. Ta den ut av teksten.»
+4. NÅR SKAL DET PUBLISERES
+Legg en seksjon under tekstfeltene: «Når skal det publiseres?», med to valg: «Nå» (standard) og «Planlegg».
+Med «Nå» er alt som i dag, og knappen heter «Publiser».
+Med «Planlegg» vises:
+Opptil tre forslag som brikker: «I dag 16:30», «I morgen 11:00», «Fredag 16:30», med linjen «Forslag ut fra når kundene dine bestiller» under.
+Raden «Velg dato og tid», som åpner velgeren.
+Én oppsummering: «Publiseres fredag 27. november kl. 16:30».
+Knappen heter «Planlegg innlegg».
+For et tilbud som ikke har startet, er første forslag «Når tilbudet starter», og det er valgt.
+For et produkt som er utsolgt nå, er «Nå» grået ut med linjen «Produktet er utsolgt nå. Innlegget kan planlegges.»
+5. VELGEREN FOR DATO OG TID
+Et ark med månedskalender øverst og tidshjul under, i steg på fem minutter.
+Tidligst ti minutter frem og senest 30 dager frem. Dager utenfor er grået ut.
+Hver dag viser en liten prikk per innlegg som allerede er planlagt eller publisert den dagen.
+En full dag er grået ut. Trykk på den viser «Denne dagen er full. Velg en annen dag.»
+For et tilbud kan bare dagene i tilbudsperioden velges, og øverst står «Tilbudet gjelder 27.–29. nov».
+Er butikken stengt på det valgte tidspunktet, vises linjen «Butikken er stengt på dette tidspunktet». Tidspunktet kan fortsatt velges.
+Knappen i arket heter «Bruk tidspunktet».
+6. ETTER INNSENDING
+Arket viser «Sjekkes» i noen sekunder, og så ett av disse:
+«Planlagt · fre 27. nov kl. 16:30», med knappen «Se planlagte innlegg»
+«Publisert», for «Nå», som i dag
+«Trenger endring», med grunnen og «Endre og send på nytt»
+«Til gjennomgang · vi svarer innen 2 timer»
+7. BUTIKKENS INNLEGG
+Listen over butikkens innlegg får tre deler med antall: «Planlagt», «Publisert» og «Utkast».
+Et planlagt kort har bilde, overskrift, «Fre 27. nov kl. 16:30 · om 3 dager» og en meny med «Endre tid», «Endre tekst», «Publiser nå» og «Avbryt planlegging».
+Innlegg fra et tilbud har merket «Tilbud».
+Vis ett kort av hver av disse tilstandene:
+«Planlagt»
+Planlagt med varsel: «Produktet er utsolgt nå. Innlegget blir ikke publisert hvis det fortsatt er utsolgt.»
+«Ikke publisert · produktet var utsolgt», med knappene «Publiser nå» og «Velg ny tid»
+«Trenger endring», med grunnen
+«Avsluttet · tilbudet er over», under «Publisert»
+«Ikke publisert» og «Trenger endring» ligger øverst i «Planlagt».
+Finnes det ingen liste over butikkens innlegg i prototypen, legg den der feeden ligger under Butikk.
+8. TILBUDSKORTET UNDER BUTIKK
+Hvert tilbud under Butikk får knappen «Lag innlegg». Den åpner «Nytt innlegg» rett på steg 2, med tilbudet valgt.
+Har tilbudet allerede et innlegg, står det «Se innlegget» i stedet.
+Heter det kampanjer i prototypen, behold navnet der, men kall dem «Tilbud» i «Nytt innlegg».
+TWEAKS
+Kilde (produkt, tilbud), publisering (nå, planlegg), tilbud (ett produkt, flere produkter, kommende, uten førpris), dagen er full (av/på), butikken er stengt på tidspunktet (av/på), svar fra sjekken (planlagt, trenger endring, til gjennomgang), tom tilbudsliste (av/på).
+KONTROLL FØR DU LEVERER
+Med bryteren på «Produkt» er listen som i dag, bortsett fra raden for utsolgt produkt.
+Pris, førpris og prosent kan ikke skrives inn for hånd noe sted.
+Et tilbud uten førpris viser verken gjennomstreket pris eller prosent.
+For et tilbud kan bare dager i tilbudsperioden velges.
+Knappen heter «Publiser» med «Nå» og «Planlegg innlegg» med «Planlegg».
+Alle tilstandene i punkt 2, 6 og 7 finnes og kan vises med tweaks.
+Glød er brukt på maks ett element per flate.
+Ingen andre skjermer er endret.
+Avslutt med en kort liste over hva som ble lagt til, og hva i prototypen som avvek fra beskrivelsen øverst.
+TIL HER
+Prompt B · «Ærend Kunde Bergen»
+KOPIER FRA HER
+OPPDRAG
+Legg til en ny variant av innleggskortet i feeden i prototypen «Ærend Kunde Bergen»: et innlegg som kommer fra et tilbud. Finnes «Ærend Kunde Lys» i prosjektet, gjør det samme der.
+HARDE GRENSER
+Endre bare feedkortet og det som åpnes når kunden trykker på det. Vanlige produktinnlegg er uendret.
+Bruk fargene og skriften flaten allerede har. Glød #F26D3D brukes på maks ett element per flate.
+Merket «Tilbud» er i gull #F2C14E, ikke i glød.
+KORTET
+Samme kort som et produktinnlegg, med dette i tillegg:
+Opptil fire bilder som kunden sveiper mellom, med prikker under.
+Merket «Tilbud» oppe i hjørnet av bildet.
+Prisfelt: tilbudsprisen stort, førprisen gjennomstreket ved siden av, og «−21 %» som en liten brikke.
+Uten førpris: bare tilbudsprisen, uten gjennomstreket pris og uten prosent. Flere produkter: «fra 119 kr».
+Under prisen: «Gjelder til søn 29. nov». Siste dag står det «Slutter i kveld 22:00».
+TRYKK
+Ett produkt: åpner produktet, med tilbudsprisen og førprisen. Flere produkter: åpner butikken, ved tilbudene.
+Når tilbudet er over, forsvinner kortet fra feeden. Åpnes det fra en gammel lenke, vises «Tilbudet er over» og produktet til vanlig pris.
+EKSEMPLER
+Legg tre tilbudskort i feeden, mellom de vanlige innleggene:
+«Black Dragon Roll til lunsj» · 149 kr, før 189 kr, −21 % · gjelder til søn 29. nov
+«Maki-uke» · fire bilder · fra 119 kr · gjelder til søn 29. nov
+«Nyhet: Chili Hot Pot» · 179 kr, uten førpris · slutter i kveld 22:00
+TWEAKS
+Tilbudskort (ett produkt, flere produkter, uten førpris, siste dag, tilbudet er over).
+KONTROLL FØR DU LEVERER
+Vanlige produktinnlegg ser ut som før.
+Et tilbud uten førpris viser verken gjennomstreket pris eller prosent.
+Bildene kan sveipes, og prikkene følger med. Merket «Tilbud» er i gull.
+Avslutt med en kort liste over hva som ble lagt til.
+TIL HER
